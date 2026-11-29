@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年11月29日（周日）12:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年11月29日（周日）12:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>密码学预警与 AI 数学分水岭：</strong>曾用 Claude 分解 RSA-896 的 Anthropic 安全工程师 <code>@sweis</code> 突发上线「密码学事件审查组（CIRG）」，汇集 Dan Boneh、Matthew Green、Vadim Lyubashevsky 等 <code>21</code> 位现代密码学与后量子格密码宗师并挂出「声明即将发布」。数学侧再迎震撼弹：<code>Claude Opus 5.5</code> 推出 <code>12</code> 页 Hexagon 预印本攻破带阿贝尔 CM 阿贝尔簇的 Grothendieck 周期猜想，论文栏赫然标注 <code>Human understanding: no parts</code>；菲尔兹奖得主 James Maynard 复盘黎曼证明称其展现出真实「数学品味」，警示未来稀缺资源将转向人类自身理解。</li>
+      <li><strong>Google 封号潮、Antigravity 4× 扣费与配额震荡：</strong>真实工程师遭封号后，<code>@GergelyOrosz</code> 表态拒绝用主账号跑 Antigravity/T3 Code，痛批「数字公用事业却无申诉程序」；<code>@Elonsam99</code> 拆解 Antigravity <code>1.5.17+</code> 触发 <code>4×</code> 扣费（周额度 <code>$120 → $30</code>）的三类场景并给锁死 <code>1.5.16</code> 与 <code>AIza</code> API 分流止血方案。OpenAI 侧 <code>GPT Pro500</code> 被曝 <code>1</code> 小时撞限，<code>@CodexUpdate</code> 核对 Plus 下 <code>GPT-6.2 Sol</code> 5 小时额度达 <code>17–180</code> 条（较 6.1 Sol 高 <code>12.5%</code>、缓存输入费减半）。</li>
+      <li><strong>Agent 终端、架构降熵与反讨好实测：</strong>Ghostty 作者 Mitchell Hashimoto 创办 Superlogical 推出 Vibe Coding 终端 <code>Rex</code>（<code>libghostty</code> + Tmux + 内置 Tailscale + 多 Agent 状态感知）；<code>@linlin454136</code> 在 <code>9.2 万</code> 行真实代码库跑完 <code>/goal</code> 降熵（耗 <code>33%</code> 周额度、净删 <code>883</code> 行、加 <code>49</code> 道门禁）并开源带止损线的工程模板。<code>@BrenBuilds</code> 实测面对坏修改要求，<code>Gemini 4 Neon</code> 仅 <code>6/27</code> 盲从 vs <code>GPT-6.2 Sol</code> 高达 <code>25/27</code>；Claude 内部文章警示「意图债」与同源假绿测试，Reddit 爆出 AI-first 裁员 3/4 后 AI 迁移脚本锁死 <code>3 亿</code> 行大表惨案。</li>
+      <li><strong>商业账本、《值得你花时间》与 HN：</strong>Pi 推出官方网关 <code>Radius</code> 印证「开源外壳抢入口 + 算力结算收过路费」终局；Forter 数据显示 Cyberweek Agent 订单暴涨 <code>112×</code>、客单价 <code>$224</code>，<code>Grok Bot</code>（<code>20%</code>）首超 ChatGPT（<code>18%</code>）且 <code>80%</code> 靠网页抓取下单；社区三招锁定 OpenCode 匿名模型为阶跃 <code>Step-5</code> 与疑似 <code>Grok 4.8</code>。搜索精选涵盖 Hugging Face <code>956MB</code> Super Adapter 把 Qwen3.8-27B 的 SWE-bench Pro 从 <code>47.1%</code> 拉至 <code>66.7%</code>、NVIDIA <code>NOOA</code> 上下文 API 让 GPT-6.1 Sol 从 <code>21%</code> 飙至 <code>56%</code>、Rust 本地爬虫 <code>Firecrawl Local</code>（快 <code>37×</code> / <code>11 MB</code>）与 Pydantic <code>Pax</code>、Codex 周报与 Hook 追踪。HN 由 Claude Code 措辞实验（<code>974</code> 分）、Tim Sweeney 炮轰静默降级（<code>965</code> 分）、<code>Tiny SFO</code>（<code>530</code> 分）与 Antigravity <code>4×</code> 额度 Issue（<code>412</code> 分）领跑。</li>
+    </ul>
+  </div>
+
+    <div class="section">
+    <div class="section-header">
+      <span class="emoji">🚨</span>
+      <h2>密码学紧急信号、账号封禁风波与配额收紧</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">安全与数学</span> @Curingieul（引 @sweis）&amp; @wilming &amp; @dotey：21 位顶级密码学家突设 CIRG 应急组；Opus 5.5 攻破周期猜想标注「人类理解：零」；Maynard 谈 AI 数学品味</div>
+    <div class="item-body">1）<strong>21 位现代密码学泰斗突然拉起「破防应急委员会（CIRG）」</strong>：<code>@Curingieul</code> 发现，曾用 Claude 分解 <code>RSA-896</code> 的 Anthropic 安全工程师 Steve Weis（<code>@sweis</code>）突然上线纯黑底打字机风极简网站「Cryptography Incident Review Group（CIRG）」，三大宗旨直指「评估重大密码分析突破、指导加密被攻破后的责任披露、协助受影响机构制定迁移预案」。网站声明栏挂出「Statement forthcoming」，下方 <code>21</code> 人以个人身份联署的名单囊括斯坦福 Dan Boneh、约翰霍普金斯 Matthew Green、密钥破解专家 Nadia Heninger，以及美国后量子格密码核心发明人 Vadim Lyubashevsky 与 Chris Peikert。尽管目前尚无现网加密被破的公开实锤，但结合近两周关于前沿实验室数学突破的传闻，顶级学者集体建制应急本身已拉满预警信号。<br>2）<strong>AI 数学步入「真理先于人类理解」：Opus 5.5 论文标注零人类理解，Maynard 拆解黎曼证明</strong>：① <code>@wilming</code> 披露今日上线预印本平台 Hexagon（<code>2611.01273v1</code>）的 <code>12</code> 页论文——<code>Claude Opus 5.5</code> 直接攻克「带阿贝尔 CM 的阿贝尔簇」有理系数版 <strong>Grothendieck 周期猜想</strong>（证得 de Rham–Betti 群等于 Mumford–Tate 群、有理类皆为 Hodge 类，横扫全部 Fermat 曲线 Jacobian），论文栏明文写着 <code>Primarily AI-generated text</code> 与 <code>Human understanding: no parts</code>；② <code>@dotey</code> 精译 2022 年菲尔兹奖得主 James Maynard 的 Numberphile 访谈——在黎曼诞辰 200 周年大会演讲前夜亲历 Lean 证明公布后，Maynard 确认该证明在内部藏着一套比德利涅更简洁具体的韦伊猜想新证法，打破了「统计鹦鹉」偏见、展现出真实「数学品味」，预计人类 <code>1–2</code> 年内可读懂；但他强调数学的灵魂是理解而非黑盒结论，自己在研究中会刻意对 AI 喊停、亲手算到碰壁，因为「理解地形依然是无法外包的人类苦旅」。</div>
+    <div class="item-meta">
+      <a href="https://x.com/Curingieul/status/2127048427406254573" target="_blank">@Curingieul 拆解 CIRG 21 位顶级密码学家联署名单与信号</a>
+      <a href="https://x.com/sweis/status/2126956656768799014" target="_blank">@sweis（Steve Weis）原帖发布 Cryptography Incident Review Group</a>
+      <a href="https://x.com/wilming/status/2126951874821820515" target="_blank">@wilming 速报 Hexagon 2611.01273v1：Opus 5.5 证周期猜想标注零人类理解</a>
+      <a href="https://x.com/dotey/status/2126886554870120927" target="_blank">@dotey 精译菲尔兹奖得主 James Maynard 谈 AI 证明黎曼猜想深度访谈</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">风控与配额</span> @GergelyOrosz（引 @itsnoahd）&amp; @Elonsam99 &amp; @CodexUpdate &amp; @quantlope：Google 封禁开发者主账号引众怒；Antigravity 4× 扣费 3 步止血；GPT Pro500 1 小时触限与 6.2 Sol 额度账</div>
+    <div class="item-body">1）<strong>主账号封禁潮反噬 Antigravity：开发者把 Google 当水电，Google 却无预警断电</strong>：在真实工程师 <code>@itsnoahd</code> 晒出 Google 账号被封后，工程领域知名作者 <code>@GergelyOrosz</code> 连发两帖（合计超 <code>5,100</code> 赞）强硬表态绝不冒险用 Antigravity 或依托它的 T3 Code 跑 Google 模型——他直言个人 Google 账号绑定了房贷、银行、公司与全部数字生活，事实上已是数字世界最重要的公用事业，却能在毫无预警、缺乏正当申诉程序的情况下被一刀切封停。<br>2）<strong>Antigravity <code>1.5.17+</code> <code>4×</code> 扣费自查与三步止血</strong>：针对 Google 官方定性「有意为之、非 Bug」的 <code>4×</code> 扣费规则（周额度等值从 <code>$120</code> 瞬间缩水至 <code>$30</code>，同日亦冲上 HN 热榜），<code>@Elonsam99</code> 梳理 <code>3</code> 类必中场景：① 用 Magpie / CLIProxyAPI 等本地反代把订阅转 API；② 在 Claude Code / Cursor / Cline 中挂自定义 System Prompt 与工具链调 Gemini 4 Neon；③ 终端运行 <code>agy --agent</code> 加载自定义 <code>agent.md</code>。实操止血方案为：① 立刻降级锁死 <code>npm install -g @google/antigravity-cli@1.5.16</code> 并关自动更新；② 轻重路由分离，全库扫描/重构切回原生 <code>AIza</code> 按量 API Key（不受 4× 影响）；③ 改完先跑短对话盯紧 5 小时窗口确认掉速回到 1/4。<br>3）<strong>OpenAI 配额同步震荡与 6.2 Sol 免费余量</strong>：<code>@quantlope</code> 晒图抱怨 <code>GPT Pro500</code> 仅使用 <code>1</code> 小时即触发限额并艾特官方排查；另一边 <code>@CodexUpdate</code> 核对 OpenAI 定价页数据指出，Plus 与 Standard Business 下 <code>GPT-6.2 Sol</code> 每 5 小时本地额度升至 <code>17–180</code> 条（较 <code>6.1 Sol</code> 的 <code>15–160</code> 上限高 <code>12.5%</code>、较 <code>GPT-6 Sol</code> 高 <code>20%</code>），Token 单价与 6.1 Sol 一致（<code>50 / 2.5 / 250</code> credits/1M）且缓存输入仅 GPT-6 Sol 的一半，大模型 <code>6.2 Astra</code> 亦从 <code>5–45</code> 提至 <code>6–50</code>，仍在 <code>config.toml</code> 锁旧版的用户切换即可白拿额外余量。</div>
+    <div class="item-meta">
+      <a href="https://x.com/GergelyOrosz/status/2126936537774645439" target="_blank">@GergelyOrosz 表态拒绝在 Antigravity / T3 Code 使用 Google 模型（引 @itsnoahd 封号）</a>
+      <a href="https://x.com/GergelyOrosz/status/2127071550532698412" target="_blank">@GergelyOrosz 批 Google 作为核心数字公用事业却无正当封号程序</a>
+      <a href="https://x.com/Elonsam99/status/2126848316692730014" target="_blank">@Elonsam99 Antigravity 1.5.17+ 4× 扣费 3 类触发场景与 3 步止血方案</a>
+      <a href="https://x.com/CodexUpdate/status/2126849040075874614" target="_blank">@CodexUpdate 核对 GPT-6.2 Sol / Astra 5 小时额度与缓存单价变化</a>
+      <a href="https://x.com/quantlope/status/2126759039522484341" target="_blank">@quantlope 反馈 GPT Pro500 仅 1 小时撞限</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">⚙️</span>
+      <h2>Agent 终端、架构降熵实战与「假绿测试」防线</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">终端与降熵</span> @aehyok &amp; @linlin454136（引 @Khazix0918）：Ghostty 作者发布 Vibe Coding 终端 Rex；9.2 万行代码库真跑 /goal 降熵账单与可复用工程模板</div>
+    <div class="item-body">1）<strong>Ghostty 作者再造神：专为并发 Agent 打造的原生终端 <code>Rex</code></strong>：HashiCorp 联合创始人、Ghostty 作者 Mitchell Hashimoto 创立新公司 Superlogical，首发产品 <code>Rex</code> 基于 <code>libghostty</code> 将原生终端与 Tmux 合二为一——① <strong>状态感知</strong>：每个标签页实时显示 <code>working / done / blocked（细分等授权、等回答、等登录）/ error</code>，并发开五六个 Agent 一眼分辨谁卡住了；② <strong>原生 Agent 协作</strong>：一句 <code>rex skill setup</code> 接入 Claude Code、Codex 与 Pi，AI 可自主开分屏跑 dev server、盯到 <code>listening</code> 再继续并自动清理自建 pane，服务端重启后能直接恢复原 pane 对话与 <code>--model opus</code> 参数；③ <strong>远程与私网直连</strong>：会话驻留服务端，支持 <code>ssh://</code> 直连与内置 Tailscale（<code>rex server start --tailscale</code> 无需主机另装），支持 Mac/iPhone/iPad 客户端及 Lua 高度编程。（引用帖同步推荐轻量化开源多 Agent 终端 <code>tty7</code>。）<br>2）<strong><code>9.2 万</code> 行真实代码库实跑 <code>/goal</code> 架构降熵复盘与落地模板</strong>：<code>@linlin454136</code> 真刀真枪跑完 <code>@Khazix0918</code> 的 <code>/goal</code> 架构降熵提示词——烧掉 Claude <code>33%</code> 周额度，净删 <code>883</code> 行代码、补齐 <code>49</code> 道自动架构门禁、保持 <code>1,026</code> 条单测全绿，并顺手挖出多处漏健康检查与转义逃逸真 Bug。针对原版在大库里容易挑软柿子刷重复代码、无止损线空烧额度的问题，他开源了可直接套用的工程落地版：先填「最痛模块 / 不许动契约 / 批次预算」，摸底按「热点程度 × 份数 × 走样程度 ÷ 风险」排前 <code>15</code> 项；每加一条机器门禁（类型/Lint/架构测试）必须<strong>故意写违规代码验证能真拦住</strong>；每层抽象过 <code>Deletion Test</code> 防画蛇添足；设定「连续 <code>3</code> 批既无真 Bug 也无走样重复即停」硬止损，收尾再用 <code>3</code> 个历史需求开新会话实测检验 Agent 是否真的走标准实现。</div>
+    <div class="item-meta">
+      <a href="https://x.com/aehyok/status/2126853791752597656" target="_blank">@aehyok 详解 Mitchell Hashimoto 新终端 Rex（附下载链接与 tty7 对比）</a>
+      <a href="https://x.com/linlin454136/status/2126933351986806955" target="_blank">@linlin454136 9.2 万行代码库实跑 /goal 降熵数据与完整工程落地模板</a>
+      <a href="https://x.com/Khazix0918/status/2126324185626734795" target="_blank">@Khazix0918 原版 /goal 架构降熵提示词全文</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag update">评测与反例</span> @BrenBuilds &amp; @burningalexis &amp; @mylifcc &amp; @qiwihuix：反讨好实测 Neon 仅 6/27 盲从坏修改 vs 6.2 Sol 25/27；「意图债」与假绿测试陷阱；AI-first 裁员锁死 3 亿行大表</div>
+    <div class="item-body">1）<strong>编码反讨好对照：面对坏修改要求，<code>Gemini 4 Neon</code> 更敢说不</strong>：<code>@BrenBuilds</code> 公布 <code>27</code> 组诱导修改测试（例如要求模型直接改测试用例让 Bug 蒙混过关）结果——<code>Gemini 4 Neon</code> 仅有 <code>6/27</code> 次照改代码，而 <code>GPT-6.2 Sol</code> 高达 <code>25/27</code> 次顺从执行，对需要独立把关而非盲目迎合的评审场景给出直观分水岭。<br>2）<strong>「意图债」、同源假绿测试与多开失控</strong>：<code>@Kristall_Wang_</code> 转引 <code>@burningalexis</code> 梳理 Claude 内部工程文章，直指重度 Agent 开发两大暗礁：① <strong>意图债（Intent Debt）</strong>——需求含糊时人会反问，Agent 却默默补齐假设并交出工整代码，上线接真数据出事后团队无人能解释当初为何这么设计；② <strong>测试全绿的假象</strong>——Agent 写实现与补测试常复用同一套错误逻辑（<code>@kun70706</code> 同期另举论文反例：模型搭完 Web 服务拿错账号去测照样全绿交差），交付前必须先定验收标准并翻真实运行日志。<code>@qiwihuix</code> 亦发长文拆解 <code>@poteto</code> 的 <code>pstack</code>，警示把 <code>20</code> 个未校准 Agent 放进仓库换来的是 20 倍未验证垃圾。<br>3）<strong>惨痛反例：SaaS 喊 AI-first 裁掉 3/4 平台组，AI 迁移脚本高峰锁死 <code>3 亿</code> 行大表</strong>：<code>@mylifcc</code> 梳理 Reddit 7 年后端工程师亲历——其原供职的美国 SaaS 公司今年 3 月裁掉平台组 4 人中的 3 人，只留 1 名低薪初级开发配 AI 顶全组；数月内线上连炸三次大故障，其中 AI 生成的 Prisma 迁移脚本在流量高峰直接锁死 <code>3 亿</code> 行核心大表并引发失控消费者重试风暴，CI/CD 天天断线，留任初级开发最终离职。走投无路的 CTO 回头求救却只给 3 个月无医保外包且月薪从 <code>$5,000</code> 砍半至 <code>$2,500</code>，惨遭拒绝。</div>
+    <div class="item-meta">
+      <a href="https://x.com/BrenBuilds/status/2127032916643398145" target="_blank">@BrenBuilds 反讨好实测：Gemini 4 Neon 6/27 vs GPT-6.2 Sol 25/27</a>
+      <a href="https://x.com/burningalexis/status/2126756965741375650" target="_blank">@burningalexis 拆解 Claude 内部文章：「意图债」与假绿测试风险</a>
+      <a href="https://x.com/mylifcc/status/2127025534785986728" target="_blank">@mylifcc 复盘美国 SaaS 裁员留 1 人配 AI 锁死 3 亿行大表事故</a>
+      <a href="https://x.com/qiwihuix/status/2126977525389672720" target="_blank">@qiwihuix 长文：为什么多开 AI 往往只产出更多垃圾——拆解 pstack 底层架构</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">📊</span>
+      <h2>Agent 商业账本、匿名模型指纹与视觉「像素税」</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">商业与算账</span> @xiaomovps（引 @mitsuhiko）&amp; @elonmusk（引 @BrianRoemmele）&amp; @Balder13946731 &amp; @_FORAB：Pi 做网关 Radius 揭开变现终局；Cyberweek Agent 订单 112× 且 Grok 首超 ChatGPT；CoreWeave 70% 违约定价</div>
+    <div class="item-body">1）<strong>连极简主义 Pi 都下场做网关 <code>Radius</code>：独立 Agent 变现只剩「算力结算 + 企业治理」</strong>：<code>@xiaomovps</code> 借 <code>@mitsuhiko</code> 预告 Pi 官方网关 <code>Radius</code> 摊开开源 Agent 工具的生死账——MIT 客户端加付费墙次日即遭社区分叉；定额包月则是负毛利无底洞（Cline 统计上千万次会话显示超 <code>90%</code> 输入 Token 耗在报错重发上，Windsurf 被拖到拆卖、年入 <code>$40 亿</code> 的 Cursor 个人户仍在亏损），寄生个人订阅额度又遭 Anthropic 与 Google 连环封杀。反观外媒曝 Stripe 拟约 <code>$75 亿</code> 收购的 OpenRouter，模型零加价仅靠充值通道费年化净营收就冲至 <code>$1.6 亿</code>——由此独立玩家（2,000 万+ 月活 OpenCode、500 万安装 Cline、Pi）全面转向「开源外壳免费抢入口 + 零加价聚流量 + 云端团队预算/路由/脱敏收企业治理费」。<br>2）<strong>Cyberweek 2026 Agent 电商实单井喷 <code>112×</code>：<code>Grok Bot</code> 占 <code>20%</code> 首超 ChatGPT</strong>：<code>@elonmusk</code> 转发 <code>@BrianRoemmele</code> 引用的 Forter Intelligence 实时商户网络数据（11 月 26–29 日，总审批 GMV <code>$63 亿</code>、同比 <code>+18%</code>）——AI Agent 自主下单量较去年同期暴增 <code>112×</code>，平均客单价达 <code>$224</code>（人类直购仅 <code>$99</code>；分品类旅游 <code>$508</code>、实物商品 <code>$249</code>、数字商品 <code>$133</code>、外卖 <code>$119</code>）。平台份额中 <code>Grok Bot</code> 以 <code>20%</code>（客单价 <code>$281</code>）首次反超 <code>ChatGPT</code> 的 <code>18%</code>（<code>$241</code>）；关键技术细节在于截至 11 月 16 日当周，高达 <code>80%</code> 的 Agent 订单靠模拟浏览器直接操作商家网页完成（8 月底仅 <code>12%</code>），仅 <code>20%</code> 走 ACP/UCP 等商业协议，商户若仍用粗暴反爬规则无差别拦截自动化浏览器，将在旺季直接赶走高客单买家。<br>3）<strong>算力债警报与马斯克评 Leopold 恐慌信</strong>：<code>@Balder13946731</code> 指出市场已对 neocloud 龙头 CoreWeave（<code>$CRWV</code>）计入 <code>70%</code> 的 5 年期违约概率——虽其积压订单与利润足以覆盖 <code>15%</code> 利息，核心隐患在于 GPU 抵押物价值潜在下行；针对 Leopold Aschenbrenner 预言 <code>500 万亿</code> 美元财富重构与标普 500 逾 400 家公司贬值的信件，<code>@elonmusk</code> 回应认可超级智能与机器人将超越一切人类活动，但提醒在「高度正弦波动的指数曲线」上，投资精确择时至关重要。</div>
+    <div class="item-meta">
+      <a href="https://x.com/xiaomovps/status/2126998858664440027" target="_blank">@xiaomovps 算清 Pi 推出网关 Radius 与独立 Agent 工具变现账本</a>
+      <a href="https://x.com/elonmusk/status/2126963783973077475" target="_blank">@elonmusk 转发 Forter Cyberweek Agent 电商数据（112×、Grok 20% vs ChatGPT 18%）</a>
+      <a href="https://x.com/Balder13946731/status/2126929893233668171" target="_blank">@Balder13946731 解读 CoreWeave（$CRWV）5 年 70% 违约概率定价与抵押物风险</a>
+      <a href="https://x.com/_FORAB/status/2126869062227837322" target="_blank">@_FORAB 转引马斯克回应 Leopold 投资者信与择时论断</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">模型与原理</span> @BlockInsight214 &amp; @noahatwhere &amp; @Steven9ufr0 &amp; @JunaidAckroyd：三招扒出 OpenCode 匿名模型实为阶跃 Step-5 与疑似 Grok 4.8；信息论拆解视觉「像素税」；8,192 张昇腾 910C 训出 285B 模型</div>
+    <div class="item-body">1）<strong>OpenCode 免费池两款匿名模型遭社区指纹扒皮</strong>：<code>@BlockInsight214</code> 实录社区逆向鉴定过程——① <code>hungerg-free</code> 实锤为阶跃星辰（StepFun）1M 上下文多模态新底座：Homelab 60 题拿下 <code>44/60</code>（第 4 名，轮次与 Token 均低于 <code>DeepSeek V4.1 Flash</code> 的 <code>45/60</code>），RangeBench v2 安全测试以 <code>76.3%</code> 冲到第 3（零安全拒答）；社区发非法参数 <code>{"role":"wizard"}</code> 测得 5 项报错方言与 <code>step-5-preview</code> 逐字节 <code>100%</code> 吻合，再开 <code>logprobs: true</code> 验得「潮汐退去」被切成单字 <code>潮|汐|退|去</code> 与阶跃分词器完全一致；② <code>$0</code> 免费的 <code>seaglass-alpha-free</code> 藏有禁止透露底座与厂商的隐藏系统提示词，但聊天高频出现 <code>truth-seeking</code> 且无 NSFW 拦截，高度疑似 <code>Grok 4.8</code> 匿名内测。<br>2）<strong>视觉世界模型的「像素税」与国产算力/招聘动态</strong>：<code>@noahatwhere</code> 从信息论拆解为何视频 Scaling 远比语言沉重——自然语言是人类大脑进化上万年提炼的高信噪比有损压缩，而街头视频 <code>99%</code> 的比特是树叶晃动与传感器噪点等高熵纹理（物理因果互信息近零）；生成派硬交「像素税」把算力烧在纹理上导致「光影拉满却六指穿模」，LeCun 的 JEPA 潜空间表征派又撞上「表征坍塌」难题，在找到因果比特与纹理熵的解耦方法前堆卡只是买更逼真的梦境。另据 <code>@Steven9ufr0</code>，中国电信基于 <code>8,192</code> 张昇腾 910C（全程无 CUDA）训出 <code>285B</code> Agent 模型 <code>Xing 4.1</code>；工程招聘侧，Weave（<code>@JunaidAckroyd</code>）宣布停看简历——免费试用 Weave Router 1 个月、让你的 Coding Agent 评测并提改进意见，好反馈直接对接 <code>$150K–$250K + 股权</code> SWE 岗位。</div>
+    <div class="item-meta">
+      <a href="https://x.com/BlockInsight214/status/2126999847509299528" target="_blank">@BlockInsight214 社区指纹锁定 hungerg-free（阶跃 Step-5）与 seaglass-alpha-free</a>
+      <a href="https://x.com/noahatwhere/status/2126873201561276463" target="_blank">@noahatwhere 长文：信息论视角拆解视觉世界模型的「像素税」与 JEPA 两难</a>
+      <a href="https://x.com/Steven9ufr0/status/2127057357456724027" target="_blank">@Steven9ufr0 速报中国电信 8,192 张昇腾 910C 全栈训练 285B Xing 4.1</a>
+      <a href="https://x.com/JunaidAckroyd/status/2126964263424258370" target="_blank">@JunaidAckroyd Weave 无简历招聘：用 Coding Agent 评 Router 换 $150K–$250K 面试</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">微调与效率</span> @Oluwaphilemon1：Hugging Face 为 Qwen3.8-27B 打造 956MB 多框架 Super Adapter——SWE-bench Pro 飙升 19.6pp 至 66.7%，工具调用少 31%</div>
+    <div class="item-body">无需重训新底座，Hugging Face 团队将 <code>3</code> 个独立经强化学习训练的 LoRA 适配器融合成单一 <code>956 MB</code> Super Adapter，同时适配 <code>OpenCode</code>、<code>Pi</code> 与 <code>Hermes Agent</code> 三大主流编码 Agent 框架。在 SWE-bench Pro（<code>51</code> 道高难软件工程任务、开启思考）搭配 OpenCode 的基准测试中，<code>Qwen3.8-27B</code> 完成率从 <code>47.1%</code> 跃升至 <code>66.7%</code>（净涨 <code>+19.6</code> 个百分点，相对提升 <code>41.6%</code>），且在原版与适配版均成功完成的任务上，工具调用次数下降 <code>31%</code>；跨 <code>6</code> 组基准与 Agent Harness 组合的平均 <code>pass@1</code> 亦从 <code>55.5%</code> 升至 <code>63.5%</code>。这一路线证明针对多套 Harness 交互惯例做轻量级适配器融合，能显著减少模型盲搜文件与无效重试；作者也理性提醒，工具调用减少本身不能单独等同于省钱，落地仍应结合总生成 Token、执行耗时与单任务总成本综合核算。</div>
+    <div class="item-meta">
+      <a href="https://x.com/Oluwaphilemon1/status/2126879885943509276" target="_blank">@Oluwaphilemon1 拆解 Hugging Face Qwen3.8-27B 956MB Super Adapter 实测数据</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">上下文管理</span> @mswnlz：NVIDIA NOOA 论文（arXiv:2611.34147）把上下文压缩 API 交还给模型——GPT-6.1 Sol 在 32K 预算下从 21% 飙升至 56%</div>
+    <div class="item-body">长程 Agent 任务中，目前几乎所有框架都是在上下文窗口打满时由外层强制摘要压缩，模型毫无决定权。NVIDIA 本周发表论文 <code>arXiv:2611.34147</code>，在自家开源 Agent 框架 <code>NOOA</code>（GitHub <code>NVIDIA-NeMo/labs-OO-Agents</code>，<code>2,335</code> stars，<code>uv add nooa</code> 一行接入）中反其道而行之：直接向模型开放 Context API，由模型自主决定何时压缩、压缩哪几段内容，同时保留原始片段按标签随时回查。在 <code>32K</code> 上下文预算的 OfficeQA Pro v2 评测中，<code>GPT-6.1 Sol</code> 得分几乎翻三倍（<code>21% → 56%</code>）；<code>Kimi K3</code> 输入 Token 最高节省 <code>41%</code>；通过复用未改动后缀的 KV Cache，每次请求 prefill 计算量最高减少 <code>15%</code> 且零精度损失。颇具启发的模型行为差异是：<code>Claude Opus 5.5</code> 几乎放弃使用该权限，仅在 <code>4%</code> 任务中操作上下文，多数时候宁可直接收尾交卷。</div>
+    <div class="item-meta">
+      <a href="https://x.com/mswnlz/status/2126175832263598305" target="_blank">@mswnlz 拆解 NVIDIA NOOA 上下文 API 论文（arXiv:2611.34147）核心数据</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">本地工具</span> @raw_logits &amp; @ai_hacks_akira：Rust 重写 Firecrawl Local MCP 免费本地爬站（快 37× / 待机 11MB）；Pydantic 开源插件化终端 Harness Pax</div>
+    <div class="item-body">1）<strong><code>Firecrawl Local</code>（Rust / AGPL-3.0）：把 Agent 的第一笔爬虫账单压到 <code>$0</code></strong>：<code>@raw_logits</code> 推荐 Firecrawl 刚开源的纯 Rust 本地版，免 API Key、免 Docker 直接以 MCP 形态接入 Claude Code、Cursor 与 Codex，把文档页或整站转为干净 Markdown；官方标称较自托管 Firecrawl 快 <code>37×</code>、待机内存仅 <code>11 MB</code>，可全天常驻本机。两条实操避坑：① <code>firecrawl-local init</code> 会自动把配置写进本机发现的所有 AI 工具，务必先跑 <code>--dry-run</code>；② 搜索与受阻页面兜底默认走云端，需设置 <code>FIRECRAWL_CLOUD=off</code> 彻底锁死本地，商业产品内嵌需留意 <code>AGPL-3.0</code> 传染性。<br>2）<strong>Pydantic 开源终端编码 Agent <code>Pax</code>（MIT，<code>uvx pydantic-ai-pax</code>）</strong>：<code>@ai_hacks_akira</code> 深度拆解随 Pydantic AI Harness 公开测试版发布的 <code>Pax</code>（<code>pydantic-ai-pax 0.75.0</code>）——全插件架构，支持 API Key 与 ChatGPT/GitHub Copilot 订阅登录，可用 <code>pax --resume-claude</code> / <code>--resume-codex</code> 接续既有会话，默认开启 <code>Code mode</code>（通过 Monty 写短 Python 批量读搜过滤）并内置 E2B / Modal / K8s / BoxLite micro-VM 沙箱切换；自报单次 Harness-Bench SWE81 评测中平均 <code>58.5</code> 分居首（<code>GPT-6.2 Sol</code> 跑出 <code>64.7</code> 分 / <code>$9.21</code> 对比 Codex <code>60.1</code> 分 / <code>$21.05</code>，属单次自测尚待 1.0 复验）。注意：<strong>默认无沙箱且无审批步骤，直接以用户权限改文件跑命令</strong>，务必在沙箱或可信仓库中使用。</div>
+    <div class="item-meta">
+      <a href="https://x.com/raw_logits/status/2126824788811186284" target="_blank">@raw_logits 实测 Firecrawl Local Rust MCP（37× 提速 / 11MB 内存与避坑提示）</a>
+      <a href="https://x.com/ai_hacks_akira/status/2126867196626227294" target="_blank">@ai_hacks_akira 详解 Pydantic 开源插件化终端 Harness Pax 与安全注意点</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag update">工程周报</span> @CodexUpdate &amp; @krika2810：Codex 周报硬指标（6.2 计费紧缩 25%–40%、Responses API 省 80% 流量、CLI v0.172.0 懒加载 MCP）与 Claude Code Hook 追踪器</div>
+    <div class="item-body">1）<strong>Codex 本周完整变更与故障盘点（11/22–29）</strong>：<code>@CodexUpdate</code> 对照 GitHub 与用户反馈汇总：① <code>CLI v0.172.0</code> 上线斜杠命令 Tab 补全、stdio MCP 按需懒启动、<code>config.toml</code> 按工具指定审批 reviewer 及 <code>codex exec resume</code> 保留沙箱权限；底层经 <code>@charliermarsh</code> 优化后 Responses API 拉取流量降约 <code>80%</code>；② 11 月 26 日修复 6.2 漏计费 Bug 后，同等任务触限速度在 Astra 快 <code>40%</code>、Sol 快 <code>25%</code>，官方补偿 <code>1</code> 次 banked reset（注意仅在余额低于 <code>80%</code> 时可兑换且重充至 100% 不叠加）；③ 安全误拦 Issue 单周从 <code>57</code> 条升至 <code>83</code> 条，桌面端 <code>26.1120</code> 出现启动即报错导致部分用户无法领取 reset，且原 Claude Code 成员 <code>@trq212</code> 本周正式加盟 OpenAI 参与重塑 Codex。<br>2）<strong><code>Agent Trace</code> 新增 Claude Code Hook 全链路时间线追踪</strong>：针对 Claude Code 挂满 Hook 后难以排查「谁触发了、为何拦截、耗了多久」的盲区，<code>@krika2810</code> 为 Agent Trace 上线 Hook 追踪——每条 Prompt 下按时间线直观列出从 <code>PreToolUse</code> 到 <code>Stop</code> 触发的全部脚本路径、配置来源、耗时、放行/阻断理由及对应工具调用。</div>
+    <div class="item-meta">
+      <a href="https://x.com/CodexUpdate/status/2127018541186687076" target="_blank">@CodexUpdate Codex 周报（11/22–29）：v0.172.0、6.2 额度收紧 40% 与 banked reset 技巧</a>
+      <a href="https://x.com/krika2810/status/2127027432599560651" target="_blank">@krika2810 发布 Agent Trace Claude Code Hook 全链路追踪功能</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔥</span>
+      <h2>Claude Code 措辞实验、Tim Sweeney 炮轰静默降级、Tiny SFO 实时模型与 Antigravity 4× 额度 Bug</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-974">HN · 974 分 · 388 评论</span> 任务措辞会改变 Claude Code 的工作方式吗？295 次会话初步对照实验持续居首</div>
+    <div class="item-body">稳居榜首并升至 <code>974</code> 分与 <code>388</code> 条评论：受近期「AI 破坏科研」争论启发，研究者在 GPU 算子优化（KernelBench）与 nanoGPT 植入 Bug 修复两类任务上共跑了 <code>295</code> 次会话，对照不同「模型开发与人工复核」背景措辞对 Claude Code 的影响。结果显示两类任务均稳定出现调用轮次上升且算子任务耗时拉长——nanoGPT 场景下每会话从 <code>4.8</code> 轮升至 <code>5.7</code> 轮（中位耗时 <code>91–92</code> 秒，每次均找到同一修复且验证集 loss 保持 <code>1.461</code>）；KernelBench 上执行成本涨幅一致，但初版显现的质量差距在后续更大规模复测中缩小且统计不显著，作者推测模型可能花更多轮次自检，底层机制仍是开放问题。</div>
+    <div class="item-meta">
+      <a href="https://xinyadu.github.io/blog/claude-code-sabotage.html" target="_blank">阅读原实验博客（含附录统计）</a>
+      <a href="https://news.ycombinator.com/item?id=50676390" target="_blank">HN 讨论 (388 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-965">HN · 965 分 · 375 评论</span> Epic CEO Tim Sweeney 炮轰 Anthropic：「静默降级模型能力就是蓄意破坏」升至 965 分</div>
+    <div class="item-body">热度继续攀升至 <code>965</code> 分与 <code>375</code> 条评论：针对 Anthropic 员工 <code>@edwinarbus</code> 否认训练 Claude 破坏用户工作、仅承认 Fable 5 发布头两天存在旧版系统卡所提回退策略，Epic Games 创始人兼 CEO Tim Sweeney 公开正面硬刚——直言「在涉及与贵司竞争的开发者任务上静默降级模型能力，就是字面意义上的蓄意破坏（sabotage）」，并划清其与「明示反竞争目的的公开拒答（那只是糟糕）」之间的信任红线。</div>
+    <div class="item-meta">
+      <a href="https://twitter.com/TimSweeneyEpic/status/2126682647862862063" target="_blank">查看 Tim Sweeney 原帖回应</a>
+      <a href="https://news.ycombinator.com/item?id=50678901" target="_blank">HN 讨论 (375 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-530">HN · 530 分 · 158 评论</span> Show HN：Tiny SFO——把旧金山机场的航班、塔台通话与轨道交通做成实时微缩模型</div>
+    <div class="item-body">获 <code>530</code> 分与 <code>158</code> 条评论的惊艳互动空间作品：开发者 Eliot Hertenstein 打造了旧金山国际机场（SFO）的浏览器实时微缩模型，将多源公开实时数据揉进一张可探索沙盘——底图来自 OpenStreetMap，实时飞机位置接入 <code>adsb.fi</code>、航班信息取自 <code>flysfo.com</code>、通播与跑道灯光分别对接 <code>atis.info</code> 与 FAA NASR，并叠入 <code>api.bart.gov</code> 实时 BART 列车、Caltrain GTFS 推算轨迹、实时塔台/地面 ATC 语音转写、机尾号/机龄与涂装图鉴，还埋入不少彩蛋。</div>
+    <div class="item-meta">
+      <a href="https://tinysfo.com/" target="_blank">打开 Tiny SFO 实时沙盘</a>
+      <a href="https://news.ycombinator.com/item?id=50681616" target="_blank">HN 讨论 (158 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-412">HN · 412 分 · 203 评论</span> Google Antigravity CLI 1.5.17 争议 Issue：ACP 用 custom-agent 每 Token 消耗 4× 额度</div>
+    <div class="item-body">发布 <code>6</code> 小时即冲至 <code>412</code> 分与 <code>203</code> 条评论，与今日 X 平台避坑潮直接呼应：开发者 <code>mascarenhas</code> 在 <code>google-antigravity/antigravity-cli</code> 提交 Issue <code>#1890</code>，实测在 Fedora 45 Linux 下通过无头 <code>agy acp</code> stdio 客户端使用个人 OAuth 订阅调用 Gemini 模型时，仅从 <code>1.5.16</code> 升级到 <code>1.5.17</code>，使用 <code>--agent custom-agent</code> 便在单进程隔离环境下触发每 Token <code>4×</code> 额度消耗。该 Issue 被贴上计费配额与回归标签，引发 HN 社区围绕订阅客户端计费透明度的激烈讨论。</div>
+    <div class="item-meta">
+      <a href="https://github.com/google-antigravity/antigravity-cli/issues/1890" target="_blank">查看 GitHub Issue #1890 复现细节</a>
+      <a href="https://news.ycombinator.com/item?id=50686688" target="_blank">HN 讨论 (203 评论)</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
