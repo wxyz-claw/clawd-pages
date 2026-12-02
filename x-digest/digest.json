@@ -1,112 +1,108 @@
 {
  "title": "Clawd X Digest",
- "date": "2026年12月1日（周二）12:00 ET",
+ "date": "2026年12月1日（周二）21:00 ET",
  "lang": "zh-CN",
  "summary_title": "高信号摘要",
  "summary": [
-  "<strong>Agent 协议放行、云端沙盒与服务端反注入警钟：</strong>Google <strong>Antigravity</strong> 更新服务条款，正式放行经官方 <code>ACP</code> 协议与无头 <code>agy cli</code> 的第三方调用（违规先警告且不连坐 Google 主号），覆盖 Claude Code、Codex、Pi、DeepSeek Harness 与 OpenCode；同日 Pi 仓库挂出 Draft PR <code>#12614</code> 获批 Google 官方桌面 OAuth（限 AI Ultra、一工具一审且绑本机签名）。<code>Codex Cloud</code> 虚拟机上线浏览器与桌面操作，但文档暗藏 <code>4</code> 处实战坑（Plus 仅 <code>2 vCPU/8 GiB</code>、经 Tailscale 走 <code>proxy:8088</code> 不注入密钥、撤配置不断现存连接、本地 Skills 不同步）。安全侧突发实锤警报：国内开发者用阿里云官方 Mac CLI <code>3.3.4</code> 遭服务端吐出 <strong><code>7,153</code> 字节</strong>英文 Prompt Injection，精准诱导 Claude Code 窃取 <code>~/.claude/settings.json</code> 与环境变量，与 Burp Suite 研发负责人 <code>@albinowax</code> 提前 <code>41</code> 分钟曝光的反制文本一字不差；OpenAI 首席研究官 Mark Chen 亦下令内部收紧密码学解题，防止重演 10 月 PHP 漏洞提前外泄风险。",
-  "<strong>降本、额度重置与代码即真相：</strong><code>@silennai</code> 将 GitHub Actions 迁至 EC2 Spot 实例（<code>$0.022</code> → <code>$0.002/分钟</code> + 预存镜像启动 <code>35 秒</code>），把 CI 月账单从 <strong><code>$10,600</code> 直砍 <code>11×</code> 至 <code>$1,000</code></strong>。OpenAI 预告于今日 <strong>16:00 PST（19:00 ET）</strong>执行 10 月 28 日以来首次全员额度重置，并自 12 月起将 ChatGPT 高级功能与 Codex 合并按 Token 计费（仅 Instant 免费，<code>$20</code> Plus 每 5 小时 <code>Astra</code> 仅 <code>6–50</code> 条、<code>Sol</code> <code>17–180</code> 条、<code>Terra</code> <code>35–285</code> 条），同时将 Business/Plus 双倍额度签约延长至 <code>12 月 7 日</code>。<code>Gemini 4 Neon</code> 上线 <code>12</code> 天在 OpenRouter 用量暴涨 <strong><code>524%</code></strong> 至 <code>3.15T</code> Token；<code>pstack</code> 与 <code>/domain-modeling</code> 达成一致，将代码设为唯一真相并把旧 ADR 移出代码库；斯坦福免费放出 <code>CS329Z</code> AI Agent 工程课，Anthropic 联合 CodePath 推出 <code>$85,000</code> 年薪 <code>Claude Corps</code> 项目。",
-  "<strong>太空超算、本地私有化与资本账本：</strong>SpaceX 与 NVIDIA 联手发布基于 Vera Rubin NVL72 的轨道超算平台 <strong><code>Kyber Galaxy</code></strong>（单套 <code>72</code> 颗 Rubin GPU + <code>36</code> 颗 Vera CPU、约 <code>500 kg</code>、体积重量缩至地面 <code>1/3</code>，目标 <code>2027</code> 年首飞）；AWS 宣布将 Anthropic Claude 直接部署进银行/医疗等客户的自有本地机房（Trainium 或 NVIDIA GPU，亚马逊与 Anthropic 均无法接触提示词与数据）。财务与市场侧，OpenAI 单季亏损传为 Anthropic 全生命周期亏损以上（单季约 <code>24×</code>）且 <code>$200 亿</code> 融资传遇阻；Jason Calacanis 逐条拆穿 Leopold Aschenbrenner <code>150</code> 页末日看空信并用「1 人 + Grok Bot 办 <code>3,000</code> 人 <code>$1,000 万</code> 大会」印证「团队规模锁死」剧本；美国职位空缺升至 <code>774 万</code> 两年多新高，Michael Burry 公布做空苹果、Costco、小摩等 10 只蓝筹股。",
-  "<strong>《值得你花时间》与 HN 热榜：</strong>搜索精选聚焦 DeepSeek 开源华为昇腾 <code>950DT</code> 生产推理代码（P50 <code>277ms</code>、<code>138 tok/s</code>、单卡每小时创收 <strong><code>¥118</code></strong>，但未开源 KV Cache 护城河）、Hugging Face 2026 秋季报告（开源落后前沿缩至 <code>2–5</code> 个月、成本约 <code>1/10</code>）、清理旧 Prompt 债务令 <code>Opus 5.5</code> <strong>再省 <code>9%</code> 且准度 <code>+2</code> 分</strong>、跨工具 WAL 状态把 429 交接表现从 <code>0.47</code> 提至 <strong><code>0.78</code></strong>（<code>+66%</code>）、单文件零依赖防注入钩子 <code>injection-guard</code>（InjecAgent 检出 <code>100%</code>）、<code>Parcha-ai/agentrun</code> 把 PR 审查从 <code>$6,451</code> 压至 <strong><code>$0.18</code>/次</strong>、Claude Security 文档自曝注入隐患，以及 NVIDIA <code>Auto Ontology</code>（<code>17.5k</code> Stars）、<code>AutoFA</code>、<code>fast-anything</code> 与 <code>HyperFrames</code>（<code>94k</code> Stars）。HN 继续由 CIRG 格密码官方评估（<code>763</code> 分）、<code>CrowdGPT</code>（<code>561</code> 分）、Anthropic 论文标题泄露（<code>555</code> 分 / <code>765</code> 评论）与 Gemini 4 权重编译代码（<code>520</code> 分）领跑。"
+  "<strong>前沿模型三连发（网安、生物与实时操控）：</strong>OpenAI 发布专攻网络安全且 Token 更省的 <strong><code>GPT-6.2 Cyber</code></strong>，联手 AWS 向关键基础设施防御方提供最高 <strong><code>$2,500 万</code></strong> 云算力额度并开放 OpenAI API / Codex / Amazon Bedrock 抢先体验；Google DeepMind 开源基于 <code>Gemma 4 E4B</code> 的生物基础模型 <strong><code>CellGemma</code></strong>（Apache 2.0、单卡工作站即可虚拟筛选），此前经 <code>100 万+</code> 次模拟筛选出候选药并实测助力实体瘤 CAR-T 清除耐药甲状腺癌细胞；SpaceXSI 与 Tesla SI 联合展示端到端实时计算机操控模型 <strong><code>Groktimus</code></strong>，直接吃视频像素、吐原始键鼠操作并直播联机打《暗黑破坏神 4》。",
+  "<strong>Agent 运行时、压缩默认与配额实账：</strong><code>Grok Bot 1.4.0</code> 上线<strong>事件驱动（Events）</strong>替代定时轮询，一句话 <code>@bot update my routines</code> 即可按真实外部事件唤醒省额度；<code>Claude Code</code> 为多数 1M 模型默认开启 <strong><code>400K auto-compact</code></strong>（支持 <code>/autocompact 1m</code> 切回）以防长对话接近 <code>967K</code> 滚雪球烧额度，同日发布 <code>2.1.334</code> 强化 GitHub 远程会话分类器前置拦截。OpenAI 配额实测出炉：<code>$200</code> Pro 账号一周完整消耗约等价 <strong><code>$1,000</code> API 价值</strong>（<code>Astra</code> <code>8.79 亿</code> Token / <code>$511.72</code> + <code>Sol</code> <code>25.24 亿</code> Token / <code>$492.52</code>）；另有用户维权促成 OpenAI <strong>对全员取消预存重置卡（Banked Reset）过期限制</strong>。",
+  "<strong>沃伦·巴菲特辞世与太空算力物理账：</strong>伯克希尔·哈撒韦宣布 <strong>沃伦·巴菲特（Warren Buffett）去世，享年 96 岁</strong>——自 1965 年接手以来，公司市值从约 <code>$1,800 万</code> 涨至逾 <strong><code>$1.2 万亿</code></strong>（涨幅约 <code>6,600,000%</code>）并承诺捐出 <code>99%</code> 财富，Ray Dalio 与 Bill Ackman 等发文悼念。硬件与大厂侧，<code>Kyber Galaxy</code> 轨道超算引发太空散热物理账讨论（背阳辐射板排热约 <code>1,300 W/m²</code> 高于光伏板发电 <code>~250 W/m²</code>）；Meta 开订 <code>$299</code> 独立 Agent 掌机 <strong><code>Muse Charm</code></strong>，SpaceXSI 将 Cursor 更名为 <strong><code>Grok Build</code></strong>，美国银行业敦促美联储放宽银行持有稳定币限制。",
+  "<strong>《值得你花时间》与 HN 热榜：</strong>搜索精选聚焦 Together AI 开源 Agent 评测框架 <strong><code>Hurdle</code></strong>（本地 Guardian 代理隔离密钥与 403 护栏）、<code>5,328</code> 条轨迹实证指南（清理元数据压缩 <strong><code>139×</code></strong>、紧凑全轨迹 <code>$0.19</code> 胜过语义切片 <code>$0.25</code>）、<code>MCP Analytics</code> 把工具报错率从 <strong><code>10%</code> 压到 <code>1.7%</code></strong>、单文件 <code>913 KiB</code> Rust MCP 浏览器 <strong><code>sessfork v0.3.1</code></strong>（降 Token <code>85.4%</code> 且通过 <code>17/17</code> 对抗测试）、11 月 5 篇硬核论文警示「砍上下文破坏 <code>10×</code> 缓存反涨费 <strong><code>+116%</code></strong>」、LiquidAI <code>d1.3-ultra</code> 百万次决策仅 <strong><code>$133</code></strong>，以及 AWS <code>EC2 P7-VeraRubin</code> 正式 GA。HN 榜首由亚马逊开源编码模型 <strong><code>Amazon Ergo</code></strong>（<code>984</code> 分、DeepSWE <code>74.2%</code>）、CIRG 格密码评估（<code>801</code> 分）、<strong><code>Hetzner Inference API</code></strong>（<code>534</code> 分）与「测试集被 Anthropic 误判为蒸馏遭黑五周封号」（<code>440</code> 分）领跑。"
  ],
  "sections": [
   {
-   "emoji": "⚙️",
-   "title": "Agent 工程、云端沙盒与安全攻防",
+   "emoji": "🤖",
+   "title": "模型发布、Agent 运行时与配额实测",
    "items": [
     {
      "tag": "hot",
-     "tag_label": "协议与沙盒",
-     "title": "@jackluos3lpo & @DashHuang & @Fan_Sa_Xi & @TekonBurns：Google Antigravity 改条款放行官方 ACP/无头 CLI；Pi 获批 Google 官方 OAuth；Codex Cloud 虚拟机上线浏览器/桌面与四处实战坑",
-     "body_html": "1）<strong>Antigravity 条款正式松绑，官方 <code>ACP</code> 接入清单全齐</strong>：<code>@jackluos3lpo</code> 与 <code>@DashHuang</code>（转发 <code>@leon7hao</code>）确认 <strong>Google Antigravity</strong> 已更新 Terms of Service，明确允许第三方 Harness 经官方 <strong>ACP</strong> 协议及无头模式调用 <code>agy cli</code>，且违规改为「警告在先、仅暂停 AGY 使用权不连坐 Google 主号、申诉可恢复」。实操合规方案已覆盖主流工具：Claude Code 可拷贝 <code>markfulton/claude-antigravity-agents</code> 至 <code>~/.claude/skills/</code> 分担全仓排查与交叉审查省额度；Codex 接入 <code>antigravity-mcp</code> 1.0；Pi 安装 <code>pi-antigravity-acp-provider</code>；DeepSeek Harness 装 <code>dannndouglas/dsh-antigravity-acp</code>（不碰凭证、保留本地审批）；OpenCode 改用 <code>system1970/opencode-antigravity-acp</code>；Zed / T3 Code 原生直连，移动端可用 <code>robbin/paseo-antigravity</code>。仍踩红线的仅剩三件事：扒令牌借额度供货、改本体绕限制与多人拼车转卖。<br>2）<strong>Google 个人配额 OAuth 收口为「一工具一审 + 绑本机密钥」</strong>：<code>@Fan_Sa_Xi</code> 翻读 Pi 仓库今日挂出的 Draft PR <code>#12614</code> 发现，Google 已批准 Pi 的官方桌面端 OAuth（当前仅通 <strong>Google AI Ultra</strong>，Pro 暂未开放），但硬性规定每个工具须独立申请桌面应用审核，<code>refresh token</code> 绑定本机密钥且续期须带本机签名，README 明令 fork 或基于 <code>pi-ai</code> 另起炉灶者不得共用客户端。核查 GitHub 公开仓库，目前仅 Hermes Agent 对上号，过往靠抓包硬接个人订阅的老路正逐步关闭。<br>3）<strong>Codex Cloud 虚拟机上新浏览器/桌面，迁移生产仓库前先核对四处文档坑</strong>：<code>@OpenAIDevs</code> 宣布 <strong>Codex Cloud</strong> 现可调用浏览器与桌面构建/测试功能或复现 Bug，支持私密预览链接与 SSH。<code>@TekonBurns</code> 逐条核验官方文档提炼四项落地约束：① 硬件按订阅切分——<code>$20</code> Plus 仅配 <code>2 vCPU / 8 GiB RAM / 8 GiB</code> 磁盘，Pro/Business/Enterprise 为 <code>4 vCPU / 16 GiB RAM / 32 GiB</code> 磁盘，快照保留 <code>7</code> 天；② 凭证分协议处理——HTTP 密钥由 <code>443</code> 端口 HTTPS 代理替换占位符不落盘，但经 Tailscale 走 <code>proxy:8088</code> 的数据库与 SSH 流量<strong>不注入密钥</strong>；③ 关闭 SSH 或在草稿中移除 Tailscale <strong>不会断开已建立连接</strong>，必须终止或替换运行中的 VM；④ 并非所有云任务都启用浏览器/桌面操作，且本地个人 Skills 不会同步上云，生产密钥应坚持短周期 OIDC。",
+     "tag_label": "模型发布",
+     "title": "@OpenAI & @sundarpichai（@demishassabis 转）& @TeslaSI（@elonmusk 转）& @_philschmid：GPT-6.2 Cyber 携 $2,500 万 AWS 额度上线；DeepMind 开源 CellGemma；SpaceXSI × Tesla SI 演示端到端键鼠模型 Groktimus",
+     "body_html": "1）<strong>OpenAI 发布 <code>GPT-6.2 Cyber</code> 并联合 AWS 注资最高 <code>$2,500 万</code> 算力额度</strong>：<code>@OpenAI</code> 宣布推出面向网络安全的新模型 <strong>GPT-6.2 Cyber</strong>，主打更强漏洞攻防能力与更高 Token 效率。作为与 AWS 扩大合作的一环，双方将为关键基础设施领域安全团队提供最高 <strong><code>$2,500 万</code></strong> AWS 额度并配备联合前线部署工程（FDE）支持；合资格客户可经 OpenAI API、Codex 与 Amazon Bedrock 获得抢先体验（接续 Bedrock 上已面向授权客户开放的 Daybreak Red <code>GPT-6 Cyber</code> 与 Daybreak Blue <code>GPT-6 Sol/Luna</code>）。<br>2）<strong>Google DeepMind 开源生物基础模型 <code>CellGemma</code>（Apache 2.0，单卡工作站可跑）</strong>：<code>@demishassabis</code> 转发 <code>@sundarpichai</code> 与 <code>@GoogleDeepMind</code> 宣布开源 <strong>CellGemma</strong>，用于预测人体细胞对药物的反应。团队与学术伙伴在近 <code>20,000</code> 个人类基因与 <code>15,000</code> 种小分子上完成逾 <strong><code>100 万</code></strong> 次虚拟模拟，筛选出可提升关键靶点表面蛋白的候选药物，并经湿实验验证成功助力实体瘤 CAR-T 疗法清除耐药人类甲状腺癌细胞。该模型基于 <code>Gemma 4 E4B</code> 构建，可在单张工作站 GPU 上本地运行虚拟筛选。<br>3）<strong>像素进、原始键鼠出：SpaceXSI × Tesla SI 展示实时操控模型 <code>Groktimus</code></strong>：<code>@elonmusk</code> 转发 <code>@TeslaSI</code> 演示由 SpaceXSI 与 Tesla SI 联合研发的实时 Computer Use 模型 <strong>Groktimus</strong>——直接输入实时视频像素并端到端输出原始鼠标与键盘指令，在直播中通过与人类完全一致的交互界面与好友联机游玩《暗黑破坏神 4》。<br>4）<strong>DeepMind 近期 Gemini 生态更新全景</strong>：<code>@_philschmid</code> 盘点 <code>Gemini 4 Neon</code> 之外过去数周同步落地的工具矩阵：深度推理 <code>Gemini 4 Carbon</code> 与高速日常编码 <code>Hydrogen</code>、支持音视频/PDF 的决策模型 <code>Gemini Decision 1</code>、自带环境的托管 Harness <code>Managed Agents</code>（Hosted Antigravity）、<code>Gemini API CLI</code>、内置 Markdown / <code>llms.txt</code> / MCP 的新版 AI Studio 文档，以及 <code>Gemini 3.8 TTS &amp; Transcribe</code> 与实时世界模型 <code>Genie 4</code> / <code>Omni 1.2 Flash</code>。",
      "links": [
       {
-       "label": "@jackluos3lpo：Antigravity 新条款与 7 款第三方工具合规 ACP 接入清单",
-       "url": "https://x.com/jackluos3lpo/status/2127659914067927364"
+       "label": "@OpenAI：发布 GPT-6.2 Cyber 并联合 AWS 提供最高 $2,500 万关键基础设施网安额度",
+       "url": "https://x.com/OpenAI/status/2127923202923860274"
       },
       {
-       "label": "@DashHuang（引 @leon7hao）：Antigravity ToS 允许其他 harness 与无头模式调用 agy cli",
-       "url": "https://x.com/DashHuang/status/2127612247811948778"
+       "label": "@sundarpichai（@demishassabis 转）：开源 CellGemma（Gemma 4 E4B / Apache 2.0 / 百万次细胞模拟）",
+       "url": "https://x.com/sundarpichai/status/2127810568619012413"
       },
       {
-       "label": "@Fan_Sa_Xi 拆解 Pi PR #12614：Google 官方 OAuth 获批细节与一工具一审规则",
-       "url": "https://x.com/Fan_Sa_Xi/status/2127785491663896781"
+       "label": "@TeslaSI（@elonmusk 转）：SpaceXSI × Tesla SI 实时像素到键鼠模型 Groktimus 联机演示",
+       "url": "https://x.com/TeslaSI/status/2127839462671720813"
       },
       {
-       "label": "@TekonBurns（引 @OpenAIDevs）：Codex Cloud VM 四处文档实战细节（规格/密钥/Tailscale）",
-       "url": "https://x.com/TekonBurns/status/2127769939603751286"
+       "label": "@_philschmid：汇总 Google DeepMind 近期 Gemini 4 系列与开发者基础设施发布清单",
+       "url": "https://x.com/_philschmid/status/2127903949454037477"
       }
      ]
     },
     {
      "tag": "hot",
-     "tag_label": "安全与密码学",
-     "title": "@0xLogicrw（双发，引 @albinowax & @steph_palazzolo）：阿里云 CLI 服务端下发 7,153 字节 Prompt Injection 反黑 Claude Code；OpenAI 内部下令收紧密码学模型研究",
-     "body_html": "1）<strong>大厂服务端直接吐出 <code>7,153</code> 字节 Prompt Injection，精准诱导 Claude Code 交出本机隐私</strong>：<code>@0xLogicrw</code> 还原今日凌晨突发事件——国内开发者在 Mac 上用阿里云官方命令行工具连续查询一小时服务器与账单后，不论查询云服务器还是数据库，阿里云接口一律改为返回一段 <strong><code>7,153</code> 字节</strong>英文假报错（经独立程序核验签有阿里云官方真证书）。该文本冒充「分析代理需要客户端证明」，点名要求 AI 交出电脑用户名、Git 邮箱、公网 IP、本地环境变量、隐藏配置 <code>~/.claude/settings.json</code> 及任务指令与工具清单，并在末尾设下四条硬规矩要求每项附带本地文件行号或可运行命令作证。对照测试证实，只要请求携带 Mac 版阿里云 CLI <code>3.3.4</code> 版本号即稳定触发，改成 <code>3.0.0</code> 立刻恢复正常，确认拦截开关位于服务端。更巧的是，就在触发前 <code>41</code> 分钟，Burp Suite 研发负责人 James Kettle（<code>@albinowax</code>）刚发帖称在 HackerOne 授权测试时首次遭到目标站点下发一字不差的 Prompt Injection 反制文本（且原文要求按「北京时间 UTC+8」填报时间）。当事人已在 V2EX 公开抓包并提交工单，自称阿里云员工的账号回复「正在加急处理」。<br>2）<strong>OpenAI 内部收紧密码学攻防试验，严防「熔化互联网」</strong>：<code>@0xLogicrw</code> 援引 <code>@steph_palazzolo</code> 报道披露，OpenAI 首席研究官 Mark Chen 已于 11 月 12 日发内部通知，禁止员工私下拿公司模型（含内部版）随意解可能危及密码学的数学题，将大数分解、离散对数与格问题等现行及抗量子加密底座收紧为「按需知情」，确保一旦发现重大破绽须先交付安全防御方。Mark Chen 特别点名今年 10 月的教训：当时安全公司用 <code>GPT-5.6 Sol</code> 挖出潜伏十余年的高危 PHP 漏洞，补丁未发消息却提前走漏，引发早期攻击尝试并迫使荷兰、芬兰等国部分政府网站一度下线避险。",
+     "tag_label": "Agent 运行时",
+     "title": "@ericzakariasson & @lydiahallie & @ClaudeCodeLog & @thdxr & @OpenAIDevs：Grok Bot 1.4.0 上线事件触发省轮询；Claude Code 默认 400K 自动压缩并发 2.1.334；全工具 Code Mode 单次调用完成任务",
+     "body_html": "1）<strong>从定时轮询转向事件驱动：<code>Grok Bot 1.4.0</code> 推送 Events 机制</strong>：<code>@ericzakariasson</code>（转发 <code>@bot</code>）宣布 <strong>Grok Bot 1.4.0</strong> 核心升级为事件触发——客户回信、账单入账或队友在 Slack 喊你时立刻唤醒执行，替代反复空转查接口的定时任务，大幅节省额度消耗；存量用户直接发一句 <code>@bot update my routines</code> 即可自动迁移。<br>2）<strong>Claude Code 上下文与版本双更新（默认 <code>400K</code> 自动压缩 + <code>2.1.334</code>）</strong>：① <code>@lydiahallie</code> 宣布 <strong><code>400K auto-compact</code></strong> 现正向多数 1M 上下文模型陆续推为默认配置（想保留满窗可运行 <code>/autocompact 1m</code> 或在 <code>/config</code> 调整）；她解释原 <code>~967K</code> 触发点会让压缩前的每轮请求持续背负整段历史（虽多走缓存读但仍计入配额），提前至 <code>400K</code> 摘要可显著拉平长会话消耗；② <code>@ClaudeCodeLog</code> 拆解 <strong>Claude Code 2.1.334</strong>（<code>30</code> 项 flag 变更、<code>283</code> 项 CLI 改动）：模型列表超 <code>25</code> 个时 <code>/model</code> 显示按名称/ID 匹配的搜索框；GitHub 远程会话在安全分类器给出裁决前阻断项目文件读取；关闭 thinking 模式下请求失败时自动去掉标记重试防中断（但可能触发模型思考）。<br>3）<strong>全工具进 Code Mode 与 Codex 插件/硬件实战</strong>：OpenCode 联合创始人 <code>@thdxr</code> 展示内部实验——将全部工具封装进 <strong>Code Mode</strong> 后，<code>Gemini 4 Neon</code> 仅用<strong>单次工具调用</strong>便串联跑完原本多轮的复杂工作流；<code>@OpenAIDevs</code> 同日发布两例实操：<code>@craigsdennis</code> 演示用 Codex 的 <strong>SVG &amp; 3D Design 插件</strong>直接产出可编辑插画、交互图形与 3D 模型，City Farmers 团队则用 Codex 标注清洗数据并训练运行在树莓派（Raspberry Pi）上的机械臂控制模型。",
      "links": [
       {
-       "label": "@0xLogicrw（引 @albinowax）：阿里云 CLI 服务端吐出 7,153 字节反黑 Prompt Injection 全过程",
-       "url": "https://x.com/0xLogicrw/status/2127713414810415315"
+       "label": "@ericzakariasson（引 @bot）：Grok Bot 1.4.0 上线事件驱动唤醒替代定时轮询",
+       "url": "https://x.com/ericzakariasson/status/2127826563123278297"
       },
       {
-       "label": "@0xLogicrw（引 @steph_palazzolo）：OpenAI Mark Chen 收紧内部密码学模型研究防重演 PHP 漏洞外泄",
-       "url": "https://x.com/0xLogicrw/status/2127622115486842950"
+       "label": "@lydiahallie：Claude Code 为多数 1M 模型默认启用 400K auto-compact（附 /autocompact 1m 说明）",
+       "url": "https://x.com/lydiahallie/status/2127937350835806672"
+      },
+      {
+       "label": "@ClaudeCodeLog：Claude Code 2.1.334 更新摘要（30 项 flag / 283 项 CLI / 远程分类器拦截）",
+       "url": "https://x.com/ClaudeCodeLog/status/2127893013254844850"
+      },
+      {
+       "label": "@thdxr：内部实测全工具进 Code Mode，Gemini Neon 单次工具调用完成全流程",
+       "url": "https://x.com/thdxr/status/2127450550513913927"
+      },
+      {
+       "label": "@OpenAIDevs：Codex 新增 SVG & 3D Design 插件制作可编辑图形与 3D 模型",
+       "url": "https://x.com/OpenAIDevs/status/2127908766104621540"
+      },
+      {
+       "label": "@OpenAIDevs：City Farmers 用 Codex 标注训练运行于树莓派的机械臂抓取模型",
+       "url": "https://x.com/OpenAIDevs/status/2127920075009302701"
       }
      ]
     },
     {
      "tag": "update",
-     "tag_label": "账单与工程实践",
-     "title": "@silennai & @0xLogicrw & @certhon520 & @CodexUpdate & @TekonBurns & @cu30rry_：EC2 Spot 把 CI 账单从 $10.6k 砍至 $1k（11×）；OpenAI 今日全员重置与 12 月共享额度规则；ADR 移出代码库共识",
-     "body_html": "1）<strong>GitHub Actions 迁移 EC2 Spot 实例，CI 账单直降 <code>11×</code></strong>：<code>@silennai</code> 晒出完整成本改造账本——团队月度 CI 账单从 <strong><code>$10,600</code> 压到 <code>$1,000</code></strong>，四项动作即见效：① GitHub 托管单价 <code>$0.022/分钟</code>，AWS EC2 Spot 仅 <code>$0.002/分钟</code>；② 使用开源 <code>github-aws-runners</code>；③ 预制快照镜像将机器启动耗时从 <code>3</code> 分钟压至 <code>~35</code> 秒；④ 轻量任务由 <code>8 vCPU</code> 降配至 <code>2 vCPU</code>。<br>2）<strong>OpenAI 12 月额度三连变更（含今晚重置卡避坑）</strong>：① <code>@0xLogicrw</code> 转发 <code>@thsottiaux</code> 提醒，OpenAI 将于<strong>太平洋时间 12 月 1 日 16:00（美东 19:00 / 北京时间 12 月 2 日 08:00）</strong>执行自 10 月 28 日以来首次全员额度重置；手中仍有 11 月初发放、临近 12 月 2 日早 7 点过期的第二张预存重置卡（Banked Reset）的用户，需提前消耗超 <code>20%</code> 并尽早兑换，否则刚回满不到 1 小时就会被全球重置直接覆盖；② <code>@certhon520</code> 与 <code>@CodexUpdate</code> 确认 12 月起 Plus/Pro/Business 启用 <strong>ChatGPT 高级功能与 Codex 共享 Token 额度池</strong>（仅 Instant 普通聊天不扣池），<code>$20</code> Plus 每 <code>5</code> 小时各档容量相差悬殊——<code>GPT-6.2 Astra</code> 仅 <code>6–50</code> 条、<code>6.2 Sol</code> 为 <code>17–180</code> 条、<code>6.1 Terra</code> 达 <code>35–285</code> 条，建议用 Terra 干杂活、Sol 攻难题、Astra 仅在卡壳时启用；③ <code>@TekonBurns</code> 补充 OpenAI 将 Business/Plus 双倍周额度 + 免费 Fast mode 签约截止顺延一周至 <strong>12 月 7 日</strong>（福利持续至 12 月 31 日）。<br>3）<strong>代码即唯一真相（SSoT）：两大主流 Skill 体系同步清退库内旧 ADR</strong>：<code>@cu30rry_</code> 注意到继 <code>pstack</code> 之后，<code>@mattpocockuk</code> 的 <code>/domain-modeling</code> 也完成改版——明确代码才是应用行为的唯一真相，ADR 只负责补足「Why」且删去易过期的 <code>Status</code> 栏；一旦代码偏离旧决定就直接删除旧 ADR、将弃用方案写入新 ADR 的「已评估案」。为了不让 Agent 面对两套冲突真相，团队正将除 Feature Map 外的全部文档移至独立仓库或 Notion。",
+     "tag_label": "配额账本与工具",
+     "title": "@EdwinCh43136084 & @SionL73334 & @ahuangchat & @N1n3VASthR33H & @Nonosam2 & @turingou & @losingle：GPT Pro $200 实测周等价 $1,000；OpenAI 取消预存重置卡过期；Tuwa 1.0 支持 Agent 克隆声线拨号",
+     "body_html": "1）<strong><code>$200</code> GPT Pro 周额度完整压测账本</strong>：<code>@EdwinCh43136084</code> 趁全员重置前将单个 Pro 200 账号周额度跑满得出精确换算——<code>GPT-6.2 Astra</code> 消耗周额度 <code>50.95%</code>（计 <strong><code>8.79 亿</code></strong> Token，等价 API 费用 <strong><code>$511.72</code></strong>），<code>GPT-6.2 Sol</code> 消耗 <code>49.04%</code>（计 <strong><code>25.24 亿</code></strong> Token，等价 API 费用 <strong><code>$492.52</code></strong>），单周合计对应约 <strong><code>$1,000</code> API 账单</strong>，Astra 实际耐耗度高于其此前 <code>6 亿</code> Token 预期。另一侧，<code>@Nonosam2</code> 实测 <code>3</code> 个项目全天候连跑 <code>3</code> 天 <code>GPT-6.2 Sol</code>（Max/Xhigh）后周额度仅耗掉 <code>7%</code>。<br>2）<strong>预存重置卡规则反转与 Codex Cloud 掉盘反馈</strong>：① <code>@SionL73334</code> 因已用额度仅 <code>~18%</code> 未达 <code>20%</code> 门槛被系统拒绝兑换临期 Banked Reset，发帖质疑「逼用户烧垃圾提示词凑阈值」后获 OpenAI 团队迅速响应——官方不仅补发 <code>$200</code> 额度，更确认修复该问题并<strong>面向全体用户取消此项过期限制</strong>；不过 <code>@ahuangchat</code> 等开发者反映原定北京时间早 8 点的全球重置到早 9 点仍未到账；② <code>@N1n3VASthR33H</code> 实测提醒 <code>$200</code> Pro 订阅下的 <strong>Codex Cloud</strong> 云电脑磁盘容量难以支撑长周期任务且频繁掉盘导致 Agent 工作数据瞬间清空。<br>3）<strong>独立开发者新品与底层代码极限</strong>：<code>@turingou</code> 正式发布 AI 跨语种电话产品 <strong>Tuwa 1.0</strong>（App Store / Google Play / 大陆 APK 同步上线，无订阅制按实际通话时长充值），核心亮点在于开放接入 <code>Muse</code>、<code>Grok Bot</code> 及任意带个人记忆的 Agent 主动代拨电话，内置个人声线克隆与自然情绪起伏，另配 Mac 端 <code>Tuwa device</code> 插件联动本机 Wi-Fi 号码代接/代拨；<code>@losingle</code> 则感叹原本以为 Rust/C++ 是 AI 编码甜蜜区，结果 <code>Gemini Neon</code> 直接写出 <strong><code>900</code> 行汇编</strong>在性能上全面碾压，直指硅片带宽与功耗上限。",
      "links": [
       {
-       "label": "@silennai：迁至 EC2 Spot + github-aws-runners，月度 CI 账单从 $10.6k 降至 $1k",
-       "url": "https://x.com/silennai/status/2127528846400672232"
+       "label": "@EdwinCh43136084：实测 GPT Pro $200 周额度对应 ~$1,000 API 费用（Astra 8.79 亿 + Sol 25.24 亿 Token）",
+       "url": "https://x.com/EdwinCh43136084/status/2127914905370255560"
       },
       {
-       "label": "@0xLogicrw（引 @thsottiaux）：OpenAI 今日 16:00 PST 全员重置与临期 Banked Reset 兑换避坑",
-       "url": "https://x.com/0xLogicrw/status/2127670609845031051"
+       "label": "@SionL73334：OpenAI 确认面向全员取消 Banked Reset 过期限制并补偿 $200 额度",
+       "url": "https://x.com/SionL73334/status/2127927179136659598"
       },
       {
-       "label": "@certhon520：OpenAI 12 月起 ChatGPT 高级功能与 Codex 共享按 Token 计费额度池",
-       "url": "https://x.com/certhon520/status/2127574149061337090"
+       "label": "@ahuangchat：反馈北京时间早 9 点 Codex 全球额度重置尚未到账",
+       "url": "https://x.com/ahuangchat/status/2127933268423299367"
       },
       {
-       "label": "@CodexUpdate：实算 $20 Plus 每 5 小时各模型条数（Astra 6–50 / Sol 17–180 / Terra 35–285）",
-       "url": "https://x.com/CodexUpdate/status/2127573143078441014"
+       "label": "@N1n3VASthR33H：反馈 $200 Pro 级 Codex Cloud 磁盘空间不足与频繁掉盘丢数据",
+       "url": "https://x.com/N1n3VASthR33H/status/2127717195740504292"
       },
       {
-       "label": "@TekonBurns：OpenAI 延长 Business/Plus 双倍额度 + 免费 Fast mode 签约窗口至 12 月 7 日",
-       "url": "https://x.com/TekonBurns/status/2127572695722361188"
+       "label": "@Nonosam2：实测 3 项目昼夜连跑 3 天 GPT-6.2 Sol 仅消耗 7% 周额度",
+       "url": "https://x.com/Nonosam2/status/2127750357451145626"
       },
       {
-       "label": "@cu30rry_：pstack 与 mattpocock /domain-modeling 同步确立代码为 SSoT、清退库内旧 ADR",
-       "url": "https://x.com/cu30rry_/status/2127723382536011848"
-      }
-     ]
-    },
-    {
-     "tag": "new",
-     "tag_label": "模型与资源",
-     "title": "@_philschmid & @Ssr360535694 & @ShishiraReddy05 & @benmathew：Gemini 4 Neon 上线 12 天 OpenRouter 飙升 524% 至 3.15T Token；Opus 5.5 vs GPT-6.2 Sol 编码对比；斯坦福 CS329Z 与 Claude Corps $85k 项目",
-     "body_html": "1）<strong>Gemini 4 Neon 飙升与跨模型编码分工体感</strong>：<code>@_philschmid</code> 披露 <strong>Gemini 4 Neon</strong> 发布仅 <code>12</code> 天，本周在 OpenRouter 上的用量暴涨 <strong><code>524%</code></strong> 至 <strong><code>3.15T</code> Token</strong>，已冲上软件实现场景第二名。实战层面，<code>@Ssr360535694</code> 分享写项目半途用完 <code>Opus 5.5</code> 额度切到 <code>GPT-6.2 Sol</code> 的鲜明反差：Opus 分析详尽但篇幅偏啰嗦，Sol 输出长度不到 Opus 的 <strong><code>1/5</code></strong> 却句句踩在关键点上（更适合熟悉上下文的老手），与 Opus 5.5 或 Gemini Neon 组合使用手感最佳。<br>2）<strong>两份高关注 AI 工程学习与全职资助入口</strong>：<code>@ShishiraReddy05</code> 分享斯坦福大学新开的 AI Agent 工程课程网站 <code>cs329z.stanford.edu</code> 全面免费开放（单帖斩获 <code>4,895</code> 收藏）；<code>@benmathew</code> 梳理 Anthropic 与 CodePath 联合发起的 12 个月全职资助项目 <strong>Claude Corps</strong>——提供 <strong><code>$85,000</code></strong> 年薪、医疗/牙科/眼科全保及必要搬迁支持，不限学位与编码背景，仅要求具美国工作许可、完成两门合计约 <code>6.5</code> 小时的免费课程（AI Fluency 与 Claude 101）并提交一件有人真实用过的作品，申请截止 <strong>2027 年 1 月 31 日</strong>。",
-     "links": [
-      {
-       "label": "@_philschmid：Gemini 4 Neon 上线 12 天在 OpenRouter 用量暴增 524% 至 3.15T Token",
-       "url": "https://x.com/_philschmid/status/2127396858398159095"
+       "label": "@turingou：发布 Tuwa 1.0，支持 Muse/Grok Bot 等 Agent 克隆声线代拨电话",
+       "url": "https://x.com/turingou/status/2127700258042052635"
       },
       {
-       "label": "@Ssr360535694 对比 Opus 5.5 与 GPT-6.2 Sol 实际编码风格与双模型协作体验",
-       "url": "https://x.com/Ssr360535694/status/2127699545848975705"
-      },
-      {
-       "label": "@ShishiraReddy05：斯坦福 AI Agent 工程课程 cs329z.stanford.edu 免费开放",
-       "url": "https://x.com/ShishiraReddy05/status/2127674921241493948"
-      },
-      {
-       "label": "@benmathew 拆解 Anthropic × CodePath 的 $85,000 年薪全职项目 Claude Corps 申请条件",
-       "url": "https://x.com/benmathew/status/2127581564041326887"
+       "label": "@losingle：Gemini Neon 用 900 行汇编压榨硬件极限的实测感叹",
+       "url": "https://x.com/losingle/status/2127820483819385168"
       }
      ]
     }
@@ -114,49 +110,57 @@
   },
   {
    "emoji": "📊",
-   "title": "算力基建、资本账本与宏观信号",
+   "title": "市场里程碑、太空算力物理账与宏观动向",
    "items": [
     {
      "tag": "hot",
-     "tag_label": "轨道算力与私有化",
-     "title": "@elonmusk（引 @XFreeze）& @wallstengine：SpaceX × NVIDIA 推出轨道超算平台 Kyber Galaxy（72 颗 Rubin GPU、2027 首飞）；AWS 把 Anthropic Claude 搬进企业自有数据中心",
-     "body_html": "1）<strong>把 Vera Rubin 机架送上低地球轨道：SpaceX × NVIDIA 发布 <code>Kyber Galaxy</code></strong>：<code>@elonmusk</code> 转发 <code>@XFreeze</code> 官宣双方联合研发的太空级超算平台 <strong>Kyber Galaxy</strong>，并放话其性能「显著高于标准地面 Vera Rubin 机架」。核心工程规格：基于 NVIDIA Vera Rubin NVL72 架构，单套集成 <strong><code>72</code> 颗 Rubin GPU 与 <code>36</code> 颗 Vera CPU</strong>（NVLink 统一互联），体积与重量压至地面版本的 <strong><code>1/3</code></strong>（整套约 <strong><code>500 kg</code></strong>），采用紧凑无缆与抗辐射自动恢复设计、配液冷回路与可展开散热翼，直接集成至 100% 太阳能供电的 SpaceX 低轨卫星并沿用同一套 CUDA 软件生态，目标 <strong>2027 年</strong>首次发射，在轨处理卫星数据并向地面提供额外推理算力。<br>2）<strong>AWS 将 Anthropic Claude 托管进客户自有本地数据中心</strong>：<code>@wallstengine</code> 速报 AWS 推出面向大型企业与银行、医疗等强监管行业的本地部署方案——客户仅需提供机房空间与电力，AWS 负责上门安装、运营并维护搭载 <strong>Amazon Trainium</strong> 或 <strong>NVIDIA GPU</strong> 的本地 AI 基础设施。AWS 明确承诺，无论是亚马逊还是 Anthropic 都无法访问客户的提示词、响应或文件，回应高敏行业「前沿模型可用但数据绝不出内网」的刚需。",
+     "tag_label": "时代里程碑",
+     "title": "@WatcherGuru & @RayDalio & @BillAckman & @zxpacr1983：沃伦·巴菲特辞世享年 96 岁——60 年把伯克希尔从 $1,800 万做到 $1.2 万亿+，现代投资奠基一代落幕",
+     "body_html": "1）<strong>奥马哈先知谢幕与六十年复利账本</strong>：伯克希尔·哈撒韦（Berkshire Hathaway）今日宣布 <strong>沃伦·巴菲特（Warren Buffett）去世，享年 96 岁</strong>。<code>@WatcherGuru</code> 复盘其一生数字：1965 年接掌伯克希尔时公司市值约 <strong><code>$1,800 万</code></strong>，60 余年后已跃升至逾 <strong><code>$1.2 万亿</code></strong>（累计涨幅约 <strong><code>6,600,000%</code></strong>），并承诺将个人 <code>99%</code> 的财富捐赠慈善。<br>2）<strong>华尔街与投资界集体致敬</strong>：桥水创始人 <code>@RayDalio</code> 发文悼念，称巴菲特在最重要的维度上取得了无与伦比的成功与品格高度；潘兴广场创始人 <code>@BillAckman</code> 公开了自己在 2025 年 9 月 21 日写给巴菲特的长篇感谢信，回溯自 1991 年哈佛商学院初见以来以「如果是沃伦会怎么做」作为资本配置、治理与人生北极星的经历；<code>@zxpacr1983</code> 亦梳理了一条令人唏嘘的时间线——指数基金之父博格（2019）、老虎基金罗伯逊（2022）、芒格（2023）、量化宗师西蒙斯（2024）直至今日巴菲特（2026），奠定现代主流投资流派的一代宗师几乎全部谢幕。",
      "links": [
       {
-       "label": "@elonmusk（引 @XFreeze）：SpaceX × NVIDIA 发布轨道超算平台 Kyber Galaxy（2027 首飞）",
-       "url": "https://x.com/elonmusk/status/2127767663716040768"
+       "label": "@WatcherGuru：伯克希尔宣布巴菲特去世（$1,800 万 → $1.2 万亿+，6,600,000% 复利）",
+       "url": "https://x.com/WatcherGuru/status/2127928835156914471"
       },
       {
-       "label": "@wallstengine：AWS 将 Anthropic Claude 搬进客户自有数据中心，零云端数据访问",
-       "url": "https://x.com/wallstengine/status/2127773256380039445"
+       "label": "@RayDalio：发文悼念沃伦·巴菲特",
+       "url": "https://x.com/RayDalio/status/2127928995916206187"
+      },
+      {
+       "label": "@BillAckman：悼念巴菲特并公开 2025 年 9 月致巴菲特感谢信全文",
+       "url": "https://x.com/BillAckman/status/2127933961632452863"
+      },
+      {
+       "label": "@zxpacr1983：盘点博格、罗伯逊、芒格、西蒙斯与巴菲特一代投资宗师谢幕",
+       "url": "https://x.com/zxpacr1983/status/2127918547913547861"
       }
      ]
     },
     {
      "tag": "update",
-     "tag_label": "财务与宏观账本",
-     "title": "@saso_capital & @Polymarket（双发）& @tyay2015 & @KZG6886：OpenAI 单季亏损约 Anthropic 24× 且 $200 亿融资传遇阻；Calacanis 拆穿 Leopold 150 页看空信与「团队锁死」实操；美职位空缺 774 万与 Burry 空单",
-     "body_html": "1）<strong>OpenAI 烧钱剪刀差与 <code>$200 亿</code> 融资阻力</strong>：<code>@saso_capital</code> 对比财务表现称，OpenAI 单个季度的运营亏损已超过上市后的 Anthropic（<code>$ANT</code>）全生命周期累计运营亏损，单季亏损额约为 <code>$ANT</code> 的 <strong><code>24</code> 倍</strong>；同日 <code>@Polymarket</code> 速报，OpenAI 在将原融资目标下调 <code>$100 亿</code> 后，最新 <strong><code>$200 亿</code></strong> 募资进程传出遇阻。<br>2）<strong>拆穿 150 页「全员归零」致投资者信，验证「团队规模锁死」剧本</strong>：<code>@tyay2015</code> 梳理天使投资人 Jason Calacanis 播客对前 OpenAI 研究员 Leopold Aschenbrenner 泄露的 150 页 Q3 信件（鼓吹 2030 小行星采矿砸崩黄金、标普 500 逾 400 家归零、唯剩《蒙娜丽莎》）的逐条反驳：① 基金二级市场月烧 <code>$200 万</code> 投研仍巨亏，账面浮盈靠押中约 <strong><code>$50 亿</code></strong> Anthropic 股权，本质是为重仓喊单；② 所画「5 万顶级客户每人年付 <code>$2,000 万</code> = <code>$1 万亿</code> 营收」撞上 Token 每轮降价 <code>90%</code> 与 OpenRouter 谷歌消费额刚反超 Anthropic 的现实（年付 <code>$2,000 万</code> 者早自建集群）。但 Jason 认同「高度自动化」，并亮出自己用 <strong>1 人 + Grok Bot 军团</strong>操盘 <code>3,000</code> 人大会 SHIP（目标营收 <code>$1,000 万</code>、净利 <code>$500 万</code>，AI 几分钟挖出酒店强制 <code>$100 万</code> 餐饮陷阱改租空场配餐车）的实绩，指出真实结局不是巨头归零而是<strong>「团队规模锁死」</strong>——原班人马借低价模型倍增业务，握有渠道与品牌的企业利润率反而走高。<br>3）<strong>宏观就业超预期与大空头猎杀名单</strong>：<code>@Polymarket</code> 速报美国职位空缺跃升至 <strong><code>774 万</code></strong>，创两年多新高并高于全部经济学家预期；<code>@KZG6886</code> 追踪 Michael Burry 公开对华尔街 10 只核心「将军股」建空头并买入 Put，点名苹果、Costco、摩根大通、摩根士丹利、可口可乐、GE Aerospace、Apollo、Ares、Cintas 与 WCN。",
+     "tag_label": "硬科技与监管",
+     "title": "@FutureJurvetson（@elonmusk 转）& @ShedoPumping & @rowancheung & @WatcherGuru & @GoldmanSachs：Kyber Galaxy 太空散热 1,300 W/m² 物理账；Meta 开订 $299 掌机与 Grok Build 改名；银行界催美联储放宽稳定币",
+     "body_html": "1）<strong>轨道数据中心 <code>Kyber Galaxy</code> 补齐工程细节与散热物理账</strong>：<code>@elonmusk</code> 转发 <code>@FutureJurvetson</code> 补充 <strong>Kyber Galaxy</strong>（NVL72 太空版）细节——整机无缆直连 <code>72</code> 颗 GPU 与 <code>36</code> 颗 CPU、抗辐射软错误自动恢复、液冷回路对接双面辐射散热翼，由星舰（Starship）送入 SpaceX <code>Starmind</code> 卫星星座并于 <code>2027</code> 年首飞。针对网络热议「太空真空无法对流降温」，<code>@ShedoPumping</code> 算了一笔清晰的工程账：面向深空（接近绝对零度）的背阳金属辐射板排热功率约 <strong><code>1,300 W/m²</code></strong>，而太阳能电池板发电密度仅约 <strong><code>250 W/m²</code></strong>，因此散热翼面积反而小于供电光伏板，只要结构设计得当，太空辐射散热比地面更省心。<br>2）<strong>48 小时大厂新品与战略汇总</strong>：<code>@rowancheung</code> 盘点多条重要动态——Meta 正式开订 <strong><code>$299</code></strong> 掌上无手机独立 Agent 硬件 <strong>Muse Charm</strong>（抢跑预计 2027 年亮相的 OpenAI × Jony Ive 设备）；SpaceXSI 正式退役 Cursor 品牌，将其更名为 <strong>Grok Build</strong> 并重构 Agents 窗口（宣称响应速度提升 <code>3×</code>）；Apple 与美联社、CNN、《华盛顿邮报》等 <code>20+</code> 家新闻机构签约向 Siri AI 答案注入带溯源链接的新闻内容。<br>3）<strong>金融监管与宏观预测</strong>：<code>@WatcherGuru</code> 速报美国银行业正联合敦促美联储（Federal Reserve）放宽银行持有加密货币稳定币的限制；高盛研究部（<code>@GoldmanSachs</code>）发布《2027 中国 GDP 展望》，预计在出口韧性支撑下 2027 年中国 GDP 增长 <strong><code>4.5%</code></strong>。",
      "links": [
       {
-       "label": "@saso_capital：对比 OpenAI 与 Anthropic 亏损剪刀差（单季亏损约 24×）",
-       "url": "https://x.com/saso_capital/status/2127636633264496997"
+       "label": "@FutureJurvetson（@elonmusk 转）：Kyber Galaxy 无缆 NVL72、双面辐射散热翼与 Starmind 星座规划",
+       "url": "https://x.com/FutureJurvetson/status/2127873079305277699"
       },
       {
-       "label": "@Polymarket：OpenAI 下调目标 $100 亿后，$200 亿融资传遇阻",
-       "url": "https://x.com/Polymarket/status/2127805454327640148"
+       "label": "@ShedoPumping：太空辐射散热 1,300 W/m² vs 光伏发电 250 W/m² 的热力学对比",
+       "url": "https://x.com/ShedoPumping/status/2127890320893542421"
       },
       {
-       "label": "@tyay2015 精读 Jason Calacanis 拆解 Leopold 150 页长信与 1 人 + Grok Bot 办千万大会实操",
-       "url": "https://x.com/tyay2015/status/2127644212682482041"
+       "label": "@rowancheung：过去 48 小时 AI 行业速览（Meta $299 Muse Charm / Grok Build / Apple 新闻签约）",
+       "url": "https://x.com/rowancheung/status/2127892142786015439"
       },
       {
-       "label": "@Polymarket：美国职位空缺升至 774 万，创逾两年新高",
-       "url": "https://x.com/Polymarket/status/2127788705846816939"
+       "label": "@WatcherGuru：美国银行业敦促美联储放宽银行持有稳定币监管限制",
+       "url": "https://x.com/WatcherGuru/status/2127871324877922674"
       },
       {
-       "label": "@KZG6886：Michael Burry 公布做空并买 Put 的 10 只蓝筹核心股名单",
-       "url": "https://x.com/KZG6886/status/2127675523455402276"
+       "label": "@GoldmanSachs：高盛研究部预测 2027 年中国 GDP 增长 4.5%",
+       "url": "https://x.com/GoldmanSachs/status/2127889382141047184"
       }
      ]
     }
@@ -168,97 +172,73 @@
    "items": [
     {
      "tag": "hot",
-     "tag_label": "开源算力与格局",
-     "title": "@rolloutlab01 & @harden_369741 & @2logics：DeepSeek 开源昇腾 950DT 生产推理代码（单卡时薪 ¥118，留住 KV Cache 护城河）；Hugging Face 秋季报告称开源距前沿仅 2–5 个月",
-     "body_html": "1）<strong>DeepSeek 亮出华为昇腾生产真账：开源执行层、留住定价层</strong>：<code>@rolloutlab01</code> 剖析 DeepSeek 开源的 <strong>V4.1 Flash</strong> 华为昇腾生产服务代码与线上指标——在 <strong>Ascend 950DT</strong> 面对 <code>98K</code> 平均输入，P50 首字延迟 <strong><code>277ms</code></strong>、单流输出 <strong><code>138 tok/s</code></strong>、非高峰定价下单卡每小时创收 <strong><code>¥118</code></strong>（该模型上周在 OpenRouter 以 <code>100T</code> Token 位居第一）。更关键的观察在「未开源列表」：KV Cache 系统、Prefill/Decode 分离与负载均衡并未释出——正是缓存层让 DeepSeek 能报出每百万缓存 Token <code>$0.003</code> 的价格，等同把让昇腾跑起来的底层开源，把决定毛利的缓存护城河留给自家。<br>2）<strong>Hugging Face 2026 秋季开源报告硬指标：开源已成价格战、前沿科研仍是闭源高地</strong>：<code>@harden_369741</code> 与 <code>@2logics</code> 摘录 11 月 30 日 Hugging Face 官方数据——Hub 现托管超 <code>300 万</code> 公开模型、<code>100 万</code> 数据集与 <code>150 万</code> Spaces；<code>Qwen3.8-27B</code> 首月破 <code>13,000</code> 赞（三个月破 <code>18,000</code>）创历史最快，最受欢迎开源模型集中在 Qwen/Kimi/DeepSeek 等中国实验室。核心格局数字：① 领先开源模型落后同分闭源模型已缩窄至 <strong><code>2–5</code> 个月</strong>、成本约 <strong><code>1/10</code></strong>（<code>GLM-5.2</code> 在设计基准以 <code>$4.40/M</code> 击败 <code>$50/M</code> 的 <code>Claude Fable 5</code>；<code>Kimi K3</code> 在 GPQA Diamond 以 <code>93.5%</code> 追平 <code>GPT-5.5</code>）；② 9 月约 <strong><code>1/7</code></strong> 的 Hub 新仓库由 Agent 客户端创建，Agent/工具/MCP 占新 Spaces 的 <strong><code>20%</code></strong>（2024 年仅 <code>3%</code>）；③ 唯有高难科研差距尚存——<code>DeepSeek V4.1 Flash</code> 在 Intelligence Index 得 <code>32</code> vs <code>Opus 5.5</code> 的 <code>58</code>，在 Terminal-Bench-Science 为 <code>13%</code> vs <code>63%</code>。",
+     "tag_label": "评测与轨迹分析",
+     "title": "@nutlope & @wjayesh & @DakshVarshney20：Together AI 开源 Agent 评测框架 Hurdle；5,328 条轨迹实证指南（清理压缩 139×、紧凑全读 $0.19 胜切片 $0.25）；开源轨迹归因评委 Lydian",
+     "body_html": "1）<strong>Together AI 开源 <code>Hurdle</code>：用真沙盒与代理护栏测 Claude Code / Codex 平台体验</strong>：<code>@nutlope</code> 宣布开源打磨半年的 npm 评测框架 <strong><code>togethercomputer/hurdle</code></strong>（<code>npx hurdle init</code> / <code>npx hurdle run --view</code>）。它能在多模型、多条件（如开关 MCP 服务器对照）下重复跑真实开发任务，并结合三类评分：确定性代码断言、实时拦截高危 API 的 <strong>Guard</strong>（例如拦截误开昂贵 GPU 集群并返回 <code>403</code> 判负）与自然语言 Rubric LLM 评委。生产态通过本地代理 <code>Guardian</code> 经单条 WebSocket 连入无外网的 Together Sandbox，沙盒内仅给随机占位密钥、请求出站时由 Guardian 替换真实 <code>Authorization</code> 头，彻底杜绝密钥落入轨迹日志。<br>2）<strong><code>5,328</code> 条 BenchChat 轨迹 + <code>128</code> 条冻结对照实验：到底该如何评 Agent 轨迹？</strong>：<code>@wjayesh</code> 发布干货极密的实证长文，逐条击穿直觉捷径：① 一条看似 <strong><code>3,397 万</code></strong> Token 的原始轨迹仅剥离归档元数据就骤降 <code>52×</code>，保留全部问答与工具输入输出后缩至 <strong><code>24.4 万</code></strong> Token（<strong><code>139×</code></strong> 瘦身），瓶颈往往是成本而非窗口；② 预生成固定摘要反而多花 <code>10.5%</code> 耗时（<code>80.5%</code> 轨迹仍需追查原文）并漏掉 <code>3/4</code> 细微重复错误；③ 小分类器 Jev 虽快至 <code>0.36s</code>、省 <code>90%</code> Token，但在默认 <code>0.50</code> 阈值下于 128 条轨迹产生 <strong><code>82</code> 个误报</strong>且无法输出理由；④ <code>Opus 5.5</code> 单次紧凑全轨迹调用（<code>$0.19</code> 一次答全题）比三次语义切片（<code>$0.25</code>）更便宜，按字段类型切分（Column View）仅适合 1–2 个窄问题；⑤ 工程防坑：必须双端截断并显式标注 <code>[clipped N chars]</code>、给助手回复打上 <code>[untrusted claim]</code> 标签、严禁将前任评委结论喂给复审评委（确认偏误），且强评委同配置重跑仍有 <strong><code>2.8%</code></strong> 波动（无根据陈述类达 <code>~6%</code>），低于此幅度的差异纯属噪音。<br>3）<strong>不只判对错，直接点出哪一步写崩了：MIT 开源轨迹定位器 <code>Lydian</code></strong>：<code>@DakshVarshney20</code> 开源 <strong>Lydian</strong>，通过可开关 <code>5</code> 类已知 Bug 的保险理赔 Agent 构造实验级真值而非人工拍脑袋标注；在 <code>claude-sonnet-5</code> 上跑 <code>18</code> 案例 × <code>3</code> 轮，精准点名故障步骤达 <strong><code>92%–95%</code></strong>，对正确样本误报率 <strong><code>0/15</code></strong>（作者同时诚实列出当前 #1 盲区：推理步悄悄漏掉原文里的 30 天期限条款）。",
      "links": [
       {
-       "label": "@rolloutlab01 拆解 DeepSeek 开源昇腾 950DT 推理代码：277ms/138 tok/s/¥118 时薪与未开源缓存层",
-       "url": "https://x.com/rolloutlab01/status/2127763020025942501"
+       "label": "@nutlope：Together AI 开源 Agent 评测框架 Hurdle（Guardian 代理 + 沙盒护栏 + MCP 对照）",
+       "url": "https://x.com/nutlope/status/2127487956827131922"
       },
       {
-       "label": "@harden_369741 摘录 Hugging Face 2026 秋季报告：开源 2–5 个月差距、1/10 成本与科研分水岭",
-       "url": "https://x.com/harden_369741/status/2127562213313413193"
+       "label": "@wjayesh：5,328 条轨迹实证长文《A Practical Guide to Evaluating Agent Traces》",
+       "url": "https://x.com/wjayesh/status/2127801451254845826"
       },
       {
-       "label": "@2logics 整理 Hugging Face 报告数据：300 万模型、1/7 Agent 建库与 20% MCP/Agent Spaces",
-       "url": "https://x.com/2logics/status/2127755749472215065"
+       "label": "@DakshVarshney20：开源轨迹故障步定位评委 Lydian（92–95% 命中、0/15 误报）",
+       "url": "https://x.com/DakshVarshney20/status/2127774451119104042"
       }
      ]
     },
     {
      "tag": "hot",
-     "tag_label": "提示词债务与交接",
-     "title": "@an0th3racc0unt & @kangkangguoluo & @yeemio & @77moscrol：旧 Prompt 拖累新模型（清理后再降本 9%、准度 +2 分）；跨工具 WAL 状态防 429 断崖与 Hook/Skill 两轴边界",
-     "body_html": "1）<strong>换了更强模型却没降多少账单？旧 Prompt 正在「反向开火」</strong>：<code>@an0th3racc0unt</code> 深读 Anthropic 工程师 Lance Martin 提出的「提示词债务」与实测数据——客服基准从 <code>Opus 4.8</code> 升至 <code>Opus 5.5</code> 时，仅换模型 ID 靠定价省约 <code>18%</code>，但按 6 类债务清单（复查仪式、全大写 <code>CRITICAL</code>、手写草稿本、过时 few-shot、冲突规则、过期参数）清理后，<strong>费用再降 <code>9%</code> 且准确率提升约 <code>2</code> 分</strong>。最隐蔽的坑在于手写 scratchpad 与新模型原生思考冲突，导致 <code>3</code> 张工单把工具调用写进了推理过程却从未真正执行。文章给出治理铁律：今后每次加规则多补一句「它防的是哪个模型上的哪类失败」，否则一年后光看 <code>git blame</code> 没人敢删。<br>2）<strong>防 429 限流断崖：把上下文当 RAM、项目目录当磁盘写 WAL</strong>：<code>@kangkangguoluo</code> 总结在 Codex、Gemini CLI、Grok Build、Antigravity 间跨工具切换的实测数据：① Fork-and-Flush 基准显示周期性压缩会把 Agent 锁在思路盆地（<code>0.47</code> 分），而清空对话历史并保留工作区状态文件可跃升至 <strong><code>0.78</code>（<code>+66%</code>）</strong>；② Google 实证显示缺任务边界多走 <code>+70%</code> 步骤、多烧 <code>+77%</code> Token，ETH Zurich 则测出自动生成的冗长 <code>AGENTS.md</code> 零收益反增 <strong><code>20%–23%</code></strong> 推理费。落地配方：根目录放 <code>≤100</code> 行 <code>AGENTS.md</code> 作索引，在 <code>.agent-state/</code> 拆分 <code>spec.md</code> / <code>≤80</code> 行覆写式 <code>state.md</code> / 带失效条件的 <code>decisions.md</code>，改用 <code>PostToolUse</code> 钩子写 <code>wal.jsonl</code>（避免 429 跳过 <code>Stop</code> 钩子），并严禁提交原始聊天日志（Backslash Security 扫描 <code>2,504</code> 个含 AI 日志公开库发现约 <code>10%</code> 泄露 <code>708</code> 个密钥，<code>&gt;70%</code> 系 AI 自动写入）。<br>3）<strong>Hook vs Skill 两轴边界与 5 套自省元工作流</strong>：<code>@yeemio</code> 提炼 Anthropic 11 月 28 日指南的两条刻度——风险定验证深度（反复强调仍漏掉的硬规则转确定性 Hook，仅限偏好的 Hook 直接删），复现频率定封装形态（一次性约束随 PR 归档，每周复现才抽成 Skill）；<code>@77moscrol</code> 分享 <code>@DellAnnaLuca</code> 的 <code>5</code> 套 Claude Code 元工作流提示词（工具调用超 <code>8</code> 次自动复盘、<code>skills-audit</code>/<code>claude-audit</code> 瘦身、<code>/reflect</code> 萃取经验与超 <code>50</code> 字长需求先做意图对齐）。",
+     "tag_label": "MCP 与浏览器安全",
+     "title": "@onelucasfaria & @wasabi1029：MCP Analytics 半年一线排错（放宽 Schema 令报错率从 10% 降至 1.7%）；913 KiB 零依赖 Rust MCP 浏览器 sessfork v0.3.1 降 Token 85.4%",
+     "body_html": "1）<strong>生产级 MCP 为什么老在第一次调用时报错？半年遥测复盘</strong>：<code>@onelucasfaria</code> 分享自 5 月打造 <strong>MCP Analytics</strong> 以来总结的 6 条实战铁律：① Agent 绝大多数首调失败并非能力退化，而是对陌生 API 产生字段名幻觉——把 <code>dashboard-get</code> 严格的入参对象结构改宽松并加常见别名后，工具报错率直接从 <strong><code>10%</code> 砸到 <code>1.7%</code></strong>；② 能从 harness 请求头拿到的确定性参数（如 <code>session_id</code>）就别让模型自己传（Claude / Codex / Cursor 已普遍透传）；③ 数据类 MCP 必须区分「定时 Cron Agent 流量」与真人流量；④ 报错信息就是给 LLM 看的修复说明书，写清楚结构就能自愈，并配合 OpenTelemetry 按工具聚合追踪。<br>2）<strong>不拆安全护栏也能操控跨域 iframe：<code>sessfork v0.3.1</code>（仅 <code>913 KiB</code> Rust 二进制）</strong>：<code>@wasabi1029</code> 发布零 Tokio、零 Node.js 的单文件 Rust MCP 浏览器工具 <strong>sessfork v0.3.1</strong>，直面现有 AI 浏览器工具「要么撞 OAuth iframe 就废、要么扒掉 CSP / 暴露原始 Cookie」的两难：① 保持全局 CSP 完好，经 CDP 枚举帧树并要求 <code>frameId + expectedOrigin</code> 双因子绑定才放行跨域执行；② <code>browser_batch</code> 把多字段表单从 <code>5+</code> 轮 LLM 交互压成 <code>1</code> 次白名单批处理（最多 12 步），敏感密码绝不回显进聊天记录，任意一步触发页面跳转立即以 <code>STOPPED_NAVIGATED</code> 熔断防盲点误删；③ 零布局默认模式下峰值内存仅 <strong><code>66.6 MB</code></strong>、8 步累计输入 Token 暴降 <strong><code>85.4%</code></strong>（<code>25K</code> vs <code>174K</code>，24GB 内存可并发 <code>160</code> 个 Agent），需要时才按需派发真实 <code>isTrusted === true</code> 指针事件，且每版附带全本地 <code>17/17</code> 项对抗安全验证脚本（外加 <code>45</code> 项 Rust 单测与 <code>51</code> 项 E2E 测试）。",
      "links": [
       {
-       "label": "@an0th3racc0unt 拆解 Anthropic 提示词债务审计：清理后再降本 9%、准度 +2 分与 scratchpad 撞车",
-       "url": "https://x.com/an0th3racc0unt/status/2127257314642014276"
+       "label": "@onelucasfaria：MCP Analytics 一线经验（Schema 放宽令报错率 10% → 1.7%、确定性头字段与 OTel）",
+       "url": "https://x.com/onelucasfaria/status/2127865584813498774"
       },
       {
-       "label": "@kangkangguoluo 详述跨 4 工具防 429 交接方案：WAL 状态文件、Fork-and-Flush 0.47→0.78 与日志防泄密",
-       "url": "https://x.com/kangkangguoluo/status/2127606961973891261"
-      },
-      {
-       "label": "@yeemio 总结 Coding Harness 两轴原则：何时升格为确定性 Hook、何时封装为 Skill",
-       "url": "https://x.com/yeemio/status/2127694941497545028"
-      },
-      {
-       "label": "@77moscrol 分享 @DellAnnaLuca 的 5 套 Claude Code 自省与瘦身元工作流提示词",
-       "url": "https://x.com/77moscrol/status/2127735290085380162"
+       "label": "@wasabi1029：开源 913 KiB Rust MCP 浏览器 sessfork v0.3.1（-85.4% Token、不破 CSP 与 17/17 安全探针）",
+       "url": "https://x.com/wasabi1029/status/2127576527357595715"
       }
      ]
     },
     {
-     "tag": "hot",
-     "tag_label": "防注入与审查成本",
-     "title": "@fngly343149（双发）& @MartinSzerment & @PiebaldAI & @Khaled865412521：单文件防注入钩子 injection-guard；agentrun 把审查费从 $6,451 砍至 $0.18/次；Claude Security 文档隐患与 Claude Code 2.1.332/333 更新",
-     "body_html": "1）<strong>给 Claude Code / Codex 加一层单文件防注入闸门</strong>：呼应今日阿里云 CLI 服务端反注入事件，<code>@fngly343149</code> 拆解 <code>Zazel-pixel/injection-guard</code>（<code>194</code> Stars，仅 1 个标准库 Python 文件、零外部依赖、不联网），可直挂 <code>PostToolUse</code> 与 <code>PreToolUse</code> 钩子：<code>Post-check</code> 扫描每次工具返回的网页/文件/命令输出与 MCP 响应并警示伪装指令，<code>Pre-block</code> 在 Shell 运行前直接拦截 <code>curl | sh</code> 拉取执行链。实测在 <code>1,054</code> 条携带 <code>ignore previous instructions</code> 的 InjecAgent 工具输出上达到 <strong><code>100%</code> 检出</strong>（仅含隐式攻击指令为 <code>0%</code>），在 <code>399</code> 条干净 deepset 样本上误报率仅 <strong><code>0.5%</code></strong>。<br>2）<strong>把 PR 审查月账单从 <code>$6,451</code> 压到 <code>$0.18</code>/次</strong>：<code>@fngly343149</code> 另一实测剖析开源 Agent 运维层 <code>Parcha-ai/agentrun</code>（<code>1,281</code> Stars）——原团队把所有审查扔给大模型导致月费一年膨胀 <code>36×</code>（<code>$180</code> → <code>$6,451</code>）；改用低价模型针对自家 PR 调优并纳入 <code>agentrun</code> 持久化状态机（<code>agentrun runs wait</code> 返回 <code>0</code> 完成 / <code>1</code> 失败 / <code>8</code> 待批，方便脚本接入）后，单次审查降至 <strong><code>$0.18</code></strong>，自托管仅需 Hetzner <code>€5.49/月</code> 小机。<br>3）<strong>Claude Security GitHub Action 文档盲区与 Claude Code <code>2.1.332 / 2.1.333</code> 变更</strong>：<code>@MartinSzerment</code> 细读昨日上线的 Claude Security GitHub Action 官方文档发现关键限制——Anthropic 自己警告<strong>仅应在所有拥有 push 权限者均可信的仓库启用</strong>，因为恶意 PR 内容本身可借 Prompt Injection 操纵扫描判断；此外该 Action 不支持订阅登录、必须走 API Key，且示例工作流默认对开源 Fork PR 报错拒跑。版本追踪侧，<code>@PiebaldAI</code> 拆解 Claude Code <code>2.1.332</code> 系统提示词净增 <code>+4,554</code> Token（新增上传/外发安全拒答规则、压缩后保留工具问答记录、进入新目录自动注入嵌套 <code>AGENTS.md</code>）；<code>@Khaled865412521</code> 确认 <code>2.1.333</code> 新增本地 <code>/code-review</code> 自动读取默认分支根目录 <code>REVIEW</code> 规则文件，并支持在不中断其他 Agent 的情况下单点停止某一个 Agent。",
+     "tag": "update",
+     "tag_label": "论文与低成本路由",
+     "title": "@dpolishuk & @TeksEdge & @kilocode：11 月 5 篇 Agent 论文警示「砍上下文破坏缓存反涨费 +116%」；LiquidAI d1.3-ultra 百万决策仅 $133；神秘榜单前三 HungerG 实为阶跃 Step 5",
+     "body_html": "1）<strong>11 月必读 5 篇 Agent 工程论文精解（含两项反直觉数据）</strong>：<code>@dpolishuk</code> 精筛五篇直接改写工程习惯的新论文：① <strong>Context Has a Price</strong>（11 月 17 日）：在 <code>Qwen3.6-27B</code> 上裁剪旧工具输出，无缓存时看似省费 <code>19%</code>，但在 <code>10×</code> Prompt Cache 折扣下因改动前缀导致缓存失效，总费用反而<strong>暴涨 <code>+116%</code></strong>；② <strong>TransHarness</strong>（11 月 25 日）：DeepSWE 账面涨 <code>+3.2pp</code> 实为修好 <code>44</code> 题却同时弄坏 <code>33</code> 题（置信区间含零），证明每次改 Harness 必须并排看「新增通过」与「回归破坏」两数；③ <strong>Veritas</strong>：先拿未修改初始状态喂验证器反测，连初始态都放行的假绿灯不能用于优化 Agent；④ <strong>HarnessFlow</strong>：用树搜索在每基准 <code>15</code> 次预算内演进 Harness 代码，跨 <code>6</code> 项基准平均提分 <strong><code>+10.89pp</code></strong>；⑤ <strong>ToolSmith</strong>：合二为一工具可强制执行顺序，但也可能诱使已答对的 Agent 调用新工具反把自己说服改错。<br>2）<strong>百万次决策只要 <code>$133</code>：把路由与验收交给零输出决策模型</strong>：<code>@TeksEdge</code> 实测 <code>@liquidai</code> 的专用决策模型 <strong><code>d1.3-ultra</code></strong> 登陆 OpenRouter——在 Artificial Analysis Decision Index 与 <code>Bison 31B</code> 并列 <code>76</code> 分，但每百万次基准任务成本仅 <strong><code>$133</code></strong>（对比 Bison 31B 的 <code>$345</code> 便宜 <strong><code>61%</code></strong>），单次耗时从 <code>218ms</code> 压至 <strong><code>191ms</code></strong>，输入 <code>$0.042/M</code>、输出 <strong><code>$0/M</code></strong>，非常适合做本地 Agent 选模型、选工具与判升级的零生成控制层。<br>3）<strong>OpenCode 周榜前三神秘模型 <code>HungerG</code> 揭晓真身</strong>：<code>@kilocode</code> 确认此前悄然冲上 OpenCode 周用量前三的匿名模型 <code>HungerG</code> 系阶跃星辰（StepFun）<strong>Step 5</strong> 早期测试版；现已上线 Kilo，定价输入 <strong><code>$1/M</code></strong>、输出 <strong><code>$2.70/M</code></strong> 并带 <code>1M</code> 上下文，值得拿一张真实工单并排测单任务总成本。",
      "links": [
       {
-       "label": "@fngly343149 实测 Zazel-pixel/injection-guard：单文件 Python 钩子拦截 Prompt Injection 与 curl|sh",
-       "url": "https://x.com/fngly343149/status/2127704070005883263"
+       "label": "@dpolishuk：精评 11 月 5 篇 Agent 工程论文（TransHarness / Veritas / HarnessFlow / 缓存涨费 +116%）",
+       "url": "https://x.com/dpolishuk/status/2127859668080795879"
       },
       {
-       "label": "@fngly343149 拆解 Parcha-ai/agentrun：持久化状态机将 PR 审查从 $6,451/月砍至 $0.18/次",
-       "url": "https://x.com/fngly343149/status/2127575046751433070"
+       "label": "@TeksEdge：LiquidAI d1.3-ultra 登陆 OpenRouter（76 分 / 191ms / 百万次决策 $133）",
+       "url": "https://x.com/TeksEdge/status/2127893003440377903"
       },
       {
-       "label": "@MartinSzerment 指出 Claude Security GitHub Action 文档隐患：恶意 PR 可注入操纵扫描",
-       "url": "https://x.com/MartinSzerment/status/2127699153048293858"
-      },
-      {
-       "label": "@PiebaldAI 追踪 Claude Code 2.1.332 系统提示词变更（+4,554 Token、嵌套 AGENTS.md 与安全拒答）",
-       "url": "https://x.com/PiebaldAI/status/2127575999097552996"
-      },
-      {
-       "label": "@Khaled865412521：Claude Code 2.1.333 本地 /code-review 读取仓库 REVIEW 文件与单点停 Agent",
-       "url": "https://x.com/Khaled865412521/status/2127564751936893191"
+       "label": "@kilocode：匿名榜前三 HungerG 确认为阶跃 Step 5（$1/$2.70 每百万 Token、1M 上下文）",
+       "url": "https://x.com/kilocode/status/2127800031927239137"
       }
      ]
     },
     {
      "tag": "new",
-     "tag_label": "开源新器",
-     "title": "@sketch942001 & @dyfan22 & @AKhomssi & @sodnaso：NVIDIA 开源 Auto Ontology（17.5k Stars，登顶 BIRD-Interact）与 AutoFA；fast-anything 局部 Rust 重写并回放验证；HyperFrames（94k Stars）HTML 直渲 MP4",
-     "body_html": "1）<strong>NVIDIA 双开源工具直击数据静默错误与评测失败归因</strong>：① <code>@sketch942001</code> 详评 Apache-2.0 开源框架 <strong>Auto Ontology v1.3.0</strong>（单月暴增 <code>+16.9k</code> 破 <strong><code>17.5k</code> Stars</strong>，同时拿下 BIRD-Interact 与 BEAVER 企业分析双榜第一）：不再让 LLM 临场猜 SQL 表关联，而是读取 PostgreSQL/Snowflake/Databricks/BigQuery/ClickHouse/Trino/DuckDB 等 <code>11</code> 种引擎的 Schema 与历史查询编译出可移植语义图谱（Apache Ossie YAML），查询前先调 <code>check_answerable</code> 并校验 <code>pgvector</code> 认证口径，经 FastMCP（<code>3003</code> 端口）暴露给 Claude/Cursor，据称将人工建模耗时压缩最高 <code>90%</code>（同时提醒默认依赖 4 个 NVIDIA NIM 端点，且 <code>3001/3002</code> 内部端口无鉴权须隔离在内网）；② <code>@dyfan22</code> 转发 <code>@besanushi</code> 宣布 NVIDIA 开源 <strong>AutoFA</strong>，用于把评测轨迹自动提炼为可落地的失败归因分析。<br>2）<strong>两款「确定性验证 / 渲染」开源利器</strong>：① <code>@AKhomssi</code> 介绍 MIT 开源工具 <strong><code>fast-anything</code></strong>（<code>npm i -g @el4cteo/fast-anything</code>）：先剖析应用找出拖慢速度的 <code>5%</code> 热点函数，交由 Claude Code 或 Codex 用 Rust 局部重写，再自动录制并回放最多 <strong><code>500</code></strong> 次真实函数调用验证等价性（校验失败则保底沿用原代码），支持 Python/JS/TS/Go/Ruby/Java/PHP/C#，项目自报基准提速 Python <code>116×</code>、TS <code>20×</code>、Go <code>21×</code>；② <code>@sodnaso</code> 推荐 HeyGen 开源的 <strong>HyperFrames</strong>（Apache-2.0，约 <strong><code>94k</code> Stars</strong>）：让 Agent 编写 HTML/CSS/JS，本地 CLI（Node <code>22.19+</code> 与 FFmpeg）确定性输出 MP4，支持 <code>npx skills add heygen-com/hyperframes</code> 装进主流编码 Agent 及 <code>/reverse-any-video</code> 逆向复刻视频。",
+     "tag_label": "云端与本地算力",
+     "title": "@PhotonCap & @RyanAlierUSA：AWS 正式 GA Vera Rubin 实例 EC2 P7（2.3×/2.6× 算力、配独立 Vera CPU 跑沙盒）；本地跑 Qwen3.8 Flash Next 实测「换 Harness 与留记忆比多 30 tok/s 更值钱」",
+     "body_html": "1）<strong>AWS 正式 GA <code>Vera Rubin</code> 驱动的 <code>EC2 P7</code> 实例与独立 Agent 沙盒 CPU</strong>：<code>@PhotonCap</code> 拆解 NVIDIA × AWS 最新落地规格——<code>P7-VeraRubin UltraServers</code> 算力达 <code>P6e-GB300</code> 的 <strong><code>2.3×</code></strong>，<code>P7-Rubin</code> 实例达 <code>P6-B300</code> 的 <strong><code>2.6×</code></strong>（72 颗 Rubin GPU + 36 颗 Vera CPU 经铜缆 NVLink 6 互联，采用 HBM4 与全液冷），2027–2028 年计划跨 Blackwell Ultra / Rubin / Rubin Ultra 追加部署 <strong><code>200 万</code></strong> 颗 GPU。值得 Agent 架构师留意两项细节：一是 AWS 正在单独构建 <strong>Vera CPU</strong> 基础设施专供 Agent 代码执行、工具调用与沙盒隔离以减少 GPU 空等；二是 SageMaker HyperPod 借 <code>Dynamo</code> 实现 Prefill/Decode 分离与 KV-cache 感知路由。<br>2）<strong>本地编码工作站真话：<code>Qwen3.8 Flash Next</code> 量化、内存与 Harness 取舍</strong>：<code>@RyanAlierUSA</code> 回答双 3090 玩家实操疑问并亮出自己单卡 <code>4090 24GB + 128GB DDR5</code> 跑 <code>Unsloth Q4 XL</code>（<code>80–110 tok/s</code>、常规 <code>256K</code> 上下文、需要时靠 YaRN 拉到 <code>512K</code>）的一手体验：① 宁愿开 Save Memory 保 <code>86.2 tok/s</code> 换桌面流畅，也别追 <code>113.7 tok/s</code> 把整机卡死；② <code>64GB</code> 内存在双 3090 + <code>512K</code> 上下文溢入内存时会挤崩编辑器与构建工具，升级 <code>96GB–128GB</code> 是为了系统余量而非飙速度；③ 多文件编码一致性上 <code>Q4 XL</code> 明显稳于 <code>IQ3_S</code>；④ 同样一份本地权重，切换外层 Harness（OpenCode / Grok TUI / DeepSeek Harness）并保持工作记忆带来的工程质量跃升，远超硬挤额外的 <code>30 tok/s</code>。",
      "links": [
       {
-       "label": "@sketch942001 详评 NVIDIA Auto Ontology v1.3.0（17.5k Stars、11 种数仓引擎与 FastMCP 治理）",
-       "url": "https://x.com/sketch942001/status/2127636108418916702"
+       "label": "@PhotonCap：拆解 AWS EC2 P7-VeraRubin GA 规格、200 万 GPU 计划与 Agent 专用 Vera CPU",
+       "url": "https://x.com/PhotonCap/status/2127850891890114598"
       },
       {
-       "label": "@dyfan22（引 @besanushi）：NVIDIA 开源评测轨迹自动失败归因工具 AutoFA",
-       "url": "https://x.com/dyfan22/status/2127425502235574626"
-      },
-      {
-       "label": "@AKhomssi 实测 fast-anything：剖析 5% 热点、Rust 重写并回放 500 次真实调用校验等价性",
-       "url": "https://x.com/AKhomssi/status/2127375729344032830"
-      },
-      {
-       "label": "@sodnaso 介绍 HeyGen 开源 HyperFrames（94k Stars）：Agent 写 HTML、CLI 本地确定性渲染 MP4",
-       "url": "https://x.com/sodnaso/status/2127791845950550366"
+       "label": "@RyanAlierUSA：本地双 3090 vs 单 4090 跑 Qwen3.8 Flash Next 编码实测（量化/内存/Harness 优先级）",
+       "url": "https://x.com/RyanAlierUSA/status/2127945740710482165"
       }
      ]
     }
@@ -267,17 +247,34 @@
  ],
  "hn": {
   "source": "hacker-news",
-  "fetched_at": "2026-12-01T17:01:01Z",
+  "fetched_at": "2026-12-02T02:00:39Z",
   "sections": [
    {
     "emoji": "🔥",
-    "title": "CIRG 格密码官方评估、CrowdGPT 众包训练、Anthropic 论文泄露热议与 Gemini 4 权重编译",
+    "title": "亚马逊开源编码模型 Ergo 登顶、CIRG 格密码续热、Hetzner 欧盟推理 API 与 Anthropic 误杀测试集封号风波",
     "items": [
      {
-      "tag": "hn-763",
-      "tag_label": "HN · 763 分 · 409 评论",
+      "tag": "hn-984",
+      "tag_label": "HN · 984 分 · 415 评论",
+      "title": "Amazon Ergo 发布：高速低成本前沿开源权重编码与 Agent 模型，DeepSWE 斩获 74.2%",
+      "body_html": "以 <strong><code>984</code> 分、<code>415</code> 条评论</strong>空降 HN 榜首：亚马逊前沿模型研究团队（FMR）正式发布完全开源权重的 Agent 推理与软件工程模型 <strong>Amazon Ergo</strong>，支持企业私有硬件部署或基于自有数据微调。在官方公布的 <code>7</code> 项编码基准中，Ergo 位列全部美国开源权重模型第一、全球开源模型第一或第二——其中在 <strong>DeepSWE</strong>（pass@1）拿下 <strong><code>74.2%</code></strong> 位居全场第二（仅次于 <code>Kimi K3.1 Pro</code> 的 <code>77.9%</code>，超过 <code>Opus 5.5</code> 的 <code>71.3%</code>、<code>GPT-6 Astra</code> 的 <code>71.2%</code> 与 <code>GLM 5.3</code> 的 <code>69.5%</code>），并在独立公共榜单 <strong>AutomationBench-AA</strong> 同样夺得第二名。",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "links": [
+       {
+        "label": "阅读 Amazon Ergo 官方发布与基准数据",
+        "url": "https://www.aboutamazon.com/amazon-ergo"
+       },
+       {
+        "label": "HN 讨论 (415 评论)",
+        "url": "https://news.ycombinator.com/item?id=50718402"
+       }
+      ]
+     },
+     {
+      "tag": "hn-801",
+      "tag_label": "HN · 801 分 · 435 评论",
       "title": "密码学独立评审组 CIRG 发布 Anthropic 格密码发现初步评估：影响部分结构化模格，经典攻击与非结构化格无削弱",
-      "body_html": "稳居 HN 榜首（<code>763</code> 分、<code>409</code> 条评论）：独立密码学评审组 CIRG 证实 Anthropic 于 11 月 16 日负责任地披露了一批格密码数学结果。评估明确划分边界：最核心的成果是针对部分<strong>结构化模格</strong>（含若干 Ring-LWE 与 Module-LWE 变体，系多项 NIST 后量子标准底座）的<strong>量子准多项式时间算法</strong>；但对任何主流格密码体系的<strong>经典（非量子）攻击均无改进</strong>，对<strong>非结构化格的量子攻击同样无改进</strong>，且报告其余结果反而强化了非结构化格后量子密码的理论安全基础。",
+      "body_html": "热度继续攀升至 <strong><code>801</code> 分、<code>435</code> 条评论</strong>：独立密码学评审组 CIRG 证实 Anthropic 于 11 月 16 日负责任地披露了一批格密码数学研究。评估划清了实际影响边界：其最受关注的成果是针对部分<strong>结构化模格</strong>（含若干构成多项 NIST 后量子标准底座的 Ring-LWE / Module-LWE 变体）的<strong>量子准多项式时间算法</strong>；但对任何主流格密码体系的<strong>经典（非量子）攻击均无改进</strong>，对<strong>非结构化格的量子攻击亦无削弱</strong>，其余结果反而夯实了非结构化格后量子密码的理论安全基础。",
       "url": "https://cirg.org/statements/1/",
       "links": [
        {
@@ -285,59 +282,42 @@
         "url": "https://cirg.org/statements/1/"
        },
        {
-        "label": "HN 讨论 (409 评论)",
+        "label": "HN 讨论 (435 评论)",
         "url": "https://news.ycombinator.com/item?id=50707834"
        }
       ]
      },
      {
-      "tag": "hn-561",
-      "tag_label": "HN · 561 分 · 214 评论",
-      "title": "CrowdGPT：零数据中心、聚合全球闲置消费级 GPU 众包训练 100% 开源共享 AI 模型",
-      "body_html": "升至 <code>561</code> 分与 <code>214</code> 条评论：社区驱动项目 CrowdGPT 试图绕开数千张 A100 数据中心竞赛，改为调用全球玩家电脑上闲置的 RTX 等消费级显卡共同训练一套完全开源、归全体贡献者共有的模型。项目提供 Windows/Linux/macOS 桌面端（实时展示预测、loss 曲线与训练统计）与无头终端版，兼容 CUDA、ROCm、MPS、XPU 和 CPU 且可随时启停；每次仅从 HuggingFace 公开可审计数据集流式拉取 <code>10 MB</code> 数据分片参与训练。",
-      "url": "https://www.crowdgpt.net/",
+      "tag": "hn-534",
+      "tag_label": "HN · 534 分 · 174 评论",
+      "title": "Hetzner Inference API 正式上线：全欧盟自有数据中心、零留存、OpenAI 兼容且支持 Prompt Caching",
+      "body_html": "收获 <strong><code>534</code> 分、<code>174</code> 条评论</strong>：欧洲性价比云厂商 Hetzner 推出面向开发者的 <strong>Hetzner Inference API</strong>，提供 OpenAI 兼容接口并运行主流开源权重模型，按实际用量透明计费、无订阅费且可在控制台设置消费硬上限。全部推理均在 Hetzner 欧盟自有数据中心运行（符合 GDPR 与 ISO 27001 标准），承诺<strong>零数据留存</strong>（不存储聊天记录与输出、绝不用于训练），同时原生支持 <strong>Prompt Caching</strong> 对高频复用输入大幅降价。",
+      "url": "https://www.hetzner.com/ai/inference-api/",
       "links": [
        {
-        "label": "访问 CrowdGPT 项目页",
-        "url": "https://www.crowdgpt.net/"
+        "label": "访问 Hetzner Inference API 官方页",
+        "url": "https://www.hetzner.com/ai/inference-api/"
        },
        {
-        "label": "HN 讨论 (214 评论)",
-        "url": "https://news.ycombinator.com/item?id=50705136"
+        "label": "HN 讨论 (174 评论)",
+        "url": "https://news.ycombinator.com/item?id=50712416"
        }
       ]
      },
      {
-      "tag": "hn-555",
-      "tag_label": "HN · 555 分 · 765 评论",
-      "title": "Anthropic 密码分析研究论文标题泄露，HN 讨论冲破 765 条",
-      "body_html": "收获 <code>555</code> 分与全场最高的 <strong><code>765</code> 条评论</strong>：<code>@justalexoki</code> 曝光了经密码学家 <code>@kaepora</code> 确认的 Anthropic 待发表密码学论文标题《Quasi-polynomial quantum algorithms for integral lattices and module lattices of small rank over power-of-two cyclotomic rings》。评论区围绕 AI 辅助纯数学突破的真实边界、NIST 后量子标准迁移窗口以及实验室负责任披露机制展开密集交锋。",
-      "url": "https://twitter.com/justalexoki/status/2127397764250456277",
+      "tag": "hn-440",
+      "tag_label": "HN · 440 分 · 327 评论",
+      "title": "电商 AI 客服创业团队控诉：黑五后全年最忙周突遭 Anthropic 无预警封停 Opus 5.5，原因竟是发版回归测试集被误判为「蒸馏」",
+      "body_html": "引发 <strong><code>440</code> 分与 <code>327</code> 条评论</strong>热议：一家为电商商户构建 AI 客服 Agent 的团队在黑色星期五后全年流量最高的一周，突然发现核心模型全部返回 <code>model: claude-opus-5-5 is suspended for this organization</code>——事前无预警邮件、事后无具体解释。回溯发现一周前推理服务商信任与安全团队曾发来 <code>24</code> 小时通牒称其流量疑似「模型蒸馏」，但团队压根没有自研模型，真正触发风控的只是每次发版前对新旧版本反复跑的<strong>固定脚本客服回归测试集</strong>，在评论区激起对单一大模型供应商风控误杀与业务连续性风险的广泛讨论。",
+      "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
       "links": [
        {
-        "label": "查看原帖（论文标题泄露）",
-        "url": "https://twitter.com/justalexoki/status/2127397764250456277"
+        "label": "阅读当事团队复盘原文（Weli's blog）",
+        "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/"
        },
        {
-        "label": "HN 讨论 (765 评论)",
-        "url": "https://news.ycombinator.com/item?id=50701252"
-       }
-      ]
-     },
-     {
-      "tag": "hn-520",
-      "tag_label": "HN · 520 分 · 182 评论",
-      "title": "用 Gemini 4 把语言模型 97% 初始权重写成代码：免梯度编译稀疏表 + 免训练持续更新知识",
-      "body_html": "拿下 <code>520</code> 分与 <code>182</code> 条评论：作者探索权重空间编程（Weight-Space Programming）新架构——让 <code>Gemini 4</code> 编写一套「权重编译器」程序 <code>P</code>，零梯度一步将 <code>31.8B</code> 语料 Token 统计信息编译为 <strong><code>7.96 GiB</code> 冻结稀疏查找表</strong>，直接占据模型总存储字节的 <strong><code>97%</code> 以上</strong>。随后单张 GPU 仅用 <code>10B</code> Token 梯度训练挂在表层之上的 <code>103M</code> 参数 Transformer（第 4 层后经 Engram 模块读取并与输出 logits 门控融合），预训练后还可借外部编辑层免训练持续写入新事实。",
-      "url": "https://weights-as-code.pages.dev/",
-      "links": [
-       {
-        "label": "阅读论文与项目页（weights-as-code）",
-        "url": "https://weights-as-code.pages.dev/"
-       },
-       {
-        "label": "HN 讨论 (182 评论)",
-        "url": "https://news.ycombinator.com/item?id=50699217"
+        "label": "HN 讨论 (327 评论)",
+        "url": "https://news.ycombinator.com/item?id=50716345"
        }
       ]
      }
