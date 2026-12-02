@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年12月2日（周三）12:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年12月2日（周三）12:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>巨额种子轮、Dots 全面放开与非 Transformer 破局：</strong>Jeff Dean 联手 Oriol Vinyals、Quoc Le 与 Sanjay Ghemawat 创立的 <strong><code>DiscoLoopAI</code></strong> 官宣完成 <strong><code>$12 亿</code></strong> 种子轮融资（Google 及 Hinton、LeCun、李飞飞、Jennifer Doudna、Vint Cerf 等 <code>200+</code> 个人投资者入局，团队扩至 <code>43</code> 人）；OpenAI 面向全球 <strong>ChatGPT Plus / Pro / Business / Enterprise</strong>（含欧盟与英国）全面推送 <strong><code>Dots</code></strong> 后台 Agent 并上线 Activity 视图（同期 ChatGPT 付费用户突破 <strong><code>1 亿</code></strong>）；非 Transformer 新模型 <strong><code>SubQ Savant</code></strong> 公布 <code>4M</code> 窗口与 <strong><code>$0.10/$0.50</code></strong> 定价（<code>386 tok/s</code>、4M RULER <code>92.6%</code>、DeepSWE <code>66.4%</code>）。</li>
+      <li><strong>Agent 工程栈、Rust 工具链与配额账本：</strong>Anthropic 在 Amazon Bedrock 公测 <strong><code>Claude Managed Agents</code></strong>，而 AWS 私有化自托管 Claude 硬件最低门槛达 <strong><code>$2 亿</code></strong>；打造 <code>uv</code>/<code>Ruff</code> 的 Astral 团队正式发布纯 Rust 开源 Python 类型检查器兼语言服务器 <strong><code>ty 1.0</code></strong>（<code>17</code> 个主流项目实测拿下 <code>14</code> 项第一）；<code>@Voxyz_ai</code> 披露凭 <strong>Headless E2E + Digital Twins</strong>（FastAPI 模拟 Stripe/Slack/Gmail 等接口）实现单人日合数百 PR；基于 Pi 的 MIT 开源 24h 持久 Agent <strong><code>Pots</code></strong>（<code>50</code> 并发子 Agent）亮相。配额侧，<code>$100</code> Pro 跑 <code>gpt-6.2-astra</code>（<code>98.41%</code> 缓存命中）周额度约折合 <strong><code>$410</code></strong>，Codex 因延迟重置宣布次日追加第二轮全球重置；另有开源作者购入 <code>140</code> 个 Claude Team 席位（<code>$17,500</code>）遭无解释整包封禁并向韩国 FTC 投诉。</li>
+      <li><strong>科学边界、千禧年奖金争议与硬科技交付：</strong>菲尔兹奖得主<strong>陶哲轩（Terence Tao）</strong>在美国国会听证会直言 AI 工程已远超基础科学理解、可解释性研究严重缺经费；克雷数学研究所（Clay Mathematics Institute）正激烈争论是否将 <strong><code>$100 万</code> 黎曼猜想大奖</strong>颁给借助内部版 Claude 完成机器证明的 Anthropic 研究员 Alpöge；SpaceX 主动指令约 <strong><code>1,000</code> 颗</strong>早期无激光链路星链（V1.0/1.5）受控离轨坠海并换代 V3；Tesla <strong><code>Cybercab</code></strong> 本月启动个人车主交付（售价 <strong><code>$29,990</code></strong> + 强制 <code>$299/月</code> 全包自动驾驶维保订阅）；Polymarket 上线 Databricks 上市前（Pre-IPO）多空交易。</li>
+      <li><strong>《值得你花时间》与 HN 热榜：</strong>搜索精选聚焦微软亚研（MSRA）论文 <strong><code>Freehand</code></strong>（极简 Harness 仅给 Shell + 可编辑历史 + 计量条，跨 <code>11</code> 项配置全胜 Codex / Claude Code / Gemini CLI 平均 <strong><code>+5.1</code> 分且降费 <code>49%</code></strong>，对 DeepSeek Harness 降费 <code>75%</code>）、NVIDIA 论文 <strong><code>NOOA</code></strong>（模型自管 <code>collapse</code> 上下文，32K 下 GPT-6.1 准确率 <code>20.5%</code> → <strong><code>55.5%</code></strong>）、<strong>Gemini 4 Carbon/Argon 12 月 1 日 API 涨价翻倍</strong>与 <strong><code>Amazon Ergo</code></strong> 单任务实账（<code>$1.41</code> 仅比 Kimi K3.1 Pro 省 <code>~10%</code>）、Google Cloud × Mercor 实体工程基准 <strong><code>PLE</code></strong>（最强仅 <code>50.6%</code> / <code>$17.18</code>）、NVIDIA <code>Auto Ontology</code>（<code>17.5k</code> 星）以及 AI 挖出 18 年 UEFI 漏洞 <strong><code>CVE-2026-97631</code></strong>。HN 热榜由 <strong><code>Amazon Ergo</code></strong>（<code>1,697</code> 分）、Anthropic 误杀测试集封号（<code>489</code> 分）、<strong><code>CellGemma</code></strong>（<code>460</code> 分）与 Requesty 实测「Claude 5 分钟 vs GPT 30 分钟缓存停顿成本」（<code>445</code> 分）领跑。</li>
+    </ul>
+  </div>
+
+    <div class="section">
+    <div class="section-header">
+      <span class="emoji">🤖</span>
+      <h2>模型发布、大厂生态与配额账本</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">融资与模型</span> @JeffDean &amp; @OpenAI &amp; @victornunez &amp; @MichaelLee009 &amp; @Kalshi &amp; @alex_whedon：DiscoLoopAI 斩获 $12 亿种子轮；OpenAI 向全球 Plus 与欧洲全面开放 Dots（ChatGPT 付费用户破亿）；非 Transformer 模型 SubQ Savant 公布 4M 窗口</div>
+    <div class="item-body">1）<strong>Jeff Dean 等四巨头创立的 <code>DiscoLoopAI</code> 完成 <code>$12 亿</code> 种子轮</strong>：<code>@JeffDean</code> 官宣其与 <code>@OriolVinyalsML</code>、<code>@quocleix</code>、<code>@Sanjay_Ghemawat</code> 于 8 月创立、专注加速科学与工程发现的 <strong>DiscoLoopAI</strong> 拿下 <strong><code>$12 亿</code></strong> 种子轮融资，由 Radical Ventures 与 Khosla Ventures 领投，Lightspeed、KPCB、Doerr Capital、Google 及逾 <code>200</code> 位科学家与研究者个人参投（含 Geoffrey Hinton、Yann LeCun、John Hennessy、Jennifer Doudna、李飞飞、Raquel Urtasun 与 Vint Cerf），团队已由 <code>4</code> 人扩至 <strong><code>43</code> 人</strong>。<br>2）<strong>OpenAI 向全球 Plus 及欧洲放开 <code>Dots</code>，同期 ChatGPT 付费用户破 <code>1 亿</code></strong>：① <code>@OpenAI</code>（及 <code>@OpenAIDevs</code>）宣布 24 小时后台主动 Agent <strong>Dots</strong> 正式向全球 ChatGPT Plus、Pro、Business 与 Enterprise 订阅推送，首次完整覆盖欧盟、英国、冰岛、挪威、瑞士与列支敦士登；<code>@victornunez</code>（及 <code>@_samirism</code>）同步上线 <strong>Activity 视图</strong>，点击头像即可实时追踪 Dot 后台在忙什么、已完成哪些任务与持续盯盘项；② <code>@MichaelLee009</code> 给出两条实操提醒：Dot 委派 Codex / ChatGPT Work 执行重活会扣减 12 月起合并后的<strong>统一额度池</strong>（仅 Instant 聊天不占额度），且 Plus 个人版默认开启「用数据训练模型」，授权 Gmail/日历/本地访问前务必先关掉 <code>Data controls</code>；③ <code>@Kalshi</code> 速报 ChatGPT 全球付费订阅用户正式跨过 <strong><code>1 亿</code></strong> 大关。<br>3）<strong>非 Transformer 路线新选手：<code>SubQ Savant</code> 主打 <code>4M</code> 超长上下文与低价高速</strong>：<code>@alex_whedon</code> 发布号称迈向替代 Transformer 架构的新模型 <strong>SubQ Savant</strong>，主打无长上下文溢价：输入 <strong><code>$0.10/M</code></strong>、输出 <strong><code>$0.50/M</code></strong>（号称较 Sonnet 便宜 <code>20×</code>），输出速率 <strong><code>386 tok/s</code></strong>，<code>4M</code> Token 满窗首字延迟 <code>&lt;45s</code>，4M 长度下 RULER 得分 <strong><code>92.6%</code></strong>，DeepSWE 得分 <strong><code>66.4%</code></strong>（前 <code>1 万</code> 注册送 <code>$15</code> 额度）。</div>
+    <div class="item-meta">
+      <a href="https://x.com/JeffDean/status/2128148742809497633" target="_blank">@JeffDean：DiscoLoopAI 宣布完成 $12 亿种子轮融资（团队 43 人、200+ 顶尖科学家参投）</a>
+      <a href="https://x.com/OpenAI/status/2128136924430991456" target="_blank">@OpenAI：Dots 正式向全球 Plus/Pro/Business/Enterprise 及欧洲/英国用户开放</a>
+      <a href="https://x.com/victornunez/status/2128146989829243124" target="_blank">@victornunez：Dots 上线全新 Activity 视图以追踪后台任务与近期结果</a>
+      <a href="https://x.com/MichaelLee009/status/2128149753917550871" target="_blank">@MichaelLee009：Plus 用户上手 Dots 的两项避坑提醒（合并额度池 + 默认数据训练开关）</a>
+      <a href="https://x.com/Kalshi/status/2128137235514159120" target="_blank">@Kalshi：ChatGPT 付费用户正式突破 1 亿</a>
+      <a href="https://x.com/alex_whedon/status/2128158992551587996" target="_blank">@alex_whedon：发布非 Transformer 模型 SubQ Savant（4M 窗口 / $0.10-$0.50 / 386 tok/s / 66.4% DeepSWE）</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">Agent 工程与工具</span> @ClaudeDevs &amp; @texhnogatsby &amp; @jitui98 &amp; @Voxyz_ai &amp; @meow2149 &amp; @nodejs：Claude Managed Agents 登陆 Bedrock 公测（私有化硬件起价 $2 亿）；Astral 发 Rust 检查器 ty 1.0；Headless E2E + Digital Twins 日合数百 PR；Pi 开源 Pots</div>
+    <div class="item-body">1）<strong>企业级 Claude 部署两极：Bedrock 公测 <code>Managed Agents</code> vs <code>$2 亿</code> 私有化硬件门槛</strong>：<code>@ClaudeDevs</code> 宣布 <strong>Claude Managed Agents</strong> 登陆 Amazon Bedrock 开启公测——Agent 直接复用企业现有 AWS IAM 策略、审计日志与基础设施，内置 <code>bash</code> 与文件编辑工具全部运行在客户自有 AWS 账号内；另一侧，<code>@texhnogatsby</code> 指出企业现虽可借 AWS 私有化自托管 Claude，但仅 AWS 硬件起步门槛就高达 <strong><code>$2 亿</code></strong>（尚不含付给 Anthropic 的授权费）。<br>2）<strong>Astral 用 Rust 补齐 Python 工具链最后一块拼图：<code>ty 1.0</code> 稳定版发布</strong>：<code>@jitui98</code> 梳理继 <code>Ruff</code> 与 <code>uv</code> 之后，Astral 团队于 12 月 1 日正式推出纯 Rust 编写的开源 Python 类型检查器兼语言服务器 <strong><code>ty 1.0</code></strong>（冲上 HN 近 <code>500</code> 分），在 <code>17</code> 个主流开源项目的编辑器实测中拿下 <strong><code>14</code> 项速度第一</strong>，正面打破 Pylance 闭源绑定 VS Code 及 Pyright/Mypy/Pyre 割裂现状。<br>3）<strong>跳过单测、全押 Headless E2E + Digital Twins 跑出单人日合数百 PR</strong>：<code>@Voxyz_ai</code> 分享其团队「不再人工读代码、单工程师日推数百 PR」的核心杠杆——当生成速度远超评审速度时，瓶颈转向<strong>证明系统真的能跑通</strong>。做法是为产品暴露无头程序化控制接口，并为 Stripe、Slack、Gmail 等数百个外部集成服务各起一个 FastAPI <strong>Digital Twin</strong> 完整路由模拟器，测试时仅替换 Base URL 跑端到端验证并输出可复现验证产物；团队甚至在 <code>AGENTS.md</code> 明确禁止事后补写脆弱单测（一重构就碎、白耗 Agent 时间）。<br>4）<strong>开源自托管 24h 同事 <code>Pots</code> 与 Node.js 安全预警</strong>：① <code>@meow2149</code> 拆解基于 Pi 构建的 MIT 开源项目 <strong><code>Pots</code>（<code>pi-durable-bot</code>）</strong>，对标 Grok Bot 与 Dots——接入 Slack/Discord/Telegram 后可无需 <code>@</code> 主动感知频道插话、主 Agent 调度最多 <strong><code>50</code></strong> 个独立配置模型的并发子 Agent、依托 <code>pi-durable</code> 实现崩溃续跑、以 SQLite 存消息 + Markdown 维系跨频道记忆、支持 Computer Use 与生成审批/看板交互页（因默认全权且无操作级人工审批，作者提醒应部署在独立机器或 VM 中）；② <code>@nodejs</code> 官方发布安全预警，将于 <strong><code>2026 年 12 月 9 日</code></strong>前后为全部活跃版本线发布含 <strong><code>HIGH</code></strong> 级漏洞修复的安全版本。</div>
+    <div class="item-meta">
+      <a href="https://x.com/ClaudeDevs/status/2128168040353407364" target="_blank">@ClaudeDevs：Claude Managed Agents 在 Amazon Bedrock 开启公测（工具运行于客户自有 AWS 账号）</a>
+      <a href="https://x.com/texhnogatsby/status/2128080475600101850" target="_blank">@texhnogatsby：AWS 私有化自托管 Claude 硬件最低门槛需 $2 亿（不含模型授权费）</a>
+      <a href="https://x.com/jitui98/status/2128068731389800509" target="_blank">@jitui98：Astral 正式发布纯 Rust 开源 Python 类型检查器兼 LSP ty 1.0（17 项实测拿下 14 项第一）</a>
+      <a href="https://x.com/Voxyz_ai/status/2128111953633566855" target="_blank">@Voxyz_ai：用 Headless E2E + FastAPI Digital Twins 替代单测，实现单人日合数百 PR</a>
+      <a href="https://x.com/meow2149/status/2128047917089095933" target="_blank">@meow2149：基于 Pi 的 MIT 开源 24h Agent 项目 Pots（pi-durable-bot，50 并发子 Agent）</a>
+      <a href="https://x.com/nodejs/status/2128126971620028633" target="_blank">@nodejs：预告 12 月 9 日发布全活跃版本线安全更新（最高严重级别 HIGH）</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag update">配额实测与行业观察</span> @poullzwm &amp; @MasoNKai720 &amp; @genoneai &amp; @jolestar &amp; @heydengai &amp; @GergelyOrosz：Pro $100 实测周算力 ~$410、Codex 追加次日再重置；Claude Code 367K 触发压缩；140 席 Team 被封投诉韩国 FTC；$150–200/时代码评审外包热潮</div>
+    <div class="item-body">1）<strong>订阅配额全档位实账与 Codex 二次全球重置</strong>：① <code>@poullzwm</code> 晒出 <strong>ChatGPT Pro <code>$100</code>（10×）</strong> 档实测账本：全程跑 <code>gpt-6.2-astra</code> 且压出 <strong><code>98.41%</code></strong> 超高缓存命中率，仅折合消耗约 <strong><code>$410</code></strong> API 算力即触发周上限归零（需等 6 天 19 小时）；综合估算各档周算力大概落在 Plus <code>$40–$60</code>、Team <code>$50</code>、Pro 10× <code>$400+</code>、Pro 20× <code>~$1,000</code>；② <code>@MasoNKai720</code>（引 <code>@YxzRainy</code>）记录 OpenAI 的 Tibo 解释原定今早的 Codex 全球重置因推送变慢延迟至北京时间 <code>12:44</code> 才全员到账，为此宣布将在美西 <code>12 月 2 日</code> 结束前（北京时间 <code>12 月 3 日 16:00</code> 前）<strong>再执行一次全员重置</strong>。<br>2）<strong>Claude Code 压缩实操细节与跨模型互补搭档</strong>：① <code>@genoneai</code> 补充 <strong>Claude Code <code>2.1.334</code></strong> 的 1M 上下文默认 400K 自动压缩实测：主流 1M 模型实际在约 <strong><code>36.7 万</code></strong> Token（状态栏读数 <code>37%</code>）便会触发首次压缩，且同样作用于 <code>-p</code> 与 SDK 批处理模式，需要满窗需手动执行 <code>/autocompact 1m</code> 调回 <code>96.7 万</code>；② <code>@jolestar</code> 分享跨厂性格互补用法：<code>Gemini Carbon</code> 偏自信、<code>GPT-6.2</code> 偏谨慎爱索要授权，刚好配对为「Carbon 出方案与拍板、GPT-6.2 做审查与落地实施」，并借助 Google 开放的 ACP 封装尝试串联。<br>3）<strong>云端封号合规摩擦与「人类裁判」高薪外包市场</strong>：① <code>@heydengai</code> 报道知名开源作者豪掷 <strong><code>$17,500</code></strong> 购买 <strong><code>140</code> 个 Claude Team 正版席位</strong>，却遭整包无解释封停，当事人已正式向韩国反垄断机构 FTC 投诉，引发企业研发流是否敢全押单家闭源云端的质疑；② <code>@GergelyOrosz</code> 透露业内「公开秘密」：多家数据供应商正以 <strong><code>$150–$200/小时</code></strong>（每周 <code>40</code> 小时）大举招募资深软件工程师，专职评审与打分 Claude Code / Codex 等编码 Harness 的真实产出以反哺下一代编码模型训练，利润极高且供不应求。</div>
+    <div class="item-meta">
+      <a href="https://x.com/poullzwm/status/2128011279486824833" target="_blank">@poullzwm：实测 ChatGPT Pro $100 档（98.41% 缓存命中）消耗 ~$410 算力即耗尽周额度</a>
+      <a href="https://x.com/MasoNKai720/status/2128026379535212596" target="_blank">@MasoNKai720：Codex 全球重置延迟 4 小时后，Tibo 宣布次日再追加一次全员重置</a>
+      <a href="https://x.com/genoneai/status/2128163899786903636" target="_blank">@genoneai：Claude Code 2.1.334 实测在 ~36.7 万 Token（状态栏 37%）即触发自动压缩</a>
+      <a href="https://x.com/jolestar/status/2127975935924371823" target="_blank">@jolestar：Gemini Carbon（自信出方案/决策）× GPT-6.2（谨慎审核/执行）跨模型搭档实测</a>
+      <a href="https://x.com/heydengai/status/2128051866009510051" target="_blank">@heydengai：开源作者 $17,500 购入 140 个 Claude Team 席位遭无解释封停并投诉韩国 FTC</a>
+      <a href="https://x.com/GergelyOrosz/status/2128143955552268483" target="_blank">@GergelyOrosz：多家供应商以 $150–$200/时急招资深开发者评审 Claude Code/Codex 输出</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">📊</span>
+      <h2>科学前沿、航天硬件与市场动态</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">AI 科学边界</span> @ONagel33303 &amp; @mranti &amp; @Curingieul：陶哲轩国会直言「缺乏前沿 AI 基础科学」；克雷数学研究所激辩是否将 $100 万黎曼猜想大奖发给借助 Claude 破题的 Alpöge</div>
+    <div class="item-body">1）<strong>陶哲轩（Terence Tao）国会听证泼冷水：工程甩开基础科学，可解释性严重缺钱</strong>：<code>@ONagel33303</code> 与 <code>@mranti</code>（转 <code>@leo114119</code>）关注菲尔兹奖得主陶哲轩赴美国国会作证——他直言当前 AI 工程与产品迭代已经把基础科学远远甩在身后，学界连前沿模型底层如何运作、该如何严格测试都尚未搞清，可解释性研究经费却严重不足，大厂嘴上强调安全，真金白银依然几乎全投向买卡训更大模型。<br>2）<strong>悬赏 <code>26</code> 年的 <code>$100 万</code> 黎曼猜想奖金卡壳：机器证明该不该获奖？</strong>：<code>@Curingieul</code>（引 <code>@Techmeme</code> / BBC 独家专访）报道，面对上个月借助内部版 Claude 攻克 160 多年世纪难题黎曼猜想的 Anthropic 研究员 Alpöge，手握千禧年大奖的克雷数学研究所（Clay Mathematics Institute）主席 Martin Bridson 承认内部正激烈争论是否颁奖——20 多年前制定规则时从未预料主力破题者会是聊天机器人，并坦言纯数学只是「矿井里最先倒下的金丝雀」。牛津大学菲尔兹奖得主 James Maynard 则吐露学界复杂心态：猜想虽已证通，却是一份连顶尖人类数学家都尚未完全消化底层直觉的机器证明。</div>
+    <div class="item-meta">
+      <a href="https://x.com/ONagel33303/status/2128051936532525405" target="_blank">@ONagel33303：菲尔兹奖得主陶哲轩在国会听证会直言学界缺乏前沿 AI 基础科学</a>
+      <a href="https://x.com/mranti/status/2128133886735446505" target="_blank">@mranti（转 @leo114119）：陶哲轩听证要点——AI 工程远超测试与可解释性研究投入</a>
+      <a href="https://x.com/Curingieul/status/2128092536745193936" target="_blank">@Curingieul（引 @Techmeme / BBC）：克雷数学研究所激辩是否向 Anthropic 的 Alpöge 颁发 $100 万黎曼猜想奖金</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag update">航天、自动驾驶与金融</span> @spcxGOD &amp; @YH62284741 &amp; @SawyerMerritt &amp; @RobotaxiRadar &amp; @WatcherGuru：星链主动离轨销毁 ~1,000 颗早期卫星；Cybercab 本月个人交付（$29,990 + $299/月全包）；Polymarket 上线 Databricks 上市前交易</div>
+    <div class="item-body">1）<strong>星链一日指令约 <code>1,000</code> 颗早期卫星受控坠海：清仓换代 + 立安全门槛</strong>：<code>@spcxGOD</code> 与 <code>@YH62284741</code>（均引 <code>@Starlink</code> 官方声明）拆解 SpaceX 新政——Starlink 将自身安全标准提高至「全星座每颗卫星必须保持持续对地通信」，并主动指挥约 <strong><code>1,000</code> 颗</strong>无星间激光链路的早期 V1.0/1.5 卫星在仍可控时保持主动避碰、联合美国太空司令部定向坠毁于远海。这批千余颗老星的总容量仅约等于近期发射的<strong>两批 V3 卫星</strong>，而一次性退役规模已超竞争对手 Amazon Leo 全网在轨数量（<code>&lt;400</code> 颗）两倍以上，紧接 11 月 25 日 FCC 批复 <code>100 万</code> 颗 <code>Starmind</code> 轨道 AI 卫星许可之后，顺势用更高安全标准筑高监管护城河。<br>2）<strong>Tesla <code>Cybercab</code> 本月启动个人车主交付与新泽西路测</strong>：① <code>@SawyerMerritt</code> 公布个人版 <strong>Cybercab</strong> 交付与资费明细：车价 <strong><code>$29,990</code></strong>，强制搭配 <strong><code>$299/月</code></strong> 自动驾驶全包订阅（首月免费），服务涵盖前后轮胎更换与补胎、挡风玻璃与雨刷更换、摄像头清洁及疏水镀膜维护、前视镜头内壁除雾、50 英里道路救援，且车辆可<strong>无人驾驶自主往返 Tesla 服务中心完成保养</strong>；② <code>@RobotaxiRadar</code> 追踪新泽西 Englewood 站点已部署 <code>19+</code> 辆 Cybercab 在 Fort Lee 至 Jersey City 一带高频路测积累里程。<br>3）<strong>金融市场与巴菲特后续</strong>：<code>@WatcherGuru</code> 速报预测市场 <strong>Polymarket</strong> 正式上线 AI 数据巨头 <strong>Databricks</strong> 的上市前（Pre-IPO）合约，支持用户直接做多或做空；同日 Apple 官网将首页替换为沃伦·巴菲特纪念肖像，报道亦确认其 <strong><code>$1,500 亿</code></strong> 遗产中逾 <code>99%</code> 将捐作慈善、子女继承不足 <code>1%</code>。</div>
+    <div class="item-meta">
+      <a href="https://x.com/spcxGOD/status/2128114224496807954" target="_blank">@spcxGOD（引 @Starlink）：星链主动受控离轨 ~1,000 颗卫星的工程换代与监管博弈分析</a>
+      <a href="https://x.com/YH62284741/status/2128092024247312390" target="_blank">@YH62284741：拆解退役 ~1,000 颗 V1.0/1.5 星链卫星原因（无激光链路、总容量仅抵两批 V3）</a>
+      <a href="https://x.com/SawyerMerritt/status/2128146788813062267" target="_blank">@SawyerMerritt：Tesla Cybercab 本月交付个人车主（$29,990 + $299/月含无人自驾去维保全包）</a>
+      <a href="https://x.com/RobotaxiRadar/status/2127899291738059061" target="_blank">@RobotaxiRadar：新泽西 Englewood 站点已有 19+ 辆 Cybercab 展开日常路测</a>
+      <a href="https://x.com/WatcherGuru/status/2128167061092548765" target="_blank">@WatcherGuru：Polymarket 推出 Databricks 上市前（Pre-IPO）多空交易</a>
+      <a href="https://x.com/WatcherGuru/status/2128114563405197643" target="_blank">@WatcherGuru：Apple 官网首页换上沃伦·巴菲特纪念页</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">Harness 极简与上下文自管</span> @Yif_Yang &amp; @arkyyang &amp; @RobotsTJ500：微软亚研《Freehand》单 Shell + 可编辑历史全胜主流 Harness（+5.1 分、降费 49%–75%）；NVIDIA《NOOA》让模型自管上下文令 GPT-6.1 32K 准确率飙至 55.5%</div>
+    <div class="item-body">1）<strong>微软亚研论文 <code>Freehand: The Bitter Lesson Comes to Agent Harnesses</code>（12 月 1 日，含代码/论文/191 轮基准评测）</strong>：<code>@Yif_Yang</code> 与 <code>@arkyyang</code> 拆解这项直击 Harness 臃肿痛点的实证研究——Codex 塞了 <code>~15K</code> Token 提示词与工具前缀、DeepSeek Harness 注册了 <code>34</code> 个工具，而 <strong>Freehand</strong> 只给模型 <code>4</code> 样东西：约 <code>200</code> 词运行时说明、<code>1</code> 个由模型自定超时时间的 <code>bash</code> 工具、一份可直接修剪/存档的 <code>transcript.json</code> 对话文件，以及每轮附带的上下文/费用/耗时状态行。横跨 Terminal-Bench 4、OSWorld 2.1、AutomationBench 等 <code>5</code> 大基准、<code>191</code> 轮实验结果震撼：① 对比各厂原配 Harness（Codex / Claude Code / Gemini CLI）<strong><code>11/11</code> 全胜</strong>，平均高 <strong><code>+5.1</code> 分</strong>（最高 <code>+7.9</code>）、单任务费用暴降 <strong><code>49%</code></strong>（把 Codex 提示与工具塞回 Freehand 反令准确率由 <code>67.5%</code> 跌至 <code>63.7%</code>、成本飙升 <code>+68%</code>）；② 对比开源框架：胜 DeepSeek Harness <strong><code>+5.8</code> 分且降费 <code>75%</code></strong>（<code>$3.23</code> vs <code>$12.76</code>）、胜 OpenCode <code>+6.4</code> 分且降费 <code>37%</code>、胜 Pi <code>+3.9</code> 分且降费 <code>28%</code>，速度全场最快；仅凭 bash 无 GUI 工具在 OSWorld 2.1 即达 <code>80.1%</code>（Opus 5.5）；③ 典型案例：固定 30 秒超时的 bash Agent 轮询等待任务 <code>334</code> 次烧掉 <strong><code>$70.77</code></strong>，Freehand 自设长等待仅 <code>42</code> 次调用花 <strong><code>$2.28</code></strong> 完成；④ 关键边界：弱模型（GPT-6 Sol / Sonnet 5.5 / DeepSeek V4.1 Flash）上仍是定制重 Harness 赢 <code>5–7</code> 分——「预置规则对弱模型是拐杖，对前沿模型是牢笼」。<br>2）<strong>NVIDIA 开源 <code>NOOA</code> 技术报告（<code>arXiv 2611.34147</code>）：让模型用 API 自管上下文而非等 Harness 强行全量摘要</strong>：<code>@RobotsTJ500</code> 精读论文 <em>Letting Models Manage Their Own Context</em>——NVIDIA 给予模型 <code>collapse(tags, summary)</code> 折叠指定片段并将原文按标签归档可随时召回，外加实时窗口占用率与「未满 <code>85%</code> 别压缩」指令。结果：在 <code>32K</code> 紧张预算的 OfficeQA Pro v2 上，<code>GPT-6.1</code> 准确率从 <strong><code>20.5%</code> 暴涨至 <code>55.5%</code></strong>，<code>Kimi K3</code> 同准确率下累计输入 Token 骤降 <strong><code>41%</code></strong>（<code>36M</code> vs <code>62M</code>）；若不加 <code>85%</code> 护栏，模型会过早焦虑压缩（Opus 在 <code>16%</code>、Kimi 在 <code>29%</code>），反而掉 <code>8</code> 分；引擎侧在编辑后复用未改后缀 KV Cache 还可无损再省 <code>15%</code> Prefill 算力。</div>
+    <div class="item-meta">
+      <a href="https://x.com/Yif_Yang/status/2128096543043670467" target="_blank">@Yif_Yang：微软亚研 Freehand 论文数据全览（11/11 胜官方 Harness、降费 49%–75%、含论文与代码链接）</a>
+      <a href="https://x.com/arkyyang/status/2128142831411970236" target="_blank">@arkyyang：Freehand 三条产品工程启示（自定超时省 $70.77 → $2.28 与强弱模型拐点）</a>
+      <a href="https://x.com/RobotsTJ500/status/2128001957453238667" target="_blank">@RobotsTJ500：精读 NVIDIA NOOA 论文（arXiv 2611.34147，模型自管上下文 + 后缀 KV 复用）</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">单任务账本与价格剧变</span> @WujiZ58861 &amp; @puoovn &amp; @askid_mobile &amp; @fngly343149：Gemini 4 Carbon/Argon 静默涨价翻倍；Amazon Ergo 单任务实账仅省 10%；开源分级执行器 pi-hub 与月账单从 $6,451 砍至 $0.18/次的 agentrun</div>
+    <div class="item-body">1）<strong>无发布会但最咬利润线的变动：Gemini 4 Carbon / Argon 12 月 1 日 API 价格全线翻倍</strong>：<code>@WujiZ58861</code> 复盘 11 月大模型定价日志，点出最易漏看的一行——Google 于 <strong>12 月 1 日</strong>结束促销价，将 <code>Gemini 4 Carbon</code> 与 <code>Argon</code> API 单价全线翻倍：输入 <strong><code>$2 → $4/M</code></strong>、输出 <strong><code>$10 → $20/M</code></strong>、缓存读取 <strong><code>$0.10 → $0.20/M</code></strong>，无新模型、纯成本冲击；同月 Anthropic（Fable 5.2 降价 <code>20%</code> 至 <code>$8/$40</code>）与 Google 反向调价，且 Meta <code>Muse Ember</code> 低至 <code>$0.10/$0.50</code>（同日发布价差达 <strong><code>80×</code></strong>），倒逼团队按「高难规划 / 日常编码 / 高频子任务」三层路由并按月复审成本表。<br>2）<strong>别只看 Token 标价：<code>Amazon Ergo</code> 细则拆解</strong>：<code>@puoovn</code> 核对 AWS 自己公布的模型卡与基准数——<code>Amazon Ergo</code>（<code>1.1T</code> 总参 / <code>55B</code> 激活、<code>626GB</code> MXFP4 权重需集群托管）Bedrock 标价 <code>$1/$3</code> 虽比 Kimi K3.1 Pro（<code>$2/$10</code>）便宜 <code>2–3×</code>，但实际软件工程测试单任务均值却为 <strong><code>$1.41</code> vs <code>$1.58</code></strong>（仅省约 <strong><code>10%</code></strong>，耗时 <code>14.3</code> 分钟 vs <code>21.7</code> 分钟），反推出 Ergo 每任务约多烧 <code>2×</code> Token，且在 Terminal-Bench 4.0 以 <code>46.2</code> 明显落后 Kimi 的 <code>63.3</code>，再次印证「Token 单价只是价签，单任务总账单才是真钱」。<br>3）<strong>两款立刻能抄的降本开源组件：<code>pi-hub</code> 与 <code>Parcha-ai/agentrun</code></strong>：① <code>@askid_mobile</code> 开源本地守护进程 <strong><code>pi-hub</code></strong>，夹在昂贵主 Agent（Claude Code / Codex）与跑 DeepSeek/GLM/Kimi 的廉价 Pi 执行 Worker 之间——主模型只负责规划审阅，Worker 在独立 <code>git worktree</code> 写代码并跑单测/lint/类型检查（自修一轮、失败再升级强模型），只把摘要、改动文件、<code>PASS/FAIL</code> 与费用信封交回主会话，实测 DeepSeek Flash 执行单任务仅约 <strong><code>$0.01</code></strong>；② <code>@fngly343149</code> 介绍开源耐用执行层 <strong><code>Parcha-ai/agentrun</code></strong>（<code>1,281</code> 星，<code>agentrun runs wait</code> 以退出码 <code>0/1/8</code> 表达完成/失败/待审批），有团队将 PR 审查从堆贵模型（月账单一年暴涨 <code>36×</code> 至 <strong><code>$6,451</code></strong>）迁到自调廉价模型后降至 <strong><code>$0.18/次</code></strong>，自托管在 Hetzner 仅 <code>€5.49/月</code>。</div>
+    <div class="item-meta">
+      <a href="https://x.com/WujiZ58861/status/2128028642118889783" target="_blank">@WujiZ58861：Gemini 4 Carbon/Argon 12 月 1 日 API 涨价翻倍与 11 月三层模型定价账本</a>
+      <a href="https://x.com/puoovn/status/2128118806920785988" target="_blank">@puoovn：拆解 Amazon Ergo 细则（Token 便宜 2-3x 但单任务 $1.41 仅比 Kimi 省 ~10%）</a>
+      <a href="https://x.com/askid_mobile/status/2128057652941103345" target="_blank">@askid_mobile：开源 pi-hub 守护进程——贵模型规划、便宜 Pi Worker 独立 worktree 执行（~$0.01/任务）</a>
+      <a href="https://x.com/fngly343149/status/2127575046751433070" target="_blank">@fngly343149：开源耐用 Agent 运维层 Parcha-ai/agentrun（1,281 星，PR 审查月账单 $6,451 → $0.18/次）</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag update">真实工程评测与数据治理</span> @HyperAI_News &amp; @sketch942001 &amp; @Zunbeamzero：Google Cloud 实体工程基准 PLE（最强 Opus 5.5 仅 50.6% / $17.18）；NVIDIA Auto Ontology 飙至 17.5k 星治静默错 JOIN；AWS 推出 Agent 外部护栏三件套</div>
+    <div class="item-body">1）<strong>实体工程照妖镜：Google Cloud × Mercor 发布 <code>PLE</code>（Physical-Engineering's Last Exam）</strong>：<code>@HyperAI_News</code> 详述这项涵盖机电/土木/结构/机械四大学科、共 <code>85</code> 项真实长程交付任务（<code>5,170</code> 个项目文件、含过期图纸干扰项与 CAD/BIM 沙盒，专家单题造价 <code>$3,157–$4,663</code>，开源 <code>29</code> 题且设 <code>$40 万</code> Kaggle 赛至 2027-01-05）的新基准。实测最强组合 <strong>Claude Opus 5.5 + Claude Code</strong> 仅得 <strong><code>50.6%</code></strong>（均值耗 <code>2,700 万</code> Token、<code>63</code> 分钟、<strong><code>$17.18/任务</code></strong>），紧随其后为 GPT-6 Astra + Codex（<code>48.3%</code> / <code>$9.15</code>）与 Gemini 4 Argon（<code>43.2%</code> / <code>$8.21</code>）。更有价值的两项发现：① 模型差距达 <code>50</code> 分远超 Harness 中位差 <code>3.0</code> 分，且高花费不保证高分（同 Opus 5.5，OpenHands <code>49.9%</code> 花 <code>$14.82</code> vs Codex <code>49.3%</code> 花 <code>$35.15</code>）；② 看似平均满足 <code>91%</code> 约束，但<strong>全部硬安全与可行性校验全过率仅 <code>41.3%</code></strong>——在物理工程里，「几乎安全」等同于不合格。<br>2）<strong>专治 Agent 静默写错 SQL JOIN：NVIDIA 开源 <code>Auto Ontology v1.3.0</code>（Apache-2.0，<code>17.5k</code> 星）</strong>：<code>@sketch942001</code> 推荐本月暴涨 <code>+16.9k</code> 星、登顶 BIRD-Interact 与 BEAVER 企业分析双榜第一的 NVIDIA 工具——跨 PostgreSQL、Snowflake、Databricks、BigQuery、ClickHouse、Trino、DuckDB 等 <code>11</code> 种引擎摄取 Schema 与查询历史，编译出可移植的 Apache Ossie YAML 语义图；查询前先跑 <code>check_answerable</code> 并对照 pgvector 中专家认证指标校验每个 JOIN，借 FastMCP（端口 <code>3003</code>）暴露给 Claude Desktop/Cursor，号称省去最高 <code>90%</code> 人工建模时间（同时实诚点出短板：默认依赖 4 个 NIM 端点，且 <code>3001/3002</code> 内部端口无鉴权须严格内网隔离）。<br>3）<strong>AWS re:Invent 发布云端 Agent 外部治理三件套</strong>：<code>@Zunbeamzero</code> 汇总 AWS 最新 Agent 管控基建——<strong>Greenlight</strong>（预览版）将策略转为硬规则并在 Agent 外部强制拦截；<strong>IAM for Agents</strong> 赋予每个 Agent 独立身份；<strong>Bedrock Gateway</strong>（限量预览）提供按 Agent/会话粒度的预算上限与分账计量，云巨头正把「缰绳」直接做成标准云服务。</div>
+    <div class="item-meta">
+      <a href="https://x.com/HyperAI_News/status/2128080051405295924" target="_blank">@HyperAI_News：Google Cloud × Mercor 实体工程基准 PLE 完整成绩单与硬约束失败分析</a>
+      <a href="https://x.com/sketch942001/status/2127636108418916702" target="_blank">@sketch942001：NVIDIA 开源 Auto Ontology v1.3.0（17.5k 星 / 11 种数据库 / FastMCP 语义治理）</a>
+      <a href="https://x.com/Zunbeamzero/status/2128142514385305832" target="_blank">@Zunbeamzero：AWS re:Invent 推出 Agent 外部管控三件套（Greenlight / Agent IAM / Bedrock Gateway）</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">AI 安全攻防与沙盒</span> @BadgerSignalHQ &amp; @Abdur_sayeed &amp; @newzmuse_ &amp; @iamlukethedev：AI 独立挖出潜伏 18 年 UEFI 漏洞 CVE-2026-97631（9.5 分）；Anthropic × NVIDIA 推出 OpenShell「脑手分离」；Claude-BugHunter 飙至 30.8k 星</div>
+    <div class="item-body">1）<strong>Google 与 Anthropic 各自借 AI 独立挖出潜伏 <code>18</code> 年的高危固件漏洞 <code>CVE-2026-97631</code></strong>：<code>@BadgerSignalHQ</code> 披露该漏洞追溯至 <code>2008</code> 年的 UEFI EDK II PXE 网络启动代码，严重度高达 <strong><code>CVSS 9.5</code></strong>，可在操作系统加载前绕过 Secure Boot 实现预启动代码执行；虽然上游代码已修补，但固件补丁触达终端往往耗时数月，凸显「AI 找洞已缩至数小时，固件修复仍按月计」的剪刀差。<br>2）<strong>Anthropic × NVIDIA 联手定义安全 Agent 范式：用 Apache-2.0 <code>OpenShell</code> 把「大脑与双手分离」</strong>：<code>@Abdur_sayeed</code> 拆解两家今日发布的安全架构——将 Harness、会话状态与全部凭证留在沙盒之外，沙盒只充当执行代码与工具的「双手」，即便遭遇网页或仓库中的提示词注入也无密钥可偷；NVIDIA 开源的 <strong><code>OpenShell</code></strong>（Apache-2.0）作为外部规则层默认全拒绝，在 Agent 外部核验并审计每一次工具调用，配合 Anthropic 建议的「窄权限起步 → 审日志 → 让 Claude 反过来收紧规则」闭环落地。<br>3）<strong><code>Claude-BugHunter v2.1.0</code> 周涨 <code>+10.7k</code> 星与 Hermes 单日合入 <code>187</code> PR</strong>：① <code>@newzmuse_</code> 拆解冲上 <strong><code>30.8k</code> 星</strong>的开源安全技能包 <strong>Claude-BugHunter v2.1.0</strong>（MIT 代码 + CC BY 4.0 技能，兼容 Claude Code / OpenCode / Codex / Hermes / Antigravity）：从 <code>681</code> 份公开漏洞报告提炼出 <code>85</code> 项按主题触发的技能与 <code>16</code> 个斜杠命令，用确定性代码（而非模型自判）执行范围校验、提交前过「7 问拦截门」并集成 Burp Suite / HackerOne MCP（同时诚实说明目前尚缺陌生靶场增益证据）；② <code>@iamlukethedev</code> 汇总开源 Agent 网关 <strong>Hermes</strong> 12 月 1 日单日合并 <code>187</code> 个 PR（继前日 <code>263</code> PR 后）：新增网关重启自动续跑中断任务、滚动压缩锁定用户原语种防漂移至英文、死循环重复工具调用自动纠偏、更严密的密钥脱敏（含拒绝 <code>sudo</code> 猜密输入）以及 Bedrock Converse 解除 <code>4,096</code> Token 截断。</div>
+    <div class="item-meta">
+      <a href="https://x.com/BadgerSignalHQ/status/2127851625029247024" target="_blank">@BadgerSignalHQ：Google 与 Anthropic 借 AI 独立发现 18 年老漏洞 CVE-2026-97631（UEFI Secure Boot 绕过，CVSS 9.5）</a>
+      <a href="https://x.com/Abdur_sayeed/status/2127912542227894359" target="_blank">@Abdur_sayeed：Anthropic × NVIDIA 推出「脑手分离」安全 Agent 架构与 Apache-2.0 OpenShell</a>
+      <a href="https://x.com/newzmuse_/status/2127987372579312063" target="_blank">@newzmuse_：深度拆解 30.8k 星开源项目 Claude-BugHunter v2.1.0（85 项技能 + 代码范围校验 + 7 问门控）</a>
+      <a href="https://x.com/iamlukethedev/status/2127993451317022852" target="_blank">@iamlukethedev：Hermes 12 月 1 日单日合并 187 PR 精选（断线续跑、母语压缩、密钥脱敏与 Bedrock 解限）</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔥</span>
+      <h2>Amazon Ergo 破 1697 分霸榜、Anthropic 误杀测试集封号、CellGemma 抗癌模型与「5 分钟 vs 30 分钟 Prompt Cache」账单实测</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-1697">HN · 1697 分 · 665 评论</span> Amazon Ergo 持续霸榜：高速低成本前沿开源权重编码与 Agent 模型，DeepSWE 斩获 74.2%</div>
+    <div class="item-body">热度飙升至 <strong><code>1,697</code> 分、<code>665</code> 条评论</strong>稳居榜首：亚马逊前沿模型研究团队（FMR）正式发布完全开源权重的企业级 Agent 推理与软件工程模型 <strong>Amazon Ergo</strong>，支持私有硬件部署与自有数据定制微调。官方公布的 <code>7</code> 项编码基准中，Ergo 在全部美国开源权重模型中均居第一、全球开源阵营居第一或第二——其中 <strong>DeepSWE</strong>（pass@1）拿下 <strong><code>74.2%</code></strong> 位列第二（仅次于 <code>Kimi K3.1 Pro</code> 的 <code>77.9%</code>，领先 <code>Opus 5.5</code> 的 <code>71.3%</code>、<code>GPT-6 Astra</code> 的 <code>71.2%</code> 与 <code>GLM 5.3</code> 的 <code>69.5%</code>），并在独立公共榜单 <strong>AutomationBench-AA</strong> 同样位居第二。</div>
+    <div class="item-meta">
+      <a href="https://www.aboutamazon.com/amazon-ergo" target="_blank">阅读 Amazon Ergo 官方发布与基准数据</a>
+      <a href="https://news.ycombinator.com/item?id=50718402" target="_blank">HN 讨论 (665 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-489">HN · 489 分 · 357 评论</span> 电商 AI 客服创业团队控诉：黑五后全年最忙周突遭 Anthropic 无预警封停 Opus 5.5，回归测试集被误判为「模型蒸馏」</div>
+    <div class="item-body">持续发酵至 <strong><code>489</code> 分与 <code>357</code> 条评论</strong>：一家为电商商户构建 AI 客服 Agent 的团队在黑色星期五后全年流量最高的一周，核心服务突然全线返回 <code>model: claude-opus-5-5 is suspended for this organization</code>——事前无预警邮件、事后无进一步解释。回溯发现一周前推理服务商信任与安全团队曾发来 <code>24</code> 小时通牒指控流量疑似「模型蒸馏」，但团队压根没有自研模型，触发风控的只是每次发版前对新旧版本反复重跑的<strong>固定脚本客服回归测试集</strong>，引发 HN 对单供应商风控误杀与业务连续性底线的广泛热议。</div>
+    <div class="item-meta">
+      <a href="https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/" target="_blank">阅读当事团队复盘原文（Weli&#x27;s blog）</a>
+      <a href="https://news.ycombinator.com/item?id=50716345" target="_blank">HN 讨论 (357 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-460">HN · 460 分 · 98 评论</span> Google DeepMind 开源生物基础模型 CellGemma：内置近 2 万个人类基因专属词表，单卡工作站即可虚拟筛选抗癌药</div>
+    <div class="item-body">以 <strong><code>460</code> 分、<code>98</code> 条评论</strong>空降前列：DeepMind 基于 <code>Gemma 4 E4B</code> 开源面向癌症药物研发的生物基础模型 <strong>CellGemma</strong>，小体积使其可在单张现代工作站 GPU 上本地跑大规模虚拟筛选。模型专门内置近 <strong><code>20,000</code> 个人类基因专属 Token</strong> 以将细胞编码为紧凑的「细胞句子（cell sentence）」，并结合药物分子结构与蛋白互作网络，只聚焦预测相对群体均值发生上/下调的真实特异变化基因，成为研究中唯一在全部 <strong><code>32</code> 项基准评测</strong>均击败群体均值的模型（提供 Hugging Face、Colab 与 Google AI Edge 下载）。</div>
+    <div class="item-meta">
+      <a href="https://deepmind.google/models/gemma/cellgemma/" target="_blank">访问 Google DeepMind CellGemma 官方页</a>
+      <a href="https://news.ycombinator.com/item?id=50726701" target="_blank">HN 讨论 (98 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-445">HN · 445 分 · 198 评论</span> Requesty 实测「Claude 5 分钟 vs GPT 30 分钟 Prompt Cache」：停顿 5–30 分钟吃掉 Claude 15.2% 总账单，8 分钟喝杯咖啡令单次请求由 $0.04 暴涨至 $1.05</div>
+    <div class="item-body">斩获 <strong><code>445</code> 分、<code>198</code> 条评论</strong>的硬核成本剖析：Requesty 统计了 <code>30</code> 天（10 月 24 日至 11 月 22 日）横跨 Claude Code、OpenCode、Codex、Pi 与 Kilo 的真实编码 Agent 流量，发现 Claude 账单中高达 <strong><code>23.1%</code></strong> 花在开发者短暂离开后重建已过期的 Prompt Cache（同口径下 GPT 仅 <strong><code>9.3%</code></strong>）。两家当前模型的缓存读写倍率完全一致（读 <code>0.05×</code>、默认写 <code>1.25×</code>），核心剪刀差出在默认 TTL——Claude 仅 <strong><code>5 分钟</code></strong>、GPT 至少 <strong><code>30 分钟</code></strong>。结果在 <code>5–30 分钟</code> 停顿区间内，Claude 损失 <strong><code>15.2%</code></strong> 总账单而 GPT 仅 <strong><code>0.8%</code></strong>；在一个 <code>21 万</code> Token 的 Opus 5.5 会话中，仅仅 <code>8 分钟</code> 咖啡休息就会让一次原本 <code>$0.04</code> 的缓存读变成 <strong><code>$1.05</code></strong> 的缓存重写（该区间 <code>81%</code> 的 Opus 5.5 停顿都会撞上这堵悬崖）。</div>
+    <div class="item-meta">
+      <a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" target="_blank">阅读 Requesty 30 天实测全文</a>
+      <a href="https://news.ycombinator.com/item?id=50717029" target="_blank">HN 讨论 (198 评论)</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
