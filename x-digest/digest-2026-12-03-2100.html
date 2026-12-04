@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年12月3日（周四）21:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年12月3日（周四）21:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>后量子密码警报成为今日主线：</strong>NSA 被曝要求 OpenAI、Anthropic 等收紧密码学研究，FT 称两家的发现<strong>未攻破 <code>RSA-2048</code></strong>，但 Go 密码学维护者警告 <code>256</code> 位曲线或已不安全；<code>9</code> 位 Bitcoin Core 开发者把<strong>后量子签名列为头号优先</strong>（<code>2027</code> 年 1 月底前出提案），Tailscale <code>v1.106.3</code> 已支持 PQC，Cognition 上线 Devin 后量子扫描，<code>@rauchg</code> 开源 PQ 就绪检测工具。</li>
+      <li><strong>Agent 工程：</strong><code>@poteto</code> 主张仓库里的非结构化 Agent 文本多是负债，给出「盘点 → 迁入 CI/lint/测试 → 预登记规则的盲测消融」审计 Prompt（收藏 <code>9,700+</code>）；<code>Gemini 4 Neon</code> 自动优化循环战绩（GB300 引擎 <code>500 tok/s</code>、CI 类型检查 <code>6.5 → 1.5</code> 分钟）；Gemini API 新增<strong>不破坏缓存的会话中 <code>system_input</code></strong>；LangSmith Engine Goals 内部实测平均延迟降 <code>5</code> 秒；CRM 基准显示前五名模型通过率差 <code>0.06</code>、成本差约 <code>22×</code>。</li>
+      <li><strong>商业与模型：</strong>Bending Spoons 靠模型路由 Harness 让 <strong>AI 编码支出降 <code>90%</code>、人均 PR 翻 <code>4</code> 倍+</strong>；Cognition 以 <code>$780 亿</code> 估值融资 <code>$30 亿+</code>，年化营收破 <code>$14 亿</code>；geohot 公开承认「AI 已比我聪明」（<code>Astra 6.2</code> 编译器作业 <code>0</code> 隐藏测试失败、<code>Gemini Neon</code> 写 Kernel 胜过本人）；MiniMax M4（<code>2.74T</code> / <code>66B</code> 激活）与 MedGemma 2 发布。</li>
+      <li><strong>《值得你花时间》与 HN 热榜：</strong>搜索精选涵盖 Perplexity <strong>Code Mode 程序化工具调用</strong>、MiniMax M4 的 <strong>KV 块对齐 <code>4 KiB</code> SSD 页</strong>设计、OpenRouter 记忆实测（摘要笔记 <code>47/48</code> vs 全历史 <code>~150×</code> Token）与 Replit 每日百万级沙箱。HN 热榜由 <strong>WireGuard 后量子过渡方案</strong>（<code>984</code> 分）、<strong>OpenEuroLLM Prelude 9B</strong>（<code>815</code> 分）、Raschka 量化开源模型滞后（<code>518</code> 分）与「苦涩教训吞掉 AI 工厂」（<code>420</code> 分）领衔。</li>
+    </ul>
+  </div>
+
+    <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔐</span>
+      <h2>后量子密码警报：AI 数学发现引发全网迁移</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">密码学地震</span> @WatcherGuru &amp; @thenextweb &amp; @cognition：NSA 要求 AI 公司收紧密码学研究；FT 称 OpenAI / Anthropic 尚未攻破 RSA-2048；Go 密码学维护者警告 256 位曲线或已不安全</div>
+    <div class="item-body">1）<strong>事件本身</strong>：继 12 月 2 日美国政府提及的 AI 数学发现之后，<code>@WatcherGuru</code> 援引报道称 <strong>NSA 要求 OpenAI、Anthropic 等 AI 公司暂停并限制密码学研究</strong>；同时 FT 报道两家公司的相关发现<strong>并未攻破 <code>RSA-2048</code></strong>。<code>@thenextweb</code> 则汇总了更悲观的判断：Go 语言密码学维护者警告 <strong><code>256</code> 位椭圆曲线可能已被攻破</strong>，Cloudflare CEO 建议「默认假设 RSA 也受影响」。<br>2）<strong>企业侧第一时间的处置样板</strong>：<code>@cognition</code> 首席安全官 <code>@alexstamos</code> 发文说明本周披露影响哪些常用算法、哪些仍然安全，以及 Cognition 自身如何迁移到后量子密码（PQC）；并基于 NSA 最新通告上线 <strong>Devin Security 后量子扫描</strong>，可直接扫代码库找出需替换的密码学调用。Coinbase 亦宣布进入「Code Red」状态加速抗量子防护。</div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2128572807747399972" target="_blank">@WatcherGuru：NSA 要求 OpenAI、Anthropic 等暂停并限制密码学研究</a>
+      <a href="https://x.com/WatcherGuru/status/2128583383538155956" target="_blank">@WatcherGuru：FT 称 OpenAI 与 Anthropic 的发现未攻破 RSA-2048</a>
+      <a href="https://x.com/thenextweb/status/2128632149037461581" target="_blank">@thenextweb：Go 密码学维护者警告 256 位曲线或被攻破，Cloudflare CEO 称应假设 RSA 同样受影响</a>
+      <a href="https://x.com/cognition/status/2128635493868814523" target="_blank">@cognition：CSO @alexstamos 解读受影响算法与 Cognition 的 PQC 迁移</a>
+      <a href="https://x.com/cognition/status/2128637932521329075" target="_blank">@cognition：Devin Security 上线后量子密码扫描</a>
+      <a href="https://x.com/WatcherGuru/status/2128554988569788762" target="_blank">@WatcherGuru：Coinbase 宣布「Code Red」加速抗量子防护</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">迁移路线图</span> @TheBlueMatt &amp; @rauchg &amp; @NilsIRL &amp; @signalgaining：Bitcoin Core 开发者把后量子签名列为头号优先（2027 年 1 月底出提案）；@rauchg 开源后量子就绪检测器；Tailscale 已支持 PQC，蓝牙 Core 7.0 仍用 ECC</div>
+    <div class="item-body">1）<strong>Bitcoin：从「讨论多年」到「立即行动」</strong>：<code>@TheBlueMatt</code> 与 Pieter Wuille、Jonas Nick、Tim Ruffing 等 <code>9</code> 位 Bitcoin Core 开发者以个人名义联署：已有后量子签名的 BIP 草案和充分讨论的升级路径，12 月 2 日的发现<strong>提升了优先级并加快时间表</strong>；他们表示<strong>未发现具体攻击、也无非公开信息</strong>，计划在 <strong><code>2027</code> 年 1 月底前</strong>拿出一组不再单靠椭圆曲线的交易方案，包含一种后量子签名、其 Bitcoin Script 集成与至少一种新输出类型，并照常公开评审。<br>2）<strong>Web / 网络层的实操工具</strong>：<code>@rauchg</code> 写了一份「密码学末日」生存指南，分别评估对 ① Web ② 数据 ③ 认证 ④ 加密货币的真实冲击，并<strong>开源了一个检测站点后量子就绪度的工具</strong>；<code>@NilsIRL</code> 指出 <strong><code>Tailscale v1.106.3</code> 已加入后量子密码支持</strong>；反面例子是 <code>@signalgaining</code> 发现 <strong>蓝牙 Core 7.0 规范的 Secure Connections 架构仍基于椭圆曲线</strong>。</div>
+    <div class="item-meta">
+      <a href="https://x.com/TheBlueMatt/status/2128598941738709310" target="_blank">@TheBlueMatt：Bitcoin Core 开发者联署——后量子签名列为头号优先，2027 年 1 月底前出提案</a>
+      <a href="https://x.com/rauchg/status/2128588951602811012" target="_blank">@rauchg：密码学「末日」生存指南 + 开源后量子 Web 就绪检测工具</a>
+      <a href="https://x.com/NilsIRL/status/2128419105510408690" target="_blank">@NilsIRL：Tailscale v1.106.3 加入后量子密码支持</a>
+      <a href="https://x.com/signalgaining/status/2128347767470985412" target="_blank">@signalgaining：蓝牙 Core 7.0 仍在 Secure Connections 中使用椭圆曲线</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🤖</span>
+      <h2>Agent 工程：把文字换成代码、可验证的优化循环与目标驱动</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">上下文即负债</span> @poteto：仓库里的非结构化 Agent 文本多半是负债——一条带盲测消融的审计 Prompt（近万收藏）</div>
+    <div class="item-body">1）<strong>论点</strong>：<code>@poteto</code> 认为如果足够自律，代码库中大部分非结构化文本（<code>AGENTS.md</code>、Skill、Cursor rules、架构/规格文档）都是负债，<strong>跑评测会发现它们甚至会拉低模型表现</strong>，不如直接在代码里写明白。<br>2）<strong>可直接复用的审计 Prompt</strong>（收藏数 <strong><code>9,700+</code></strong>）：① <strong>盘点</strong>每个文档/规则/Skill 文件及字节数，把每条声明分成「复述代码或类型（删）」「可机械执行（改写成 lint、编译检查、类型化 API 或测试后删掉原文）」「不可约的判断（仅在足够简洁时保留）」；② <strong>先迁规则进 CI/lint/测试</strong>，删死文本，把根指令压到只剩自动检查抓不到的部分；③ 保留任何剩余指令前先做<strong>盲测消融评测</strong>：选 <code>1–2</code> 个有客观评分标准的真实任务，<strong>预先登记删减规则</strong>（如「较大文本集中位数不比较小集高 <code>2</code> 分就删」），每个条件在只差待测文本的干净提交上跑 <code>3</code> 个独立重复（A 全量指令 / B 仅领域指令 / C 最小根指令）。</div>
+    <div class="item-meta">
+      <a href="https://x.com/poteto/status/2128593148456898836" target="_blank">@poteto：非结构化文本是负债，应该跑评测验证</a>
+      <a href="https://x.com/poteto/status/2128595523787431957" target="_blank">@poteto：审计并替换 Agent 文本的完整 Prompt（盘点 → 迁入 CI → 盲测消融）</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">可度量的自动优化</span> @_philschmid &amp; @googledevs &amp; @Google：Gemini 4 Neon 性能优化战绩清单 + 启动优化循环的 Prompt 模板；Gemini API 新增不破坏缓存的会话中 system_input</div>
+    <div class="item-body">1）<strong>给它一个硬指标和验证方式，就能放手跑「自动研究循环」</strong>：<code>@_philschmid</code> 汇总过去两周社区用 <code>Gemini 4 Neon</code> 做性能优化的实测：<code>@dhh</code> 把 Omarchy Linux 启动时间减半、关机缩短三分之二、安装压到 <code>5</code> 秒内；<code>@tobi</code> 做出 GB300 推理引擎，<strong><code>500 tok/s</code>（比 vLLM 快 <code>50%+</code>）</strong>、启动快 <code>50×</code>；<code>@theo</code> 在 <code>12</code> 小时运行中把 T3 Code 移动端线程加载提速 <code>86%</code>；RTX 5090 上的 Zig + CUDA 引擎达 <code>440 tok/s</code>（llama.cpp 的 <code>4×</code>）；CI 类型检查从 <code>6.5</code> 分钟降到 <code>1.5</code> 分钟。<br>2）<strong>配套 Prompt 模板</strong>：「为 [仓库/系统] 优化 [延迟/吞吐/构建时间/包体积/成本]；改动前先跑 [基准命令] 记录基线，每次改动后再跑；只保留能可测地改善指标、且通过 [测试命令] 零视觉/功能回归的改动」。<br>3）<strong>API 侧配合</strong>：<code>@googledevs</code> 宣布 Gemini Interactions API 新增 <code>system_input</code> 步骤，可在会话中途追加系统指令、动态增删函数工具，<strong>且不使 Prompt Cache 失效</strong>，所有 Gemini 4 模型可用；<code>@Google</code> 同时宣布 Gemini 4 Neon 开始在搜索 AI Mode 面向 Pro / Ultra 订阅用户全球推送。</div>
+    <div class="item-meta">
+      <a href="https://x.com/_philschmid/status/2128516607362453962" target="_blank">@_philschmid：Gemini 4 Neon 性能优化实测清单（dhh / tobi / theo 等）</a>
+      <a href="https://x.com/_philschmid/status/2128516609539231818" target="_blank">@_philschmid：启动优化循环的 Prompt 模板</a>
+      <a href="https://x.com/googledevs/status/2128581479903154540" target="_blank">@googledevs：Gemini API 会话中 system_input，增删工具不破坏缓存</a>
+      <a href="https://x.com/Google/status/2128672364518887798" target="_blank">@Google：Gemini 4 Neon 登陆搜索 AI Mode</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">目标驱动 Agent</span> @ankush_gola11 &amp; @samecrowder &amp; @rox_ai &amp; @Vtrivedy10：LangSmith Engine Goals（内部实测平均延迟降 5 秒）；CRM 任务基准显示前五名模型通过率差 0.06、单次成本差约 22×；Swarm 架构做成可插拔扩展</div>
+    <div class="item-body">1）<strong>把「目标」作为 Agent 的 API 形态</strong>：<code>@ankush_gola11</code> 介绍 LangSmith Engine 新功能 <strong>Engine Goals</strong>——告诉 Engine 想要的结果（如「让更多 PR 被合并」），它会持续排查 Trace、补齐缺失埋点并提出修复；<code>@samecrowder</code> 给出第一手数据：团队用它改进内部 Harness 的端到端响应速度，Engine 找出 <code>10</code> 个阻碍 KPI 的问题，逐一解决后<strong>平均延迟下降 <code>5</code> 秒</strong>。<br>2）<strong>花钱不一定买到准确率</strong>：<code>@rox_ai</code>（经 <code>@OpenAIDevs</code> 转发）公开其基准方法：每个任务给 Agent 一个模糊需求、一堆未标注的邮件/会议记录/政策文件和一个待更新的 CRM，任务中途还会插入新消息模拟真实交易变化，由 LLM 评审 + 确定性 CRM 检查打分；结论是<strong>前五名模型通过率相差不到 <code>0.06</code>，单次运行成本却相差约 <code>22×</code></strong>。<br>3）<strong>Swarm 原语化</strong>：<code>@Vtrivedy10</code> 让 Neon 在 Harbor 框架上写了一个云端 Swarm Harness，把留言板、Swarm of Swarms、Fork & Flush、动态评审界面等编排方式都做成 Agent 可现场编写的简单 Python 扩展，用来对比不同 Swarm 配置的任务表现。</div>
+    <div class="item-meta">
+      <a href="https://x.com/ankush_gola11/status/2128577491745083569" target="_blank">@ankush_gola11：LangSmith Engine Goals——给 Agent 设定结果，持续查 Trace 提修复</a>
+      <a href="https://x.com/samecrowder/status/2128587398099652947" target="_blank">@samecrowder：用 Engine Goals 改进内部 Harness，找出 10 个问题、平均延迟降 5 秒</a>
+      <a href="https://x.com/rox_ai/status/2128590622986756321" target="_blank">@rox_ai：CRM Agent 基准方法论——前五名差 0.06，成本差约 22×</a>
+      <a href="https://x.com/Vtrivedy10/status/2128595205574332650" target="_blank">@Vtrivedy10：把 Swarm 架构做成托管基础设施上的 Python 扩展</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔬</span>
+      <h2>模型实测、开源发布与 AI 编码的商业账</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">成本与营收</span> @fedesimio &amp; @cognition &amp; @TechCrunch：Bending Spoons 的 AI 编码支出降 90% 而人均 PR 翻 4 倍；Cognition 以 $780 亿估值融资 $30 亿+，年化营收 $9 亿 → $14 亿+</div>
+    <div class="item-body">1）<strong>模型路由 Harness 的真实账本</strong>：<code>@fedesimio</code> 摘录 Bending Spoons Q3 报告：<code>400+</code> 人的工程团队，<strong>AI 编码支出下降 <code>90%</code></strong>，同期<strong>每位工程师的 PR 数提升 <code>4</code> 倍以上</strong>；每个 PR 的推理成本在 2026 上半年一度上涨 <code>7×</code>，随后约两个月内下降超 <code>90%</code>。做法是自研的模型无关 Harness 按任务自动选模：<strong>大多数任务交给自托管开源权重模型</strong>，最复杂、风险最高的任务以及「监督弱模型」才用更贵的闭源模型，从而不被单一供应商绑定。<br>2）<strong>Devin 的增长曲线</strong>：<code>@cognition</code> 宣布由 Founders Fund、General Catalyst、Lightspeed、Khosla、Avenir 领投融资超 <strong><code>$30 亿</code>、估值 <code>$780 亿</code></strong>；自 9 月以来 Devin 每日合并 PR 数增长 <code>95%</code>，年化营收从 <code>$9 亿</code> 增至 <strong><code>$14 亿+</code></strong>。另据 <code>@TechCrunch</code>，安全公司 Aikido 营收 <code>10</code> 个月增长 <code>400%</code>，达约 <code>$1 亿</code>。</div>
+    <div class="item-meta">
+      <a href="https://x.com/fedesimio/status/2128535157896622356" target="_blank">@fedesimio：Bending Spoons——AI 编码支出降 90%，人均 PR 提升 4 倍+</a>
+      <a href="https://x.com/cognition/status/2128555235354292489" target="_blank">@cognition：融资 $30 亿+、估值 $780 亿，年化营收破 $14 亿</a>
+      <a href="https://x.com/TechCrunch/status/2128526943012209095" target="_blank">@TechCrunch：Aikido 营收 10 个月增长 400% 至约 $1 亿</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">前沿实测与开源</span> @mylifcc &amp; @eliebakouch &amp; @sundarpichai &amp; @OpenAI &amp; @ClaudeCodeLog：geohot 承认「AI 已比我聪明」的三项实测；MiniMax M4 架构（2.74T / 66B 激活）；MedGemma 2 发布；OpenAI 谈对齐度量；Claude Code 2.1.336</div>
+    <div class="item-body">1）<strong>硬核黑客的亲测认输</strong>：<code>@mylifcc</code> 转述 George Hotz（geohot）博文《AI is Now Smarter than Me》：在小块代码微操上，<code>Astra 6.2</code> 是第一个写出比他更优解的模型，跑 CMU 编译器课 <code>10-411</code> 第一周作业时是<strong>唯一 <code>0</code> 隐藏测试失败</strong>的模型，代码长度只有 Kimi / Opus / GLM 的约三分之一；在 GPU Kernel 编写上 <code>Gemini Neon</code> 首次赢过他本人，正在 tinygrad PR <code>#19665</code> 里持续优化内核；他还用 <code>Fable 5.2</code> 调度一群 Opus 开发 tinygrad 服务端，基准性能也超过了他手写的版本。<br>2）<strong>开源模型</strong>：<code>@eliebakouch</code> 拆解 <strong>MiniMax M4</strong> 架构——总参 <code>2.74T</code>、激活 <code>66B</code> 的 MoE，MoE 与注意力均高稀疏，在 FrontierCS 等基准上超过 Kimi K3.1（附技术报告）；<code>@sundarpichai</code> 宣布基于 Gemma 4 的 <strong>MedGemma 2</strong>，可调取授权病历、评估临床评分并以临床指南为依据作答，<code>@NewsFromGoogle</code> 补充 MedGemma 18 个月累计 <code>1,000 万+</code> 下载、<code>1,000+</code> 社区模型、<code>2,000+</code> 篇论文。<br>3）<strong>工具与安全</strong>：<code>@OpenAI</code> 说明其对齐度量组合——固定任务评测 + 训练与内部部署期监控 + 对抗审计，并坦言「上一代的对齐证据可能不足以支撑下一代」；<code>@ClaudeCodeLog</code> 记录 <code>Claude Code 2.1.336</code>：<code>43</code> 项 flag、<code>182</code> 项 CLI 变更，状态栏改为显示自动压缩窗口的上下文占用，企业管理后台保存的 hooks 现会在 Claude Code 中强制生效。</div>
+    <div class="item-meta">
+      <a href="https://x.com/mylifcc/status/2128135851494219904" target="_blank">@mylifcc：geohot《AI is Now Smarter than Me》三项实测解读</a>
+      <a href="https://x.com/eliebakouch/status/2128515382382063951" target="_blank">@eliebakouch：MiniMax M4 架构拆解（2.74T 总参 / 66B 激活）</a>
+      <a href="https://x.com/sundarpichai/status/2128536733155479702" target="_blank">@sundarpichai：MedGemma 2 发布</a>
+      <a href="https://x.com/NewsFromGoogle/status/2128580169195749546" target="_blank">@NewsFromGoogle：MedGemma 18 个月 1,000 万+ 下载与落地案例</a>
+      <a href="https://x.com/OpenAI/status/2128551052429635794" target="_blank">@OpenAI：如何度量对齐——评测、监控与对抗审计</a>
+      <a href="https://x.com/ClaudeCodeLog/status/2128589409763164611" target="_blank">@ClaudeCodeLog：Claude Code 2.1.336 发布要点</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">程序化工具调用</span> @AravSrinivas &amp; @stretchcloud：Perplexity Agent API 上线 Code Mode——模型写一段 JS 批量调工具，取代逐个 JSON 工具调用</div>
+    <div class="item-body"><code>@stretchcloud</code> 解读 Perplexity 本周在 Agent API 上推出的 <strong>Code Mode</strong>：过去 Agent 每轮选一个工具、等待、读结果、再选下一个；现在模型直接<strong>写一段短脚本一次性调用多个工具</strong>。<code>@AravSrinivas</code> 的判断是：随着小模型越来越擅长写短小的胶水代码，<strong>程序化工具调用很可能取代逐个调用成为默认方式</strong>。</div>
+    <div class="item-meta">
+      <a href="https://x.com/AravSrinivas/status/2128582567326843207" target="_blank">@AravSrinivas：程序化工具调用将成为默认</a>
+      <a href="https://x.com/stretchcloud/status/2128637405603475630" target="_blank">@stretchcloud：Perplexity Code Mode 解读</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">推理部署细节</span> @MiniMax_AI：M4 稀疏注意力与存储协同设计——8 位 KV Cache 每 16 Token 块正好一个 4 KiB SSD 页；减少对 HBM 依赖以跑在 NVIDIA 与 AMD 上</div>
+    <div class="item-body"><code>@MiniMax_AI</code> 公开 M4 上线背后的两处工程细节：① 与 RadixArk / <code>@sgl_project</code> 合作，<strong>稀疏注意力和存储布局一起设计</strong>——<code>8</code> 位 KV Cache 中每个 <code>16</code> Token 的块恰好装进一个 <strong><code>4 KiB</code> SSD 页</strong>，取一个块只需一次页读取；② 与 <code>@inferact</code> 提前在 NVIDIA 与 AMD GPU 上做 vLLM 部署，面向编码与 Agent 负载，<strong>刻意降低对高带宽显存（HBM）的依赖</strong>，以便在更多加速器上高效运行。</div>
+    <div class="item-meta">
+      <a href="https://x.com/MiniMax_AI/status/2128626443060166691" target="_blank">@MiniMax_AI：KV Cache 块与 4 KiB SSD 页对齐的协同设计</a>
+      <a href="https://x.com/MiniMax_AI/status/2128625443679130024" target="_blank">@MiniMax_AI：与 inferact 在 NVIDIA / AMD 上的 vLLM 部署</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">记忆与沙箱规模</span> @xhelios43 &amp; @GoogleCloud_ID &amp; @nickco：OpenRouter 实测 4 种 Agent 记忆设计（摘要笔记 47/48 vs 全历史 46/48、Token 约 150×）；Vertex AI Memory Bank 用约 24 个蒸馏 Token 替代约 1,400 个 RAG Token；Replit 每天启动百万级沙箱</div>
+    <div class="item-body">1）<strong>记忆先从摘要笔记做起</strong>：<code>@xhelios43</code> 转述 OpenRouter 在 <code>12</code> 个会话上对比 <code>4</code> 种 Agent 记忆设计：<strong>摘要笔记召回 <code>47/48</code></strong>，完整历史 <code>46/48</code> 却要消耗约 <strong><code>150×</code></strong> 的 Token；<code>@GoogleCloud_ID</code> 的 AI Agent Clinic 演示 Vertex AI Memory Bank 每次注入约 <code>24</code> 个蒸馏 Token 而非约 <code>1,400</code> 个原始 RAG Token，<code>40</code> 词窗口让分类器 Token 减少 <code>86%</code>。（可与上期「直查不可变事件日志」的观点对照阅读。）<br>2）<strong>沙箱基础设施的真实规模</strong>：<code>@nickco</code> 分享 Replit CTO 的要点：<strong>每天启动超过 <code>100</code> 万个沙箱</strong>、同时运行数万个高周转 microVM；旧系统是 GCE 虚拟机 + 托管实例组自动扩缩、每台 VM 跑一个与自研控制面通信的宿主 Agent，新系统改建在 Kubernetes 上，把节点管理、调度、发布、可观测性交给现成编排系统，同时保留对运行时的完全控制。</div>
+    <div class="item-meta">
+      <a href="https://x.com/xhelios43/status/2128673098803396920" target="_blank">@xhelios43：OpenRouter 4 种 Agent 记忆设计对比（47/48 vs 46/48，约 150× Token）</a>
+      <a href="https://x.com/GoogleCloud_ID/status/2128670625589833999" target="_blank">@GoogleCloud_ID：Vertex AI Memory Bank 约 24 蒸馏 Token 替代约 1,400 RAG Token</a>
+      <a href="https://x.com/nickco/status/2128672789762543638" target="_blank">@nickco：Replit 每天百万级沙箱与 microVM 架构迁移</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔥</span>
+      <h2>WireGuard 后量子路线登顶、OpenEuroLLM 首发 Prelude 9B、开源模型落后多久、「苦涩教训吞掉 AI 工厂」</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-984">HN · 984 分 · 225 评论</span> WireGuard 作者回应 AI 密码学进展：升至 984 分，给出 256 位预共享密钥与隧道内 PQ 密钥交换的过渡方案</div>
+    <div class="item-body">热度升至 <strong><code>984</code> 分、<code>225</code> 条评论</strong>：WireGuard 作者 Jason A. Donenfeld 在邮件列表中表示项目已关注到近期可能影响密码学安全的 AI 数学进展，并正在规划路线。眼下的建议是启用 WireGuard 已有的 <strong><code>256</code> 位预共享密钥（PSK）</strong>选项：若能通过安全的离线方式预先分发密钥，协议安全性就归结为破解 <code>256</code> 位 ChaCha20 密钥，而不依赖任何非对称原语；做不到离线分发的，可在已建立的隧道内跑一种或多种组合的后量子密钥交换，再把结果写入 PSK 槽位。邮件标题同时提及后量子 WireGuard 与 WireGuard v2。</div>
+    <div class="item-meta">
+      <a href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html" target="_blank">阅读 WireGuard 邮件列表原文</a>
+      <a href="https://news.ycombinator.com/item?id=50736464" target="_blank">HN 讨论 (225 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-815">HN · 815 分 · 203 评论</span> OpenEuroLLM 发布首个模型 Prelude 9B：Apache 2.0 端到端全开源，1,024 卡训练约 10 万亿 Token</div>
+    <div class="item-body">欧洲 OpenEuroLLM 联盟发布首个官方模型 <strong>Prelude 9B</strong>：稠密、纯文本基座模型，<strong>以 Apache 2.0 开放基座权重、退火前后检查点、中间检查点、训练数据、训练配置与代码、W&B 日志及评测结果</strong>（指令版待发布）。架构紧跟 Qwen 3（<code>36</code> 层稠密解码器、RoPE、WSD 调度），在意大利 CINECA 的 Leonardo 超算上用 <strong><code>1,024</code> 张 GPU 训练约 <code>10</code> 万亿 Token</strong>，自训面向欧洲语言的 <code>256k</code> 词表（另有 <code>128k</code> 版），上下文从 <code>4K</code> 扩展到 <code>256k</code>。数据覆盖 <code>35</code> 种语言，<code>80%</code> 为英语、数学与代码；官方称其在 Belebele、Global MMLU 等多语种基准上位列开源模型前列。</div>
+    <div class="item-meta">
+      <a href="https://openeurollm.eu/blog/prelude-announcement" target="_blank">阅读 Prelude 9B 发布公告</a>
+      <a href="https://news.ycombinator.com/item?id=50749376" target="_blank">HN 讨论 (203 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-518">HN · 518 分 · 434 评论</span> Sebastian Raschka：开源权重模型到底落后多久？旗舰开源发布时普遍落后闭源 2–6 个月</div>
+    <div class="item-body">受当天密码学消息触发，Sebastian Raschka 用 Artificial Analysis Progress Index v1 画出 2024 年 5 月至 2026 年 12 月的<strong>开源权重滞后曲线</strong>：对每个开源模型，取其权重公开当天，回溯到第一个达到同等分数的公开闭源模型，两者日期差即「发布时滞后」。多数旗舰开源发布<strong>落后约 <code>2–6</code> 个月</strong>：Llama 3.1 405B 落后 <code>71</code> 天、DeepSeek-R1 <code>130</code> 天、Kimi K3 <code>95</code> 天、Amazon Ergo <code>175</code> 天，而 <code>Kimi K3.1 Pro</code> 发布时与 <code>64</code> 天前的 Claude Fable 5.1 持平。</div>
+    <div class="item-meta">
+      <a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" target="_blank">阅读 Raschka 博文</a>
+      <a href="https://news.ycombinator.com/item?id=50748168" target="_blank">HN 讨论 (434 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-420">HN · 420 分 · 298 评论</span> 「苦涩教训吞掉了你的 AI 工厂」：每个精心设计的 AI 工作流都会被下一代模型淘汰</div>
+    <div class="item-body">Stanislav Zmiev 认为，从代码补全、Prompt 工程、Harness 工程、规格驱动开发到「软件工厂 / 黑灯工厂」，<strong>任何叠加在模型之上的领域知识、Harness 或工作流最终都会被更大更聪明的模型超越</strong>，而多数人会在流程过时后仍坚持数月。他引用的证据包括：Dan Luu 在 Agent 实现 Zstd 的任务上测试 <code>26</code> 种测试指令和若干流行测试 Skill，<strong>不加任何指令的表现明显高于平均，流行 Skill 反而拖后腿</strong>；Kun Chen 测得要求 Agent 做 TDD 会让结果变差；在 DeepSWE 上近乎裸跑的 mini-swe-agent 也不输 Claude Code 等重型 Harness。</div>
+    <div class="item-meta">
+      <a href="https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/" target="_blank">阅读原文博客</a>
+      <a href="https://news.ycombinator.com/item?id=50727922" target="_blank">HN 讨论 (298 评论)</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
