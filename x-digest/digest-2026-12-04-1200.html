@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年12月4日（周五）12:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年12月4日（周五）12:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>后量子余震进入「降温 + 落地」阶段：</strong>Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 发表<strong>联合声明</strong>支持尽快迁移到 NIST PQC 标准；<code>@eastdakota</code> 称「没有末日，但这不再是演习」，<code>@elonmusk</code> 表示银行账户与加密资产<strong>无即时风险</strong>；资深协议工程师 <code>@dario_nakamoto</code> 拆解 <code>4</code> 种可能性，认为最可能被攻破的是 NIST 曲线（<code>secp256r1</code>）而非比特币用的 <code>secp256k1</code>；Hyperliquid、Ethereum 相继把抗量子升级列为优先事项。</li>
+      <li><strong>Agent 工程：</strong>Anthropic 推出 <strong>Terraform Provider 公测</strong>，Managed Agents、工作区与成员可用 <code>terraform plan</code> 审阅变更；<code>@swyx</code> 深访 <code>@poteto</code> 谈全员配 Bot（<strong>一个月 <code>11,000</code> 个 PR、新功能不到 <code>20%</code></strong>、Bot 独占 VM、把历史会话转成 Skill）；OpenAI Dots 可连接本地电脑与 Shell；Gemini API <code>system_input</code> 给出「登录后解锁工具 / 故障时摘除工具」等用法；LangSmith Agent Platform 以 OTLP 统一治理各家 Agent。</li>
+      <li><strong>算力与能力：</strong>Anthropic 联合创始人 <code>@Sam_McCandlish</code> 披露<strong>今年多数 Claude 模型训练算力低于 <code>1e26</code> FLOPs</strong>，主张监管门槛下调到 <code>1e25</code>；Subconscious 用 DeepSeek Marathon 智能体群 + Opus 5.5 在 Goldbach 相关问题上得到新界，<strong><code>175</code> 条定理全部经 Lean 4 检验</strong>；有人一天内用 ChatGPT Astra 从想法做到可用的 3D 打印 ESP32 桌面摄像头。</li>
+      <li><strong>HN 热榜：</strong>前苹果硬件工程师<strong>辞职 5 个月用 AI 写出 <code>30</code> 万行工程计算器</strong>（<code>787</code> 分）领衔；MiniMax-M4 技术报告（<code>549</code> 分）、<strong>单张 RTX 4090 跑未改动的 <code>748B</code> DeepSeek-V4.1-Flash</strong>（约 <code>79 tok/s</code>，<code>380</code> 分）与 Noema 长文「生成式 AI 之后的智识债务」（<code>324</code> 分）同列。</li>
+    </ul>
+  </div>
+
+    <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔐</span>
+      <h2>后量子余震：巨头联合表态、冷静派发声与链上迁移</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">冷静派声音</span> @dario_nakamoto &amp; @eastdakota &amp; @elonmusk：「给出数学，否则别吓人」——ECC 被攻破的 4 种可能，以及「无即时风险，但不再是演习」</div>
+    <div class="item-body">1）<strong>拆解恐慌</strong>：在比特币与应用密码学领域做了 <code>10</code> 年以上协议工程的 <code>@dario_nakamoto</code>（经 <code>@jack</code> 转发，收藏 <code>2,000+</code>）把各方暗示归为 <code>4</code> 种可能：① 找到所需量子比特更少的量子算法——在能跑它的机器出现前只是理论；② 找到更容易造量子计算机的方法——极不可能，且应来自基础设施实验室而非 AI 实验室；③ <strong>攻破了特定的 NIST 认证曲线</strong>——他认为最可能，并回忆在为 JPMorgan、Mastercard、Visa 做私有链时被强制使用 <code>secp256r1</code> 而非比特币/以太坊所用的 <code>secp256k1</code>；④ 整体攻破 ECC——完全不现实，否则会是全球国家安全紧急事件。<br>2）<strong>行业领袖的口径</strong>：Cloudflare CEO <code>@eastdakota</code> 建议<strong>按 NSA 指引迁移到后量子算法</strong>，「我们没有末日，研究者很负责、在技术公开前还有时间，但这已不再是演习」；<code>@elonmusk</code> 则称 AI 带来的密码学漏洞<strong>对银行账户和加密资产没有即时风险</strong>（点赞近 <code>3</code> 万）。</div>
+    <div class="item-meta">
+      <a href="https://x.com/dario_nakamoto/status/2128473708977152399" target="_blank">@dario_nakamoto：ECC 恐慌太夸张，4 种可能性逐一拆解</a>
+      <a href="https://x.com/eastdakota/status/2128381823898337691" target="_blank">@eastdakota：按 NSA 指引迁移 PQC，「不再是演习」</a>
+      <a href="https://x.com/elonmusk/status/2128796425622552680" target="_blank">@elonmusk：银行账户与加密资产无即时风险</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">链上迁移</span> @WatcherGuru：Hyperliquid 把抗量子升级列为「头号优先」，Ethereum 加速抗量子安全开发；Hoskinson 称比特币扛不住、Saylor 则看好升级</div>
+    <div class="item-body">加密生态的反应从表态转向排期：<strong>Hyperliquid 宣布将把区块链升级为抗量子密码学</strong>，称其为「头号优先事项」；<strong>Ethereum 加快抗量子安全开发</strong>以应对 AI 辅助密码攻击的担忧。观点仍然分裂：Cardano 创始人 Charles Hoskinson 认为中本聪的比特币会被盗，「比特币扛不住这种攻击，需要中本聪亲自转移币」；Michael Saylor 则认为比特币的抗量子升级会保护持有者，并让丢失的币永久退出流通。（可与上期 Bitcoin Core 开发者把后量子签名列为头号优先对照阅读。）</div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2128764127149494669" target="_blank">@WatcherGuru：Hyperliquid 抗量子升级为头号优先</a>
+      <a href="https://x.com/WatcherGuru/status/2128874809174143046" target="_blank">@WatcherGuru：Ethereum 加速抗量子安全开发</a>
+      <a href="https://x.com/WatcherGuru/status/2128705674875953487" target="_blank">@WatcherGuru：Hoskinson「比特币扛不住这种攻击」</a>
+      <a href="https://x.com/WatcherGuru/status/2128865722059325463" target="_blank">@WatcherGuru：Saylor 称抗量子升级会保护持有者</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🤖</span>
+      <h2>Agent 工程：全员配 Bot、本地电脑接入与运行时治理</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">团队 Bot 实录</span> @swyx &amp; @poteto &amp; @mattyp：Grok Bot 1.0 深访——同事的 Bot 在 Slack 里互相对齐改动；一个月 11,000 个 PR、新功能不到 20%</div>
+    <div class="item-body">1）<strong>第一手场景</strong>：<code>@swyx</code> 在 AI Engineer CODE 上请 <code>@poteto</code>（Lauren）与 <code>@mattyp</code> 演示「团队人人有 Bot」：Lauren 让自己的 Bot 去 Slack 找同事的 Bot 弄清改动、再带着 PR 回来；Bot 还捕捉到她在会议中漏掉的性能想法。<br>2）<strong>值得记下的数字与做法</strong>（视频约 <code>1</code> 小时，收藏 <code>860+</code>）：<strong>一个月 <code>11,000</code> 个 PR，其中新功能可能不到 <code>20%</code></strong>；一句话的「In Your Own Words」Skill；<strong>把过去的会话转成 Skill</strong>、在不同模型间给同一个 Skill 打分；Harness 仍需承担的职责；以及<strong>为什么 Bot 要有自己的 VM</strong>。<br>3）<strong>延伸</strong>：<code>@davis7</code> 受 Lauren 的帖子启发，录了一期视频逐个回放自己过去一周的真实 Agent 会话，拆解「现在的 Prompt 实际长什么样」。</div>
+    <div class="item-meta">
+      <a href="https://x.com/swyx/status/2128724609763877013" target="_blank">@swyx：Grok Bot 1.0 深访（含章节时间轴）</a>
+      <a href="https://x.com/davis7/status/2128710033798214020" target="_blank">@davis7：逐个回放真实 Agent 会话，谈现在怎么写 Prompt</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">接入与治理</span> @mark_k &amp; @_philschmid &amp; @LangChain &amp; @lidangzzz：OpenAI Dots 接入本地电脑与 Shell；system_input 的五种用法；LangSmith 以 OTLP 统一治理 Agent；为 Agent 设计的 Rust 构建系统省下 1TB</div>
+    <div class="item-body">1）<strong>云端 Agent 接本地环境</strong>：<code>@mark_k</code> 提示 OpenAI Dots 默认用云端浏览器，但可以<strong>连接你在任何地方运行的电脑</strong>，复用本地浏览器的已登录会话，还能调用 Bash、读写文件、在本地开发环境里执行命令——相当于在手机上遥控自己电脑的个人 Agent（他接的是 Omarchy Linux）。<br>2）<strong>会话中途改指令的具体用法</strong>：<code>@_philschmid</code> 补充 Gemini API <code>system_input</code> 步骤的场景（早先轮次保持缓存）：计划→构建阶段切换时转向、按需加入新 MCP 服务器、<strong>用户登录后再解锁写邮件等工具</strong>、<strong>故障期间摘除某个工具再加回</strong>、套用会话中发现的限制；Gemini 4 Carbon / Neon / Hydrogen 预览可用。<br>3）<strong>治理面</strong>：<code>@LangChain</code> 的 LangSmith Agent Platform 支持任何兼容 OTLP 的平台（含各大实验室与云厂商），外部 Agent 接入后与自研 Agent 一起登记、按同一标准度量。<br>4）<strong>Agent 时代的构建工具</strong>：<code>@lidangzzz</code> 推荐专为 AI Agent 设计的 Rust Elastic Build：增量编译并保存缓存（类似 sccache / Bazel），依赖或包被删除后主动计数、主动清理，<strong>为他省下 <code>1TB</code> 硬盘</strong>。</div>
+    <div class="item-meta">
+      <a href="https://x.com/mark_k/status/2128787737448738907" target="_blank">@mark_k：Dots 连接本地电脑、浏览器与 Shell</a>
+      <a href="https://x.com/_philschmid/status/2128766079128473762" target="_blank">@_philschmid：Gemini API 会话中 system_input 的用法</a>
+      <a href="https://x.com/LangChain/status/2128883672396738849" target="_blank">@LangChain：LangSmith Agent Platform 以 OTLP 治理任意 Agent</a>
+      <a href="https://x.com/lidangzzz/status/2128797204244836573" target="_blank">@lidangzzz：Rust Elastic Build，为 Agent 设计的构建系统</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔬</span>
+      <h2>算力门槛、开源模型做前沿数学与一天造硬件</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">算力披露</span> @Sam_McCandlish &amp; @eliebakouch：Anthropic 今年多数 Claude 模型训练算力低于 1e26 FLOPs，主张监管门槛下调到 1e25</div>
+    <div class="item-body">1）<strong>罕见的一手数字</strong>：Anthropic 的 <code>@Sam_McCandlish</code> 表示，今年发布的多数 Claude 模型（包括推动能力前沿的那些）<strong>训练算力都低于 <code>1e26</code> FLOPs</strong>，很多远低于此；近期能力提升很大一部分来自<strong>更好的算法</strong>，随着 AI 承担更多算法研究，进步可能继续加速而训练规模未必大幅增长。<br>2）<strong>对节奏与监管的推论</strong>：任何「控速」机制都要追踪模型能做什么、AI 加速研究有多快，而不只是训练规模；只从 <code>1e26</code> 起算的规则会漏掉很强的模型，因此 Anthropic 自 6 月起主张<strong>从 <code>1e25</code> 开始覆盖大型开发者的模型</strong>——他们认为自己训练效率高于同行，这条线反而会更多地覆盖自家模型。<br>3）<strong>旁注</strong>：<code>@eliebakouch</code> 按 <code>FLOPs ≈ 6ND</code> 做了粗算（他的假设是 <code>6e26</code> FLOPs、训练 Token 在 <code>10–100</code> 万亿之间），推出激活参数在 <code>1T</code> 到 <code>10T</code> 量级——属于个人推演，非官方数字。</div>
+    <div class="item-meta">
+      <a href="https://x.com/Sam_McCandlish/status/2128885908955160845" target="_blank">@Sam_McCandlish：Claude 训练算力多低于 1e26，主张 1e25 门槛</a>
+      <a href="https://x.com/eliebakouch/status/2128897414081769579" target="_blank">@eliebakouch：用 6ND 粗算激活参数量级</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">开源模型 + 形式化</span> @lhyTHU &amp; @rameadows：DeepSeek Marathon 智能体群 + Opus 5.5 在 Goldbach 相关问题上得到新界（175 条定理经 Lean 4 检验）；ChatGPT Astra 一天做出可用的 3D 打印摄像头</div>
+    <div class="item-body">1）<strong>开源模型也能做前沿数学</strong>：Subconscious（<code>@lhyTHU</code>）用基于 DeepSeek-v4.1-Flash-Marathon 的智能体群配合 Opus 5.5，研究素数稠密子集的指数和大值（cusps）计数：把筛法水平从 <code>N^(1/4)</code> 提到 <code>N^(1/2−o(1))</code>，渐近常数由 <code>4e^γ</code> 改进为 <code>2e^γ</code>；<code>A = 1</code> 时得到精确答案 <code>(e^γ+o(1)) K loglog K</code>。<strong>全部 <code>175</code> 条最终定理在 Lean 4 中用标准公理检验</strong>，部分以 Siegel–Walfisz 定理为显式假设。<br>2）<strong>从想法到实物只用一天</strong>：<code>@rameadows</code>（经 <code>@OpenAIDevs</code> 转发）让 ChatGPT Astra 设计基于 ESP32 摄像头模块的 3D 打印桌面摄像头：板子还在路上时先做整体外形，到货后 Astra 让他量尺寸补完头部；打印期间 Astra 同时写好开发板固件和他手绘草图里的桌面 App，<strong>一天内完成打印、组装并能用</strong>（只额外买了 <code>3</code> 颗螺栓、<code>3</code> 个螺母、<code>6</code> 个垫圈）。</div>
+    <div class="item-meta">
+      <a href="https://x.com/lhyTHU/status/2128539964497633489" target="_blank">@lhyTHU：DeepSeek Marathon + Opus 5.5 的 Goldbach 相关新界</a>
+      <a href="https://x.com/rameadows/status/2128697151450726522" target="_blank">@rameadows：ChatGPT Astra 一天做出 ESP32 桌面摄像头</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">Agent 配置即基础设施</span> @ClaudeDevs：Anthropic Terraform Provider 公测——Managed Agents、工作区、成员写成代码，用 terraform plan 审阅每次变更</div>
+    <div class="item-body"><code>@ClaudeDevs</code> 宣布 Anthropic Terraform Provider 进入公测：可以<strong>把 Claude Managed Agents、工作区和成员定义成代码</strong>，与其余基础设施一起做版本管理，并<strong>用 <code>terraform plan</code> 审阅每一次变更</strong>，设置 <code>anthropics/anthropic</code> 为 provider 即可试用（收藏 <code>4,600+</code>）。Agent 配置从控制台点选变成可审计、可回滚的 IaC，适合多 Agent、多环境的团队。</div>
+    <div class="item-meta">
+      <a href="https://x.com/ClaudeDevs/status/2128621163396088106" target="_blank">@ClaudeDevs：Anthropic Terraform Provider 公测</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">迁移的官方信号</span> @OpenAI：八家科技巨头联合声明，支持尽快迁移到 NIST 后量子密码标准</div>
+    <div class="item-body">Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 与 Oracle 发表联合声明：<strong>强烈支持美国政府敦促各组织迁移到 NIST 后量子密码（PQC）标准算法、并尽快加速迁移的指引</strong>，并表示正在帮助各组织与政府在整个互联网上落地这一变化（收藏 <code>4,200+</code>）。对工程团队而言，这意味着 PQC 迁移已从「观望」变成有厂商背书的路线图。</div>
+    <div class="item-meta">
+      <a href="https://x.com/OpenAI/status/2128337212819357795" target="_blank">@OpenAI：八家公司关于后量子迁移的联合声明</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔥</span>
+      <h2>领域专家用 AI 写 30 万行、MiniMax-M4 技术报告、单卡跑 748B、AI 时代的智识债务</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-787">HN · 787 分 · 408 评论</span> 前苹果产品设计工程师辞职 5 个月用 AI 造工程计算器：30 万行代码，「末日派和炒作派都错了」</div>
+    <div class="item-body">DrawSolve 创始人 James Stryker 有 <code>23</code> 年以上产品设计工程经验（从首个 FDA 批准的可穿戴机器人到出货数千万台的硬件），但从未深入做过软件。他在 4 月辞去大厂工作，6 月开始写代码，<strong>五个月每周 <code>100+</code> 小时，产出 <code>30</code> 万行以上代码、测试套件达到产品规模的四分之三</strong>，做出能从手绘草图或白板照片几分钟内完成工程计算的 DrawSolve。他的核心结论是：AI 不会抢走大多数工作——Agent 和人不一样，在某些任务上好得难以置信，在另一些上又差得难以置信。</div>
+    <div class="item-meta">
+      <a href="https://drawsolve.com/blog/building-with-ai" target="_blank">阅读原文</a>
+      <a href="https://news.ycombinator.com/item?id=50754860" target="_blank">HN 讨论 (408 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-549">HN · 549 分 · 189 评论</span> MiniMax-M4 技术报告：2.74T 总参数 / 66B 激活、原生多模态、1M 上下文，KV Cache 可直接卸载到 SSD</div>
+    <div class="item-body">MiniMax 在 GitHub 发布 M4 技术报告（权重「即将发布」）：开源权重、<strong>原生多模态 MoE，总参数 <code>2.74T</code>、每 Token 激活 <code>66B</code>，上下文 <code>1M</code> Token</strong>。报告强调深度的模型–系统协同设计，通过硬件感知的模型设计把训练与推理推到功耗墙、提高算力利用率；为缓解不同硬件上的 HBM 容量限制，引入 <strong>MiniMax Sparse Attention 2（MSA2）与 MFlashKV</strong>，让运行时 KV Cache 直接卸载到 SSD 而不牺牲延迟，并采用「先横向扩展、再收缩」的扩展策略。</div>
+    <div class="item-meta">
+      <a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank">查看 MiniMax-M4 仓库与技术报告</a>
+      <a href="https://news.ycombinator.com/item?id=50747624" target="_blank">HN 讨论 (189 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-380">HN · 380 分 · 96 评论</span> 单张 RTX 4090 跑未改动的 748B DeepSeek-V4.1-Flash：约 79 tok/s 解码，主机内存占用 468 GiB</div>
+    <div class="item-body">Axel Labs 在一台机器上用<strong>一张 <code>24 GB</code> RTX 4090 加一颗 AMD EPYC 9534</strong> 跑完整的 <code>748B</code> DeepSeek-V4.1-Flash：使用官方 FP8 + MXFP4 权重、不重新量化（官方发布 <code>510.3 GB</code>，<code>52</code> 个文件全部通过 SHA-256 校验），Axel Engine 常驻主机内存 <code>468.1 GiB</code>，显存占用 <code>22.7/24.0 GiB</code>。录制的一次请求生成 <code>6,862</code> 个 Token 用时 <code>91.61</code> 秒，<strong>解码平均 <code>78.76 tok/s</code></strong>，端到端 <code>74.91 tok/s</code>，首 Token 等待 <code>4.50</code> 秒——结果很大程度上依赖充足的主机内存。</div>
+    <div class="item-meta">
+      <a href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090" target="_blank">阅读 Axel Labs 报告</a>
+      <a href="https://news.ycombinator.com/item?id=50751970" target="_blank">HN 讨论 (96 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-324">HN · 324 分 · 266 评论</span> Noema：生成式 AI 之后的「智识债务」——当人和机构不再培养真正的专业能力，谁来买单？</div>
+    <div class="item-body">爱尔兰科克大学学者 James O’Sullivan 在 Noema 撰文，从 Ward Cunningham 1992 年提出的「技术债」类比切入：Cunningham 认为技术债欠下的其实是<strong>理解</strong>，偿还方式是把学到的东西折回代码里。文章借此追问：当生成式 AI 让个人和机构不再培养真正的专业能力时，这笔「智识债务」由谁承担。评论区 <code>266</code> 条讨论热度甚至高于分数。</div>
+    <div class="item-meta">
+      <a href="https://www.noemamag.com/intellectual-debt-after-generative-ai/" target="_blank">阅读 Noema 原文</a>
+      <a href="https://news.ycombinator.com/item?id=50757517" target="_blank">HN 讨论 (266 评论)</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
