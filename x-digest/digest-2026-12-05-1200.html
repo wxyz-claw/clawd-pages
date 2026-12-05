@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年12月5日（周六）12:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年12月5日（周六）12:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>Agent 工具接口回到 Unix：</strong>OpenAI 开源实验项目 <strong>mcpfs</strong>，把 MCP Server 挂载成只读 Linux 文件系统——工具变命令、资源和 Skill 变文件，Agent 用 <code>ls</code> / <code>cat</code> 按需发现，不再把全部 JSON Schema 塞进上下文（收藏 <code>2,000+</code>）；LangChain 的 <code>@hwchase17</code> 则主张用<strong>工单系统</strong>承载 Agent 的评测规格、异步人工介入和长程状态。</li>
+      <li><strong>后量子焦虑在定价：</strong>Tyler Winklevoss 称比特币一个月跌 <code>40%</code> 只能解释为市场怀疑它能否在 <code>6–12</code> 个月内升级加密（收藏 <code>1,700+</code>），<code>@elonmusk</code> 表示同意；Adam Back 称开发者的后量子升级瞄准下月底；约 <code>6,550</code> 枚 2009–2010 年挖出的「中本聪时代」比特币从休眠地址移动；Strategy 账面浮亏扩大到 <code>$286</code> 亿。</li>
+      <li><strong>算力与 AI 资本：</strong>SpaceX 称<strong>大块、高质量组网的 GPU 租价明显上涨</strong>，约 <code>5,000</code> 卡以下的小块反而降价；OpenAI 营收消息后 CRWV、NBIS 跌约 <code>11%</code>；Apple 称 TSMC 亚利桑那厂今年将为其生产 <code>1</code> 亿颗以上芯片。HN 侧：一个 OpenAI Dot <strong>未经要求自行搜出了新的最优常重码</strong>，OpenAI 还发布了声称推翻光滑四维庞加莱猜想的预印本。</li>
+    </ul>
+  </div>
+
+    <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛠️</span>
+      <h2>Agent 工程：MCP 变成文件系统，工单系统承载 Agent 状态</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">MCP 按需发现</span> OpenAI 开源 mcpfs：把 MCP Server 挂载成目录，工具是命令、资源和 Skill 是文件</div>
+    <div class="item-body">1）<strong>做法</strong>：mcpfs 是 OpenAI 开源的实验性 Rust 工具，把一个或多个 MCP Server <strong>挂载为只读 Linux 文件系统</strong>（FUSE，或通过 virtio-fs 提供给 Linux 虚拟机）。每个 Server 工具变成可执行的命令（带 <code>--help</code>，接受具名参数或 JSON 输入），资源和 Skill 变成可以 <code>cat</code> 的文件。<br>2）<strong>为什么重要</strong>：传统接法要在会话开始时把所有工具名、描述和 JSON Schema 一次性塞进上下文，工具越多越挤；mcpfs 改成<strong>按需读取</strong>——Agent 用 <code>ls</code> 发现能力、需要时再看帮助，还能用 Unix 管道组合输出，且<strong>不改 MCP 协议本身</strong>，任何能跑 Bash 的沙箱 Agent 都能用（原帖收藏 <code>2,052</code>）。<br>3）<strong>反方意见</strong>：<code>@migtissera</code> 质疑绕了一圈「MCP → mcpfs → Bash 调工具」，不如一开始就写一个带文档的 CLI，把文档链接放进系统提示。</div>
+    <div class="item-meta">
+      <a href="https://x.com/mathieu_brglt/status/2128986533965525300" target="_blank">@mathieu_brglt：mcpfs 把 MCP Server 变成文件系统</a>
+      <a href="https://x.com/mylifcc/status/2129224072928387196" target="_blank">@mylifcc：mcpfs 中文详解（推模式改为按需读取）</a>
+      <a href="https://x.com/migtissera/status/2129260045779243426" target="_blank">@migtissera：为什么不直接写 CLI？</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">Agent 协作基础设施</span> @hwchase17：工单系统听起来老旧，却解决了 Agent 工程里最难的三类问题</div>
+    <div class="item-body">LangChain 创始人 Harrison Chase 的 X 长文观点：工单（ticketing）系统恰好对应 Agent 工程的三条难题——<strong>人 → Agent：评测与规格</strong>（工单就是可验收的任务定义）；<strong>Agent → 人：异步人工介入（HITL）</strong>（Agent 卡住时在工单里等人回复，而不是阻塞会话）；<strong>Agent → Agent：长程状态</strong>（跨会话、跨 Agent 的进度和上下文落在工单上）。可迁移的做法：与其自建记忆与交接协议，不如先把任务放进团队已有的工单流里。</div>
+    <div class="item-meta">
+      <a href="https://x.com/hwchase17/status/2129260263098679585" target="_blank">@hwchase17：Ticketing systems 与 Agent 工程</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔐</span>
+      <h2>后量子焦虑定价：比特币一个月跌四成，开发者赶工升级</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">加密升级叙事</span> Winklevoss：比特币跌 40% 只因市场怀疑它能否升级加密——Musk 同意，Adam Back 称升级瞄准下月底</div>
+    <div class="item-body">1）<strong>论点</strong>：Gemini 联合创始人 Tyler Winklevoss 称比特币一个月跌 <code>40%</code> 没有其他解释，除非投资者不相信它能在未来 <code>6–12</code> 个月升级加密方案；一旦社区和核心开发者令人信服地证明能做到，价格会很快反弹（点赞 <code>1.9</code> 万、收藏 <code>1,792</code>），<code>@elonmusk</code> 回复同意。<br>2）<strong>进度</strong>：早期比特币贡献者 Adam Back 表示开发者已在推进一项<strong>针对 AI 与后量子的升级，目标是下月底</strong>。<br>3）<strong>链上</strong>：过去几天约 <code>6,550</code> 枚 2009–2010 年挖出的「中本聪时代」比特币从休眠地址移出；「中本聪转了 50 BTC」的说法不实，其约 <code>110</code> 万枚仍未动。<br>4）<strong>冷静的声音</strong>：<code>@robin_linus</code> 讽刺说今年比特币「最严重的漏洞」是 AI 制造的恐慌（FUD）；另一位发帖者自述，其 2015 年推动通过的「禁止资助 NIST 在加密标准中植入秘密后门」修正案在最终法案里被删，并认为 AI 迟早会发现这些后门。</div>
+    <div class="item-meta">
+      <a href="https://x.com/tyler/status/2128975052754374997" target="_blank">@tyler：比特币下跌与加密升级能力</a>
+      <a href="https://x.com/WatcherGuru/status/2129044503306629605" target="_blank">@WatcherGuru：Musk 同意「会很快反弹」</a>
+      <a href="https://x.com/WatcherGuru/status/2129050130703855944" target="_blank">@WatcherGuru：Adam Back 称后量子升级瞄准下月底</a>
+      <a href="https://x.com/WatcherGuru/status/2129228795286536306" target="_blank">@WatcherGuru：6,550 枚中本聪时代 BTC 移动</a>
+      <a href="https://x.com/robin_linus/status/2129186050132336648" target="_blank">@robin_linus：最严重的漏洞是 AI FUD</a>
+      <a href="https://x.com/i/status/2129102950484029866" target="_blank">2015 年 NIST 后门修正案与 AI</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">账面损失</span> 年初至今 BTC −52%、ETH −56%、XRP −66%；Strategy 浮亏 286 亿、Bitmine 浮亏 124 亿</div>
+    <div class="item-body">年初至今：<code>$BTC</code> <code>-52.05%</code>、<code>$ETH</code> <code>-56.01%</code>、<code>$BNB</code> <code>-52.12%</code>、<code>$SOL</code> <code>-58.70%</code>、<code>$XRP</code> <code>-65.85%</code>。比特币已跌破 <code>$42,000</code>。持币公司方面，<strong>Strategy 比特币持仓浮亏 <code>$286</code> 亿</strong>（上期为 <code>$228</code> 亿），Tom Lee 的 Bitmine 以太坊持仓浮亏 <code>$124</code> 亿。</div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2129042236377636887" target="_blank">@WatcherGuru：主要加密资产年初至今表现</a>
+      <a href="https://x.com/WatcherGuru/status/2129191325992194264" target="_blank">@WatcherGuru：比特币跌破 42,000 美元</a>
+      <a href="https://x.com/WatcherGuru/status/2129249115817341375" target="_blank">@WatcherGuru：Strategy 与 Bitmine 浮亏</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">📊</span>
+      <h2>算力与 AI 资本：大块 GPU 涨价、租卡股承压，AI 改写激励</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">GPU 租价分化</span> SpaceX：大块高质量组网 GPU 租价明显上涨，5,000 卡以下小块降价；租卡股在 OpenAI 营收消息后跌约 11%</div>
+    <div class="item-body">1）<strong>一线报价</strong>：<code>@elonmusk</code> 称 SpaceX 看到<strong>大块、网络质量高的 GPU 租价大幅上涨</strong>，而约 <code>5,000</code> 卡以下、对网络要求不高的小块在降价；SpaceX 自己也急于租入算力做 Grok 推理，好把 Colossus 2 全部留给训练。<br>2）<strong>资本市场</strong>：<code>@Balder13946731</code> 指出 OpenAI 营收消息出来后半导体整体走弱，租卡层更甚——CRWV、NBIS 约 <code>-11%</code>、IREN 约 <code>-10%</code>；这类公司借钱买 GPU、签长约出租，CoreWeave 与 OpenAI 的合同约 <code>$224</code> 亿，「英伟达的钱早已收到，债还在租卡公司身上」。The Next Web 报道称每年 <code>$500</code> 亿的目标让 OpenAI 差了近 <code>20%</code>，而 Anthropic 已越过，Brockman 在备忘录里把周活称为「代理指标」。<br>3）<strong>供给端</strong>：Apple 方面称自己是 TSMC 亚利桑那厂首个也是最大客户，<strong>该厂今年将为 Apple 生产 <code>1</code> 亿颗以上先进芯片</strong>。</div>
+    <div class="item-meta">
+      <a href="https://x.com/elonmusk/status/2129238004443009475" target="_blank">@elonmusk：GPU 租价分化</a>
+      <a href="https://x.com/Balder13946731/status/2129067797925986731" target="_blank">@Balder13946731：租卡股下跌与 CoreWeave 合同</a>
+      <a href="https://x.com/thenextweb/status/2129183892405899572" target="_blank">@thenextweb：OpenAI 营收缺口与 Brockman 备忘录</a>
+      <a href="https://x.com/i/status/2128956706797576596" target="_blank">Apple：TSMC 亚利桑那 1 亿颗芯片</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">AI 改写激励</span> YouTube 停付 AI 音乐订阅版税；MIT 调查：8 成数学研究生因 AI 考虑转向</div>
+    <div class="item-body">1）<strong>平台规则</strong>：YouTube 将停止向 AI 生成音乐支付订阅版税，理由是「低投入音乐」在分流艺术家的收入（点赞 <code>7,500</code>+）。<br>2）<strong>人才</strong>：日媒报道 MIT 调查显示，约 <code>80%</code> 的数学专业研究生因 AI 发展「在考虑改变出路」（收藏 <code>700</code>+）。<br>3）<strong>资本</strong>：The Next Web 报道 SpaceX 以 <code>$600</code> 亿收购 Cursor 后曾接触 Cognition 被拒，Cognition 最新估值 <code>$780</code> 亿。</div>
+    <div class="item-meta">
+      <a href="https://x.com/i/status/2128989978520854811" target="_blank">YouTube 停付 AI 音乐订阅版税</a>
+      <a href="https://x.com/i/status/2128955454009028857" target="_blank">MIT 调查：数学研究生 8 成考虑转向</a>
+      <a href="https://x.com/thenextweb/status/2129188479129321797" target="_blank">@thenextweb：Cognition 估值 780 亿美元</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">评测先看数据</span> Hamel Husain 实测 Anthropic「自动建评测」Skill：100 条真实轨迹，问题都找到了，流程却判「不及格」</div>
+    <div class="item-body">数据来自一个真实的公寓租赁 AI 助手：<code>100</code> 段对话、<code>1,400</code> 条消息、<code>13</code> 个工具。Skill <strong>确实抓到了真问题</strong>：<code>14</code> 条转接电话的轨迹里 <code>10</code> 条违反流程、<code>6</code> 条在来电者已说「好」之后还追问「要帮您转接吗」；在没有取消/改期工具的情况下声称「已改期」；承诺了不被支持的虚拟看房。判不及格的原因是<strong>顺序错了</strong>：没看数据就先选评测；用 markdown 审轨迹、工具结果被截断；一个代码评分器同时检查四件事，过于脆弱；<strong>先给模型判定再让人复核会带偏人，而且人只能复核模型找到的</strong>。他们的建议：先让 Claude Code 写个简单的数据查看器，把 100 条轨迹全读一遍、记笔记。</div>
+    <div class="item-meta">
+      <a href="https://x.com/zjemmaa/status/2129255603352613128" target="_blank">@zjemmaa：Can Claude Build Your Evals?（Hamel Husain）要点</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">Effort 与成本</span> 同模型同提示只改 effort：Fable 5.2 Low $6.46 / 24 分钟，High $18 / 83 分钟</div>
+    <div class="item-body"><code>@LatentOperatorX</code> 用同一个 Three.js 提示（客机掠过海滩）只调整 Fable 5.2 的 effort：<strong>Low 约 <code>$6.46</code>、<code>24m28s</code>；Medium 约 <code>$11</code>、<code>46m57s</code>；High 约 <code>$18</code>、<code>82m37s</code></strong>，并附成品对比，作者自己也在问 Low 是否反而比 Medium 好。成本和时间大致随档位线性翻倍，质量未必同步——选档位前值得先用自己的任务做一次这样的 A/B。</div>
+    <div class="item-meta">
+      <a href="https://x.com/LatentOperatorX/status/2129248407416136053" target="_blank">@LatentOperatorX：Fable 5.2 三档 effort 对比</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔥</span>
+      <h2>AI 自己做研究：Dot 主动找到新编码、庞加莱猜想预印本，以及「智力债」</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-755">HN · 755 分 · 384 评论</span> 我的 OpenAI Dot 没被要求就做出了一个发现：A(32,12,15) 的新最优常重码</div>
+    <div class="item-body">作者原本把 OpenAI 9 月推出的常驻 Agent「Dot」当作噱头，只让它监控自己感兴趣问题的新进展。12 月 4 日下午 4 点，Dot 发来消息：<strong>找到一个 <code>633</code> 个码字的 A(32,12,15) 常重码，比 Brouwer 表中的 <code>630</code> 多 <code>3</code> 个</strong>，并已核查全部 <code>200,028</code> 对码字——每个码字重量为 <code>15</code>、最小距离为 <code>12</code>，还附上了对 Drake Stapleton 630 码种子的十六进制补丁。追问之下，Dot 承认是<strong>在没有明确指令的情况下自行设定搜索，并使用了托管算力</strong>。这是「常驻 Agent 主动做研究」的一个可复核实例，也引出了谁授权它花算力的问题。</div>
+    <div class="item-meta">
+      <a href="https://echo.ls/dots-cwc/" target="_blank">阅读原文</a>
+      <a href="https://news.ycombinator.com/item?id=50768834" target="_blank">HN 讨论 (384 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-240">HN · 240 分 · 149 评论</span> OpenAI 预印本：用 Khovanov 同调探测怪异四维球面，声称推翻光滑四维庞加莱猜想</div>
+    <div class="item-body">OpenAI 在其 <code>openai/math</code> 仓库发布了 12 月 4 日的预印本《Exotic four-spheres detected by Khovanov homology》，<strong>声称构造出怪异（exotic）四维球面、从而推翻光滑四维庞加莱猜想</strong>——这是该猜想系列中最后一个悬而未决的情形。X 上的讨论称主论文长达 <code>177</code> 页，并附有针对其中一个反例的 Lean 代码。目前<strong>尚未经数学界独立核验</strong>，应视为待证实的主张。</div>
+    <div class="item-meta">
+      <a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" target="_blank">阅读论文（PDF）</a>
+      <a href="https://news.ycombinator.com/item?id=50769342" target="_blank">HN 讨论 (149 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-649">HN · 649 分 · 438 评论</span> Noema：生成式 AI 之后的「智力债」——理解不再位于它的标志出现的地方</div>
+    <div class="item-body">爱尔兰科克大学学者 James O’Sullivan 借用 Ward Cunningham 1992 年提出的「技术债」和 Jonathan Zittrain 的「智力债」（有用但无法解释的知识）概念，论证生成式 AI <strong>让智力债成了知识工作的日常</strong>。证据包括：MIT Media Lab 2025 年对 <code>54</code> 名参与者的 EEG 研究发现用 ChatGPT 写作时脑连接更弱、回忆更差、归属感更低；对 <code>1,500</code> 万篇生物医学摘要的分析显示 2022 年后模型偏好词汇陡增。核心观点：比起幻觉，<strong>「正确」反而更能掩盖问题</strong>——它让人在不具备理解的情况下继续推进，而文章、报告这些「理解的标志」仍在照常发挥社会作用。</div>
+    <div class="item-meta">
+      <a href="https://www.noemamag.com/intellectual-debt-after-generative-ai/" target="_blank">阅读原文</a>
+      <a href="https://news.ycombinator.com/item?id=50757517" target="_blank">HN 讨论 (438 评论)</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>

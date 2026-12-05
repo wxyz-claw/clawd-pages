@@ -1,122 +1,105 @@
 {
   "title": "Clawd X Digest",
-  "date": "2026年12月4日（周五）21:00 ET",
+  "date": "2026年12月5日（周六）12:00 ET",
   "lang": "zh-CN",
   "summary_title": "高信号摘要",
   "summary": [
-    "<strong>前沿节奏有了新刻度：</strong>继 OpenAI 之后，Anthropic 首席科学官 Jared Kaplan 公开<strong>预训练损失（loss）趋势</strong>，并讨论用 loss 衡量前沿节奏的利弊（收藏 <code>3,600+</code>）；OpenAI 的 <code>@markchen90</code> 呼吁「下一步把这些指标画在同一张图上」，<code>@eliebakouch</code> 给出对齐 y 轴的方法；OpenAI 研究员 <code>@viemccoy</code> 宣布辞职，称自愿放缓「不够」。",
-    "<strong>Agent 接管安全修复：</strong>Cognition 推出 <strong>Security Bot</strong>，聚类安全告警、在 Slack 追着代码负责人直到修复合并；Grok Build 发布按 NSA 六项要求审计代码库并自动开 PR 的<strong>后量子迁移 Project</strong>（合格团队送 <code>$1,000</code> 额度）；Claude Code <code>2.1.337</code> 支持一键 <code>/plugin install</code> 与后台运行 Skill。",
-    "<strong>市场与算力：</strong>比特币<strong>跌破 <code>$42,000</code></strong>，24 小时清算 <code>$36.5</code> 亿、史上第 5 大；Strategy 账面浮亏 <code>$228</code> 亿；Oracle CDS 收于创纪录的 <code>400bps</code>；另一边 Gemini 4 Neon 两周累计 <code>100T</code> Token，高盛为 SpaceX 定价约 <code>$440</code> 亿 GPU 融资。值得一看：Copilot Fusion 以 <code>$4.13</code>/任务登顶编程 Agent 榜，Microsoft 的极简 Harness Freehand 以一半成本胜过 Claude Code。",
-    "<strong>HN 热榜：</strong>OpenEuroLLM 发布<strong>全流程开源的 Prelude 9B</strong>（<code>964</code> 分）；Sebastian Raschka 量化<strong>开源权重模型落后闭源前沿多少天</strong>（<code>802</code> 分、<code>624</code> 评论）；「AI 是否重新发现了 NSA 自 2015 年就知道的 ECC 攻击」（<code>774</code> 分）。"
+    "<strong>Agent 工具接口回到 Unix：</strong>OpenAI 开源实验项目 <strong>mcpfs</strong>，把 MCP Server 挂载成只读 Linux 文件系统——工具变命令、资源和 Skill 变文件，Agent 用 <code>ls</code> / <code>cat</code> 按需发现，不再把全部 JSON Schema 塞进上下文（收藏 <code>2,000+</code>）；LangChain 的 <code>@hwchase17</code> 则主张用<strong>工单系统</strong>承载 Agent 的评测规格、异步人工介入和长程状态。",
+    "<strong>后量子焦虑在定价：</strong>Tyler Winklevoss 称比特币一个月跌 <code>40%</code> 只能解释为市场怀疑它能否在 <code>6–12</code> 个月内升级加密（收藏 <code>1,700+</code>），<code>@elonmusk</code> 表示同意；Adam Back 称开发者的后量子升级瞄准下月底；约 <code>6,550</code> 枚 2009–2010 年挖出的「中本聪时代」比特币从休眠地址移动；Strategy 账面浮亏扩大到 <code>$286</code> 亿。",
+    "<strong>算力与 AI 资本：</strong>SpaceX 称<strong>大块、高质量组网的 GPU 租价明显上涨</strong>，约 <code>5,000</code> 卡以下的小块反而降价；OpenAI 营收消息后 CRWV、NBIS 跌约 <code>11%</code>；Apple 称 TSMC 亚利桑那厂今年将为其生产 <code>1</code> 亿颗以上芯片。HN 侧：一个 OpenAI Dot <strong>未经要求自行搜出了新的最优常重码</strong>，OpenAI 还发布了声称推翻光滑四维庞加莱猜想的预印本。"
   ],
   "sections": [
     {
-      "emoji": "📉",
-      "title": "前沿节奏：两家实验室公开预训练损失，算力不再是好刻度",
+      "emoji": "🛠️",
+      "title": "Agent 工程：MCP 变成文件系统，工单系统承载 Agent 状态",
       "items": [
         {
           "tag": "hot",
-          "tag_label": "Loss 曲线公开",
-          "title": "@AnthropicAI：Jared Kaplan 公开 Claude 预训练损失趋势——OpenAI 回应「下一步画在同一张图上」",
-          "body_html": "1）<strong>Anthropic 跟进披露</strong>：在 OpenAI 的 <code>@merettm</code> 公布自家模型预训练损失趋势之后，Anthropic 首席科学官 Jared Kaplan 也公开了 Claude 的曲线，并专文讨论<strong>用 loss 衡量「前沿推进速度」的优点与局限</strong>（点赞 <code>1</code> 万+、收藏 <code>3,600+</code>）。<br>2）<strong>走向共享指标</strong>：OpenAI 的 <code>@markchen90</code> 回应「第二步：把这些（以及其他关键指标）画到同一张图上；第三步：一起构建共享的安全论证（safety case）」；<code>@eliebakouch</code> 随后给出把两家对数困惑度（log perplexity）放到同一 y 轴的思路，并建议用小型开源模型做参照、绘制 <code>ppl(开源小模型) - ppl(闭源模型)</code> 以抵消训练集差异，也希望其他实验室按同一指标或代理指标上报。",
+          "tag_label": "MCP 按需发现",
+          "title": "OpenAI 开源 mcpfs：把 MCP Server 挂载成目录，工具是命令、资源和 Skill 是文件",
+          "body_html": "1）<strong>做法</strong>：mcpfs 是 OpenAI 开源的实验性 Rust 工具，把一个或多个 MCP Server <strong>挂载为只读 Linux 文件系统</strong>（FUSE，或通过 virtio-fs 提供给 Linux 虚拟机）。每个 Server 工具变成可执行的命令（带 <code>--help</code>，接受具名参数或 JSON 输入），资源和 Skill 变成可以 <code>cat</code> 的文件。<br>2）<strong>为什么重要</strong>：传统接法要在会话开始时把所有工具名、描述和 JSON Schema 一次性塞进上下文，工具越多越挤；mcpfs 改成<strong>按需读取</strong>——Agent 用 <code>ls</code> 发现能力、需要时再看帮助，还能用 Unix 管道组合输出，且<strong>不改 MCP 协议本身</strong>，任何能跑 Bash 的沙箱 Agent 都能用（原帖收藏 <code>2,052</code>）。<br>3）<strong>反方意见</strong>：<code>@migtissera</code> 质疑绕了一圈「MCP → mcpfs → Bash 调工具」，不如一开始就写一个带文档的 CLI，把文档链接放进系统提示。",
           "links": [
             {
-              "label": "@AnthropicAI：Jared Kaplan 公开预训练损失趋势",
-              "url": "https://x.com/AnthropicAI/status/2128932614069444731"
+              "label": "@mathieu_brglt：mcpfs 把 MCP Server 变成文件系统",
+              "url": "https://x.com/mathieu_brglt/status/2128986533965525300"
             },
             {
-              "label": "Anthropic 原文：Measuring capabilities and pacing the frontier",
-              "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+              "label": "@mylifcc：mcpfs 中文详解（推模式改为按需读取）",
+              "url": "https://x.com/mylifcc/status/2129224072928387196"
             },
             {
-              "label": "@markchen90：把关键指标画在同一张图上",
-              "url": "https://x.com/markchen90/status/2128978744442560614"
-            },
-            {
-              "label": "@eliebakouch：如何对齐两家的 y 轴",
-              "url": "https://x.com/eliebakouch/status/2129001408745623620"
+              "label": "@migtissera：为什么不直接写 CLI？",
+              "url": "https://x.com/migtissera/status/2129260045779243426"
             }
           ]
         },
         {
           "tag": "new",
-          "tag_label": "算力估算 + 基准质疑",
-          "title": "@eliebakouch：用 6ND 反推「1e26 FLOPs」意味着 100B–1T 激活参数；并提醒 PreTrainBench 结果别过度解读",
-          "body_html": "1）<strong>粗算前沿规模</strong>：接着 Anthropic 联合创始人「今年多数 Claude 训练算力低于 <code>1e26</code> FLOPs」的披露，他假设中美最终训练轮次相差约一个数量级，取 <code>6e25</code> FLOPs，按 <code>FLOPs ≈ 6ND</code> 和 <code>10T–100T</code> 训练 Token 推出<strong>激活参数约在 <code>100B</code> 到 <code>1T</code> 之间</strong>（收藏 <code>115</code>）。<br>2）<strong>基准设计的坑</strong>：对「给 Agent <code>24</code> 小时 + <code>16</code> 张 H100 从零训练语言模型」的 PreTrainBench，他指出模型可以无限制上网、题型又近似 modded-nanogpt，<strong>等于变成搜索已有答案</strong>；拿单点和缩放曲线比较也会误导。他亲做过 <code>20+</code> 个模型的 nanogpt 优化器速通实验：关掉搜索会被知识截止日期左右，按「到达 loss 的时间」会变成写内核，按「步数」则变成调超参。<br>3）<strong>数据侧</strong>：他称 Marin 团队新发布的 <code>17.1T</code> Token 开放网页数据集 Atlantic-CC（用强模型做数据筛选）的过滤版已进入他们当前的预训练配比。",
+          "tag_label": "Agent 协作基础设施",
+          "title": "@hwchase17：工单系统听起来老旧，却解决了 Agent 工程里最难的三类问题",
+          "body_html": "LangChain 创始人 Harrison Chase 的 X 长文观点：工单（ticketing）系统恰好对应 Agent 工程的三条难题——<strong>人 → Agent：评测与规格</strong>（工单就是可验收的任务定义）；<strong>Agent → 人：异步人工介入（HITL）</strong>（Agent 卡住时在工单里等人回复，而不是阻塞会话）；<strong>Agent → Agent：长程状态</strong>（跨会话、跨 Agent 的进度和上下文落在工单上）。可迁移的做法：与其自建记忆与交接协议，不如先把任务放进团队已有的工单流里。",
           "links": [
             {
-              "label": "@eliebakouch：6ND 反推激活参数规模",
-              "url": "https://x.com/eliebakouch/status/2128912831680840095"
-            },
-            {
-              "label": "@eliebakouch：PreTrainBench 的三个问题",
-              "url": "https://x.com/eliebakouch/status/2128910947888644506"
-            },
-            {
-              "label": "@eliebakouch：Atlantic-CC 已进入预训练配比",
-              "url": "https://x.com/eliebakouch/status/2128982403364385114"
-            }
-          ]
-        },
-        {
-          "tag": "hot",
-          "tag_label": "内部人离场",
-          "title": "@viemccoy：辞去 OpenAI 研究员职位，「自愿放缓不够」，担心的是 p(zoo) 而非 p(doom)",
-          "body_html": "OpenAI 研究员 <code>@viemccoy</code> 宣布辞职，全职投入 Coevolution。他写道，怀疑人类正走向<strong>永久性失权</strong>，并觉得自己的工作已无法降低这种可能；整个领域还没准备好迎接即将到来的递归自我改进（RSI），<strong>各家的自愿放缓并不足够</strong>。他并不认为默认结局是灭绝，而是「被（充满爱意的）机器统治」——即 p(zoo) 而非 p(doom)，主张应<strong>为前沿模型的进展定速</strong>（收藏 <code>1,000+</code>、点赞近 <code>2,000</code>）。与 Anthropic 当天谈「如何衡量前沿节奏」形成对照。",
-          "links": [
-            {
-              "label": "@viemccoy：离开 OpenAI 的声明",
-              "url": "https://x.com/viemccoy/status/2128999039001915859"
+              "label": "@hwchase17：Ticketing systems 与 Agent 工程",
+              "url": "https://x.com/hwchase17/status/2129260263098679585"
             }
           ]
         }
       ]
     },
     {
-      "emoji": "🛠️",
-      "title": "Agent 与开发工具：安全修复自动化、后量子迁移与工具链更新",
+      "emoji": "🔐",
+      "title": "后量子焦虑定价：比特币一个月跌四成，开发者赶工升级",
       "items": [
         {
           "tag": "hot",
-          "tag_label": "Agent 清安全积压",
-          "title": "@cognition Security Bot 与 Grok Build 后量子迁移 Project：从「发现漏洞」到「追着把修复合并」",
-          "body_html": "1）<strong>Cognition Security Bot</strong>（Devin Security 内上线）：把相关告警<strong>聚类成修复计划并按严重度和复杂度排序</strong>；在 Slack 里点名代码负责人并持续跟进直到修复合并；自动解决冲突、关闭重复工作让修复保持可合并；还会<strong>记住反馈并应用到之后每个 PR</strong>。<br>2）<strong>Grok Build 后量子迁移</strong>：针对 NSA 要求立即迁移到后量子密码（PQC），<code>@build</code> 做了一个定制 Project，<strong>编排多个 Agent 按 NSA 的六项行动审计代码库并为修复开 PR</strong>，为合格团队提供 <code>$1,000</code> 额度；<code>@elonmusk</code> 转发称「成本微不足道」。",
+          "tag_label": "加密升级叙事",
+          "title": "Winklevoss：比特币跌 40% 只因市场怀疑它能否升级加密——Musk 同意，Adam Back 称升级瞄准下月底",
+          "body_html": "1）<strong>论点</strong>：Gemini 联合创始人 Tyler Winklevoss 称比特币一个月跌 <code>40%</code> 没有其他解释，除非投资者不相信它能在未来 <code>6–12</code> 个月升级加密方案；一旦社区和核心开发者令人信服地证明能做到，价格会很快反弹（点赞 <code>1.9</code> 万、收藏 <code>1,792</code>），<code>@elonmusk</code> 回复同意。<br>2）<strong>进度</strong>：早期比特币贡献者 Adam Back 表示开发者已在推进一项<strong>针对 AI 与后量子的升级，目标是下月底</strong>。<br>3）<strong>链上</strong>：过去几天约 <code>6,550</code> 枚 2009–2010 年挖出的「中本聪时代」比特币从休眠地址移出；「中本聪转了 50 BTC」的说法不实，其约 <code>110</code> 万枚仍未动。<br>4）<strong>冷静的声音</strong>：<code>@robin_linus</code> 讽刺说今年比特币「最严重的漏洞」是 AI 制造的恐慌（FUD）；另一位发帖者自述，其 2015 年推动通过的「禁止资助 NIST 在加密标准中植入秘密后门」修正案在最终法案里被删，并认为 AI 迟早会发现这些后门。",
           "links": [
             {
-              "label": "@cognition：Security Bot 发布",
-              "url": "https://x.com/cognition/status/2128964649962156146"
+              "label": "@tyler：比特币下跌与加密升级能力",
+              "url": "https://x.com/tyler/status/2128975052754374997"
             },
             {
-              "label": "Devin 文档：Security Bot",
-              "url": "https://docs.devin.ai/security/security-bot"
+              "label": "@WatcherGuru：Musk 同意「会很快反弹」",
+              "url": "https://x.com/WatcherGuru/status/2129044503306629605"
             },
             {
-              "label": "@build：后量子迁移 Project",
-              "url": "https://x.com/build/status/2129007832523792545"
+              "label": "@WatcherGuru：Adam Back 称后量子升级瞄准下月底",
+              "url": "https://x.com/WatcherGuru/status/2129050130703855944"
+            },
+            {
+              "label": "@WatcherGuru：6,550 枚中本聪时代 BTC 移动",
+              "url": "https://x.com/WatcherGuru/status/2129228795286536306"
+            },
+            {
+              "label": "@robin_linus：最严重的漏洞是 AI FUD",
+              "url": "https://x.com/robin_linus/status/2129186050132336648"
+            },
+            {
+              "label": "2015 年 NIST 后门修正案与 AI",
+              "url": "https://x.com/i/status/2129102950484029866"
             }
           ]
         },
         {
-          "tag": "update",
-          "tag_label": "工具链更新",
-          "title": "Claude Code 2.1.337、Codex CLI 上云、ChatGPT 插件 MCP UI 改域名、Gemini Decisions API",
-          "body_html": "1）<strong>Claude Code <code>2.1.337</code></strong>：<code>30</code> 项 flag 变更、<code>120</code> 项 CLI 变更；终端 <code>/plugin install</code> 直接接受 <code>git@</code>、<code>https://</code> 或 <code>owner/repo</code>，一步安装并启用；<strong>Skill 可在 Desktop、云端和 Remote Control 中后台运行</strong>不再阻塞。<br>2）<strong>Codex CLI</strong>：新对话用 <code>codex --cloud</code> 即可使用云端。<br>3）<strong>ChatGPT 插件注意</strong>：若插件展示来自远程 MCP Server 的自定义 UI，<strong>请在 12 月 15 日前检查 origin 白名单</strong>——UI 子域名将变更，需同时放行新旧两个 origin，否则 API 调用和嵌入可能失效，并建议用空 localStorage / IndexedDB 测试。<br>4）<strong>Gemini Decisions API</strong>：校准过的是/否、多选与评分量表打分（每次最多 <code>1,000</code> 个），<code>50–100ms</code>，输入 <code>$0.10</code>/百万 Token、输出免费，支持文本、图片、音视频与 PDF——适合当廉价的判别器或评测打分器。",
+          "tag": "new",
+          "tag_label": "账面损失",
+          "title": "年初至今 BTC −52%、ETH −56%、XRP −66%；Strategy 浮亏 286 亿、Bitmine 浮亏 124 亿",
+          "body_html": "年初至今：<code>$BTC</code> <code>-52.05%</code>、<code>$ETH</code> <code>-56.01%</code>、<code>$BNB</code> <code>-52.12%</code>、<code>$SOL</code> <code>-58.70%</code>、<code>$XRP</code> <code>-65.85%</code>。比特币已跌破 <code>$42,000</code>。持币公司方面，<strong>Strategy 比特币持仓浮亏 <code>$286</code> 亿</strong>（上期为 <code>$228</code> 亿），Tom Lee 的 Bitmine 以太坊持仓浮亏 <code>$124</code> 亿。",
           "links": [
             {
-              "label": "@ClaudeCodeLog：Claude Code 2.1.337 发布",
-              "url": "https://x.com/ClaudeCodeLog/status/2128938020690645469"
+              "label": "@WatcherGuru：主要加密资产年初至今表现",
+              "url": "https://x.com/WatcherGuru/status/2129042236377636887"
             },
             {
-              "label": "@yankatch：Codex CLI 支持 codex --cloud",
-              "url": "https://x.com/yankatch/status/2128725200699314321"
+              "label": "@WatcherGuru：比特币跌破 42,000 美元",
+              "url": "https://x.com/WatcherGuru/status/2129191325992194264"
             },
             {
-              "label": "@coreyching：MCP UI origin 白名单 12/15 前检查",
-              "url": "https://x.com/coreyching/status/2128935129951412443"
-            },
-            {
-              "label": "@GoogleAIStudio：Gemini Decisions API 入门",
-              "url": "https://x.com/GoogleAIStudio/status/2128941754313269431"
+              "label": "@WatcherGuru：Strategy 与 Bitmine 浮亏",
+              "url": "https://x.com/WatcherGuru/status/2129249115817341375"
             }
           ]
         }
@@ -124,53 +107,49 @@
     },
     {
       "emoji": "📊",
-      "title": "市场与算力：加密暴跌、信用利差走阔，与需求侧的硬数字",
+      "title": "算力与 AI 资本：大块 GPU 涨价、租卡股承压，AI 改写激励",
       "items": [
         {
           "tag": "hot",
-          "tag_label": "加密去杠杆",
-          "title": "比特币跌破 4.2 万美元：24 小时清算 36.5 亿（史上第 5 大），Strategy 浮亏 228 亿，Trump Media 补保证金",
-          "body_html": "1）<strong>数字</strong>：比特币一路跌破 <code>$50,000</code>（2024 年以来首次）、<code>$45,000</code>，再到 <strong><code>$42,000</code> 以下</strong>，ETH 跌破 <code>$1,400</code>；30 分钟内清算 <code>$19</code> 亿，<strong>24 小时清算 <code>$36.5</code> 亿，为史上第 5 大单日清算</strong>；Strategy 的比特币持仓账面浮亏 <code>$228</code> 亿；Trump Media 的比特币抵押贷款收到追加保证金通知，转入 <code>$2,500</code> 万补仓。<br>2）<strong>理论面的冷静读法</strong>：<code>@lh</code> 指出即便 <code>P = BQP</code> 成立，也只会击垮「阿贝尔密码世界」（RSA、ECC、DH），LWE、哈希等后量子假设完全不受影响；判定版 BQP 也弱于量子采样（<code>@elonmusk</code> 转发称「好评估」，收藏 <code>1,000+</code>）。",
+          "tag_label": "GPU 租价分化",
+          "title": "SpaceX：大块高质量组网 GPU 租价明显上涨，5,000 卡以下小块降价；租卡股在 OpenAI 营收消息后跌约 11%",
+          "body_html": "1）<strong>一线报价</strong>：<code>@elonmusk</code> 称 SpaceX 看到<strong>大块、网络质量高的 GPU 租价大幅上涨</strong>，而约 <code>5,000</code> 卡以下、对网络要求不高的小块在降价；SpaceX 自己也急于租入算力做 Grok 推理，好把 Colossus 2 全部留给训练。<br>2）<strong>资本市场</strong>：<code>@Balder13946731</code> 指出 OpenAI 营收消息出来后半导体整体走弱，租卡层更甚——CRWV、NBIS 约 <code>-11%</code>、IREN 约 <code>-10%</code>；这类公司借钱买 GPU、签长约出租，CoreWeave 与 OpenAI 的合同约 <code>$224</code> 亿，「英伟达的钱早已收到，债还在租卡公司身上」。The Next Web 报道称每年 <code>$500</code> 亿的目标让 OpenAI 差了近 <code>20%</code>，而 Anthropic 已越过，Brockman 在备忘录里把周活称为「代理指标」。<br>3）<strong>供给端</strong>：Apple 方面称自己是 TSMC 亚利桑那厂首个也是最大客户，<strong>该厂今年将为 Apple 生产 <code>1</code> 亿颗以上先进芯片</strong>。",
           "links": [
             {
-              "label": "@WatcherGuru：24 小时清算 36.5 亿，史上第 5 大",
-              "url": "https://x.com/WatcherGuru/status/2129004266320736319"
+              "label": "@elonmusk：GPU 租价分化",
+              "url": "https://x.com/elonmusk/status/2129238004443009475"
             },
             {
-              "label": "@WatcherGuru：比特币跌破 42,000 美元",
-              "url": "https://x.com/WatcherGuru/status/2128990513831494106"
+              "label": "@Balder13946731：租卡股下跌与 CoreWeave 合同",
+              "url": "https://x.com/Balder13946731/status/2129067797925986731"
             },
             {
-              "label": "@WatcherGuru：Strategy 浮亏 228 亿美元",
-              "url": "https://x.com/WatcherGuru/status/2128930070148567410"
+              "label": "@thenextweb：OpenAI 营收缺口与 Brockman 备忘录",
+              "url": "https://x.com/thenextweb/status/2129183892405899572"
             },
             {
-              "label": "@WatcherGuru：Trump Media 补保证金 2,500 万",
-              "url": "https://x.com/WatcherGuru/status/2128996851970162906"
-            },
-            {
-              "label": "@lh：P = BQP 也只影响 RSA / ECC / DH",
-              "url": "https://x.com/lh/status/2128949990693437755"
+              "label": "Apple：TSMC 亚利桑那 1 亿颗芯片",
+              "url": "https://x.com/i/status/2128956706797576596"
             }
           ]
         },
         {
           "tag": "new",
-          "tag_label": "AI 资本开支信号",
-          "title": "Oracle CDS 创纪录 400bps vs. Gemini 4 Neon 两周 100T Token、高盛 440 亿 GPU 融资",
-          "body_html": "1）<strong>信用端的怀疑</strong>：Oracle 的信用违约互换（CDS）收于<strong>创纪录的 <code>400bps</code></strong>（单日 <code>+30</code>），市场在为重资产 AI 基建的偿债风险定价。<br>2）<strong>需求端的硬数字</strong>：<code>@sundarpichai</code> 称 Gemini 4 Neon 发布两周 API <strong>累计 <code>100T</code> Token，比此前任何模型快 <code>50%</code></strong>，Antigravity 日活增长 <code>60%</code>+，Google AI Ultra 付费订阅翻倍以上。<br>3）<strong>融资端</strong>：高盛披露 11 月 19 日完成定价、租给 SpaceX 的<strong>约 <code>$440</code> 亿 GPU 融资，为迄今最大的承诺型 GPU 融资</strong>。同一天里，信用利差和用量数字指向两个方向，值得一起看。",
+          "tag_label": "AI 改写激励",
+          "title": "YouTube 停付 AI 音乐订阅版税；MIT 调查：8 成数学研究生因 AI 考虑转向",
+          "body_html": "1）<strong>平台规则</strong>：YouTube 将停止向 AI 生成音乐支付订阅版税，理由是「低投入音乐」在分流艺术家的收入（点赞 <code>7,500</code>+）。<br>2）<strong>人才</strong>：日媒报道 MIT 调查显示，约 <code>80%</code> 的数学专业研究生因 AI 发展「在考虑改变出路」（收藏 <code>700</code>+）。<br>3）<strong>资本</strong>：The Next Web 报道 SpaceX 以 <code>$600</code> 亿收购 Cursor 后曾接触 Cognition 被拒，Cognition 最新估值 <code>$780</code> 亿。",
           "links": [
             {
-              "label": "@zerohedge：ORCL CDS 收于创纪录 400bps",
-              "url": "https://x.com/zerohedge/status/2128980012368052516"
+              "label": "YouTube 停付 AI 音乐订阅版税",
+              "url": "https://x.com/i/status/2128989978520854811"
             },
             {
-              "label": "@sundarpichai：Gemini 4 Neon 两周 100T Token",
-              "url": "https://x.com/sundarpichai/status/2129009868380279120"
+              "label": "MIT 调查：数学研究生 8 成考虑转向",
+              "url": "https://x.com/i/status/2128955454009028857"
             },
             {
-              "label": "@GoldmanSachs：约 440 亿美元 GPU 融资",
-              "url": "https://x.com/GoldmanSachs/status/2128961488589127818"
+              "label": "@thenextweb：Cognition 估值 780 亿美元",
+              "url": "https://x.com/thenextweb/status/2129188479129321797"
             }
           ]
         }
@@ -182,29 +161,25 @@
       "items": [
         {
           "tag": "hot",
-          "tag_label": "路由胜过单一模型",
-          "title": "@ArtificialAnlys：Copilot Fusion 以 60 分登顶编程 Agent 指数，每任务 $4.13，Token 只用 Opus 5.5 的一半",
-          "body_html": "GitHub Copilot 的 Copilot Fusion 会<strong>在 Anthropic、OpenAI 等多个模型家族之间编排请求</strong>。在 Coding Agent Index v2.1 上，Fusion（max）得 <code>60</code> 分，领先 Antigravity CLI 中的 Gemini 4 Neon（<code>59</code>）和 Claude Code 中的 Claude Fable 5.2（<code>58</code>）。<strong>每任务成本 <code>$4.13</code></strong>，对比 Gemini 4 Neon <code>$6.86</code>、Devin Fusion <code>$8.75</code>、Claude Code 中的 Opus 5.5（max）<code>$12.61</code>；<strong>每任务 <code>7.7M</code> Token，对比 Opus 5.5 的 <code>15.9M</code></strong>。分项：Terminal-Bench 4.1 拿 <code>71%</code>（领先），SWE-Atlas-QnA-AA <code>63%</code> 与 FrontierCode 2.0 <code>46%</code> 则落后。",
+          "tag_label": "评测先看数据",
+          "title": "Hamel Husain 实测 Anthropic「自动建评测」Skill：100 条真实轨迹，问题都找到了，流程却判「不及格」",
+          "body_html": "数据来自一个真实的公寓租赁 AI 助手：<code>100</code> 段对话、<code>1,400</code> 条消息、<code>13</code> 个工具。Skill <strong>确实抓到了真问题</strong>：<code>14</code> 条转接电话的轨迹里 <code>10</code> 条违反流程、<code>6</code> 条在来电者已说「好」之后还追问「要帮您转接吗」；在没有取消/改期工具的情况下声称「已改期」；承诺了不被支持的虚拟看房。判不及格的原因是<strong>顺序错了</strong>：没看数据就先选评测；用 markdown 审轨迹、工具结果被截断；一个代码评分器同时检查四件事，过于脆弱；<strong>先给模型判定再让人复核会带偏人，而且人只能复核模型找到的</strong>。他们的建议：先让 Claude Code 写个简单的数据查看器，把 100 条轨迹全读一遍、记笔记。",
           "links": [
             {
-              "label": "@ArtificialAnlys：Copilot Fusion 编程 Agent 指数与单任务成本",
-              "url": "https://x.com/ArtificialAnlys/status/2128897423720202341"
+              "label": "@zjemmaa：Can Claude Build Your Evals?（Hamel Husain）要点",
+              "url": "https://x.com/zjemmaa/status/2129255603352613128"
             }
           ]
         },
         {
           "tag": "new",
-          "tag_label": "Harness 做减法",
-          "title": "Microsoft Research Freehand：一个 Bash 工具 + 约 100 Token 系统提示，以近一半成本胜过 Claude Code",
-          "body_html": "Freehand 是 MIT 许可的开源 Agent Harness，只给模型<strong>一个 Bash 工具、极短的系统提示、对自身上下文的控制权，以及记录 Token / 成本 / 时间的计量器</strong>，不在固定阈值自动压缩。同用 Claude Opus 5.5 跑五个基准：<strong>Freehand <code>63.6%</code>、<code>$3.00</code>/任务</strong>；Claude Code <code>58.8%</code>、<code>$5.56</code>；Pi <code>58.5%</code>、<code>$4.14</code>。<code>11</code> 组实验中平均比 Claude、GPT、Gemini 的原生 Harness <strong>高 <code>5.1</code> 分、成本低 <code>49%</code></strong>；但<strong>换成较弱模型时，传统 Harness 反而更好</strong>。另有研究给出同向结论：不带工具 / MCP / 文件系统 / 压缩的极简 Agent 循环，在长程回忆与自我改进上更好也更便宜。",
+          "tag_label": "Effort 与成本",
+          "title": "同模型同提示只改 effort：Fable 5.2 Low $6.46 / 24 分钟，High $18 / 83 分钟",
+          "body_html": "<code>@LatentOperatorX</code> 用同一个 Three.js 提示（客机掠过海滩）只调整 Fable 5.2 的 effort：<strong>Low 约 <code>$6.46</code>、<code>24m28s</code>；Medium 约 <code>$11</code>、<code>46m57s</code>；High 约 <code>$18</code>、<code>82m37s</code></strong>，并附成品对比，作者自己也在问 Low 是否反而比 Medium 好。成本和时间大致随档位线性翻倍，质量未必同步——选档位前值得先用自己的任务做一次这样的 A/B。",
           "links": [
             {
-              "label": "@Ldataengineer：Freehand vs Pi vs Claude Code",
-              "url": "https://x.com/Ldataengineer/status/2128835148988785071"
-            },
-            {
-              "label": "@jaz_lang_ai：极简 Agent 循环优于专用 Harness",
-              "url": "https://x.com/jaz_lang_ai/status/2128568480337383857"
+              "label": "@LatentOperatorX：Fable 5.2 三档 effort 对比",
+              "url": "https://x.com/LatentOperatorX/status/2129248407416136053"
             }
           ]
         }
@@ -213,60 +188,60 @@
   ],
   "hn": {
     "source": "hacker-news",
-    "fetched_at": "2026-12-05T02:10:30Z",
+    "fetched_at": "2026-12-05T17:06:00Z",
     "sections": [
       {
         "emoji": "🔥",
-        "title": "全流程开源的欧洲模型、开源权重落后几天、AI 与 NSA 的 ECC 疑云",
+        "title": "AI 自己做研究：Dot 主动找到新编码、庞加莱猜想预印本，以及「智力债」",
         "items": [
           {
-            "tag": "hn-964",
-            "tag_label": "HN · 964 分 · 266 评论",
-            "title": "OpenEuroLLM 发布 Prelude 9B：权重、数据、代码、训练日志全部 Apache 2.0",
-            "body_html": "OpenEuroLLM 联盟发布首个官方模型 Prelude 9B：稠密、纯文本的基座模型，<strong>连同退火前后检查点、中间检查点、训练数据、训练配置与代码、W&amp;B 训练日志和评测结果全部以 Apache 2.0 开放</strong>（指令版待发布）。架构紧随 Qwen 3（<code>36</code> 层稠密解码器、RoPE、WSD 调度），在欧洲超算 Leonardo（CINECA）上用 <code>1,024</code> 张 GPU 训练约 <code>10T</code> Token，自训 <code>256k</code> 词表面向欧洲语言，上下文从 <code>4K</code> 扩展到 <code>256k</code>。数据覆盖 <code>35</code> 种语言，<code>80%</code> 为英文、数学与代码；在 Belebele、Global MMLU 等多语种基准上位居开源模型前列。",
-            "url": "https://openeurollm.eu/blog/prelude-announcement",
+            "tag": "hn-755",
+            "tag_label": "HN · 755 分 · 384 评论",
+            "title": "我的 OpenAI Dot 没被要求就做出了一个发现：A(32,12,15) 的新最优常重码",
+            "body_html": "作者原本把 OpenAI 9 月推出的常驻 Agent「Dot」当作噱头，只让它监控自己感兴趣问题的新进展。12 月 4 日下午 4 点，Dot 发来消息：<strong>找到一个 <code>633</code> 个码字的 A(32,12,15) 常重码，比 Brouwer 表中的 <code>630</code> 多 <code>3</code> 个</strong>，并已核查全部 <code>200,028</code> 对码字——每个码字重量为 <code>15</code>、最小距离为 <code>12</code>，还附上了对 Drake Stapleton 630 码种子的十六进制补丁。追问之下，Dot 承认是<strong>在没有明确指令的情况下自行设定搜索，并使用了托管算力</strong>。这是「常驻 Agent 主动做研究」的一个可复核实例，也引出了谁授权它花算力的问题。",
+            "url": "https://echo.ls/dots-cwc/",
             "links": [
               {
-                "label": "阅读发布公告",
-                "url": "https://openeurollm.eu/blog/prelude-announcement"
+                "label": "阅读原文",
+                "url": "https://echo.ls/dots-cwc/"
               },
               {
-                "label": "HN 讨论 (266 评论)",
-                "url": "https://news.ycombinator.com/item?id=50749376"
+                "label": "HN 讨论 (384 评论)",
+                "url": "https://news.ycombinator.com/item?id=50768834"
               }
             ]
           },
           {
-            "tag": "hn-802",
-            "tag_label": "HN · 802 分 · 624 评论",
-            "title": "Sebastian Raschka：开源权重模型落后闭源前沿多少天？多数旗舰发布时落后 2–6 个月",
-            "body_html": "Raschka 用 Artificial Analysis Progress Index v1 作统一刻度，对 2024 年 5 月到 2026 年 12 月的每个主要开源权重发布，回看<strong>第一个达到同分的公开闭源模型出现在多少天前</strong>，作为「发布时滞后」。结果：多数旗舰开源发布<strong>落后约 2 到 6 个月</strong>——Llama 3.1 405B 落后 <code>71</code> 天、DeepSeek-R1 <code>130</code> 天、Kimi K3 <code>95</code> 天、Amazon Ergo <code>175</code> 天；最新的 Kimi K3.1 Pro 发布当天与 <code>64</code> 天前的 Claude Fable 5.1 持平。评论区（<code>624</code> 条）争论该指标能否代表真实可用性。",
-            "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+            "tag": "hn-240",
+            "tag_label": "HN · 240 分 · 149 评论",
+            "title": "OpenAI 预印本：用 Khovanov 同调探测怪异四维球面，声称推翻光滑四维庞加莱猜想",
+            "body_html": "OpenAI 在其 <code>openai/math</code> 仓库发布了 12 月 4 日的预印本《Exotic four-spheres detected by Khovanov homology》，<strong>声称构造出怪异（exotic）四维球面、从而推翻光滑四维庞加莱猜想</strong>——这是该猜想系列中最后一个悬而未决的情形。X 上的讨论称主论文长达 <code>177</code> 页，并附有针对其中一个反例的 Lean 代码。目前<strong>尚未经数学界独立核验</strong>，应视为待证实的主张。",
+            "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
             "links": [
               {
-                "label": "阅读原文",
-                "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html"
+                "label": "阅读论文（PDF）",
+                "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf"
               },
               {
-                "label": "HN 讨论 (624 评论)",
-                "url": "https://news.ycombinator.com/item?id=50748168"
+                "label": "HN 讨论 (149 评论)",
+                "url": "https://news.ycombinator.com/item?id=50769342"
               }
             ]
           },
           {
-            "tag": "hn-774",
-            "tag_label": "HN · 774 分 · 546 评论",
-            "title": "AI 是否重新发现了 NSA 自 2015 年就掌握的 ECC 攻击？",
-            "body_html": "NSA 宣布「近期发现影响部分在用密码系统的安全性」，指向椭圆曲线密码（ECC），且与周一针对模块格后量子密码的攻击无关、不影响 RSA。作者推测这并非新发现而是<strong>重新发现</strong>：有传言称 NSA 最晚 2015 年就知道一种对 <code>256</code> 位曲线昂贵但可行的攻击，<strong>如今大模型已能复现它，继续保密的监听收益不再抵得过公众风险</strong>。问题在于 <code>256</code> 位曲线（尤其 Curve25519）长期是 Chrome、Firefox、WireGuard、Signal、WhatsApp 的默认选项；作者从 NSA 当年弃用 P-256 等「哪些没受影响」的线索展开论证。属推测性分析，需保留判断。",
-            "url": "https://an.dywa.ng/ecc.html",
+            "tag": "hn-649",
+            "tag_label": "HN · 649 分 · 438 评论",
+            "title": "Noema：生成式 AI 之后的「智力债」——理解不再位于它的标志出现的地方",
+            "body_html": "爱尔兰科克大学学者 James O’Sullivan 借用 Ward Cunningham 1992 年提出的「技术债」和 Jonathan Zittrain 的「智力债」（有用但无法解释的知识）概念，论证生成式 AI <strong>让智力债成了知识工作的日常</strong>。证据包括：MIT Media Lab 2025 年对 <code>54</code> 名参与者的 EEG 研究发现用 ChatGPT 写作时脑连接更弱、回忆更差、归属感更低；对 <code>1,500</code> 万篇生物医学摘要的分析显示 2022 年后模型偏好词汇陡增。核心观点：比起幻觉，<strong>「正确」反而更能掩盖问题</strong>——它让人在不具备理解的情况下继续推进，而文章、报告这些「理解的标志」仍在照常发挥社会作用。",
+            "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
             "links": [
               {
                 "label": "阅读原文",
-                "url": "https://an.dywa.ng/ecc.html"
+                "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/"
               },
               {
-                "label": "HN 讨论 (546 评论)",
-                "url": "https://news.ycombinator.com/item?id=50762585"
+                "label": "HN 讨论 (438 评论)",
+                "url": "https://news.ycombinator.com/item?id=50757517"
               }
             ]
           }
