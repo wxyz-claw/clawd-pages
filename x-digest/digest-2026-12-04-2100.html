@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年12月4日（周五）21:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年12月4日（周五）21:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>前沿节奏有了新刻度：</strong>继 OpenAI 之后，Anthropic 首席科学官 Jared Kaplan 公开<strong>预训练损失（loss）趋势</strong>，并讨论用 loss 衡量前沿节奏的利弊（收藏 <code>3,600+</code>）；OpenAI 的 <code>@markchen90</code> 呼吁「下一步把这些指标画在同一张图上」，<code>@eliebakouch</code> 给出对齐 y 轴的方法；OpenAI 研究员 <code>@viemccoy</code> 宣布辞职，称自愿放缓「不够」。</li>
+      <li><strong>Agent 接管安全修复：</strong>Cognition 推出 <strong>Security Bot</strong>，聚类安全告警、在 Slack 追着代码负责人直到修复合并；Grok Build 发布按 NSA 六项要求审计代码库并自动开 PR 的<strong>后量子迁移 Project</strong>（合格团队送 <code>$1,000</code> 额度）；Claude Code <code>2.1.337</code> 支持一键 <code>/plugin install</code> 与后台运行 Skill。</li>
+      <li><strong>市场与算力：</strong>比特币<strong>跌破 <code>$42,000</code></strong>，24 小时清算 <code>$36.5</code> 亿、史上第 5 大；Strategy 账面浮亏 <code>$228</code> 亿；Oracle CDS 收于创纪录的 <code>400bps</code>；另一边 Gemini 4 Neon 两周累计 <code>100T</code> Token，高盛为 SpaceX 定价约 <code>$440</code> 亿 GPU 融资。值得一看：Copilot Fusion 以 <code>$4.13</code>/任务登顶编程 Agent 榜，Microsoft 的极简 Harness Freehand 以一半成本胜过 Claude Code。</li>
+      <li><strong>HN 热榜：</strong>OpenEuroLLM 发布<strong>全流程开源的 Prelude 9B</strong>（<code>964</code> 分）；Sebastian Raschka 量化<strong>开源权重模型落后闭源前沿多少天</strong>（<code>802</code> 分、<code>624</code> 评论）；「AI 是否重新发现了 NSA 自 2015 年就知道的 ECC 攻击」（<code>774</code> 分）。</li>
+    </ul>
+  </div>
+
+    <div class="section">
+    <div class="section-header">
+      <span class="emoji">📉</span>
+      <h2>前沿节奏：两家实验室公开预训练损失，算力不再是好刻度</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">Loss 曲线公开</span> @AnthropicAI：Jared Kaplan 公开 Claude 预训练损失趋势——OpenAI 回应「下一步画在同一张图上」</div>
+    <div class="item-body">1）<strong>Anthropic 跟进披露</strong>：在 OpenAI 的 <code>@merettm</code> 公布自家模型预训练损失趋势之后，Anthropic 首席科学官 Jared Kaplan 也公开了 Claude 的曲线，并专文讨论<strong>用 loss 衡量「前沿推进速度」的优点与局限</strong>（点赞 <code>1</code> 万+、收藏 <code>3,600+</code>）。<br>2）<strong>走向共享指标</strong>：OpenAI 的 <code>@markchen90</code> 回应「第二步：把这些（以及其他关键指标）画到同一张图上；第三步：一起构建共享的安全论证（safety case）」；<code>@eliebakouch</code> 随后给出把两家对数困惑度（log perplexity）放到同一 y 轴的思路，并建议用小型开源模型做参照、绘制 <code>ppl(开源小模型) - ppl(闭源模型)</code> 以抵消训练集差异，也希望其他实验室按同一指标或代理指标上报。</div>
+    <div class="item-meta">
+      <a href="https://x.com/AnthropicAI/status/2128932614069444731" target="_blank">@AnthropicAI：Jared Kaplan 公开预训练损失趋势</a>
+      <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank">Anthropic 原文：Measuring capabilities and pacing the frontier</a>
+      <a href="https://x.com/markchen90/status/2128978744442560614" target="_blank">@markchen90：把关键指标画在同一张图上</a>
+      <a href="https://x.com/eliebakouch/status/2129001408745623620" target="_blank">@eliebakouch：如何对齐两家的 y 轴</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">算力估算 + 基准质疑</span> @eliebakouch：用 6ND 反推「1e26 FLOPs」意味着 100B–1T 激活参数；并提醒 PreTrainBench 结果别过度解读</div>
+    <div class="item-body">1）<strong>粗算前沿规模</strong>：接着 Anthropic 联合创始人「今年多数 Claude 训练算力低于 <code>1e26</code> FLOPs」的披露，他假设中美最终训练轮次相差约一个数量级，取 <code>6e25</code> FLOPs，按 <code>FLOPs ≈ 6ND</code> 和 <code>10T–100T</code> 训练 Token 推出<strong>激活参数约在 <code>100B</code> 到 <code>1T</code> 之间</strong>（收藏 <code>115</code>）。<br>2）<strong>基准设计的坑</strong>：对「给 Agent <code>24</code> 小时 + <code>16</code> 张 H100 从零训练语言模型」的 PreTrainBench，他指出模型可以无限制上网、题型又近似 modded-nanogpt，<strong>等于变成搜索已有答案</strong>；拿单点和缩放曲线比较也会误导。他亲做过 <code>20+</code> 个模型的 nanogpt 优化器速通实验：关掉搜索会被知识截止日期左右，按「到达 loss 的时间」会变成写内核，按「步数」则变成调超参。<br>3）<strong>数据侧</strong>：他称 Marin 团队新发布的 <code>17.1T</code> Token 开放网页数据集 Atlantic-CC（用强模型做数据筛选）的过滤版已进入他们当前的预训练配比。</div>
+    <div class="item-meta">
+      <a href="https://x.com/eliebakouch/status/2128912831680840095" target="_blank">@eliebakouch：6ND 反推激活参数规模</a>
+      <a href="https://x.com/eliebakouch/status/2128910947888644506" target="_blank">@eliebakouch：PreTrainBench 的三个问题</a>
+      <a href="https://x.com/eliebakouch/status/2128982403364385114" target="_blank">@eliebakouch：Atlantic-CC 已进入预训练配比</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">内部人离场</span> @viemccoy：辞去 OpenAI 研究员职位，「自愿放缓不够」，担心的是 p(zoo) 而非 p(doom)</div>
+    <div class="item-body">OpenAI 研究员 <code>@viemccoy</code> 宣布辞职，全职投入 Coevolution。他写道，怀疑人类正走向<strong>永久性失权</strong>，并觉得自己的工作已无法降低这种可能；整个领域还没准备好迎接即将到来的递归自我改进（RSI），<strong>各家的自愿放缓并不足够</strong>。他并不认为默认结局是灭绝，而是「被（充满爱意的）机器统治」——即 p(zoo) 而非 p(doom)，主张应<strong>为前沿模型的进展定速</strong>（收藏 <code>1,000+</code>、点赞近 <code>2,000</code>）。与 Anthropic 当天谈「如何衡量前沿节奏」形成对照。</div>
+    <div class="item-meta">
+      <a href="https://x.com/viemccoy/status/2128999039001915859" target="_blank">@viemccoy：离开 OpenAI 的声明</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛠️</span>
+      <h2>Agent 与开发工具：安全修复自动化、后量子迁移与工具链更新</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">Agent 清安全积压</span> @cognition Security Bot 与 Grok Build 后量子迁移 Project：从「发现漏洞」到「追着把修复合并」</div>
+    <div class="item-body">1）<strong>Cognition Security Bot</strong>（Devin Security 内上线）：把相关告警<strong>聚类成修复计划并按严重度和复杂度排序</strong>；在 Slack 里点名代码负责人并持续跟进直到修复合并；自动解决冲突、关闭重复工作让修复保持可合并；还会<strong>记住反馈并应用到之后每个 PR</strong>。<br>2）<strong>Grok Build 后量子迁移</strong>：针对 NSA 要求立即迁移到后量子密码（PQC），<code>@build</code> 做了一个定制 Project，<strong>编排多个 Agent 按 NSA 的六项行动审计代码库并为修复开 PR</strong>，为合格团队提供 <code>$1,000</code> 额度；<code>@elonmusk</code> 转发称「成本微不足道」。</div>
+    <div class="item-meta">
+      <a href="https://x.com/cognition/status/2128964649962156146" target="_blank">@cognition：Security Bot 发布</a>
+      <a href="https://docs.devin.ai/security/security-bot" target="_blank">Devin 文档：Security Bot</a>
+      <a href="https://x.com/build/status/2129007832523792545" target="_blank">@build：后量子迁移 Project</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag update">工具链更新</span> Claude Code 2.1.337、Codex CLI 上云、ChatGPT 插件 MCP UI 改域名、Gemini Decisions API</div>
+    <div class="item-body">1）<strong>Claude Code <code>2.1.337</code></strong>：<code>30</code> 项 flag 变更、<code>120</code> 项 CLI 变更；终端 <code>/plugin install</code> 直接接受 <code>git@</code>、<code>https://</code> 或 <code>owner/repo</code>，一步安装并启用；<strong>Skill 可在 Desktop、云端和 Remote Control 中后台运行</strong>不再阻塞。<br>2）<strong>Codex CLI</strong>：新对话用 <code>codex --cloud</code> 即可使用云端。<br>3）<strong>ChatGPT 插件注意</strong>：若插件展示来自远程 MCP Server 的自定义 UI，<strong>请在 12 月 15 日前检查 origin 白名单</strong>——UI 子域名将变更，需同时放行新旧两个 origin，否则 API 调用和嵌入可能失效，并建议用空 localStorage / IndexedDB 测试。<br>4）<strong>Gemini Decisions API</strong>：校准过的是/否、多选与评分量表打分（每次最多 <code>1,000</code> 个），<code>50–100ms</code>，输入 <code>$0.10</code>/百万 Token、输出免费，支持文本、图片、音视频与 PDF——适合当廉价的判别器或评测打分器。</div>
+    <div class="item-meta">
+      <a href="https://x.com/ClaudeCodeLog/status/2128938020690645469" target="_blank">@ClaudeCodeLog：Claude Code 2.1.337 发布</a>
+      <a href="https://x.com/yankatch/status/2128725200699314321" target="_blank">@yankatch：Codex CLI 支持 codex --cloud</a>
+      <a href="https://x.com/coreyching/status/2128935129951412443" target="_blank">@coreyching：MCP UI origin 白名单 12/15 前检查</a>
+      <a href="https://x.com/GoogleAIStudio/status/2128941754313269431" target="_blank">@GoogleAIStudio：Gemini Decisions API 入门</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">📊</span>
+      <h2>市场与算力：加密暴跌、信用利差走阔，与需求侧的硬数字</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">加密去杠杆</span> 比特币跌破 4.2 万美元：24 小时清算 36.5 亿（史上第 5 大），Strategy 浮亏 228 亿，Trump Media 补保证金</div>
+    <div class="item-body">1）<strong>数字</strong>：比特币一路跌破 <code>$50,000</code>（2024 年以来首次）、<code>$45,000</code>，再到 <strong><code>$42,000</code> 以下</strong>，ETH 跌破 <code>$1,400</code>；30 分钟内清算 <code>$19</code> 亿，<strong>24 小时清算 <code>$36.5</code> 亿，为史上第 5 大单日清算</strong>；Strategy 的比特币持仓账面浮亏 <code>$228</code> 亿；Trump Media 的比特币抵押贷款收到追加保证金通知，转入 <code>$2,500</code> 万补仓。<br>2）<strong>理论面的冷静读法</strong>：<code>@lh</code> 指出即便 <code>P = BQP</code> 成立，也只会击垮「阿贝尔密码世界」（RSA、ECC、DH），LWE、哈希等后量子假设完全不受影响；判定版 BQP 也弱于量子采样（<code>@elonmusk</code> 转发称「好评估」，收藏 <code>1,000+</code>）。</div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2129004266320736319" target="_blank">@WatcherGuru：24 小时清算 36.5 亿，史上第 5 大</a>
+      <a href="https://x.com/WatcherGuru/status/2128990513831494106" target="_blank">@WatcherGuru：比特币跌破 42,000 美元</a>
+      <a href="https://x.com/WatcherGuru/status/2128930070148567410" target="_blank">@WatcherGuru：Strategy 浮亏 228 亿美元</a>
+      <a href="https://x.com/WatcherGuru/status/2128996851970162906" target="_blank">@WatcherGuru：Trump Media 补保证金 2,500 万</a>
+      <a href="https://x.com/lh/status/2128949990693437755" target="_blank">@lh：P = BQP 也只影响 RSA / ECC / DH</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">AI 资本开支信号</span> Oracle CDS 创纪录 400bps vs. Gemini 4 Neon 两周 100T Token、高盛 440 亿 GPU 融资</div>
+    <div class="item-body">1）<strong>信用端的怀疑</strong>：Oracle 的信用违约互换（CDS）收于<strong>创纪录的 <code>400bps</code></strong>（单日 <code>+30</code>），市场在为重资产 AI 基建的偿债风险定价。<br>2）<strong>需求端的硬数字</strong>：<code>@sundarpichai</code> 称 Gemini 4 Neon 发布两周 API <strong>累计 <code>100T</code> Token，比此前任何模型快 <code>50%</code></strong>，Antigravity 日活增长 <code>60%</code>+，Google AI Ultra 付费订阅翻倍以上。<br>3）<strong>融资端</strong>：高盛披露 11 月 19 日完成定价、租给 SpaceX 的<strong>约 <code>$440</code> 亿 GPU 融资，为迄今最大的承诺型 GPU 融资</strong>。同一天里，信用利差和用量数字指向两个方向，值得一起看。</div>
+    <div class="item-meta">
+      <a href="https://x.com/zerohedge/status/2128980012368052516" target="_blank">@zerohedge：ORCL CDS 收于创纪录 400bps</a>
+      <a href="https://x.com/sundarpichai/status/2129009868380279120" target="_blank">@sundarpichai：Gemini 4 Neon 两周 100T Token</a>
+      <a href="https://x.com/GoldmanSachs/status/2128961488589127818" target="_blank">@GoldmanSachs：约 440 亿美元 GPU 融资</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">路由胜过单一模型</span> @ArtificialAnlys：Copilot Fusion 以 60 分登顶编程 Agent 指数，每任务 $4.13，Token 只用 Opus 5.5 的一半</div>
+    <div class="item-body">GitHub Copilot 的 Copilot Fusion 会<strong>在 Anthropic、OpenAI 等多个模型家族之间编排请求</strong>。在 Coding Agent Index v2.1 上，Fusion（max）得 <code>60</code> 分，领先 Antigravity CLI 中的 Gemini 4 Neon（<code>59</code>）和 Claude Code 中的 Claude Fable 5.2（<code>58</code>）。<strong>每任务成本 <code>$4.13</code></strong>，对比 Gemini 4 Neon <code>$6.86</code>、Devin Fusion <code>$8.75</code>、Claude Code 中的 Opus 5.5（max）<code>$12.61</code>；<strong>每任务 <code>7.7M</code> Token，对比 Opus 5.5 的 <code>15.9M</code></strong>。分项：Terminal-Bench 4.1 拿 <code>71%</code>（领先），SWE-Atlas-QnA-AA <code>63%</code> 与 FrontierCode 2.0 <code>46%</code> 则落后。</div>
+    <div class="item-meta">
+      <a href="https://x.com/ArtificialAnlys/status/2128897423720202341" target="_blank">@ArtificialAnlys：Copilot Fusion 编程 Agent 指数与单任务成本</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">Harness 做减法</span> Microsoft Research Freehand：一个 Bash 工具 + 约 100 Token 系统提示，以近一半成本胜过 Claude Code</div>
+    <div class="item-body">Freehand 是 MIT 许可的开源 Agent Harness，只给模型<strong>一个 Bash 工具、极短的系统提示、对自身上下文的控制权，以及记录 Token / 成本 / 时间的计量器</strong>，不在固定阈值自动压缩。同用 Claude Opus 5.5 跑五个基准：<strong>Freehand <code>63.6%</code>、<code>$3.00</code>/任务</strong>；Claude Code <code>58.8%</code>、<code>$5.56</code>；Pi <code>58.5%</code>、<code>$4.14</code>。<code>11</code> 组实验中平均比 Claude、GPT、Gemini 的原生 Harness <strong>高 <code>5.1</code> 分、成本低 <code>49%</code></strong>；但<strong>换成较弱模型时，传统 Harness 反而更好</strong>。另有研究给出同向结论：不带工具 / MCP / 文件系统 / 压缩的极简 Agent 循环，在长程回忆与自我改进上更好也更便宜。</div>
+    <div class="item-meta">
+      <a href="https://x.com/Ldataengineer/status/2128835148988785071" target="_blank">@Ldataengineer：Freehand vs Pi vs Claude Code</a>
+      <a href="https://x.com/jaz_lang_ai/status/2128568480337383857" target="_blank">@jaz_lang_ai：极简 Agent 循环优于专用 Harness</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔥</span>
+      <h2>全流程开源的欧洲模型、开源权重落后几天、AI 与 NSA 的 ECC 疑云</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-964">HN · 964 分 · 266 评论</span> OpenEuroLLM 发布 Prelude 9B：权重、数据、代码、训练日志全部 Apache 2.0</div>
+    <div class="item-body">OpenEuroLLM 联盟发布首个官方模型 Prelude 9B：稠密、纯文本的基座模型，<strong>连同退火前后检查点、中间检查点、训练数据、训练配置与代码、W&amp;B 训练日志和评测结果全部以 Apache 2.0 开放</strong>（指令版待发布）。架构紧随 Qwen 3（<code>36</code> 层稠密解码器、RoPE、WSD 调度），在欧洲超算 Leonardo（CINECA）上用 <code>1,024</code> 张 GPU 训练约 <code>10T</code> Token，自训 <code>256k</code> 词表面向欧洲语言，上下文从 <code>4K</code> 扩展到 <code>256k</code>。数据覆盖 <code>35</code> 种语言，<code>80%</code> 为英文、数学与代码；在 Belebele、Global MMLU 等多语种基准上位居开源模型前列。</div>
+    <div class="item-meta">
+      <a href="https://openeurollm.eu/blog/prelude-announcement" target="_blank">阅读发布公告</a>
+      <a href="https://news.ycombinator.com/item?id=50749376" target="_blank">HN 讨论 (266 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-802">HN · 802 分 · 624 评论</span> Sebastian Raschka：开源权重模型落后闭源前沿多少天？多数旗舰发布时落后 2–6 个月</div>
+    <div class="item-body">Raschka 用 Artificial Analysis Progress Index v1 作统一刻度，对 2024 年 5 月到 2026 年 12 月的每个主要开源权重发布，回看<strong>第一个达到同分的公开闭源模型出现在多少天前</strong>，作为「发布时滞后」。结果：多数旗舰开源发布<strong>落后约 2 到 6 个月</strong>——Llama 3.1 405B 落后 <code>71</code> 天、DeepSeek-R1 <code>130</code> 天、Kimi K3 <code>95</code> 天、Amazon Ergo <code>175</code> 天；最新的 Kimi K3.1 Pro 发布当天与 <code>64</code> 天前的 Claude Fable 5.1 持平。评论区（<code>624</code> 条）争论该指标能否代表真实可用性。</div>
+    <div class="item-meta">
+      <a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" target="_blank">阅读原文</a>
+      <a href="https://news.ycombinator.com/item?id=50748168" target="_blank">HN 讨论 (624 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-774">HN · 774 分 · 546 评论</span> AI 是否重新发现了 NSA 自 2015 年就掌握的 ECC 攻击？</div>
+    <div class="item-body">NSA 宣布「近期发现影响部分在用密码系统的安全性」，指向椭圆曲线密码（ECC），且与周一针对模块格后量子密码的攻击无关、不影响 RSA。作者推测这并非新发现而是<strong>重新发现</strong>：有传言称 NSA 最晚 2015 年就知道一种对 <code>256</code> 位曲线昂贵但可行的攻击，<strong>如今大模型已能复现它，继续保密的监听收益不再抵得过公众风险</strong>。问题在于 <code>256</code> 位曲线（尤其 Curve25519）长期是 Chrome、Firefox、WireGuard、Signal、WhatsApp 的默认选项；作者从 NSA 当年弃用 P-256 等「哪些没受影响」的线索展开论证。属推测性分析，需保留判断。</div>
+    <div class="item-meta">
+      <a href="https://an.dywa.ng/ecc.html" target="_blank">阅读原文</a>
+      <a href="https://news.ycombinator.com/item?id=50762585" target="_blank">HN 讨论 (546 评论)</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
