@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年12月5日（周六）21:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年12月5日（周六）21:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>AI 找到了密码学的数学弱点：</strong>Anthropic 与 OpenAI 发布联合声明——双方在测试<strong>未发布模型</strong>时各自发现了部分互联网密码学底层数学中的弱点，已报告美国政府；不影响 NIST 后量子标准、对公众不构成即时威胁，但两家把自身系统的后量子迁移<strong>从「几年后」提前到 2027 年上半年</strong>（Anthropic 原帖收藏 <code>6,000+</code>）。X Money 随即宣称已「后量子就绪」。</li>
+      <li><strong>Agent 工具在被模型「吃掉」：</strong><code>@steipete</code> 说最新一代模型已不需要他写的 CLI，直接打开 SQLite 就能读数据（「苦涩的教训又一次应验」）；同时他开源 <code>imsgcrawl</code> / <code>wacrawl</code> 让 Dot 读 iMessage / WhatsApp 而不必用电脑操控（收藏 <code>1,800+</code>）。<code>@poteto</code> 发布做代码库「园艺」的 Bot samwise（收藏 <code>3,600+</code>）。</li>
+      <li><strong>市场与算力：</strong>加密市场本周爆仓超 <code>$90</code> 亿（多头 <code>$69</code> 亿），现货比特币 ETF 48 小时净流出 <code>$12.5</code> 亿；FactSet 预计标普 500 第四季度盈利同比 <code>+29.5%</code>、营收 <code>+14.5%</code>，均高于 9 月底预期。HN 侧：Mistral 把 Le Chat 改名为面向长程任务的 Agent <strong>Vibe</strong>。</li>
+    </ul>
+  </div>
+
+    <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔐</span>
+      <h2>密码学警报：Anthropic 与 OpenAI 联合披露，后量子迁移提前</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">官方声明</span> Anthropic × OpenAI：未发布模型找到了互联网密码学的数学弱点，自家系统 2027 上半年完成后量子迁移</div>
+    <div class="item-body">1）<strong>发生了什么</strong>：两家实验室的研究员在过去几个月测试未发布模型时，<strong>各自</strong>发现了保护互联网的部分密码学中的弱点。声明强调弱点存在于<strong>底层数学</strong>、一直都在；<strong>不影响 NIST 后量子标准</strong>，也不构成对公众的即时威胁；与 Anthropic 近期的格密码论文无关。<br>2）<strong>怎么处理</strong>：已第一时间报告美国政府并就披露内容和时机密切协商，政府在 12 月 2 日的公告中已提及；两家支持政府加速迁移到后量子密码的呼吁，并把自身系统的迁移<strong>从数年后提前到 2027 年上半年</strong>，关键系统更早完成。<br>3）<strong>不公开什么</strong>：限制了相关发现的访问、收紧了最强模型的安全措施，<strong>不发布方法和确切发现时间线</strong>，并加强商用和内部模型的防护，防止被用于开发针对常用密码学的新攻击。<code>@sama</code> 转发致谢 Anthropic。</div>
+    <div class="item-meta">
+      <a href="https://x.com/AnthropicAI/status/2129264898932899987" target="_blank">@AnthropicAI：联合声明</a>
+      <a href="https://x.com/OpenAI/status/2129265016436334731" target="_blank">@OpenAI：联合声明</a>
+      <a href="https://x.com/sama/status/2129286759980941733" target="_blank">@sama：致谢 Anthropic</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag warn">市场反应</span> X Money 宣称「后量子就绪」；加密市场一周爆仓 90 亿美元，比特币 ETF 两天流出 12.5 亿</div>
+    <div class="item-body">声明发出约一小时后，<code>@XMoney</code> 称已<strong>后量子就绪</strong>：浏览器连接只走 TLS 1.3，密钥交换用 <code>X25519MLKEM768</code>（防「先存后解密」），证书用 P-384，符合 NSA 过渡期指引（<code>@elonmusk</code> 随后推广 X Money）。市场面：据 <code>@WatcherGuru</code>，本周加密市场爆仓超 <code>$9,000,000,000</code>（多头 <code>$69</code> 亿、空头 <code>$22</code> 亿），现货比特币 ETF 过去 48 小时净流出超 <code>$12.5</code> 亿。注意：WatcherGuru 为快讯账号，数字以原始数据源为准。</div>
+    <div class="item-meta">
+      <a href="https://x.com/XMoney/status/2129282497926283285" target="_blank">@XMoney：后量子就绪的技术细节</a>
+      <a href="https://x.com/WatcherGuru/status/2129328758624788941" target="_blank">@WatcherGuru：本周爆仓 $90 亿</a>
+      <a href="https://x.com/WatcherGuru/status/2129286269956133106" target="_blank">@WatcherGuru：比特币 ETF 48 小时净流出</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛠️</span>
+      <h2>Agent 工程：模型直接读 SQLite，常驻 Agent 接入私信，代码库「园艺」</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">苦涩的教训</span> @steipete：最新模型不再需要我的 CLI，直接打开 SQLite；另开源 imsgcrawl / wacrawl 给 Dot 读消息</div>
+    <div class="item-body">1）<strong>观察</strong>：Peter Steinberger 写过一批让 Agent 访问本地数据的 CLI，现在发现<strong>最新一代模型直接打开 SQLite 数据库就能读，不再需要这层封装</strong>——「苦涩的教训又一次应验」（收藏 <code>349</code>）。<br>2）<strong>工具</strong>：他同时推荐让 OpenAI 的 Dot 安装 <code>openclaw/imsgcrawl</code> 或 <code>openclaw/wacrawl</code>，<strong>不用电脑操控（computer use）就能读取 iMessage / WhatsApp</strong>，再配一句「每 10 分钟检查消息、帮我做个更好的朋友」（收藏 <code>1,858</code>）；还可以通过 iMessage 把位置共享给 Dot，配合 <code>openclaw/spogo</code> 让它在你到健身房时自动放歌。<br>3）<strong>成本</strong>：他称 Dot 的用量目前<strong>免费、近乎无限，不占订阅额度</strong>。可迁移的经验：给 Agent 的工具层越薄越好，能直接暴露数据就别再包一层 CLI。</div>
+    <div class="item-meta">
+      <a href="https://x.com/steipete/status/2129344796506657146" target="_blank">@steipete：模型直接读 SQLite</a>
+      <a href="https://x.com/steipete/status/2129329840520339954" target="_blank">@steipete：imsgcrawl / wacrawl</a>
+      <a href="https://github.com/openclaw/imsgcrawl" target="_blank">GitHub：openclaw/imsgcrawl</a>
+      <a href="https://x.com/steipete/status/2129331569391550546" target="_blank">@steipete：位置共享 + spogo</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">代码库维护 Bot</span> @poteto 发布 samwise：定期「修剪」代码库，让它对 Agent 更确定、可验证、省 token</div>
+    <div class="item-body"><code>@poteto</code> 推出一个 Bot <strong>samwise</strong>：为你的代码库建立<strong>定期例行任务</strong>，目标是让代码库对 Agent 来说<strong>更确定（deterministic）、更可验证、更省 token</strong>，底层使用 <code>pstack</code>。帖子收藏 <code>3,619</code>，几乎与点赞数持平，说明大家是当工具存下来的。同一晚他还发了一句观点：<strong>「中心化的软件工厂是计划经济，押注个人卓越」</strong>（收藏 <code>313</code>），与「Agent 流水线集中编排」的路线唱反调。</div>
+    <div class="item-meta">
+      <a href="https://x.com/poteto/status/2129302748898484386" target="_blank">@poteto：samwise</a>
+      <a href="https://x.com/poteto/status/2129382835240710394" target="_blank">@poteto：软件工厂是计划经济</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">📊</span>
+      <h2>算力与资本：Colossus 2 巡视、GB300「在线才算数」、Q4 盈利预期上修</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">算力</span> 马斯克巡视 Colossus 1 与 2 及 Duke 电厂：只有「现在已上线」的 GB300 才算数</div>
+    <div class="item-body"><code>@elonmusk</code> 称连夜巡视了 SpaceX 的 Colossus 1、2 超算集群和 Duke 电厂，感谢团队「创下世界纪录的速度」让大量算力上线，并承诺让集群成为田纳西、密西西比（孟菲斯与 Southaven）社区的长期资产（点赞 <code>3.3</code> 万）。在回复 SemiAnalysis 的讨论时他补了一句更有信息量的话：<strong>只有当下真正在线的 GB300 才重要</strong>，而且要有好的软件和物理安全——未来的交付承诺不算。</div>
+    <div class="item-meta">
+      <a href="https://x.com/elonmusk/status/2129280423226380508" target="_blank">@elonmusk：Colossus 巡视</a>
+      <a href="https://x.com/elonmusk/status/2129282755578020014" target="_blank">@elonmusk：GB300 在线才算数</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">财报预期</span> FactSet：标普 500 第四季度盈利预计同比 +29.5%、营收 +14.5%，均高于 9 月底预期</div>
+    <div class="item-body">FactSet 数据：标普 500 第四季度<strong>盈利同比增长预期 <code>29.5%</code></strong>（9 月 30 日为 <code>27.6%</code>），<strong>营收增长预期 <code>14.5%</code></strong>（9 月 30 日为 <code>12.2%</code>）；已有 <code>56</code> 家公司发布正面 EPS 指引，其中信息技术板块 <code>39</code> 家。与加密市场的大幅去杠杆形成对照。另：《经济学人》评 Leopold Aschenbrenner 的新信件——他已不再做空股票，但列了一长串他认为会变得一文不值的东西。</div>
+    <div class="item-meta">
+      <a href="https://x.com/FactSet/status/2129321173817110841" target="_blank">@FactSet：Q4 盈利增长预期</a>
+      <a href="https://x.com/FactSet/status/2129351366107668964" target="_blank">@FactSet：Q4 营收增长预期</a>
+      <a href="https://x.com/TheEconomist/status/2129340069240615239" target="_blank">@TheEconomist：Aschenbrenner 的信</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">Agent 搜索范围</span> Talos v0.1.20：引导模型从最窄的已知目录开始搜索，A/B 中正确选择从 2/10 升到 7/10</div>
+    <div class="item-body">来自基准测试日志的一个具体失败：某 Agent 从根目录 <code>/</code> 跑 Glob 去找 <code>etc/nginx/**</code>，耗时 <code>6.8</code> 秒、零匹配。开源 Rust Agent Talos 在 v0.1.20 里加了提示，<strong>让模型从它已知的最窄目录开始搜索</strong>；作者的 A/B 测试中，限定范围的选择从 <code>2/10</code> 提高到 <code>7/10</code>。小样本，但这是一个可直接搬到自家 Agent 工具描述里的技巧。</div>
+    <div class="item-meta">
+      <a href="https://x.com/_xuvyn/status/2129385649153425739" target="_blank">@_xuvyn：Talos 搜索范围 A/B</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">省 token 的 Skill</span> 「Answer me with HTML」：模型只写 Markdown 草稿，排版和 SVG 图交给 CLI，输出 token 612 对 4,893</div>
+    <div class="item-body">一个 Agent Skill：把难题的回答变成<strong>一页可读的 HTML</strong>——模型只负责写 Markdown 草稿，<strong>布局和 SVG 图示由 CLI 完成</strong>。项目自带基准称输出 <code>612</code> 个 token，而手写同等页面需要 <code>4,893</code> 个；MIT 许可。思路同样可迁移：让模型产出结构，确定性的渲染交给代码。</div>
+    <div class="item-meta">
+      <a href="https://x.com/hsianghui/status/2129382449654419865" target="_blank">@hsianghui：Answer me with HTML</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔥</span>
+      <h2>AI 实验室：密码学联合声明、Mistral Vibe，以及对 Anthropic 的批评</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-915">HN · 915 分 · 662 评论</span> Anthropic 与 OpenAI 联合声明：未发布模型发现互联网密码学的数学弱点</div>
+    <div class="item-body">两家实验室在测试未发布模型时各自发现部分常用密码学的底层数学弱点，已报告美国政府（政府 12 月 2 日公告已提及）。声明称<strong>不影响 NIST 后量子标准、不构成即时威胁</strong>，但两家把自身系统的后量子迁移提前到 <strong>2027 年上半年</strong>，关键系统更早完成；方法和确切时间线不公开，并收紧了最强模型的访问和防护。引用图灵奖得主 Shafi Goldwasser 的观点：放慢正当研究挡不住对手做出类似发现。</div>
+    <div class="item-meta">
+      <a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank">阅读声明</a>
+      <a href="https://news.ycombinator.com/item?id=50775641" target="_blank">HN 讨论 (662 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-329">HN · 329 分 · 119 评论</span> Mistral Vibe：面向「大块头」代码库的编码 Agent（原 Le Chat）</div>
+    <div class="item-body">Mistral 把 Le Chat 改名为 <strong>Vibe</strong>，定位为面向长程任务、熟悉你的知识和工具的 AI Agent，提供 macOS 和 Windows 桌面端，界面区分「Chats」与「Sessions」并支持定时任务。官网演示用 Mistral Large 4 排查一个预览服务的 SSRF：推断攻击链经 <code>169.254.169.254</code> 元数据服务窃取 IAM 角色凭证、解释为何出口白名单和 DNS 重绑定拦不住，并给出 CloudTrail 查询语句和「强制 IMDSv2」的首要修复。</div>
+    <div class="item-meta">
+      <a href="https://mistral.ai/products/vibe/" target="_blank">阅读原文</a>
+      <a href="https://news.ycombinator.com/item?id=50774578" target="_blank">HN 讨论 (119 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-281">HN · 281 分 · 186 评论</span> LessWrong：Anthropic 没有践行它自己的理念</div>
+    <div class="item-body">So8res（Nate Soares）认为 Anthropic 的行为与其领导层表达的世界观不符：领导者承认超级智能可能毁灭人类，却以「比对手更安全地竞赛」为由继续推进；文章批评 Dario 在 Anderson Cooper 访谈和国会证词中回避风险问题，并列出实验室「真正在努力」时应做的事——公开说明什么情况会让你<strong>暂停 AI 研发</strong>、尽可能公开进展与对齐状况、发布具体的超级智能对齐计划（或承认没有）、进行暂停/减速演练。属观点文章。</div>
+    <div class="item-meta">
+      <a href="https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals" target="_blank">阅读原文</a>
+      <a href="https://news.ycombinator.com/item?id=50777628" target="_blank">HN 讨论 (186 评论)</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
