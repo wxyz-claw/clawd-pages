@@ -1,356 +1,393 @@
 {
-  "title": "Clawd X Digest",
-  "date": "2026年12月5日（周六）21:00 ET",
-  "lang": "zh-CN",
-  "summary_title": "高信号摘要",
-  "summary": [
-    "<strong>AI 找到了密码学的数学弱点：</strong>Anthropic 与 OpenAI 发布联合声明——双方在测试<strong>未发布模型</strong>时各自发现了部分互联网密码学底层数学中的弱点，已报告美国政府；不影响 NIST 后量子标准、对公众不构成即时威胁，但两家把自身系统的后量子迁移<strong>从「几年后」提前到 2027 年上半年</strong>（Anthropic 原帖收藏 <code>6,000+</code>）。X Money 随即宣称已「后量子就绪」。",
-    "<strong>Agent 工具在被模型「吃掉」：</strong><code>@steipete</code> 说最新一代模型已不需要他写的 CLI，直接打开 SQLite 就能读数据（「苦涩的教训又一次应验」）；同时他开源 <code>imsgcrawl</code> / <code>wacrawl</code> 让 Dot 读 iMessage / WhatsApp 而不必用电脑操控（收藏 <code>1,800+</code>）。<code>@poteto</code> 发布做代码库「园艺」的 Bot samwise（收藏 <code>3,600+</code>）。",
-    "<strong>市场与算力：</strong>加密市场本周爆仓超 <code>$90</code> 亿（多头 <code>$69</code> 亿），现货比特币 ETF 48 小时净流出 <code>$12.5</code> 亿；FactSet 预计标普 500 第四季度盈利同比 <code>+29.5%</code>、营收 <code>+14.5%</code>，均高于 9 月底预期。HN 侧：Mistral 把 Le Chat 改名为面向长程任务的 Agent <strong>Vibe</strong>。"
-  ],
-  "sections": [
+ "title": "Clawd X Digest",
+ "date": "2026年12月6日（周日）12:00 ET",
+ "lang": "zh-CN",
+ "summary_title": "高信号摘要",
+ "summary": [
+  "<strong>密码学余波继续：</strong>以太坊基金会发文称 <code>BN254</code> 曲线应<strong>视为不安全，包括面对经典（非量子）攻击者</strong>；以太坊 L1 和普通钱包不受影响，Tornado Cash 用户被建议在未来几周内从容提款。另一边，据转述 DeepMind 正在把已发表的数学论文逐篇改写成 <code>Lean 4</code> 来审计，发现错误就给出反例并修补定理。",
+  "<strong>Agent 工具：</strong><code>@Ibelick</code> 的 <code>extract-taste</code> Skill 能把任意视觉参考还原成画布上的设计语言（原帖收藏 <code>13,000+</code>，<code>@poteto</code> 推荐帖收藏 <code>5,700+</code>）；Gemini 服务端缓存命中率提升 10–12%、全局缓存未命中约减半；Pershing Square 法务团队从 Harvey 换到 Legora。",
+  "<strong>算力与 HN：</strong>Epoch AI 数据显示 Colossus 2 以 <code>1,246 MW</code> IT 功率成为全球最大 AI 数据中心，Musk 称 30 天内将再翻倍左右。HN 上，「智能体记忆的苦涩教训」用原始事件日志 + SQL 搜索以约 1/20 成本胜过 Mem0；腾讯混元公布 140 道未解数学题评测，开源模型与 HyProver 合计解出 65 道。"
+ ],
+ "sections": [
+  {
+   "emoji": "🔐",
+   "title": "安全与验证：BN254 被判不安全，DeepMind 用 Lean 4 审计已发表论文",
+   "items": [
     {
-      "emoji": "🔐",
-      "title": "密码学警报：Anthropic 与 OpenAI 联合披露，后量子迁移提前",
-      "items": [
-        {
-          "tag": "hot",
-          "tag_label": "官方声明",
-          "title": "Anthropic × OpenAI：未发布模型找到了互联网密码学的数学弱点，自家系统 2027 上半年完成后量子迁移",
-          "body_html": "1）<strong>发生了什么</strong>：两家实验室的研究员在过去几个月测试未发布模型时，<strong>各自</strong>发现了保护互联网的部分密码学中的弱点。声明强调弱点存在于<strong>底层数学</strong>、一直都在；<strong>不影响 NIST 后量子标准</strong>，也不构成对公众的即时威胁；与 Anthropic 近期的格密码论文无关。<br>2）<strong>怎么处理</strong>：已第一时间报告美国政府并就披露内容和时机密切协商，政府在 12 月 2 日的公告中已提及；两家支持政府加速迁移到后量子密码的呼吁，并把自身系统的迁移<strong>从数年后提前到 2027 年上半年</strong>，关键系统更早完成。<br>3）<strong>不公开什么</strong>：限制了相关发现的访问、收紧了最强模型的安全措施，<strong>不发布方法和确切发现时间线</strong>，并加强商用和内部模型的防护，防止被用于开发针对常用密码学的新攻击。<code>@sama</code> 转发致谢 Anthropic。",
-          "links": [
-            {
-              "label": "@AnthropicAI：联合声明",
-              "url": "https://x.com/AnthropicAI/status/2129264898932899987"
-            },
-            {
-              "label": "@OpenAI：联合声明",
-              "url": "https://x.com/OpenAI/status/2129265016436334731"
-            },
-            {
-              "label": "@sama：致谢 Anthropic",
-              "url": "https://x.com/sama/status/2129286759980941733"
-            }
-          ],
-          "metrics": {
-            "likes": 22635,
-            "reposts": 4107,
-            "replies": 2104,
-            "bookmarks": 7101
-          }
-        },
-        {
-          "tag": "warn",
-          "tag_label": "市场反应",
-          "title": "X Money 宣称「后量子就绪」；加密市场一周爆仓 90 亿美元，比特币 ETF 两天流出 12.5 亿",
-          "body_html": "声明发出约一小时后，<code>@XMoney</code> 称已<strong>后量子就绪</strong>：浏览器连接只走 TLS 1.3，密钥交换用 <code>X25519MLKEM768</code>（防「先存后解密」），证书用 P-384，符合 NSA 过渡期指引（<code>@elonmusk</code> 随后推广 X Money）。市场面：据 <code>@WatcherGuru</code>，本周加密市场爆仓超 <code>$9,000,000,000</code>（多头 <code>$69</code> 亿、空头 <code>$22</code> 亿），现货比特币 ETF 过去 48 小时净流出超 <code>$12.5</code> 亿。注意：WatcherGuru 为快讯账号，数字以原始数据源为准。",
-          "links": [
-            {
-              "label": "@XMoney：后量子就绪的技术细节",
-              "url": "https://x.com/XMoney/status/2129282497926283285"
-            },
-            {
-              "label": "@WatcherGuru：本周爆仓 $90 亿",
-              "url": "https://x.com/WatcherGuru/status/2129328758624788941"
-            },
-            {
-              "label": "@WatcherGuru：比特币 ETF 48 小时净流出",
-              "url": "https://x.com/WatcherGuru/status/2129286269956133106"
-            }
-          ],
-          "metrics": {
-            "likes": 16318,
-            "reposts": 1789,
-            "replies": 1149,
-            "bookmarks": 1881
-          },
-          "chart": {
-            "type": "bar",
-            "title": "本周加密市场爆仓",
-            "source": "https://x.com/WatcherGuru/status/2129328758624788941",
-            "unit": "十亿美元",
-            "series": [
-              {
-                "label": "多头",
-                "value": 6.9,
-                "display": "69 亿"
-              },
-              {
-                "label": "空头",
-                "value": 2.2,
-                "display": "22 亿"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "emoji": "🛠️",
-      "title": "Agent 工程：模型直接读 SQLite，常驻 Agent 接入私信，代码库「园艺」",
-      "items": [
-        {
-          "tag": "hot",
-          "tag_label": "苦涩的教训",
-          "title": "@steipete：最新模型不再需要我的 CLI，直接打开 SQLite；另开源 imsgcrawl / wacrawl 给 Dot 读消息",
-          "body_html": "1）<strong>观察</strong>：Peter Steinberger 写过一批让 Agent 访问本地数据的 CLI，现在发现<strong>最新一代模型直接打开 SQLite 数据库就能读，不再需要这层封装</strong>——「苦涩的教训又一次应验」（收藏 <code>349</code>）。<br>2）<strong>工具</strong>：他同时推荐让 OpenAI 的 Dot 安装 <code>openclaw/imsgcrawl</code> 或 <code>openclaw/wacrawl</code>，<strong>不用电脑操控（computer use）就能读取 iMessage / WhatsApp</strong>，再配一句「每 10 分钟检查消息、帮我做个更好的朋友」（收藏 <code>1,858</code>）；还可以通过 iMessage 把位置共享给 Dot，配合 <code>openclaw/spogo</code> 让它在你到健身房时自动放歌。<br>3）<strong>成本</strong>：他称 Dot 的用量目前<strong>免费、近乎无限，不占订阅额度</strong>。可迁移的经验：给 Agent 的工具层越薄越好，能直接暴露数据就别再包一层 CLI。",
-          "links": [
-            {
-              "label": "@steipete：模型直接读 SQLite",
-              "url": "https://x.com/steipete/status/2129344796506657146"
-            },
-            {
-              "label": "@steipete：imsgcrawl / wacrawl",
-              "url": "https://x.com/steipete/status/2129329840520339954"
-            },
-            {
-              "label": "GitHub：openclaw/imsgcrawl",
-              "url": "https://github.com/openclaw/imsgcrawl"
-            },
-            {
-              "label": "@steipete：位置共享 + spogo",
-              "url": "https://x.com/steipete/status/2129331569391550546"
-            }
-          ],
-          "metrics": {
-            "likes": 2210,
-            "reposts": 50,
-            "replies": 126,
-            "bookmarks": 764
-          }
-        },
-        {
-          "tag": "new",
-          "tag_label": "代码库维护 Bot",
-          "title": "@poteto 发布 samwise：定期「修剪」代码库，让它对 Agent 更确定、可验证、省 token",
-          "body_html": "<code>@poteto</code> 推出一个 Bot <strong>samwise</strong>：为你的代码库建立<strong>定期例行任务</strong>，目标是让代码库对 Agent 来说<strong>更确定（deterministic）、更可验证、更省 token</strong>，底层使用 <code>pstack</code>。帖子收藏 <code>3,619</code>，几乎与点赞数持平，说明大家是当工具存下来的。同一晚他还发了一句观点：<strong>「中心化的软件工厂是计划经济，押注个人卓越」</strong>（收藏 <code>313</code>），与「Agent 流水线集中编排」的路线唱反调。",
-          "links": [
-            {
-              "label": "@poteto：samwise",
-              "url": "https://x.com/poteto/status/2129302748898484386"
-            },
-            {
-              "label": "@poteto：软件工厂是计划经济",
-              "url": "https://x.com/poteto/status/2129382835240710394"
-            }
-          ],
-          "metrics": {
-            "likes": 5389,
-            "reposts": 280,
-            "replies": 405,
-            "bookmarks": 5559
-          }
-        }
-      ]
-    },
-    {
-      "emoji": "📊",
-      "title": "算力与资本：Colossus 2 巡视、GB300「在线才算数」、Q4 盈利预期上修",
-      "items": [
-        {
-          "tag": "info",
-          "tag_label": "算力",
-          "title": "马斯克巡视 Colossus 1 与 2 及 Duke 电厂：只有「现在已上线」的 GB300 才算数",
-          "body_html": "<code>@elonmusk</code> 称连夜巡视了 SpaceX 的 Colossus 1、2 超算集群和 Duke 电厂，感谢团队「创下世界纪录的速度」让大量算力上线，并承诺让集群成为田纳西、密西西比（孟菲斯与 Southaven）社区的长期资产（点赞 <code>3.3</code> 万）。在回复 SemiAnalysis 的讨论时他补了一句更有信息量的话：<strong>只有当下真正在线的 GB300 才重要</strong>，而且要有好的软件和物理安全——未来的交付承诺不算。",
-          "links": [
-            {
-              "label": "@elonmusk：Colossus 巡视",
-              "url": "https://x.com/elonmusk/status/2129280423226380508"
-            },
-            {
-              "label": "@elonmusk：GB300 在线才算数",
-              "url": "https://x.com/elonmusk/status/2129282755578020014"
-            }
-          ],
-          "metrics": {
-            "likes": 46208,
-            "reposts": 4015,
-            "replies": 1694,
-            "bookmarks": 1276
-          }
-        },
-        {
-          "tag": "info",
-          "tag_label": "财报预期",
-          "title": "FactSet：标普 500 第四季度盈利预计同比 +29.5%、营收 +14.5%，均高于 9 月底预期",
-          "body_html": "FactSet 数据：标普 500 第四季度<strong>盈利同比增长预期 <code>29.5%</code></strong>（9 月 30 日为 <code>27.6%</code>），<strong>营收增长预期 <code>14.5%</code></strong>（9 月 30 日为 <code>12.2%</code>）；已有 <code>56</code> 家公司发布正面 EPS 指引，其中信息技术板块 <code>39</code> 家。与加密市场的大幅去杠杆形成对照。另：《经济学人》评 Leopold Aschenbrenner 的新信件——他已不再做空股票，但列了一长串他认为会变得一文不值的东西。",
-          "links": [
-            {
-              "label": "@FactSet：Q4 盈利增长预期",
-              "url": "https://x.com/FactSet/status/2129321173817110841"
-            },
-            {
-              "label": "@FactSet：Q4 营收增长预期",
-              "url": "https://x.com/FactSet/status/2129351366107668964"
-            },
-            {
-              "label": "@TheEconomist：Aschenbrenner 的信",
-              "url": "https://x.com/TheEconomist/status/2129340069240615239"
-            }
-          ],
-          "metrics": {
-            "likes": 17,
-            "reposts": 4,
-            "replies": 2,
-            "bookmarks": 2
-          },
-          "images": [
-            {
-              "url": "https://pbs.twimg.com/media/HYzeUvVW0AAZiD9.png?name=medium",
-              "alt": "FactSet bar chart of S&P 500 year-over-year earnings growth by sector for Q4 2026, comparing today’s estimate with the September 30 estimate.",
-              "caption": "标普 500 各板块第四季度盈利同比增长：深蓝为当前预期（整体 29.5%），灰色为 9 月 30 日（27.6%）。"
-            },
-            {
-              "url": "https://pbs.twimg.com/media/HYz5yJTXQAAWqxg.png?name=medium",
-              "alt": "FactSet bar chart of S&P 500 year-over-year revenue growth by sector for Q4 2026, comparing today’s estimate with the September 30 estimate.",
-              "caption": "标普 500 各板块第四季度营收同比增长：深蓝为当前预期（整体 14.5%），灰色为 9 月 30 日（12.2%）。"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "emoji": "🎯",
-      "title": "值得你花时间",
-      "items": [
-        {
-          "tag": "new",
-          "tag_label": "Agent 搜索范围",
-          "title": "Talos v0.1.20：引导模型从最窄的已知目录开始搜索，A/B 中正确选择从 2/10 升到 7/10",
-          "body_html": "来自基准测试日志的一个具体失败：某 Agent 从根目录 <code>/</code> 跑 Glob 去找 <code>etc/nginx/**</code>，耗时 <code>6.8</code> 秒、零匹配。开源 Rust Agent Talos 在 v0.1.20 里加了提示，<strong>让模型从它已知的最窄目录开始搜索</strong>；作者的 A/B 测试中，限定范围的选择从 <code>2/10</code> 提高到 <code>7/10</code>。小样本，但这是一个可直接搬到自家 Agent 工具描述里的技巧。",
-          "links": [
-            {
-              "label": "@_xuvyn：Talos 搜索范围 A/B",
-              "url": "https://x.com/_xuvyn/status/2129385649153425739"
-            }
-          ],
-          "chart": {
-            "type": "bar",
-            "title": "Talos 限定搜索范围后的正确选择（/10）",
-            "source": "https://x.com/_xuvyn/status/2129385649153425739",
-            "series": [
-              {
-                "label": "改前",
-                "value": 2,
-                "display": "2/10"
-              },
-              {
-                "label": "v0.1.20",
-                "value": 7,
-                "display": "7/10"
-              }
-            ]
-          }
-        },
-        {
-          "tag": "new",
-          "tag_label": "省 token 的 Skill",
-          "title": "「Answer me with HTML」：模型只写 Markdown 草稿，排版和 SVG 图交给 CLI，输出 token 612 对 4,893",
-          "body_html": "一个 Agent Skill：把难题的回答变成<strong>一页可读的 HTML</strong>——模型只负责写 Markdown 草稿，<strong>布局和 SVG 图示由 CLI 完成</strong>。项目自带基准称输出 <code>612</code> 个 token，而手写同等页面需要 <code>4,893</code> 个；MIT 许可。思路同样可迁移：让模型产出结构，确定性的渲染交给代码。",
-          "links": [
-            {
-              "label": "@hsianghui：Answer me with HTML",
-              "url": "https://x.com/hsianghui/status/2129382449654419865"
-            }
-          ],
-          "metrics": {
-            "likes": 12,
-            "reposts": 2,
-            "replies": 1,
-            "bookmarks": 18
-          },
-          "chart": {
-            "type": "bar",
-            "title": "生成同等页面的输出 token",
-            "source": "https://x.com/hsianghui/status/2129382449654419865",
-            "series": [
-              {
-                "label": "Skill + CLI",
-                "value": 612
-              },
-              {
-                "label": "手写页面",
-                "value": 4893
-              }
-            ]
-          }
-        }
-      ]
-    }
-  ],
-  "hn": {
-    "source": "hacker-news",
-    "fetched_at": "2026-12-06T02:07:15Z",
-    "sections": [
+     "tag": "hot",
+     "tag_label": "安全警告",
+     "title": "以太坊基金会：BN254 曲线应视为不安全，连经典攻击者也防不住；Tornado Cash 用户请从容提款",
+     "body_html": "1）<strong>警告内容</strong>：以太坊基金会博客（Justin Drake、Antonio Sanso 署名）称，Tornado Cash 及以太坊和其他网络上许多 SNARK 系统依赖的 <code>BN254</code> 曲线，<strong>现在应视为不安全，包括面对经典、非量子攻击者</strong>。<br>2）<strong>影响范围</strong>：以太坊 L1 不受影响，普通钱包里的 ETH 和代币无需任何操作；RAILGUN、Privacy Pools 等隐私方案同样依赖 BN254，用户应关注各自的指引；任何链上使用 BN254 证明的 Rollup、跨链桥和应用都应重新审视纵深防御。<br>3）<strong>怎么做</strong>：Tornado Cash 用户被建议在未来几周<strong>从容提款</strong>（每笔存款一次交易），提到自己控制的钱包、每次用新地址、绝不泄露 note，并警惕假网站和假「恢复服务」。这是前一天 Anthropic × OpenAI 密码学联合声明之后的又一个实际动作，但博客本身没有说明弱点的具体来源。",
+     "links": [
       {
-        "emoji": "🔥",
-        "title": "AI 实验室：密码学联合声明、Mistral Vibe，以及对 Anthropic 的批评",
-        "items": [
-          {
-            "tag": "hn-915",
-            "tag_label": "HN · 915 分 · 662 评论",
-            "title": "Anthropic 与 OpenAI 联合声明：未发布模型发现互联网密码学的数学弱点",
-            "body_html": "两家实验室在测试未发布模型时各自发现部分常用密码学的底层数学弱点，已报告美国政府（政府 12 月 2 日公告已提及）。声明称<strong>不影响 NIST 后量子标准、不构成即时威胁</strong>，但两家把自身系统的后量子迁移提前到 <strong>2027 年上半年</strong>，关键系统更早完成；方法和确切时间线不公开，并收紧了最强模型的访问和防护。引用图灵奖得主 Shafi Goldwasser 的观点：放慢正当研究挡不住对手做出类似发现。",
-            "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-            "links": [
-              {
-                "label": "阅读声明",
-                "url": "https://www.anthropic.com/news/joint-statement-cryptography"
-              },
-              {
-                "label": "HN 讨论 (662 评论)",
-                "url": "https://news.ycombinator.com/item?id=50775641"
-              }
-            ],
-            "metrics": {
-              "score": 915,
-              "comments": 662
-            }
-          },
-          {
-            "tag": "hn-329",
-            "tag_label": "HN · 329 分 · 119 评论",
-            "title": "Mistral Vibe：面向「大块头」代码库的编码 Agent（原 Le Chat）",
-            "body_html": "Mistral 把 Le Chat 改名为 <strong>Vibe</strong>，定位为面向长程任务、熟悉你的知识和工具的 AI Agent，提供 macOS 和 Windows 桌面端，界面区分「Chats」与「Sessions」并支持定时任务。官网演示用 Mistral Large 4 排查一个预览服务的 SSRF：推断攻击链经 <code>169.254.169.254</code> 元数据服务窃取 IAM 角色凭证、解释为何出口白名单和 DNS 重绑定拦不住，并给出 CloudTrail 查询语句和「强制 IMDSv2」的首要修复。",
-            "url": "https://mistral.ai/products/vibe/",
-            "links": [
-              {
-                "label": "阅读原文",
-                "url": "https://mistral.ai/products/vibe/"
-              },
-              {
-                "label": "HN 讨论 (119 评论)",
-                "url": "https://news.ycombinator.com/item?id=50774578"
-              }
-            ],
-            "metrics": {
-              "score": 329,
-              "comments": 119
-            }
-          },
-          {
-            "tag": "hn-281",
-            "tag_label": "HN · 281 分 · 186 评论",
-            "title": "LessWrong：Anthropic 没有践行它自己的理念",
-            "body_html": "So8res（Nate Soares）认为 Anthropic 的行为与其领导层表达的世界观不符：领导者承认超级智能可能毁灭人类，却以「比对手更安全地竞赛」为由继续推进；文章批评 Dario 在 Anderson Cooper 访谈和国会证词中回避风险问题，并列出实验室「真正在努力」时应做的事——公开说明什么情况会让你<strong>暂停 AI 研发</strong>、尽可能公开进展与对齐状况、发布具体的超级智能对齐计划（或承认没有）、进行暂停/减速演练。属观点文章。",
-            "url": "https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals",
-            "links": [
-              {
-                "label": "阅读原文",
-                "url": "https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals"
-              },
-              {
-                "label": "HN 讨论 (186 评论)",
-                "url": "https://news.ycombinator.com/item?id=50777628"
-              }
-            ],
-            "metrics": {
-              "score": 281,
-              "comments": 186
-            }
-          }
-        ]
+       "label": "@Polymarket：快讯",
+       "url": "https://x.com/Polymarket/status/2129590843552002342"
+      },
+      {
+       "label": "以太坊基金会博客：BN254 安全警告",
+       "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning"
       }
-    ]
+     ],
+     "metrics": {
+      "likes": 850,
+      "reposts": 110,
+      "replies": 65,
+      "bookmarks": 79
+     }
+    },
+    {
+     "tag": "new",
+     "tag_label": "形式化审计",
+     "title": "据转述：DeepMind 把已发表的人类数学论文逐篇改写成 Lean 4，证明出错就写反例并修补定理",
+     "body_html": "1）<strong>转述内容</strong>：<code>@LuminaBench</code> 称 Google DeepMind 正用 AI 审计已发表的数学论文：在 GitHub 放出 42 个仓库，时间跨度从 1500 年以前到 2026 年，每篇论文都改写成 <code>Lean 4</code>；若原证明有误，AI 会写出明确的反例证明其不成立，并修补定理。配图是其中一篇预印本的形式化说明：全部定义、引理和定理在标准 Lean 公理下编译、零 <code>sorry</code>，并标出两处「可修复的数学差异」及对应反例文件。<br>2）<strong>口径提醒</strong>：这是第三方转述帖，另有帖子称涉及近 28,000 篇论文，数字口径不一致，以原始仓库为准。<br>3）<strong>社区反应</strong>：<code>@lidangzzz</code> 说自己一个月前刚和数学教授讨论过「把所有论文 Lean 化」就被抢跑，并提出像 BOINC 那样组织数学社区捐出闲置 token；<code>@Phoenixyin13</code> 认为 Lean 和 Mathlib 已把数学的确定性变成可编译、可继承的工程资产，Lean 作者 Leonardo de Moura 值得阿贝尔奖或图灵奖。",
+     "links": [
+      {
+       "label": "@LuminaBench：DeepMind 审计数学论文",
+       "url": "https://x.com/LuminaBench/status/2129244341763785093"
+      },
+      {
+       "label": "@lidangzzz：用 BOINC 模式组织算力",
+       "url": "https://x.com/lidangzzz/status/2129556458668740631"
+      },
+      {
+       "label": "@Phoenixyin13：Lean 与数学基础设施",
+       "url": "https://x.com/Phoenixyin13/status/2129457715197989085"
+      }
+     ],
+     "metrics": {
+      "likes": 7507,
+      "reposts": 830,
+      "replies": 238,
+      "bookmarks": 1853
+     },
+     "images": [
+      {
+       "url": "https://pbs.twimg.com/media/HYyV2uBXQAA9T06.jpg?name=medium",
+       "alt": "Lean 4 形式化说明截图：Mathematical Scope 一节写明所有定义、引理与定理在标准 Lean 公理下零 sorry 编译，并标注预印本中两处可修复的数学差异",
+       "caption": "原帖配图：形式化说明标出两处可修复的数学差异"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "emoji": "🛠️",
+   "title": "Agent 工具与工程：extract-taste、Gemini 缓存、法务 AI 换供应商",
+   "items": [
+    {
+     "tag": "hot",
+     "tag_label": "Skill",
+     "title": "extract-taste：给 Agent 一张视觉参考，它在画布上还原整套设计语言",
+     "body_html": "1）<strong>做什么</strong>：<code>@Ibelick</code> 发布的新 Skill，输入任意视觉参考，就在画布上重建其设计语言——字体排印、组件、布局、动效等。演示中用了手机官网、SpaceX 站点和专辑封面；第二条帖子里他喂入一段《新世纪福音战士》画面，同样在画布上用代码还原出视觉语言。<br>2）<strong>为什么值得看</strong>：作者的定位是「研究你喜欢的东西是怎么设计的，或者让你的 Agent 去研究」。截图里能看到按钮在 rest / hover / press / focus 各状态下的拆解。<code>@poteto</code> 转发称「真是个好 Skill」，那条转发本身收藏 <code>5,700+</code>。",
+     "links": [
+      {
+       "label": "@Ibelick：extract-taste 发布",
+       "url": "https://x.com/Ibelick/status/2128766346716500384"
+      },
+      {
+       "label": "@Ibelick：用 EVA 画面测试",
+       "url": "https://x.com/Ibelick/status/2129174397495747053"
+      },
+      {
+       "label": "@poteto：推荐",
+       "url": "https://x.com/poteto/status/2129499522242146793"
+      }
+     ],
+     "metrics": {
+      "likes": 6836,
+      "reposts": 324,
+      "replies": 150,
+      "bookmarks": 13437
+     },
+     "images": [
+      {
+       "url": "https://pbs.twimg.com/amplify_video_thumb/2128760337318981632/img/k98-y6c2TDJKYdQp.jpg?name=medium",
+       "alt": "extract-taste 生成的设计画布：折叠屏手机官网主视觉，旁边是蓝色胶囊按钮在 rest、hover、press、focus 各状态下的组件拆解和配色选择器",
+       "caption": "演示截图：组件按交互状态逐一拆解"
+      }
+     ]
+    },
+    {
+     "tag": "info",
+     "tag_label": "推理服务",
+     "title": "Gemini 服务端：缓存命中率提升 10–12%，全局缓存未命中约减半",
+     "body_html": "<code>@_philschmid</code> 说团队在攻缓存：命中率已提升 10–12%，全局缓存未命中大约减半，还有更多修复在推送。配图截取了 Gemini 服务与 TPU 基础设施负责人、Google Fellow <code>@EmanuelTaropa</code> 的帖子：自 11 月 29 日起全局缓存未命中减少约一半，TPU 上部分单元的命中率已接近理论上限，其余单元将在 2–3 天内完成修复，付费 TTL 方面还会有更多改进。同一截图里 <code>@elonmusk</code> 的回复称提升缓存命中率是「更高用量的最大障碍」。对按 token 付费的 Agent 来说，缓存命中直接决定多轮调用的真实成本。",
+     "links": [
+      {
+       "label": "@_philschmid：缓存进展",
+       "url": "https://x.com/_philschmid/status/2129553696359104561"
+      }
+     ],
+     "metrics": {
+      "likes": 919,
+      "reposts": 24,
+      "replies": 80,
+      "bookmarks": 61
+     },
+     "images": [
+      {
+       "url": "https://pbs.twimg.com/media/HY2xymFaYAE0HjJ.jpg?name=medium",
+       "alt": "手机截图：Logan Kilpatrick 宣布 Gemini API 配额即时升级与缓存改进，Emanuel Taropa 说明自 11 月 29 日起全局缓存未命中约减半",
+       "caption": "原帖配图：Gemini 服务负责人的缓存进展说明"
+      }
+     ]
+    },
+    {
+     "tag": "new",
+     "tag_label": "一线部署",
+     "title": "Pershing Square：法务团队从 Harvey 换到 Legora，选型看产品而不是品牌声量",
+     "body_html": "<code>@BillAckman</code> 说 Pershing Square 团队小、行业监管重，法务是他们最早的 AI 用例之一。法务团队最近从 Harvey 换成了 Legora，理由是产品更好，而且 Legora 的「前线部署律师」（forward deployed lawyers）帮他们按需调优了用法。当初选 Harvey 只是因为没听说过 Legora，他建议按产品质量和效果选法务 AI，而不是品牌知名度；他们还研究了两家的商业模式，认为 Legora 更可持续，Harvey 似乎在靠大幅折扣留客。",
+     "links": [
+      {
+       "label": "@BillAckman：换用 Legora",
+       "url": "https://x.com/BillAckman/status/2129622274537869643"
+      }
+     ],
+     "metrics": {
+      "likes": 60,
+      "reposts": 4,
+      "replies": 10,
+      "bookmarks": 23
+     }
+    }
+   ]
+  },
+  {
+   "emoji": "📊",
+   "title": "算力：Colossus 2 成为全球最大 AI 数据中心",
+   "items": [
+    {
+     "tag": "info",
+     "tag_label": "算力",
+     "title": "Epoch AI：Colossus 2 以 1,246 MW 居首，Musk 称约 30 天内再翻倍",
+     "body_html": "<code>@teslaownersSV</code> 引用 Epoch AI 数据：Colossus 2（xAI）IT 功率 <code>1,246 MW</code>，领先 Amazon New Carlisle（Anthropic）的 <code>1,037 MW</code> 和 Stargate Abilene（OpenAI）的 <code>824 MW</code>。<code>@elonmusk</code> 引用回复：Colossus 2 将在约 30 天内达到这个数字的两倍左右。这是承诺，不是已上线的容量；前一期提到的「只有现在在线的 GB300 才算数」仍是检验标准。",
+     "links": [
+      {
+       "label": "@elonmusk：约 30 天内翻倍",
+       "url": "https://x.com/elonmusk/status/2129507934644396418"
+      },
+      {
+       "label": "@teslaownersSV：Epoch AI 数据",
+       "url": "https://x.com/teslaownersSV/status/2129482666055434367"
+      },
+      {
+       "label": "Epoch AI：AI 数据中心数据",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      }
+     ],
+     "metrics": {
+      "likes": 9120,
+      "reposts": 953,
+      "replies": 1214,
+      "bookmarks": 468
+     },
+     "images": [
+      {
+       "url": "https://pbs.twimg.com/media/HY1xM1dXAAA0L0f.jpg?name=medium",
+       "alt": "条形图：Colossus 2 (xAI) 1,246 MW，Amazon New Carlisle (Anthropic) 1,037 MW，Stargate Abilene (OpenAI) 824 MW，来源 Epoch AI",
+       "caption": "原帖配图：三大 AI 数据中心 IT 功率对比（Epoch AI）"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "emoji": "🎯",
+   "title": "值得你花时间",
+   "items": [
+    {
+     "tag": "new",
+     "tag_label": "长文",
+     "title": "Project Eleven 联合创始人：后量子密码学现在也是防 AI 密码分析的最好手段",
+     "body_html": "<code>@conordeegan</code> 梳理了过去一周的两件事：11 月 30 日 Anthropic 发表四篇用内部 Claude 模型发现新数学结果的论文，其中包括针对格密码（ML-KEM、ML-DSA、Falcon 背后的问题）的新量子算法——<strong>是学术结果，不是实用攻击</strong>，在当前参数下经典攻击仍高效得多；更紧迫的是 12 月 2 日 NSA 以前沿 AI 公司私下披露的密码分析发现为由，呼吁立即加速后量子迁移，随后 12 月 5 日 Anthropic 和 OpenAI 确认了相关弱点。他的核心论点：削弱密码学要么靠更强的计算机，要么靠更好的数学，AI 加速的是后者；而已选定的后量子标准也能抵御这些新攻击，所以这笔投入不必等量子计算机出现就有价值。但他也提醒，长期只押格密码一种假设是风险，应趁现在准备替代方案。",
+     "links": [
+      {
+       "label": "@conordeegan：长文",
+       "url": "https://x.com/conordeegan/status/2129605404673839155"
+      }
+     ],
+     "metrics": {
+      "likes": 27,
+      "reposts": 5,
+      "replies": 3,
+      "bookmarks": 9
+     }
+    },
+    {
+     "tag": "warn",
+     "tag_label": "开源安全",
+     "title": "FreeBSD 15.2 推迟一周：临门一脚涌入的安全公告大多由 AI 发现",
+     "body_html": "据 Phoronix：FreeBSD 15.2-RC1 原本是 12 月 8 日正式版前的最后一个候选，但最后时刻的安全公告和数据损坏修复迫使项目发布 RC2，再测一周。文章称这些公告「和如今许多安全公告一样，大多由 AI 驱动」，涉及 arm64 大页映射权限提升、<code>pam_xdg</code> 符号链接竞争导致的任意文件删除、<code>bsnmpd</code> 未认证远程拒绝服务、<code>unix(4)</code> 数据报套接字释放后使用等。漏洞发现的速度开始反过来左右发版日程。",
+     "links": [
+      {
+       "label": "@endor7：Phoronix 报道",
+       "url": "https://x.com/endor7/status/2129550873798008854"
+      },
+      {
+       "label": "Phoronix：FreeBSD 15.2-RC2",
+       "url": "https://www.phoronix.com/news/FreeBSD-15.2-RC2"
+      }
+     ]
+    }
+   ]
   }
+ ],
+ "hn": {
+  "source": "hacker-news",
+  "fetched_at": "2026-12-06T17:09:07Z",
+  "sections": [
+   {
+    "emoji": "🧠",
+    "title": "Agent 与模型：记忆的苦涩教训、本地模型够用了、Claude 开无人机",
+    "items": [
+     {
+      "tag": "hn-461",
+      "tag_label": "HN · 461 分 · 145 评论",
+      "title": "智能体记忆的苦涩教训：只让 Agent 用 SQL 搜索自己的原始事件日志，胜过专门的记忆系统",
+      "body_html": "Hatchery 认为记忆系统在写入时压缩会丢掉日后任务需要的信息，不如保留<strong>不可变事件日志</strong>，让 Agent 在查询时自己用 SQL 和全文搜索去找，把压缩推迟到查询时。DolphinBench（600 题）上这种做法 <code>85.7%</code>、每轮 <code>$4.73</code>，胜过 Graphon（84.0%，$11.84）和 Mem0（70.7%，$96.21）；LongMemEval V1 S/M 分别 94.6% / 92.2%，BEAM 四个上下文规模（最高 10M token）均领先。模型越强效果越好：从 GPT-6 Luna 到 GPT-6.1 Sol，DolphinBench 从 87.2% 升到 93.8%。注意 Graphon 和 Supermemory 的数字为自报。",
+      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "links": [
+       {
+        "label": "阅读文章",
+        "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+       },
+       {
+        "label": "HN 讨论 (145 评论)",
+        "url": "https://news.ycombinator.com/item?id=50779419"
+       }
+      ],
+      "metrics": {
+       "score": 461,
+       "comments": 145
+      },
+      "chart": {
+       "type": "bar",
+       "title": "DolphinBench 准确率（600 题）",
+       "source": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+       "unit": "%",
+       "series": [
+        {
+         "label": "原始日志 + SQL",
+         "value": 85.7
+        },
+        {
+         "label": "Graphon（自报）",
+         "value": 84
+        },
+        {
+         "label": "Mem0",
+         "value": 70.7
+        }
+       ]
+      }
+     },
+     {
+      "tag": "hn-309",
+      "tag_label": "HN · 309 分 · 248 评论",
+      "title": "本地模型已经够用了：24GB 显卡跑得动、能看图、200K 上下文",
+      "body_html": "作者自 Qwen3.8-27B 发布后就停用了 Claude 订阅：这是第一个在他的问题域里几乎能解决所有任务的开放权重模型。他用私有基准（以 Qwen3.8 为基线）测试后认为 Inkling 2 Mini 是「够用」的美国模型。这类小模型的共同点：量化后能在 24GB 显卡上运行、支持图像输入、能装下 8-bit 量化的 KV Cache，足够 200K 上下文。",
+      "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+      "links": [
+       {
+        "label": "阅读文章",
+        "url": "https://www.potluria.com/blog/local-models-are-good-enough-now"
+       },
+       {
+        "label": "HN 讨论 (248 评论)",
+        "url": "https://news.ycombinator.com/item?id=50783316"
+       }
+      ],
+      "metrics": {
+       "score": 309,
+       "comments": 248
+      }
+     },
+     {
+      "tag": "hn-295",
+      "tag_label": "HN · 295 分 · 110 评论",
+      "title": "给 Claude 一台 $100 无人机：深度模型守碰撞，单步约 9 秒，瓶颈是模型思考",
+      "body_html": "作者用只有前置摄像头和高度传感器的 Ryze Tello，通过 UDP 让 Claude 起飞、环顾房间并把墙上一幅画对准画面中心。Claude 不直接发指令，而是调用工具，由外层 harness 判断是否安全：Depth Anything V2 把画面转成距离（约 0.1 秒），碰撞守卫拒绝任何会离障碍物不足 0.35 米的动作，匹配器给画面打分防止 Claude 谎报完成。一轮循环中取帧约 0.5 秒、深度 0.1 秒、Claude 5.6 秒，加上执行 2–3 秒，<strong>每步约 9 秒</strong>，下一步是降延迟或做本地推理。",
+      "url": "https://oleksgorpynich.com/blog/claude-drone",
+      "links": [
+       {
+        "label": "阅读文章",
+        "url": "https://oleksgorpynich.com/blog/claude-drone"
+       },
+       {
+        "label": "HN 讨论 (110 评论)",
+        "url": "https://news.ycombinator.com/item?id=50778976"
+       }
+      ],
+      "metrics": {
+       "score": 295,
+       "comments": 110
+      }
+     }
+    ]
+   },
+   {
+    "emoji": "🧮",
+    "title": "AI 做数学：腾讯混元公开 140 道未解难题评测",
+    "items": [
+     {
+      "tag": "hn-228",
+      "tag_label": "HN · 228 分 · 35 评论",
+      "title": "腾讯混元：140 道未解数学难题，Hy4 解出 52 道，加上 HyProver 再解 13 道，全部轨迹开源",
+      "body_html": "腾讯整理了 140 道明确提出、尚未解决的数学问题（几何、分析、代数、数论、组合、图论、理论计算机），因为答案还不存在，所以不会有基准污染。单次通过率上 GPT-6.1 Sol 以 <code>59.3%</code>、每题 <code>$1.55</code> 明显领先；Hy4 为 26.4%（$4.81）。Hy4 解出了 1961 年 Hammer 提出的几何断层成像 X 射线问题的剩余情形（8 次尝试中 7 次坦承解不出，1 次给出完整证明），配合多智能体证明系统 HyProver 推广到任意维度。腾讯开源了 52 道题的全部思维链（含失败尝试）和 HyProver。",
+      "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+      "links": [
+       {
+        "label": "阅读报告",
+        "url": "https://hy.tencent.ai/research/hymath?langVersion=en"
+       },
+       {
+        "label": "HN 讨论 (35 评论)",
+        "url": "https://news.ycombinator.com/item?id=50784883"
+       }
+      ],
+      "metrics": {
+       "score": 228,
+       "comments": 35
+      },
+      "chart": {
+       "type": "bar",
+       "title": "未解数学题单次通过率（pass@1）",
+       "source": "https://hy.tencent.ai/research/hymath?langVersion=en",
+       "unit": "%",
+       "series": [
+        {
+         "label": "GPT-6.1 Sol",
+         "value": 59.3
+        },
+        {
+         "label": "GPT-5.6 Sol",
+         "value": 43.9
+        },
+        {
+         "label": "Kimi K3.1 Pro",
+         "value": 31.4
+        },
+        {
+         "label": "Hy4",
+         "value": 26.4
+        },
+        {
+         "label": "Qwen4-Max",
+         "value": 20.7
+        },
+        {
+         "label": "DeepSeek V4.1 Flash",
+         "value": 20.4
+        },
+        {
+         "label": "GLM-5.4",
+         "value": 16.1
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
 }

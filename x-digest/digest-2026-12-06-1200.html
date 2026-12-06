@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年12月6日（周日）12:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年12月6日（周日）12:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>密码学余波继续：</strong>以太坊基金会发文称 <code>BN254</code> 曲线应<strong>视为不安全，包括面对经典（非量子）攻击者</strong>；以太坊 L1 和普通钱包不受影响，Tornado Cash 用户被建议在未来几周内从容提款。另一边，据转述 DeepMind 正在把已发表的数学论文逐篇改写成 <code>Lean 4</code> 来审计，发现错误就给出反例并修补定理。</li>
+      <li><strong>Agent 工具：</strong><code>@Ibelick</code> 的 <code>extract-taste</code> Skill 能把任意视觉参考还原成画布上的设计语言（原帖收藏 <code>13,000+</code>，<code>@poteto</code> 推荐帖收藏 <code>5,700+</code>）；Gemini 服务端缓存命中率提升 10–12%、全局缓存未命中约减半；Pershing Square 法务团队从 Harvey 换到 Legora。</li>
+      <li><strong>算力与 HN：</strong>Epoch AI 数据显示 Colossus 2 以 <code>1,246 MW</code> IT 功率成为全球最大 AI 数据中心，Musk 称 30 天内将再翻倍左右。HN 上，「智能体记忆的苦涩教训」用原始事件日志 + SQL 搜索以约 1/20 成本胜过 Mem0；腾讯混元公布 140 道未解数学题评测，开源模型与 HyProver 合计解出 65 道。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">安全与验证：BN254 被判不…</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">Agent 工具与工程</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">算力：Colossus 2 成…</span><span class="ov-bar" aria-hidden="true"><i style="width:33%"></i></span><span class="ov-count">1</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Epoch AI</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">9120 赞</span></li>
+        <li><span class="ov-label">据转述：DeepMind 把已发表的人…</span><span class="ov-bar" aria-hidden="true"><i style="width:76%"></i></span><span class="ov-count">7507 赞</span></li>
+        <li><span class="ov-label">extract-taste</span><span class="ov-bar" aria-hidden="true"><i style="width:65%"></i></span><span class="ov-count">6836 赞</span></li>
+        <li><span class="ov-label">以太坊基金会：BN254 曲线应视为不…</span><span class="ov-bar" aria-hidden="true"><i style="width:9%"></i></span><span class="ov-count">850 赞</span></li>
+        <li><span class="ov-label">Gemini 服务端</span><span class="ov-bar" aria-hidden="true"><i style="width:9%"></i></span><span class="ov-count">919 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔐</span>
+      <h2>安全与验证：BN254 被判不安全，DeepMind 用 Lean 4 审计已发表论文</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">安全警告</span> 以太坊基金会：BN254 曲线应视为不安全，连经典攻击者也防不住；Tornado Cash 用户请从容提款</div>
+    <div class="item-body">1）<strong>警告内容</strong>：以太坊基金会博客（Justin Drake、Antonio Sanso 署名）称，Tornado Cash 及以太坊和其他网络上许多 SNARK 系统依赖的 <code>BN254</code> 曲线，<strong>现在应视为不安全，包括面对经典、非量子攻击者</strong>。<br>2）<strong>影响范围</strong>：以太坊 L1 不受影响，普通钱包里的 ETH 和代币无需任何操作；RAILGUN、Privacy Pools 等隐私方案同样依赖 BN254，用户应关注各自的指引；任何链上使用 BN254 证明的 Rollup、跨链桥和应用都应重新审视纵深防御。<br>3）<strong>怎么做</strong>：Tornado Cash 用户被建议在未来几周<strong>从容提款</strong>（每笔存款一次交易），提到自己控制的钱包、每次用新地址、绝不泄露 note，并警惕假网站和假「恢复服务」。这是前一天 Anthropic × OpenAI 密码学联合声明之后的又一个实际动作，但博客本身没有说明弱点的具体来源。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">850</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">110</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+      <span class="metric"><span class="metric-num">65</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">79</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Polymarket/status/2129590843552002342" target="_blank">@Polymarket：快讯</a>
+      <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning" target="_blank">以太坊基金会博客：BN254 安全警告</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">形式化审计</span> 据转述：DeepMind 把已发表的人类数学论文逐篇改写成 Lean 4，证明出错就写反例并修补定理</div>
+    <div class="item-body">1）<strong>转述内容</strong>：<code>@LuminaBench</code> 称 Google DeepMind 正用 AI 审计已发表的数学论文：在 GitHub 放出 42 个仓库，时间跨度从 1500 年以前到 2026 年，每篇论文都改写成 <code>Lean 4</code>；若原证明有误，AI 会写出明确的反例证明其不成立，并修补定理。配图是其中一篇预印本的形式化说明：全部定义、引理和定理在标准 Lean 公理下编译、零 <code>sorry</code>，并标出两处「可修复的数学差异」及对应反例文件。<br>2）<strong>口径提醒</strong>：这是第三方转述帖，另有帖子称涉及近 28,000 篇论文，数字口径不一致，以原始仓库为准。<br>3）<strong>社区反应</strong>：<code>@lidangzzz</code> 说自己一个月前刚和数学教授讨论过「把所有论文 Lean 化」就被抢跑，并提出像 BOINC 那样组织数学社区捐出闲置 token；<code>@Phoenixyin13</code> 认为 Lean 和 Mathlib 已把数学的确定性变成可编译、可继承的工程资产，Lean 作者 Leonardo de Moura 值得阿贝尔奖或图灵奖。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HYyV2uBXQAA9T06.jpg?name=medium" alt="Lean 4 形式化说明截图：Mathematical Scope 一节写明所有定义、引理与定理在标准 Lean 公理下零 sorry 编译，并标注预印本中两处可修复的数学差异" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>原帖配图：形式化说明标出两处可修复的数学差异</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">7507</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">830</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">238</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">1853</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:25%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/LuminaBench/status/2129244341763785093" target="_blank">@LuminaBench：DeepMind 审计数学论文</a>
+      <a href="https://x.com/lidangzzz/status/2129556458668740631" target="_blank">@lidangzzz：用 BOINC 模式组织算力</a>
+      <a href="https://x.com/Phoenixyin13/status/2129457715197989085" target="_blank">@Phoenixyin13：Lean 与数学基础设施</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛠️</span>
+      <h2>Agent 工具与工程：extract-taste、Gemini 缓存、法务 AI 换供应商</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">Skill</span> extract-taste：给 Agent 一张视觉参考，它在画布上还原整套设计语言</div>
+    <div class="item-body">1）<strong>做什么</strong>：<code>@Ibelick</code> 发布的新 Skill，输入任意视觉参考，就在画布上重建其设计语言——字体排印、组件、布局、动效等。演示中用了手机官网、SpaceX 站点和专辑封面；第二条帖子里他喂入一段《新世纪福音战士》画面，同样在画布上用代码还原出视觉语言。<br>2）<strong>为什么值得看</strong>：作者的定位是「研究你喜欢的东西是怎么设计的，或者让你的 Agent 去研究」。截图里能看到按钮在 rest / hover / press / focus 各状态下的拆解。<code>@poteto</code> 转发称「真是个好 Skill」，那条转发本身收藏 <code>5,700+</code>。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/amplify_video_thumb/2128760337318981632/img/k98-y6c2TDJKYdQp.jpg?name=medium" alt="extract-taste 生成的设计画布：折叠屏手机官网主视觉，旁边是蓝色胶囊按钮在 rest、hover、press、focus 各状态下的组件拆解和配色选择器" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>演示截图：组件按交互状态逐一拆解</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">6836</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:51%"></i></span></span>
+      <span class="metric"><span class="metric-num">324</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:2%"></i></span></span>
+      <span class="metric"><span class="metric-num">150</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:1%"></i></span></span>
+      <span class="metric"><span class="metric-num">1.3万</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Ibelick/status/2128766346716500384" target="_blank">@Ibelick：extract-taste 发布</a>
+      <a href="https://x.com/Ibelick/status/2129174397495747053" target="_blank">@Ibelick：用 EVA 画面测试</a>
+      <a href="https://x.com/poteto/status/2129499522242146793" target="_blank">@poteto：推荐</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">推理服务</span> Gemini 服务端：缓存命中率提升 10–12%，全局缓存未命中约减半</div>
+    <div class="item-body"><code>@_philschmid</code> 说团队在攻缓存：命中率已提升 10–12%，全局缓存未命中大约减半，还有更多修复在推送。配图截取了 Gemini 服务与 TPU 基础设施负责人、Google Fellow <code>@EmanuelTaropa</code> 的帖子：自 11 月 29 日起全局缓存未命中减少约一半，TPU 上部分单元的命中率已接近理论上限，其余单元将在 2–3 天内完成修复，付费 TTL 方面还会有更多改进。同一截图里 <code>@elonmusk</code> 的回复称提升缓存命中率是「更高用量的最大障碍」。对按 token 付费的 Agent 来说，缓存命中直接决定多轮调用的真实成本。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HY2xymFaYAE0HjJ.jpg?name=medium" alt="手机截图：Logan Kilpatrick 宣布 Gemini API 配额即时升级与缓存改进，Emanuel Taropa 说明自 11 月 29 日起全局缓存未命中约减半" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>原帖配图：Gemini 服务负责人的缓存进展说明</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">919</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">24</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">80</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">61</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/_philschmid/status/2129553696359104561" target="_blank">@_philschmid：缓存进展</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">一线部署</span> Pershing Square：法务团队从 Harvey 换到 Legora，选型看产品而不是品牌声量</div>
+    <div class="item-body"><code>@BillAckman</code> 说 Pershing Square 团队小、行业监管重，法务是他们最早的 AI 用例之一。法务团队最近从 Harvey 换成了 Legora，理由是产品更好，而且 Legora 的「前线部署律师」（forward deployed lawyers）帮他们按需调优了用法。当初选 Harvey 只是因为没听说过 Legora，他建议按产品质量和效果选法务 AI，而不是品牌知名度；他们还研究了两家的商业模式，认为 Legora 更可持续，Harvey 似乎在靠大幅折扣留客。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">60</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">10</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:17%"></i></span></span>
+      <span class="metric"><span class="metric-num">23</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:38%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/BillAckman/status/2129622274537869643" target="_blank">@BillAckman：换用 Legora</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">📊</span>
+      <h2>算力：Colossus 2 成为全球最大 AI 数据中心</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">算力</span> Epoch AI：Colossus 2 以 1,246 MW 居首，Musk 称约 30 天内再翻倍</div>
+    <div class="item-body"><code>@teslaownersSV</code> 引用 Epoch AI 数据：Colossus 2（xAI）IT 功率 <code>1,246 MW</code>，领先 Amazon New Carlisle（Anthropic）的 <code>1,037 MW</code> 和 Stargate Abilene（OpenAI）的 <code>824 MW</code>。<code>@elonmusk</code> 引用回复：Colossus 2 将在约 30 天内达到这个数字的两倍左右。这是承诺，不是已上线的容量；前一期提到的「只有现在在线的 GB300 才算数」仍是检验标准。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HY1xM1dXAAA0L0f.jpg?name=medium" alt="条形图：Colossus 2 (xAI) 1,246 MW，Amazon New Carlisle (Anthropic) 1,037 MW，Stargate Abilene (OpenAI) 824 MW，来源 Epoch AI" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>原帖配图：三大 AI 数据中心 IT 功率对比（Epoch AI）</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">9120</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">953</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">1214</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+      <span class="metric"><span class="metric-num">468</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/elonmusk/status/2129507934644396418" target="_blank">@elonmusk：约 30 天内翻倍</a>
+      <a href="https://x.com/teslaownersSV/status/2129482666055434367" target="_blank">@teslaownersSV：Epoch AI 数据</a>
+      <a href="https://epoch.ai/data/ai-data-centers" target="_blank">Epoch AI：AI 数据中心数据</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">长文</span> Project Eleven 联合创始人：后量子密码学现在也是防 AI 密码分析的最好手段</div>
+    <div class="item-body"><code>@conordeegan</code> 梳理了过去一周的两件事：11 月 30 日 Anthropic 发表四篇用内部 Claude 模型发现新数学结果的论文，其中包括针对格密码（ML-KEM、ML-DSA、Falcon 背后的问题）的新量子算法——<strong>是学术结果，不是实用攻击</strong>，在当前参数下经典攻击仍高效得多；更紧迫的是 12 月 2 日 NSA 以前沿 AI 公司私下披露的密码分析发现为由，呼吁立即加速后量子迁移，随后 12 月 5 日 Anthropic 和 OpenAI 确认了相关弱点。他的核心论点：削弱密码学要么靠更强的计算机，要么靠更好的数学，AI 加速的是后者；而已选定的后量子标准也能抵御这些新攻击，所以这笔投入不必等量子计算机出现就有价值。但他也提醒，长期只押格密码一种假设是风险，应趁现在准备替代方案。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">27</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">5</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:19%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">9</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:33%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/conordeegan/status/2129605404673839155" target="_blank">@conordeegan：长文</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag warn">开源安全</span> FreeBSD 15.2 推迟一周：临门一脚涌入的安全公告大多由 AI 发现</div>
+    <div class="item-body">据 Phoronix：FreeBSD 15.2-RC1 原本是 12 月 8 日正式版前的最后一个候选，但最后时刻的安全公告和数据损坏修复迫使项目发布 RC2，再测一周。文章称这些公告「和如今许多安全公告一样，大多由 AI 驱动」，涉及 arm64 大页映射权限提升、<code>pam_xdg</code> 符号链接竞争导致的任意文件删除、<code>bsnmpd</code> 未认证远程拒绝服务、<code>unix(4)</code> 数据报套接字释放后使用等。漏洞发现的速度开始反过来左右发版日程。</div>
+    <div class="item-meta">
+      <a href="https://x.com/endor7/status/2129550873798008854" target="_blank">@endor7：Phoronix 报道</a>
+      <a href="https://www.phoronix.com/news/FreeBSD-15.2-RC2" target="_blank">Phoronix：FreeBSD 15.2-RC2</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Agent 与模型</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">AI 做数学：腾讯混元公开 1…</span><span class="ov-bar" aria-hidden="true"><i style="width:33%"></i></span><span class="ov-count">1</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">智能体记忆的苦涩教训</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">461 分</span></li>
+        <li><span class="ov-label">本地模型已经够用了</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">309 分</span></li>
+        <li><span class="ov-label">给 Claude 一台 $100 无人机</span><span class="ov-bar" aria-hidden="true"><i style="width:64%"></i></span><span class="ov-count">295 分</span></li>
+        <li><span class="ov-label">腾讯混元：140 道未解数学难题，Hy…</span><span class="ov-bar" aria-hidden="true"><i style="width:49%"></i></span><span class="ov-count">228 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧠</span>
+      <h2>Agent 与模型：记忆的苦涩教训、本地模型够用了、Claude 开无人机</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-461">HN · 461 分 · 145 评论</span> 智能体记忆的苦涩教训：只让 Agent 用 SQL 搜索自己的原始事件日志，胜过专门的记忆系统</div>
+    <div class="item-body">Hatchery 认为记忆系统在写入时压缩会丢掉日后任务需要的信息，不如保留<strong>不可变事件日志</strong>，让 Agent 在查询时自己用 SQL 和全文搜索去找，把压缩推迟到查询时。DolphinBench（600 题）上这种做法 <code>85.7%</code>、每轮 <code>$4.73</code>，胜过 Graphon（84.0%，$11.84）和 Mem0（70.7%，$96.21）；LongMemEval V1 S/M 分别 94.6% / 92.2%，BEAM 四个上下文规模（最高 10M token）均领先。模型越强效果越好：从 GPT-6 Luna 到 GPT-6.1 Sol，DolphinBench 从 87.2% 升到 93.8%。注意 Graphon 和 Supermemory 的数字为自报。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">DolphinBench 准确率（600 题）</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 132" width="100%" height="132" role="img" aria-label="DolphinBench 准确率（600 题）" preserveAspectRatio="xMidYMid meet"><title>DolphinBench 准确率（600 题）</title><text x="116" y="38.0" text-anchor="end" class="chart-label">原始日志 + SQL</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">85.7%</text><text x="116" y="74.0" text-anchor="end" class="chart-label">Graphon（自报）</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="448.9" height="14" rx="3"></rect><text x="582.9" y="74.0" text-anchor="start" class="chart-val">84%</text><text x="116" y="110.0" text-anchor="end" class="chart-label">Mem0</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="377.8" height="14" rx="3"></rect><text x="511.8" y="110.0" text-anchor="start" class="chart-val">70.7%</text></svg>
+      <div class="item-chart-source">来源：<a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory" target="_blank" rel="noopener">https://hatchery.build/blog/the-bitter-lesson-for-agent-memory</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">461</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">145</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:31%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory" target="_blank">阅读文章</a>
+      <a href="https://news.ycombinator.com/item?id=50779419" target="_blank">HN 讨论 (145 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-309">HN · 309 分 · 248 评论</span> 本地模型已经够用了：24GB 显卡跑得动、能看图、200K 上下文</div>
+    <div class="item-body">作者自 Qwen3.8-27B 发布后就停用了 Claude 订阅：这是第一个在他的问题域里几乎能解决所有任务的开放权重模型。他用私有基准（以 Qwen3.8 为基线）测试后认为 Inkling 2 Mini 是「够用」的美国模型。这类小模型的共同点：量化后能在 24GB 显卡上运行、支持图像输入、能装下 8-bit 量化的 KV Cache，足够 200K 上下文。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">309</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">248</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:80%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://www.potluria.com/blog/local-models-are-good-enough-now" target="_blank">阅读文章</a>
+      <a href="https://news.ycombinator.com/item?id=50783316" target="_blank">HN 讨论 (248 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-295">HN · 295 分 · 110 评论</span> 给 Claude 一台 $100 无人机：深度模型守碰撞，单步约 9 秒，瓶颈是模型思考</div>
+    <div class="item-body">作者用只有前置摄像头和高度传感器的 Ryze Tello，通过 UDP 让 Claude 起飞、环顾房间并把墙上一幅画对准画面中心。Claude 不直接发指令，而是调用工具，由外层 harness 判断是否安全：Depth Anything V2 把画面转成距离（约 0.1 秒），碰撞守卫拒绝任何会离障碍物不足 0.35 米的动作，匹配器给画面打分防止 Claude 谎报完成。一轮循环中取帧约 0.5 秒、深度 0.1 秒、Claude 5.6 秒，加上执行 2–3 秒，<strong>每步约 9 秒</strong>，下一步是降延迟或做本地推理。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">295</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">110</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:37%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://oleksgorpynich.com/blog/claude-drone" target="_blank">阅读文章</a>
+      <a href="https://news.ycombinator.com/item?id=50778976" target="_blank">HN 讨论 (110 评论)</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧮</span>
+      <h2>AI 做数学：腾讯混元公开 140 道未解难题评测</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-228">HN · 228 分 · 35 评论</span> 腾讯混元：140 道未解数学难题，Hy4 解出 52 道，加上 HyProver 再解 13 道，全部轨迹开源</div>
+    <div class="item-body">腾讯整理了 140 道明确提出、尚未解决的数学问题（几何、分析、代数、数论、组合、图论、理论计算机），因为答案还不存在，所以不会有基准污染。单次通过率上 GPT-6.1 Sol 以 <code>59.3%</code>、每题 <code>$1.55</code> 明显领先；Hy4 为 26.4%（$4.81）。Hy4 解出了 1961 年 Hammer 提出的几何断层成像 X 射线问题的剩余情形（8 次尝试中 7 次坦承解不出，1 次给出完整证明），配合多智能体证明系统 HyProver 推广到任意维度。腾讯开源了 52 道题的全部思维链（含失败尝试）和 HyProver。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">未解数学题单次通过率（pass@1）</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 276" width="100%" height="276" role="img" aria-label="未解数学题单次通过率（pass@1）" preserveAspectRatio="xMidYMid meet"><title>未解数学题单次通过率（pass@1）</title><text x="116" y="38.0" text-anchor="end" class="chart-label">GPT-6.1 Sol</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">59.3%</text><text x="116" y="74.0" text-anchor="end" class="chart-label">GPT-5.6 Sol</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="339.1" height="14" rx="3"></rect><text x="473.1" y="74.0" text-anchor="start" class="chart-val">43.9%</text><text x="116" y="110.0" text-anchor="end" class="chart-label">Kimi K3.1 Pro</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="242.5" height="14" rx="3"></rect><text x="376.5" y="110.0" text-anchor="start" class="chart-val">31.4%</text><text x="116" y="146.0" text-anchor="end" class="chart-label">Hy4</text><rect class="chart-track" x="126" y="135.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="135.0" width="203.9" height="14" rx="3"></rect><text x="337.9" y="146.0" text-anchor="start" class="chart-val">26.4%</text><text x="116" y="182.0" text-anchor="end" class="chart-label">Qwen4-Max</text><rect class="chart-track" x="126" y="171.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="171.0" width="159.9" height="14" rx="3"></rect><text x="293.9" y="182.0" text-anchor="start" class="chart-val">20.7%</text><text x="116" y="218.0" text-anchor="end" class="chart-label">DeepSeek V4.1 Flash</text><rect class="chart-track" x="126" y="207.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="207.0" width="157.6" height="14" rx="3"></rect><text x="291.6" y="218.0" text-anchor="start" class="chart-val">20.4%</text><text x="116" y="254.0" text-anchor="end" class="chart-label">GLM-5.4</text><rect class="chart-track" x="126" y="243.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="243.0" width="124.3" height="14" rx="3"></rect><text x="258.3" y="254.0" text-anchor="start" class="chart-val">16.1%</text></svg>
+      <div class="item-chart-source">来源：<a href="https://hy.tencent.ai/research/hymath?langVersion=en" target="_blank" rel="noopener">https://hy.tencent.ai/research/hymath?langVersion=en</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">228</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">35</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:15%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://hy.tencent.ai/research/hymath?langVersion=en" target="_blank">阅读报告</a>
+      <a href="https://news.ycombinator.com/item?id=50784883" target="_blank">HN 讨论 (35 评论)</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
