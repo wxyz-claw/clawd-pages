@@ -109,6 +109,7 @@
     
     .item-meta {
       display: flex;
+      flex-wrap: wrap;
       gap: 16px;
       font-size: 0.8rem;
       color: var(--text-muted);
@@ -205,6 +206,172 @@
     .hn-title a { color: inherit; text-decoration: none; }
     .hn-title a:hover { color: var(--accent); }
     .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
   </style>
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#0e1116">
@@ -236,7 +403,29 @@
     </ul>
   </div>
 
-    <div class="section">
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">密码学警报：Anthropic…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">Agent 工程</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">算力与资本：Colossus …</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">马斯克巡视 Colossus 1 与 …</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4.6万 赞</span></li>
+        <li><span class="ov-label">Anthropic × OpenAI</span><span class="ov-bar" aria-hidden="true"><i style="width:56%"></i></span><span class="ov-count">2.3万 赞</span></li>
+        <li><span class="ov-label">X Money 宣称「后量子就绪」；加…</span><span class="ov-bar" aria-hidden="true"><i style="width:37%"></i></span><span class="ov-count">1.6万 赞</span></li>
+        <li><span class="ov-label">@poteto 发布 samwise</span><span class="ov-bar" aria-hidden="true"><i style="width:12%"></i></span><span class="ov-count">5389 赞</span></li>
+        <li><span class="ov-label">@steipete：最新模型不再需要我…</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">2210 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
     <div class="section-header">
       <span class="emoji">🔐</span>
       <h2>密码学警报：Anthropic 与 OpenAI 联合披露，后量子迁移提前</h2>
@@ -244,6 +433,12 @@
   <div class="item">
     <div class="item-title"><span class="tag hot">官方声明</span> Anthropic × OpenAI：未发布模型找到了互联网密码学的数学弱点，自家系统 2027 上半年完成后量子迁移</div>
     <div class="item-body">1）<strong>发生了什么</strong>：两家实验室的研究员在过去几个月测试未发布模型时，<strong>各自</strong>发现了保护互联网的部分密码学中的弱点。声明强调弱点存在于<strong>底层数学</strong>、一直都在；<strong>不影响 NIST 后量子标准</strong>，也不构成对公众的即时威胁；与 Anthropic 近期的格密码论文无关。<br>2）<strong>怎么处理</strong>：已第一时间报告美国政府并就披露内容和时机密切协商，政府在 12 月 2 日的公告中已提及；两家支持政府加速迁移到后量子密码的呼吁，并把自身系统的迁移<strong>从数年后提前到 2027 年上半年</strong>，关键系统更早完成。<br>3）<strong>不公开什么</strong>：限制了相关发现的访问、收紧了最强模型的安全措施，<strong>不发布方法和确切发现时间线</strong>，并加强商用和内部模型的防护，防止被用于开发针对常用密码学的新攻击。<code>@sama</code> 转发致谢 Anthropic。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2.3万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">4107</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:18%"></i></span></span>
+      <span class="metric"><span class="metric-num">2104</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">7101</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:31%"></i></span></span>
+    </div>
     <div class="item-meta">
       <a href="https://x.com/AnthropicAI/status/2129264898932899987" target="_blank">@AnthropicAI：联合声明</a>
       <a href="https://x.com/OpenAI/status/2129265016436334731" target="_blank">@OpenAI：联合声明</a>
@@ -253,6 +448,17 @@
   <div class="item">
     <div class="item-title"><span class="tag warn">市场反应</span> X Money 宣称「后量子就绪」；加密市场一周爆仓 90 亿美元，比特币 ETF 两天流出 12.5 亿</div>
     <div class="item-body">声明发出约一小时后，<code>@XMoney</code> 称已<strong>后量子就绪</strong>：浏览器连接只走 TLS 1.3，密钥交换用 <code>X25519MLKEM768</code>（防「先存后解密」），证书用 P-384，符合 NSA 过渡期指引（<code>@elonmusk</code> 随后推广 X Money）。市场面：据 <code>@WatcherGuru</code>，本周加密市场爆仓超 <code>$9,000,000,000</code>（多头 <code>$69</code> 亿、空头 <code>$22</code> 亿），现货比特币 ETF 过去 48 小时净流出超 <code>$12.5</code> 亿。注意：WatcherGuru 为快讯账号，数字以原始数据源为准。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">本周加密市场爆仓</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="本周加密市场爆仓" preserveAspectRatio="xMidYMid meet"><title>本周加密市场爆仓</title><text x="116" y="38.0" text-anchor="end" class="chart-label">多头</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">69 亿</text><text x="116" y="74.0" text-anchor="end" class="chart-label">空头</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="146.0" height="14" rx="3"></rect><text x="280.0" y="74.0" text-anchor="start" class="chart-val">22 亿</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/WatcherGuru/status/2129328758624788941" target="_blank" rel="noopener">https://x.com/WatcherGuru/status/2129328758624788941</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1.6万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1789</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">1149</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">1881</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+    </div>
     <div class="item-meta">
       <a href="https://x.com/XMoney/status/2129282497926283285" target="_blank">@XMoney：后量子就绪的技术细节</a>
       <a href="https://x.com/WatcherGuru/status/2129328758624788941" target="_blank">@WatcherGuru：本周爆仓 $90 亿</a>
@@ -269,6 +475,12 @@
   <div class="item">
     <div class="item-title"><span class="tag hot">苦涩的教训</span> @steipete：最新模型不再需要我的 CLI，直接打开 SQLite；另开源 imsgcrawl / wacrawl 给 Dot 读消息</div>
     <div class="item-body">1）<strong>观察</strong>：Peter Steinberger 写过一批让 Agent 访问本地数据的 CLI，现在发现<strong>最新一代模型直接打开 SQLite 数据库就能读，不再需要这层封装</strong>——「苦涩的教训又一次应验」（收藏 <code>349</code>）。<br>2）<strong>工具</strong>：他同时推荐让 OpenAI 的 Dot 安装 <code>openclaw/imsgcrawl</code> 或 <code>openclaw/wacrawl</code>，<strong>不用电脑操控（computer use）就能读取 iMessage / WhatsApp</strong>，再配一句「每 10 分钟检查消息、帮我做个更好的朋友」（收藏 <code>1,858</code>）；还可以通过 iMessage 把位置共享给 Dot，配合 <code>openclaw/spogo</code> 让它在你到健身房时自动放歌。<br>3）<strong>成本</strong>：他称 Dot 的用量目前<strong>免费、近乎无限，不占订阅额度</strong>。可迁移的经验：给 Agent 的工具层越薄越好，能直接暴露数据就别再包一层 CLI。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2210</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">50</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:2%"></i></span></span>
+      <span class="metric"><span class="metric-num">126</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">764</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:35%"></i></span></span>
+    </div>
     <div class="item-meta">
       <a href="https://x.com/steipete/status/2129344796506657146" target="_blank">@steipete：模型直接读 SQLite</a>
       <a href="https://x.com/steipete/status/2129329840520339954" target="_blank">@steipete：imsgcrawl / wacrawl</a>
@@ -279,6 +491,12 @@
   <div class="item">
     <div class="item-title"><span class="tag new">代码库维护 Bot</span> @poteto 发布 samwise：定期「修剪」代码库，让它对 Agent 更确定、可验证、省 token</div>
     <div class="item-body"><code>@poteto</code> 推出一个 Bot <strong>samwise</strong>：为你的代码库建立<strong>定期例行任务</strong>，目标是让代码库对 Agent 来说<strong>更确定（deterministic）、更可验证、更省 token</strong>，底层使用 <code>pstack</code>。帖子收藏 <code>3,619</code>，几乎与点赞数持平，说明大家是当工具存下来的。同一晚他还发了一句观点：<strong>「中心化的软件工厂是计划经济，押注个人卓越」</strong>（收藏 <code>313</code>），与「Agent 流水线集中编排」的路线唱反调。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">5389</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:97%"></i></span></span>
+      <span class="metric"><span class="metric-num">280</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">405</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">5559</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
     <div class="item-meta">
       <a href="https://x.com/poteto/status/2129302748898484386" target="_blank">@poteto：samwise</a>
       <a href="https://x.com/poteto/status/2129382835240710394" target="_blank">@poteto：软件工厂是计划经济</a>
@@ -294,6 +512,12 @@
   <div class="item">
     <div class="item-title"><span class="tag info">算力</span> 马斯克巡视 Colossus 1 与 2 及 Duke 电厂：只有「现在已上线」的 GB300 才算数</div>
     <div class="item-body"><code>@elonmusk</code> 称连夜巡视了 SpaceX 的 Colossus 1、2 超算集群和 Duke 电厂，感谢团队「创下世界纪录的速度」让大量算力上线，并承诺让集群成为田纳西、密西西比（孟菲斯与 Southaven）社区的长期资产（点赞 <code>3.3</code> 万）。在回复 SemiAnalysis 的讨论时他补了一句更有信息量的话：<strong>只有当下真正在线的 GB300 才重要</strong>，而且要有好的软件和物理安全——未来的交付承诺不算。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">4.6万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">4015</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">1694</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">1276</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+    </div>
     <div class="item-meta">
       <a href="https://x.com/elonmusk/status/2129280423226380508" target="_blank">@elonmusk：Colossus 巡视</a>
       <a href="https://x.com/elonmusk/status/2129282755578020014" target="_blank">@elonmusk：GB300 在线才算数</a>
@@ -302,6 +526,22 @@
   <div class="item">
     <div class="item-title"><span class="tag info">财报预期</span> FactSet：标普 500 第四季度盈利预计同比 +29.5%、营收 +14.5%，均高于 9 月底预期</div>
     <div class="item-body">FactSet 数据：标普 500 第四季度<strong>盈利同比增长预期 <code>29.5%</code></strong>（9 月 30 日为 <code>27.6%</code>），<strong>营收增长预期 <code>14.5%</code></strong>（9 月 30 日为 <code>12.2%</code>）；已有 <code>56</code> 家公司发布正面 EPS 指引，其中信息技术板块 <code>39</code> 家。与加密市场的大幅去杠杆形成对照。另：《经济学人》评 Leopold Aschenbrenner 的新信件——他已不再做空股票，但列了一长串他认为会变得一文不值的东西。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HYzeUvVW0AAZiD9.png?name=medium" alt="FactSet bar chart of S&amp;P 500 year-over-year earnings growth by sector for Q4 2026, comparing today’s estimate with the September 30 estimate." loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>标普 500 各板块第四季度盈利同比增长：深蓝为当前预期（整体 29.5%），灰色为 9 月 30 日（27.6%）。</figcaption>
+    </figure>
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HYz5yJTXQAAWqxg.png?name=medium" alt="FactSet bar chart of S&amp;P 500 year-over-year revenue growth by sector for Q4 2026, comparing today’s estimate with the September 30 estimate." loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>标普 500 各板块第四季度营收同比增长：深蓝为当前预期（整体 14.5%），灰色为 9 月 30 日（12.2%）。</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">17</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:24%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+    </div>
     <div class="item-meta">
       <a href="https://x.com/FactSet/status/2129321173817110841" target="_blank">@FactSet：Q4 盈利增长预期</a>
       <a href="https://x.com/FactSet/status/2129351366107668964" target="_blank">@FactSet：Q4 营收增长预期</a>
@@ -318,6 +558,11 @@
   <div class="item">
     <div class="item-title"><span class="tag new">Agent 搜索范围</span> Talos v0.1.20：引导模型从最窄的已知目录开始搜索，A/B 中正确选择从 2/10 升到 7/10</div>
     <div class="item-body">来自基准测试日志的一个具体失败：某 Agent 从根目录 <code>/</code> 跑 Glob 去找 <code>etc/nginx/**</code>，耗时 <code>6.8</code> 秒、零匹配。开源 Rust Agent Talos 在 v0.1.20 里加了提示，<strong>让模型从它已知的最窄目录开始搜索</strong>；作者的 A/B 测试中，限定范围的选择从 <code>2/10</code> 提高到 <code>7/10</code>。小样本，但这是一个可直接搬到自家 Agent 工具描述里的技巧。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Talos 限定搜索范围后的正确选择（/10）</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="Talos 限定搜索范围后的正确选择（/10）" preserveAspectRatio="xMidYMid meet"><title>Talos 限定搜索范围后的正确选择（/10）</title><text x="116" y="38.0" text-anchor="end" class="chart-label">改前</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="130.9" height="14" rx="3"></rect><text x="264.9" y="38.0" text-anchor="start" class="chart-val">2/10</text><text x="116" y="74.0" text-anchor="end" class="chart-label">v0.1.20</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="74.0" text-anchor="start" class="chart-val">7/10</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/_xuvyn/status/2129385649153425739" target="_blank" rel="noopener">https://x.com/_xuvyn/status/2129385649153425739</a></div>
+    </figure>
     <div class="item-meta">
       <a href="https://x.com/_xuvyn/status/2129385649153425739" target="_blank">@_xuvyn：Talos 搜索范围 A/B</a>
     </div>
@@ -325,6 +570,17 @@
   <div class="item">
     <div class="item-title"><span class="tag new">省 token 的 Skill</span> 「Answer me with HTML」：模型只写 Markdown 草稿，排版和 SVG 图交给 CLI，输出 token 612 对 4,893</div>
     <div class="item-body">一个 Agent Skill：把难题的回答变成<strong>一页可读的 HTML</strong>——模型只负责写 Markdown 草稿，<strong>布局和 SVG 图示由 CLI 完成</strong>。项目自带基准称输出 <code>612</code> 个 token，而手写同等页面需要 <code>4,893</code> 个；MIT 许可。思路同样可迁移：让模型产出结构，确定性的渲染交给代码。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">生成同等页面的输出 token</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="生成同等页面的输出 token" preserveAspectRatio="xMidYMid meet"><title>生成同等页面的输出 token</title><text x="116" y="38.0" text-anchor="end" class="chart-label">Skill + CLI</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="57.3" height="14" rx="3"></rect><text x="191.3" y="38.0" text-anchor="start" class="chart-val">612</text><text x="116" y="74.0" text-anchor="end" class="chart-label">手写页面</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="74.0" text-anchor="start" class="chart-val">4893</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/hsianghui/status/2129382449654419865" target="_blank" rel="noopener">https://x.com/hsianghui/status/2129382449654419865</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">12</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:67%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">18</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
     <div class="item-meta">
       <a href="https://x.com/hsianghui/status/2129382449654419865" target="_blank">@hsianghui：Answer me with HTML</a>
     </div>
@@ -332,7 +588,23 @@
   </div>
   </div>
 
-  <div id="view-hn" hidden>  <div class="section">
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">AI 实验室：密码学联合声明、…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Anthropic 与 OpenAI …</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">915 分</span></li>
+        <li><span class="ov-label">Mistral Vibe</span><span class="ov-bar" aria-hidden="true"><i style="width:36%"></i></span><span class="ov-count">329 分</span></li>
+        <li><span class="ov-label">LessWrong</span><span class="ov-bar" aria-hidden="true"><i style="width:31%"></i></span><span class="ov-count">281 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
     <div class="section-header">
       <span class="emoji">🔥</span>
       <h2>AI 实验室：密码学联合声明、Mistral Vibe，以及对 Anthropic 的批评</h2>
@@ -340,6 +612,10 @@
   <div class="item">
     <div class="item-title"><span class="tag hn-915">HN · 915 分 · 662 评论</span> Anthropic 与 OpenAI 联合声明：未发布模型发现互联网密码学的数学弱点</div>
     <div class="item-body">两家实验室在测试未发布模型时各自发现部分常用密码学的底层数学弱点，已报告美国政府（政府 12 月 2 日公告已提及）。声明称<strong>不影响 NIST 后量子标准、不构成即时威胁</strong>，但两家把自身系统的后量子迁移提前到 <strong>2027 年上半年</strong>，关键系统更早完成；方法和确切时间线不公开，并收紧了最强模型的访问和防护。引用图灵奖得主 Shafi Goldwasser 的观点：放慢正当研究挡不住对手做出类似发现。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">915</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">662</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:72%"></i></span></span>
+    </div>
     <div class="item-meta">
       <a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank">阅读声明</a>
       <a href="https://news.ycombinator.com/item?id=50775641" target="_blank">HN 讨论 (662 评论)</a>
@@ -348,6 +624,10 @@
   <div class="item">
     <div class="item-title"><span class="tag hn-329">HN · 329 分 · 119 评论</span> Mistral Vibe：面向「大块头」代码库的编码 Agent（原 Le Chat）</div>
     <div class="item-body">Mistral 把 Le Chat 改名为 <strong>Vibe</strong>，定位为面向长程任务、熟悉你的知识和工具的 AI Agent，提供 macOS 和 Windows 桌面端，界面区分「Chats」与「Sessions」并支持定时任务。官网演示用 Mistral Large 4 排查一个预览服务的 SSRF：推断攻击链经 <code>169.254.169.254</code> 元数据服务窃取 IAM 角色凭证、解释为何出口白名单和 DNS 重绑定拦不住，并给出 CloudTrail 查询语句和「强制 IMDSv2」的首要修复。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">329</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">119</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:36%"></i></span></span>
+    </div>
     <div class="item-meta">
       <a href="https://mistral.ai/products/vibe/" target="_blank">阅读原文</a>
       <a href="https://news.ycombinator.com/item?id=50774578" target="_blank">HN 讨论 (119 评论)</a>
@@ -356,6 +636,10 @@
   <div class="item">
     <div class="item-title"><span class="tag hn-281">HN · 281 分 · 186 评论</span> LessWrong：Anthropic 没有践行它自己的理念</div>
     <div class="item-body">So8res（Nate Soares）认为 Anthropic 的行为与其领导层表达的世界观不符：领导者承认超级智能可能毁灭人类，却以「比对手更安全地竞赛」为由继续推进；文章批评 Dario 在 Anderson Cooper 访谈和国会证词中回避风险问题，并列出实验室「真正在努力」时应做的事——公开说明什么情况会让你<strong>暂停 AI 研发</strong>、尽可能公开进展与对齐状况、发布具体的超级智能对齐计划（或承认没有）、进行暂停/减速演练。属观点文章。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">281</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">186</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:66%"></i></span></span>
+    </div>
     <div class="item-meta">
       <a href="https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals" target="_blank">阅读原文</a>
       <a href="https://news.ycombinator.com/item?id=50777628" target="_blank">HN 讨论 (186 评论)</a>

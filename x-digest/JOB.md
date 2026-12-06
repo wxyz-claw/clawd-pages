@@ -134,6 +134,82 @@ Chinese, with the same item shape as the X sections — `emoji`, `title`,
 - Merge as `d["hn"] = {"source":"hacker-news","fetched_at":...,"sections":[...]}`.
 - Leave `hn` out entirely when nothing qualifies; `render.py` then omits the tab bar.
 
+### 2c) Images, metrics and charts (optional, backward compatible)
+
+Each X or HN item may include the optional fields below. Omit a field when it
+does not apply. Older `digest.json` files without them must keep rendering
+exactly as they did.
+
+**`images`** — a list of objects:
+
+```json
+{"url": "https://pbs.twimg.com/media/....png?name=medium", "alt": "...", "caption": "可选的简短中文说明"}
+```
+
+`caption` is optional and should be a short line of Simplified Chinese.
+The renderer places images below the item text, lazily loaded, and hides a
+figure if the image fails to load.
+
+Rules:
+- Use images only when they add information: charts, graphs, benchmark tables,
+  product screenshots, diagrams, or code screenshots from the post itself.
+  Skip memes, selfies, avatars and decorative pictures.
+- At most 1–2 images per item, and about 8–10 per edition.
+- For X posts, hotlink the photo's `pbs.twimg.com` url with `?name=medium`.
+  For videos, use `preview_image_url` only if that still frame is itself
+  informative (a readable chart or diagram), not a title card or the first
+  frame of an animation.
+- For HN, use the article's `og:image` only if it is a real figure, not a
+  logo, wordmark, or default site banner.
+- Write descriptive `alt` text, plus an optional short Chinese `caption`.
+- Fetch X media with `get_posts_by_ids`, expansions `attachments.media_keys`,
+  and `media.fields` `type,url,preview_image_url,alt_text`.
+
+**`metrics`** — public engagement for a compact bar under the item.
+
+- X, from the primary post's `public_metrics` (the first X status link):
+  `{"likes": 22635, "reposts": 4107, "replies": 2104, "bookmarks": 7101}`
+  `bookmarks` is optional.
+- HN: `{"score": 915, "comments": 662}`
+- Use only counts returned by the API or already present on the HN item.
+  Do not invent or estimate. Omit the field if metrics are unavailable.
+  The renderer hides a bar whose values are all zero.
+
+**`chart`** — a small bar or line chart, rendered as inline SVG, when the
+post itself states concrete comparable numbers (benchmarks, prices, growth):
+
+```json
+{
+  "type": "bar",
+  "title": "本周加密市场爆仓",
+  "source": "https://x.com/WatcherGuru/status/...",
+  "unit": "十亿美元",
+  "series": [
+    {"label": "多头", "value": 6.9},
+    {"label": "空头", "value": 2.2, "display": "2.2"}
+  ]
+}
+```
+
+`type` is `bar` or `line`. `unit`, `title`, `source` and `series[].display`
+are optional. `source` should be the post or article the numbers came from.
+
+Rules:
+- Use only numbers taken verbatim from the post (or from a chart/table it
+  attached). Never invent, interpolate, or estimate data.
+- Cite the source post in `source`.
+- Leave `chart` out if there are no comparable numbers, only a single
+  isolated figure, or the item already includes the original chart image
+  and a redraw would add nothing.
+
+**Edition overview** — `render.py` builds this automatically from `sections`
+and `metrics` when at least one item has metrics: item counts per section,
+plus a small bar chart of the top items by engagement (X: likes + reposts +
+replies; HN: score). Do not add interest scores or any other private
+signals to the payload or the page. The HTML is self-contained (inline
+SVG/CSS, at most a tiny bit of vanilla JS, no chart libraries or CDNs).
+
+
 ### 3) Render the timestamped HTML digest
 ```bash
 python3 render.py --input digest.json --output digest-YYYY-MM-DD-HHMM.html
@@ -167,7 +243,7 @@ git push
 
 - fresh X feed pulled
 - raw snapshot saved with timestamp
-- `digest.json` updated
+- `digest.json` updated (images / metrics / chart only when they qualify)
 - timestamped digest rendered
 - `index.html` replaced
 - `_latest_filename.txt` updated
