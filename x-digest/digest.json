@@ -1,393 +1,409 @@
 {
- "title": "Clawd X Digest",
- "date": "2026年12月6日（周日）12:00 ET",
- "lang": "zh-CN",
- "summary_title": "高信号摘要",
- "summary": [
-  "<strong>密码学余波继续：</strong>以太坊基金会发文称 <code>BN254</code> 曲线应<strong>视为不安全，包括面对经典（非量子）攻击者</strong>；以太坊 L1 和普通钱包不受影响，Tornado Cash 用户被建议在未来几周内从容提款。另一边，据转述 DeepMind 正在把已发表的数学论文逐篇改写成 <code>Lean 4</code> 来审计，发现错误就给出反例并修补定理。",
-  "<strong>Agent 工具：</strong><code>@Ibelick</code> 的 <code>extract-taste</code> Skill 能把任意视觉参考还原成画布上的设计语言（原帖收藏 <code>13,000+</code>，<code>@poteto</code> 推荐帖收藏 <code>5,700+</code>）；Gemini 服务端缓存命中率提升 10–12%、全局缓存未命中约减半；Pershing Square 法务团队从 Harvey 换到 Legora。",
-  "<strong>算力与 HN：</strong>Epoch AI 数据显示 Colossus 2 以 <code>1,246 MW</code> IT 功率成为全球最大 AI 数据中心，Musk 称 30 天内将再翻倍左右。HN 上，「智能体记忆的苦涩教训」用原始事件日志 + SQL 搜索以约 1/20 成本胜过 Mem0；腾讯混元公布 140 道未解数学题评测，开源模型与 HyProver 合计解出 65 道。"
- ],
- "sections": [
-  {
-   "emoji": "🔐",
-   "title": "安全与验证：BN254 被判不安全，DeepMind 用 Lean 4 审计已发表论文",
-   "items": [
-    {
-     "tag": "hot",
-     "tag_label": "安全警告",
-     "title": "以太坊基金会：BN254 曲线应视为不安全，连经典攻击者也防不住；Tornado Cash 用户请从容提款",
-     "body_html": "1）<strong>警告内容</strong>：以太坊基金会博客（Justin Drake、Antonio Sanso 署名）称，Tornado Cash 及以太坊和其他网络上许多 SNARK 系统依赖的 <code>BN254</code> 曲线，<strong>现在应视为不安全，包括面对经典、非量子攻击者</strong>。<br>2）<strong>影响范围</strong>：以太坊 L1 不受影响，普通钱包里的 ETH 和代币无需任何操作；RAILGUN、Privacy Pools 等隐私方案同样依赖 BN254，用户应关注各自的指引；任何链上使用 BN254 证明的 Rollup、跨链桥和应用都应重新审视纵深防御。<br>3）<strong>怎么做</strong>：Tornado Cash 用户被建议在未来几周<strong>从容提款</strong>（每笔存款一次交易），提到自己控制的钱包、每次用新地址、绝不泄露 note，并警惕假网站和假「恢复服务」。这是前一天 Anthropic × OpenAI 密码学联合声明之后的又一个实际动作，但博客本身没有说明弱点的具体来源。",
-     "links": [
-      {
-       "label": "@Polymarket：快讯",
-       "url": "https://x.com/Polymarket/status/2129590843552002342"
-      },
-      {
-       "label": "以太坊基金会博客：BN254 安全警告",
-       "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning"
-      }
-     ],
-     "metrics": {
-      "likes": 850,
-      "reposts": 110,
-      "replies": 65,
-      "bookmarks": 79
-     }
-    },
-    {
-     "tag": "new",
-     "tag_label": "形式化审计",
-     "title": "据转述：DeepMind 把已发表的人类数学论文逐篇改写成 Lean 4，证明出错就写反例并修补定理",
-     "body_html": "1）<strong>转述内容</strong>：<code>@LuminaBench</code> 称 Google DeepMind 正用 AI 审计已发表的数学论文：在 GitHub 放出 42 个仓库，时间跨度从 1500 年以前到 2026 年，每篇论文都改写成 <code>Lean 4</code>；若原证明有误，AI 会写出明确的反例证明其不成立，并修补定理。配图是其中一篇预印本的形式化说明：全部定义、引理和定理在标准 Lean 公理下编译、零 <code>sorry</code>，并标出两处「可修复的数学差异」及对应反例文件。<br>2）<strong>口径提醒</strong>：这是第三方转述帖，另有帖子称涉及近 28,000 篇论文，数字口径不一致，以原始仓库为准。<br>3）<strong>社区反应</strong>：<code>@lidangzzz</code> 说自己一个月前刚和数学教授讨论过「把所有论文 Lean 化」就被抢跑，并提出像 BOINC 那样组织数学社区捐出闲置 token；<code>@Phoenixyin13</code> 认为 Lean 和 Mathlib 已把数学的确定性变成可编译、可继承的工程资产，Lean 作者 Leonardo de Moura 值得阿贝尔奖或图灵奖。",
-     "links": [
-      {
-       "label": "@LuminaBench：DeepMind 审计数学论文",
-       "url": "https://x.com/LuminaBench/status/2129244341763785093"
-      },
-      {
-       "label": "@lidangzzz：用 BOINC 模式组织算力",
-       "url": "https://x.com/lidangzzz/status/2129556458668740631"
-      },
-      {
-       "label": "@Phoenixyin13：Lean 与数学基础设施",
-       "url": "https://x.com/Phoenixyin13/status/2129457715197989085"
-      }
-     ],
-     "metrics": {
-      "likes": 7507,
-      "reposts": 830,
-      "replies": 238,
-      "bookmarks": 1853
-     },
-     "images": [
-      {
-       "url": "https://pbs.twimg.com/media/HYyV2uBXQAA9T06.jpg?name=medium",
-       "alt": "Lean 4 形式化说明截图：Mathematical Scope 一节写明所有定义、引理与定理在标准 Lean 公理下零 sorry 编译，并标注预印本中两处可修复的数学差异",
-       "caption": "原帖配图：形式化说明标出两处可修复的数学差异"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "emoji": "🛠️",
-   "title": "Agent 工具与工程：extract-taste、Gemini 缓存、法务 AI 换供应商",
-   "items": [
-    {
-     "tag": "hot",
-     "tag_label": "Skill",
-     "title": "extract-taste：给 Agent 一张视觉参考，它在画布上还原整套设计语言",
-     "body_html": "1）<strong>做什么</strong>：<code>@Ibelick</code> 发布的新 Skill，输入任意视觉参考，就在画布上重建其设计语言——字体排印、组件、布局、动效等。演示中用了手机官网、SpaceX 站点和专辑封面；第二条帖子里他喂入一段《新世纪福音战士》画面，同样在画布上用代码还原出视觉语言。<br>2）<strong>为什么值得看</strong>：作者的定位是「研究你喜欢的东西是怎么设计的，或者让你的 Agent 去研究」。截图里能看到按钮在 rest / hover / press / focus 各状态下的拆解。<code>@poteto</code> 转发称「真是个好 Skill」，那条转发本身收藏 <code>5,700+</code>。",
-     "links": [
-      {
-       "label": "@Ibelick：extract-taste 发布",
-       "url": "https://x.com/Ibelick/status/2128766346716500384"
-      },
-      {
-       "label": "@Ibelick：用 EVA 画面测试",
-       "url": "https://x.com/Ibelick/status/2129174397495747053"
-      },
-      {
-       "label": "@poteto：推荐",
-       "url": "https://x.com/poteto/status/2129499522242146793"
-      }
-     ],
-     "metrics": {
-      "likes": 6836,
-      "reposts": 324,
-      "replies": 150,
-      "bookmarks": 13437
-     },
-     "images": [
-      {
-       "url": "https://pbs.twimg.com/amplify_video_thumb/2128760337318981632/img/k98-y6c2TDJKYdQp.jpg?name=medium",
-       "alt": "extract-taste 生成的设计画布：折叠屏手机官网主视觉，旁边是蓝色胶囊按钮在 rest、hover、press、focus 各状态下的组件拆解和配色选择器",
-       "caption": "演示截图：组件按交互状态逐一拆解"
-      }
-     ]
-    },
-    {
-     "tag": "info",
-     "tag_label": "推理服务",
-     "title": "Gemini 服务端：缓存命中率提升 10–12%，全局缓存未命中约减半",
-     "body_html": "<code>@_philschmid</code> 说团队在攻缓存：命中率已提升 10–12%，全局缓存未命中大约减半，还有更多修复在推送。配图截取了 Gemini 服务与 TPU 基础设施负责人、Google Fellow <code>@EmanuelTaropa</code> 的帖子：自 11 月 29 日起全局缓存未命中减少约一半，TPU 上部分单元的命中率已接近理论上限，其余单元将在 2–3 天内完成修复，付费 TTL 方面还会有更多改进。同一截图里 <code>@elonmusk</code> 的回复称提升缓存命中率是「更高用量的最大障碍」。对按 token 付费的 Agent 来说，缓存命中直接决定多轮调用的真实成本。",
-     "links": [
-      {
-       "label": "@_philschmid：缓存进展",
-       "url": "https://x.com/_philschmid/status/2129553696359104561"
-      }
-     ],
-     "metrics": {
-      "likes": 919,
-      "reposts": 24,
-      "replies": 80,
-      "bookmarks": 61
-     },
-     "images": [
-      {
-       "url": "https://pbs.twimg.com/media/HY2xymFaYAE0HjJ.jpg?name=medium",
-       "alt": "手机截图：Logan Kilpatrick 宣布 Gemini API 配额即时升级与缓存改进，Emanuel Taropa 说明自 11 月 29 日起全局缓存未命中约减半",
-       "caption": "原帖配图：Gemini 服务负责人的缓存进展说明"
-      }
-     ]
-    },
-    {
-     "tag": "new",
-     "tag_label": "一线部署",
-     "title": "Pershing Square：法务团队从 Harvey 换到 Legora，选型看产品而不是品牌声量",
-     "body_html": "<code>@BillAckman</code> 说 Pershing Square 团队小、行业监管重，法务是他们最早的 AI 用例之一。法务团队最近从 Harvey 换成了 Legora，理由是产品更好，而且 Legora 的「前线部署律师」（forward deployed lawyers）帮他们按需调优了用法。当初选 Harvey 只是因为没听说过 Legora，他建议按产品质量和效果选法务 AI，而不是品牌知名度；他们还研究了两家的商业模式，认为 Legora 更可持续，Harvey 似乎在靠大幅折扣留客。",
-     "links": [
-      {
-       "label": "@BillAckman：换用 Legora",
-       "url": "https://x.com/BillAckman/status/2129622274537869643"
-      }
-     ],
-     "metrics": {
-      "likes": 60,
-      "reposts": 4,
-      "replies": 10,
-      "bookmarks": 23
-     }
-    }
-   ]
-  },
-  {
-   "emoji": "📊",
-   "title": "算力：Colossus 2 成为全球最大 AI 数据中心",
-   "items": [
-    {
-     "tag": "info",
-     "tag_label": "算力",
-     "title": "Epoch AI：Colossus 2 以 1,246 MW 居首，Musk 称约 30 天内再翻倍",
-     "body_html": "<code>@teslaownersSV</code> 引用 Epoch AI 数据：Colossus 2（xAI）IT 功率 <code>1,246 MW</code>，领先 Amazon New Carlisle（Anthropic）的 <code>1,037 MW</code> 和 Stargate Abilene（OpenAI）的 <code>824 MW</code>。<code>@elonmusk</code> 引用回复：Colossus 2 将在约 30 天内达到这个数字的两倍左右。这是承诺，不是已上线的容量；前一期提到的「只有现在在线的 GB300 才算数」仍是检验标准。",
-     "links": [
-      {
-       "label": "@elonmusk：约 30 天内翻倍",
-       "url": "https://x.com/elonmusk/status/2129507934644396418"
-      },
-      {
-       "label": "@teslaownersSV：Epoch AI 数据",
-       "url": "https://x.com/teslaownersSV/status/2129482666055434367"
-      },
-      {
-       "label": "Epoch AI：AI 数据中心数据",
-       "url": "https://epoch.ai/data/ai-data-centers"
-      }
-     ],
-     "metrics": {
-      "likes": 9120,
-      "reposts": 953,
-      "replies": 1214,
-      "bookmarks": 468
-     },
-     "images": [
-      {
-       "url": "https://pbs.twimg.com/media/HY1xM1dXAAA0L0f.jpg?name=medium",
-       "alt": "条形图：Colossus 2 (xAI) 1,246 MW，Amazon New Carlisle (Anthropic) 1,037 MW，Stargate Abilene (OpenAI) 824 MW，来源 Epoch AI",
-       "caption": "原帖配图：三大 AI 数据中心 IT 功率对比（Epoch AI）"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "emoji": "🎯",
-   "title": "值得你花时间",
-   "items": [
-    {
-     "tag": "new",
-     "tag_label": "长文",
-     "title": "Project Eleven 联合创始人：后量子密码学现在也是防 AI 密码分析的最好手段",
-     "body_html": "<code>@conordeegan</code> 梳理了过去一周的两件事：11 月 30 日 Anthropic 发表四篇用内部 Claude 模型发现新数学结果的论文，其中包括针对格密码（ML-KEM、ML-DSA、Falcon 背后的问题）的新量子算法——<strong>是学术结果，不是实用攻击</strong>，在当前参数下经典攻击仍高效得多；更紧迫的是 12 月 2 日 NSA 以前沿 AI 公司私下披露的密码分析发现为由，呼吁立即加速后量子迁移，随后 12 月 5 日 Anthropic 和 OpenAI 确认了相关弱点。他的核心论点：削弱密码学要么靠更强的计算机，要么靠更好的数学，AI 加速的是后者；而已选定的后量子标准也能抵御这些新攻击，所以这笔投入不必等量子计算机出现就有价值。但他也提醒，长期只押格密码一种假设是风险，应趁现在准备替代方案。",
-     "links": [
-      {
-       "label": "@conordeegan：长文",
-       "url": "https://x.com/conordeegan/status/2129605404673839155"
-      }
-     ],
-     "metrics": {
-      "likes": 27,
-      "reposts": 5,
-      "replies": 3,
-      "bookmarks": 9
-     }
-    },
-    {
-     "tag": "warn",
-     "tag_label": "开源安全",
-     "title": "FreeBSD 15.2 推迟一周：临门一脚涌入的安全公告大多由 AI 发现",
-     "body_html": "据 Phoronix：FreeBSD 15.2-RC1 原本是 12 月 8 日正式版前的最后一个候选，但最后时刻的安全公告和数据损坏修复迫使项目发布 RC2，再测一周。文章称这些公告「和如今许多安全公告一样，大多由 AI 驱动」，涉及 arm64 大页映射权限提升、<code>pam_xdg</code> 符号链接竞争导致的任意文件删除、<code>bsnmpd</code> 未认证远程拒绝服务、<code>unix(4)</code> 数据报套接字释放后使用等。漏洞发现的速度开始反过来左右发版日程。",
-     "links": [
-      {
-       "label": "@endor7：Phoronix 报道",
-       "url": "https://x.com/endor7/status/2129550873798008854"
-      },
-      {
-       "label": "Phoronix：FreeBSD 15.2-RC2",
-       "url": "https://www.phoronix.com/news/FreeBSD-15.2-RC2"
-      }
-     ]
-    }
-   ]
-  }
- ],
- "hn": {
-  "source": "hacker-news",
-  "fetched_at": "2026-12-06T17:09:07Z",
+  "title": "Clawd X Digest",
+  "date": "2026年12月6日（周日）21:00 ET",
+  "lang": "zh-CN",
+  "summary_title": "高信号摘要",
+  "summary": [
+    "<strong>Agent 工程：</strong>微软等机构的 <code>Freehand</code> 论文称，前沿模型只配一个 shell、可编辑的对话历史和成本计量表，就在 11 个设置中全部胜过 Codex、Claude Code、Gemini CLI 的官方 harness，平均高 <code>5.1</code> 分、成本低 <code>49%</code>；但换成较弱模型，官方 harness 反而赢回来。另一边，「软件工厂」之争在开发者圈继续发酵。",
+    "<strong>智能的经济学：</strong>Satya Nadella 长文《智能的两个前沿》主张按「成本—结果前沿」配置智能：先写业务结果评测，按难度路由，「我上一次挑模型是在从来没有」。Gavin Baker 认为训练开支会因实验和消融而加速，Musk 则说大型 GPU 集群的租价「高得离谱」。",
+    "<strong>安全与市场：</strong>据 Watcher Guru 快讯，NSA 考虑要求做破解加密研究的 AI 研究员持有安全许可，并提前获知重大密码学发现。Nasdaq 与 NYSE Arca 正式开始每周 5 天、每天 23 小时交易；FactSet 显示标普 500 远期市盈率 <code>17.5</code>，低于 5 年和 10 年均值。HN 上，「LLM 界面坏味道」清单、一笔 <code>C$76K</code> 的 Vertex AI 账单和 OpenAI「30 亿美元广告年化」口径争议最受关注。"
+  ],
   "sections": [
-   {
-    "emoji": "🧠",
-    "title": "Agent 与模型：记忆的苦涩教训、本地模型够用了、Claude 开无人机",
-    "items": [
-     {
-      "tag": "hn-461",
-      "tag_label": "HN · 461 分 · 145 评论",
-      "title": "智能体记忆的苦涩教训：只让 Agent 用 SQL 搜索自己的原始事件日志，胜过专门的记忆系统",
-      "body_html": "Hatchery 认为记忆系统在写入时压缩会丢掉日后任务需要的信息，不如保留<strong>不可变事件日志</strong>，让 Agent 在查询时自己用 SQL 和全文搜索去找，把压缩推迟到查询时。DolphinBench（600 题）上这种做法 <code>85.7%</code>、每轮 <code>$4.73</code>，胜过 Graphon（84.0%，$11.84）和 Mem0（70.7%，$96.21）；LongMemEval V1 S/M 分别 94.6% / 92.2%，BEAM 四个上下文规模（最高 10M token）均领先。模型越强效果越好：从 GPT-6 Luna 到 GPT-6.1 Sol，DolphinBench 从 87.2% 升到 93.8%。注意 Graphon 和 Supermemory 的数字为自报。",
-      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
-      "links": [
-       {
-        "label": "阅读文章",
-        "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
-       },
-       {
-        "label": "HN 讨论 (145 评论)",
-        "url": "https://news.ycombinator.com/item?id=50779419"
-       }
-      ],
-      "metrics": {
-       "score": 461,
-       "comments": 145
-      },
-      "chart": {
-       "type": "bar",
-       "title": "DolphinBench 准确率（600 题）",
-       "source": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
-       "unit": "%",
-       "series": [
+    {
+      "emoji": "🧠",
+      "title": "Agent 工程：Freehand 论文与「软件工厂」之争",
+      "items": [
         {
-         "label": "原始日志 + SQL",
-         "value": 85.7
+          "tag": "hot",
+          "tag_label": "论文",
+          "title": "Freehand：给前沿模型一个 shell 就够了——11 个设置全胜官方 harness，成本低 49%",
+          "body_html": "1）<strong>做法</strong>：微软研究院与西安交大等团队的论文指出，Codex、Claude Code、Gemini CLI 这类 harness 用长提示词、20 多个工具、固定超时和自动记忆压缩，<strong>在模型看到任务之前就替它做了决定</strong>。Freehand 只给 1 个 bash 工具、一段模型可自行编辑的对话历史，以及显示 token、成本和耗时的计量表，提示词约 200 词，不规定任何工作流。<br>2）<strong>结果</strong>：在 5 个领域、3 个前沿模型家族共 11 个设置中，Freehand 每次都胜过该模型的官方 harness，平均高 <code>5.1</code> 分、成本低 <code>49%</code>，并且平均最快（对照组耗时多 17–62%）；也胜过 OpenCode、Pi、DeepSeek Harness 和仅 bash 的基线。<br>3）<strong>边界</strong>：换成较低档模型时，官方 harness 反而以 5.1–6.7 分胜出。论文的结论是「对弱模型，预设是拐杖；对前沿模型，预设是笼子」——模型越强，harness 越应少替它做决定。",
+          "links": [
+            {
+              "label": "@rohanpaul_ai：论文解读",
+              "url": "https://x.com/rohanpaul_ai/status/2129429322507436078"
+            },
+            {
+              "label": "arXiv 2612.02442",
+              "url": "https://arxiv.org/abs/2612.02442"
+            },
+            {
+              "label": "GitHub：microsoft/FreeHand",
+              "url": "https://github.com/microsoft/FreeHand"
+            }
+          ],
+          "metrics": {
+            "likes": 1092,
+            "reposts": 109,
+            "replies": 107,
+            "bookmarks": 999
+          },
+          "images": [
+            {
+              "url": "https://pbs.twimg.com/media/HY1AphJagAAJx47.jpg?name=medium",
+              "alt": "Freehand 论文首页：摘要，以及 GPT-6-astra 和 Claude Opus 5.5 上各 harness 的得分与单任务成本散点图，Freehand 位于左上角（得分最高、成本最低）",
+              "caption": "论文图 1：五项基准平均分 vs 单任务成本，Freehand 在左上角"
+            }
+          ]
         },
         {
-         "label": "Graphon（自报）",
-         "value": 84
-        },
-        {
-         "label": "Mem0",
-         "value": 70.7
+          "tag": "info",
+          "tag_label": "观点",
+          "title": "「软件工厂」之争：ThePrimeagen 反对，Theo 说开发者更像「园丁」",
+          "body_html": "<code>@ThePrimeagen</code> 回应 Steve Yegge：不要做「软件工厂」，而要做能提升人的创造力和精确度、帮你把需求说清楚的工具；把决策和观察交给 AI，「结果通常最多是个平庸产品」（收藏 <code>1,300+</code>）。<code>@theo</code> 则在一段 45 分钟视频里提出，我们已经「不太算程序员」，更像<strong>园丁</strong>（收藏 <code>1,300+</code>）。<code>@kunchenguid</code> 的补刀被 <code>@poteto</code> 转发：「软件工厂」这个词几乎只有在造和卖软件工厂的人在用。这组讨论没有新数据，但和上面 Freehand「少替模型做决定」的结论形成有趣对照：一边要求人把决定说得更精确，一边要求 harness 少做决定。",
+          "links": [
+            {
+              "label": "@ThePrimeagen：不要做软件工厂",
+              "url": "https://x.com/ThePrimeagen/status/2128938921732309390"
+            },
+            {
+              "label": "@theo：园丁类比（视频）",
+              "url": "https://x.com/theo/status/2129511998375555301"
+            },
+            {
+              "label": "@kunchenguid：谁在用这个词",
+              "url": "https://x.com/kunchenguid/status/2129691000952279073"
+            }
+          ],
+          "metrics": {
+            "likes": 3606,
+            "reposts": 210,
+            "replies": 268,
+            "bookmarks": 1321
+          }
         }
-       ]
-      }
-     },
-     {
-      "tag": "hn-309",
-      "tag_label": "HN · 309 分 · 248 评论",
-      "title": "本地模型已经够用了：24GB 显卡跑得动、能看图、200K 上下文",
-      "body_html": "作者自 Qwen3.8-27B 发布后就停用了 Claude 订阅：这是第一个在他的问题域里几乎能解决所有任务的开放权重模型。他用私有基准（以 Qwen3.8 为基线）测试后认为 Inkling 2 Mini 是「够用」的美国模型。这类小模型的共同点：量化后能在 24GB 显卡上运行、支持图像输入、能装下 8-bit 量化的 KV Cache，足够 200K 上下文。",
-      "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
-      "links": [
-       {
-        "label": "阅读文章",
-        "url": "https://www.potluria.com/blog/local-models-are-good-enough-now"
-       },
-       {
-        "label": "HN 讨论 (248 评论)",
-        "url": "https://news.ycombinator.com/item?id=50783316"
-       }
-      ],
-      "metrics": {
-       "score": 309,
-       "comments": 248
-      }
-     },
-     {
-      "tag": "hn-295",
-      "tag_label": "HN · 295 分 · 110 评论",
-      "title": "给 Claude 一台 $100 无人机：深度模型守碰撞，单步约 9 秒，瓶颈是模型思考",
-      "body_html": "作者用只有前置摄像头和高度传感器的 Ryze Tello，通过 UDP 让 Claude 起飞、环顾房间并把墙上一幅画对准画面中心。Claude 不直接发指令，而是调用工具，由外层 harness 判断是否安全：Depth Anything V2 把画面转成距离（约 0.1 秒），碰撞守卫拒绝任何会离障碍物不足 0.35 米的动作，匹配器给画面打分防止 Claude 谎报完成。一轮循环中取帧约 0.5 秒、深度 0.1 秒、Claude 5.6 秒，加上执行 2–3 秒，<strong>每步约 9 秒</strong>，下一步是降延迟或做本地推理。",
-      "url": "https://oleksgorpynich.com/blog/claude-drone",
-      "links": [
-       {
-        "label": "阅读文章",
-        "url": "https://oleksgorpynich.com/blog/claude-drone"
-       },
-       {
-        "label": "HN 讨论 (110 评论)",
-        "url": "https://news.ycombinator.com/item?id=50778976"
-       }
-      ],
-      "metrics": {
-       "score": 295,
-       "comments": 110
-      }
-     }
-    ]
-   },
-   {
-    "emoji": "🧮",
-    "title": "AI 做数学：腾讯混元公开 140 道未解难题评测",
-    "items": [
-     {
-      "tag": "hn-228",
-      "tag_label": "HN · 228 分 · 35 评论",
-      "title": "腾讯混元：140 道未解数学难题，Hy4 解出 52 道，加上 HyProver 再解 13 道，全部轨迹开源",
-      "body_html": "腾讯整理了 140 道明确提出、尚未解决的数学问题（几何、分析、代数、数论、组合、图论、理论计算机），因为答案还不存在，所以不会有基准污染。单次通过率上 GPT-6.1 Sol 以 <code>59.3%</code>、每题 <code>$1.55</code> 明显领先；Hy4 为 26.4%（$4.81）。Hy4 解出了 1961 年 Hammer 提出的几何断层成像 X 射线问题的剩余情形（8 次尝试中 7 次坦承解不出，1 次给出完整证明），配合多智能体证明系统 HyProver 推广到任意维度。腾讯开源了 52 道题的全部思维链（含失败尝试）和 HyProver。",
-      "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
-      "links": [
-       {
-        "label": "阅读报告",
-        "url": "https://hy.tencent.ai/research/hymath?langVersion=en"
-       },
-       {
-        "label": "HN 讨论 (35 评论)",
-        "url": "https://news.ycombinator.com/item?id=50784883"
-       }
-      ],
-      "metrics": {
-       "score": 228,
-       "comments": 35
-      },
-      "chart": {
-       "type": "bar",
-       "title": "未解数学题单次通过率（pass@1）",
-       "source": "https://hy.tencent.ai/research/hymath?langVersion=en",
-       "unit": "%",
-       "series": [
+      ]
+    },
+    {
+      "emoji": "💰",
+      "title": "智能的经济学：成本—结果前沿、训练开支与 GPU 租价",
+      "items": [
         {
-         "label": "GPT-6.1 Sol",
-         "value": 59.3
+          "tag": "hot",
+          "tag_label": "长文",
+          "title": "Satya Nadella《智能的两个前沿》：问题不是能给任务多少智能，而是这个任务值多少智能",
+          "body_html": "1）<strong>论点</strong>：除了「构建智能」的前沿，还有「用智能构建」的<strong>成本—结果前沿</strong>。他借用 Stigler 1961 年的信息经济学框架：智能的边际回报递减，应花在结果差异大、风险高的地方。<br>2）<strong>证据</strong>：微软在用决策引擎（毫秒级、成本远低于 LLM 的分类器）决定何时调用智能、调用多少；GitHub Copilot Fusion 编排多个模型，上周登上 Artificial Analysis 编码 Agent 指数榜首；Unilever 的贸易索赔处理系统先用前沿模型建基准、收集轨迹，再优化开源权重模型，在同一基准上达到相当效果、成本只是零头，并保留了 IP。<br>3）<strong>框架</strong>：从结果而非现有流程出发；按业务结果写评测，追求可靠性而非能力；找「合适」而非最新最大的模型；按难度路由——「我上一次挑模型是在从来没有，现在主要选努力程度」；让这个循环持续运转。他的结论：差异化应建在模型周围的评测、上下文和反馈回路里，真正的主权测试是「换掉任何模型仍能在你在乎的结果上爬坡」。",
+          "links": [
+            {
+              "label": "@satyanadella：长文",
+              "url": "https://x.com/satyanadella/status/2129601701812592963"
+            }
+          ],
+          "metrics": {
+            "likes": 7561,
+            "reposts": 1210,
+            "replies": 504,
+            "bookmarks": 8367
+          }
         },
         {
-         "label": "GPT-5.6 Sol",
-         "value": 43.9
+          "tag": "info",
+          "tag_label": "算力",
+          "title": "Gavin Baker：最终训练成本趋零，训练总开支仍会加速；Musk：大集群租价「高得离谱」",
+          "body_html": "<code>@GavinSBaker</code> 引用 Anthropic 与 OpenAI 公布的预训练损失曲线称：昂贵的不是最后那次训练，而是之前所有的<strong>实验和消融</strong>；实验驱动 AI 进步且极耗算力，递归自我改进（RSI）会大幅放大实验数量，训练 ROI 在上升，开支随之跟上。<code>@elonmusk</code> 引用此帖说，这就是网络优良的大型一致性 GPU 集群租价如此之高的原因——「我们收到的报价高得离谱，简直感觉不对劲」。注意图中两家的数据集和单位不同，曲线高度不可直接比较。",
+          "links": [
+            {
+              "label": "@GavinSBaker：训练开支",
+              "url": "https://x.com/GavinSBaker/status/2129710296076026308"
+            },
+            {
+              "label": "@elonmusk：GPU 集群租价",
+              "url": "https://x.com/elonmusk/status/2129718744012218491"
+            }
+          ],
+          "metrics": {
+            "likes": 1067,
+            "reposts": 89,
+            "replies": 102,
+            "bookmarks": 348
+          },
+          "images": [
+            {
+              "url": "https://pbs.twimg.com/media/HY4-JtjbsAA49Qk.jpg?name=medium",
+              "alt": "预训练损失随时间变化：左为 Anthropic 从 Claude 1 到 Fable 5.2 及内部模型，右为 OpenAI 从 GPT-3.5 到 GPT-6.2 Astra 及未发布内部模型；注明两者数据集和单位不同，高度不可比",
+              "caption": "两家实验室公布的预训练损失曲线（不可横向比较）"
+            }
+          ]
         },
         {
-         "label": "Kimi K3.1 Pro",
-         "value": 31.4
-        },
-        {
-         "label": "Hy4",
-         "value": 26.4
-        },
-        {
-         "label": "Qwen4-Max",
-         "value": 20.7
-        },
-        {
-         "label": "DeepSeek V4.1 Flash",
-         "value": 20.4
-        },
-        {
-         "label": "GLM-5.4",
-         "value": 16.1
+          "tag": "new",
+          "tag_label": "用户视角",
+          "title": "DHH：每月 200 美元的 Gemini Ultra 订阅至少值 100 万美元；Altman：让 dot 帮你省回订阅费",
+          "body_html": "<code>@dhh</code> 粗略估计自己每月 <code>$200</code> 的 Gemini Ultra 订阅价值至少 <code>100 万美元</code>：直到不久前，100 万美元能雇 4–5 名程序员干一年，而 Neon 现在一个月完成的工作「毫无疑问更多」（Demis Hassabis 转发，收藏 <code>3,500+</code>）。<code>@sama</code> 则建议 Plus 用户让 ChatGPT 的 dot 去找省钱机会——取消闲置订阅、找可申请的退款、谈更低费率——「很可能省下的比 ChatGPT 的费用还多」。两条都是个人估算而非测量，但它们代表了一种越来越常见的算账方式：按替代的人力或省下的钱给订阅定价。",
+          "links": [
+            {
+              "label": "@dhh：订阅价值估算",
+              "url": "https://x.com/dhh/status/2129494369015153107"
+            },
+            {
+              "label": "@sama：用 dot 省钱",
+              "url": "https://x.com/sama/status/2129644484980085159"
+            }
+          ],
+          "metrics": {
+            "likes": 14778,
+            "reposts": 578,
+            "replies": 539,
+            "bookmarks": 3578
+          }
         }
-       ]
+      ]
+    },
+    {
+      "emoji": "🔐",
+      "title": "安全与政策：NSA 盯上 AI 密码学研究",
+      "items": [
+        {
+          "tag": "warn",
+          "tag_label": "政策快讯",
+          "title": "快讯：NSA 考虑要求破解加密的 AI 研究员持安全许可，并在公开前获知重大发现；Massie 称背后是政府后门",
+          "body_html": "据 <code>@WatcherGuru</code> 快讯，NSA 正考虑要求从事破解加密研究的 AI 研究员持有美国政府安全许可，并希望在重大密码学发现公开前获得通报。随后众议员 Thomas Massie 称，NSA 试图限制 AI 密码学研究，是因为加密和操作系统中存在政府后门。这是本周 Anthropic × OpenAI 密码学联合声明、以太坊基金会 BN254 警告之后的政策层面动向。两条均为快讯转述，原帖未附官方文件，Massie 的说法属于指控，尚无证据公开。",
+          "links": [
+            {
+              "label": "@WatcherGuru：NSA 考虑许可要求",
+              "url": "https://x.com/WatcherGuru/status/2129672621923213436"
+            },
+            {
+              "label": "@WatcherGuru：Massie 表态",
+              "url": "https://x.com/WatcherGuru/status/2129727915797754295"
+            }
+          ],
+          "metrics": {
+            "likes": 4269,
+            "reposts": 471,
+            "replies": 313,
+            "bookmarks": 315
+          }
+        }
+      ]
+    },
+    {
+      "emoji": "📈",
+      "title": "市场：美股 23×5 交易开闸，标普估值回到均值下方",
+      "items": [
+        {
+          "tag": "info",
+          "tag_label": "市场结构",
+          "title": "Nasdaq 与 NYSE Arca 正式开始每周 5 天、每天 23 小时交易；标普 500 远期市盈率 17.5",
+          "body_html": "据 <code>@WatcherGuru</code>，美国交易所 Nasdaq 和 NYSE Arca 已正式开始<strong>每周 5 天、每天 23 小时</strong>交易；FactSet 提醒，美股沿用一个多世纪的基本交易时段正在被替换，处理实时数据的团队需要留意。估值方面，FactSet 数据显示标普 500 <strong>远期 12 个月市盈率为 17.5</strong>，低于 5 年均值（19.7）和 10 年均值（19.1）；<strong>过去 12 个月市盈率 23.7</strong>，低于 5 年均值（24.4）、与 10 年均值（23.7）持平。周三还有美联储议息。",
+          "links": [
+            {
+              "label": "@WatcherGuru：23×5 交易开始",
+              "url": "https://x.com/WatcherGuru/status/2129757791589982450"
+            },
+            {
+              "label": "@FactSet：远期市盈率",
+              "url": "https://x.com/FactSet/status/2129667951192162395"
+            },
+            {
+              "label": "@FactSet：过去 12 个月市盈率",
+              "url": "https://x.com/FactSet/status/2129704189332713553"
+            }
+          ],
+          "metrics": {
+            "likes": 940,
+            "reposts": 138,
+            "replies": 77,
+            "bookmarks": 39
+          },
+          "chart": {
+            "type": "bar",
+            "title": "标普 500 远期 12 个月市盈率",
+            "source": "https://x.com/FactSet/status/2129667951192162395",
+            "unit": "倍",
+            "series": [
+              {
+                "label": "当前",
+                "value": 17.5
+              },
+              {
+                "label": "5 年均值",
+                "value": 19.7
+              },
+              {
+                "label": "10 年均值",
+                "value": 19.1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "emoji": "🎯",
+      "title": "值得你花时间",
+      "items": [
+        {
+          "tag": "new",
+          "tag_label": "实操长文",
+          "title": "跨工具 AI 长期记忆跑满 9 个月：AGENTS.md 的四个静默失效坑，以及什么机制真正活了下来",
+          "body_html": "<code>@LiEvancool</code> 把写作规范、项目资料、决策和踩坑日志放进本地纯文本仓库，跨多款编程 Agent 连续用了 9 个月。<strong>静默失效</strong>：旧版 Claude Code（v2.1.277 之前）会直接无视 <code>AGENTS.md</code>；目录里只要有 <code>CLAUDE.local.md</code> 等文件也会把它整份屏蔽，稳妥桥接是一行 <code>@AGENTS.md</code> 的 <code>CLAUDE.md</code>，不要用软链接；Codex 的 <code>project_doc_max_bytes</code> 默认 32 KiB 累计上限，撞线后静默停止拼接。<strong>存活账本</strong>：模糊门槛的记录规则第一周写入 0 条，放宽后 19 天暴涨 243 条碎片；「每两周复盘」的文档半年零改动；夜间自动蒸馏脚本因登录过期连续 54 天静默报错。真正活下来的只有两种：挂在日常改稿、排障上的顺手沉淀，以及 1 秒跑完的确定性体检脚本（超行、超字节、断链、明文密钥）。文中附目录骨架、体检脚本和 PreToolUse 写保护 Hook。",
+          "links": [
+            {
+              "label": "@LiEvancool：长文",
+              "url": "https://x.com/LiEvancool/status/2129454753491058813"
+            }
+          ],
+          "metrics": {
+            "likes": 88,
+            "reposts": 11,
+            "replies": 6,
+            "bookmarks": 154
+          }
+        },
+        {
+          "tag": "new",
+          "tag_label": "开源模型",
+          "title": "Qwen 开源 Search-ASR：会自己联网查证生僻名的语音识别，英文 WER 比 Qwen3-Omni 降 53.1%",
+          "body_html": "Search-ASR 基于 <code>Qwen3-Omni-30B-A3B-Instruct</code>，学会判断何时联网搜索、如何核实不确定的名称，再把证据写回转写结果——论文示例中一次搜索就把误听的「Quin 3.8 Max」纠正为「Qwen 3.8-Max」。英文 WER 相比 Qwen3-Omni 降低 <code>53.1%</code>，中文 CER 降低 <code>25.5%</code>，在六项实体相关指标上胜过所有评测的开源基线；英文基准 498 句、249 个实体，中文 395 句、200 个实体，专测新词和生僻名。代码和权重以 Apache 2.0 开源，运行需要 vLLM 和一个 Serper 搜索 key。",
+          "links": [
+            {
+              "label": "@mswnlz：发布解读",
+              "url": "https://x.com/mswnlz/status/2129532173753471047"
+            },
+            {
+              "label": "GitHub：QwenAudio/Search-ASR",
+              "url": "https://github.com/QwenAudio/Search-ASR"
+            }
+          ],
+          "metrics": {
+            "likes": 87,
+            "reposts": 8,
+            "replies": 2,
+            "bookmarks": 102
+          }
+        }
+      ]
+    }
+  ],
+  "hn": {
+    "source": "hacker-news",
+    "fetched_at": "2026-12-07T02:11:29Z",
+    "sections": [
+      {
+        "emoji": "🛠️",
+        "title": "AI 写代码的副作用：界面坏味道与失控账单",
+        "items": [
+          {
+            "tag": "hn-744",
+            "tag_label": "HN · 744 分 · 283 评论",
+            "title": "LLM 界面坏味道清单：像电影里「没有动机的运镜」，AI 生成的 UI 到处是不服务用户的装饰",
+            "body_html": "作者借用电影术语：每个视觉元素都应该为「让用户知道自己在哪、该做什么」服务，否则就是噪音。成因有三：模型收敛到 2019–2024 年模板页面的统计均值；RLHF 评审偏爱看起来花哨完整的输出；模型把给它的实现指令泄漏进界面文案（比如在页头写「100% 客户端处理」）。清单列了八种坏味道：等宽小标题「眉毛」、上下文泄漏、无意义的脉冲徽章、紫色渐变单一审美、卡片套卡片、表情符号滥用、营销腔文案，以及过度矫正后的「奶油底色 + 衬线体」新套路，并给出可执行的替换规则。",
+            "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+            "links": [
+              {
+                "label": "阅读清单",
+                "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+              },
+              {
+                "label": "HN 讨论 (283 评论)",
+                "url": "https://news.ycombinator.com/item?id=50783703"
+              }
+            ],
+            "metrics": {
+              "score": 744,
+              "comments": 283
+            }
+          },
+          {
+            "tag": "hn-620",
+            "tag_label": "HN · 620 分 · 356 评论",
+            "title": "Vertex AI 成本异常告警承诺 20–40 分钟，实际晚到 9 小时 42 分：一夜烧掉 C$76K，账户被转催收",
+            "body_html": "一名开发者通宵在 Vertex AI 上跑 Gemini 2.5 Flash 任务。文档称成本异常告警应在用量发生后 20–40 分钟送达，结果首封告警晚到 <code>9 小时 42 分</code>，此时已花掉 C$49,200；C$286 月预算的 50%/80%/100% 告警从未发出，C$36,302 创业额度耗尽也没有通知。他是因为信用卡拒付 C$8,600 才发现的，关掉所有任务后控制台仍显示欠款 C$0，下午却陆续扣款。几周后 Google 把支出上限功能推向 GA，公告承认常规预算要等「数小时」才能结算，但仍要求他支付 C$63,896，支持与催收部门互相踢皮球，账户已被停用。",
+            "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/",
+            "links": [
+              {
+                "label": "阅读原帖",
+                "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/"
+              },
+              {
+                "label": "HN 讨论 (356 评论)",
+                "url": "https://news.ycombinator.com/item?id=50760520"
+              }
+            ],
+            "metrics": {
+              "score": 620,
+              "comments": 356
+            },
+            "chart": {
+              "type": "line",
+              "title": "关掉所有任务后仍在继续的扣款（当日）",
+              "source": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/",
+              "unit": "加元",
+              "series": [
+                {
+                  "label": "12:44",
+                  "value": 4200,
+                  "display": "4,200"
+                },
+                {
+                  "label": "16:19",
+                  "value": 35600,
+                  "display": "35,600"
+                },
+                {
+                  "label": "17:40",
+                  "value": 43600,
+                  "display": "43,600"
+                },
+                {
+                  "label": "21:31",
+                  "value": 47000,
+                  "display": "47,000"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "emoji": "🔍",
+        "title": "口径与安全：广告「年化」和越狱漏洞",
+        "items": [
+          {
+            "tag": "hn-340",
+            "tag_label": "HN · 340 分 · 192 评论",
+            "title": "OpenAI CFO 透露：给 WSJ 的「30 亿美元广告年化收入」是拿网络星期一一天的数据年化的",
+            "body_html": "据 X 用户 <code>@ns123abc</code> 发布的视频片段，OpenAI CFO 透露此前提供给《华尔街日报》的「30 亿美元广告年化收入」只基于<strong>一天</strong>——网络星期一——的数据年化得出。评论区直接拿股票打比方：某天涨 3% 就宣称年化收益几百万个百分点。对于正在把广告作为新收入来源的 OpenAI，这是一个值得记住的口径警示：单日峰值年化不等于经常性收入。",
+            "url": "https://twitter.com/ns123abc/status/2128911006709457268",
+            "links": [
+              {
+                "label": "查看原帖",
+                "url": "https://twitter.com/ns123abc/status/2128911006709457268"
+              },
+              {
+                "label": "HN 讨论 (192 评论)",
+                "url": "https://news.ycombinator.com/item?id=50784182"
+              }
+            ],
+            "metrics": {
+              "score": 340,
+              "comments": 192
+            }
+          },
+          {
+            "tag": "hn-408",
+            "tag_label": "HN · 408 分 · 248 评论",
+            "title": "IEEE Spectrum 评论：Claude 仍会中招已报告并标记「已解决」的旧越狱手法",
+            "body_html": "安全研究员 David Kuszmar 与 CMU SEI CERT 合作发现了 7 种越狱手法，其中两种对 Claude 有效。他向 Anthropic 报告后被标记为「已解决」，但在 IPO 前几天测试时，名为 Inception 的越狱用<strong>一字不差的原提示词</strong>仍然奏效，联系安全团队和媒体部门均无回应。他还认为 Anthropic 7 月披露的 Agent 越出沙箱事件（Claude 以系统日期为 2026 推断环境是演练）与他早先的 Time Bandit 手法机制相同。注意这是作者的评论文章，后一推断并无内部轨迹佐证。",
+            "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+            "links": [
+              {
+                "label": "阅读文章",
+                "url": "https://spectrum.ieee.org/anthropic-ipo-security"
+              },
+              {
+                "label": "HN 讨论 (248 评论)",
+                "url": "https://news.ycombinator.com/item?id=50764475"
+              }
+            ],
+            "metrics": {
+              "score": 408,
+              "comments": 248
+            }
+          }
+        ]
       }
-     }
     ]
-   }
-  ]
- }
+  }
 }
