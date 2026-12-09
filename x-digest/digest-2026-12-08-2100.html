@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年12月8日（周二）21:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年12月8日（周二）21:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>AI 与安全：</strong>Searchlight Cyber 用 Codex 和 OpenAI 的 Daybreak 模型找到 .NET Framework 的严重漏洞，OpenAI 再用 Codex 追查它在 Exchange 和 SharePoint 中的影响，从报告到微软修复约 <code>6</code> 天。同一天 Anthropic 宣布禁止用 Claude 研究破解主流加密的新方法，Satya Nadella 提出「主权前沿 / 商用前沿」两条前沿的说法；HN 上一篇密码学者长文则反对这类限制。</li>
+      <li><strong>AI 做科研与 Agent 工程：</strong>一位博士生让 Claude 在 NASA TESS 公开数据里搜寻，<code>5</code> 小时内找到一颗估计直径 <code>700–900km</code> 的矮行星候选，并被另一台望远镜证实。LangChain 发布「持久 agent」白皮书（5,000+ 收藏），ChatGPT 的 dot 有了自己的邮箱；多条帖子指向同一结论：harness 越薄越省，强制子 agent 只会加成本。</li>
+      <li><strong>市场与 HN：</strong>美国正式放行 401(k) 投资加密资产；GameStop 清仓比特币，预计净亏损逾 <code>1.5</code> 亿美元。HN 上，Knuth 的圣诞讲座「Claude 与计算机程序设计艺术」讲到 AI 勘误多到他暂停了 <code>$2.56</code> 支票；OpenRouter 年报称 agent 已占平台 <code>79%</code> 的 token。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">AI 与安全：.NET 漏洞六…</span><span class="ov-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">AI 做科研：Claude 在…</span><span class="ov-bar" aria-hidden="true"><i style="width:25%"></i></span><span class="ov-count">1</span></li>
+        <li><span class="ov-label">Agent 工程</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+        <li><span class="ov-label">市场与政策：401(k) 放行…</span><span class="ov-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">401(k) 可投加密资产、英国测试稳…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">1.5万 赞</span></li>
+        <li><span class="ov-label">5 小时、自写叠图程序</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">1.2万 赞</span></li>
+        <li><span class="ov-label">ChatGPT 的 dot 有了自己的…</span><span class="ov-bar" aria-hidden="true"><i style="width:34%"></i></span><span class="ov-count">5388 赞</span></li>
+        <li><span class="ov-label">GameStop 清仓比特币</span><span class="ov-bar" aria-hidden="true"><i style="width:27%"></i></span><span class="ov-count">3828 赞</span></li>
+        <li><span class="ov-label">LangChain「持久 agent」…</span><span class="ov-bar" aria-hidden="true"><i style="width:13%"></i></span><span class="ov-count">2011 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛡️</span>
+      <h2>AI 与安全：.NET 漏洞六天修复，密码学研究开始设限</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">漏洞响应</span> Codex + Daybreak 找到 .NET 严重漏洞，再追到 Exchange 和 SharePoint，约 6 天打上补丁</div>
+    <div class="item-body">@OpenAI 披露：Searchlight Cyber（@SLCyberSec）用 Codex 和 Daybreak 模型发现了 Windows 上 .NET Framework 的一个严重漏洞，随后找 OpenAI 一起评估波及范围。OpenAI 认为最难的一步不是发现，而是<strong>弄清同一个 bug 在不同产品里能让攻击者做什么</strong>：他们用 Codex 沿着这处缺陷追进 Exchange 和 SharePoint，在实验室验证后报告给微软。<br>@QuantumTumbler 整理的细节：<br>• 漏洞链被命名为 NemesIIS，编号 <code>CVE-2026-142748</code>，CVSS <code>9.8</code>，修复前未发现在野利用；<br>• Exchange 上是<strong>无需认证的远程代码执行</strong>，SharePoint 则需要能增改站点内容的账号，这决定了谁先打补丁；<br>• 12 月 2 日联合报告、通知 CISA，12 月 8 日补丁发布，前后 <code>6</code> 天；期间 Codex 还设计并测试了临时缓解措施，提前共享给 Cloudflare 和 Akamai。<br>OpenAI 的说法是，衡量 AI 安全能力进步最清楚的指标，是把「发现漏洞」到「修好最后一台机器」的时间缩短多少。配套的还有 @trailofbits 基于 <code>500+</code> 个 Patch the Planet 修复整理的补丁手册：拿到 Daybreak 权限、装上他们的 skills，就能把 Codex 指向一份漏洞报告，一路走到合并的修复。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1766</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">160</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">241</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+      <span class="metric"><span class="metric-num">279</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/OpenAI/status/2130429982266843333" target="_blank">@OpenAI：披露</a>
+      <a href="https://x.com/QuantumTumbler/status/2130440525358698935" target="_blank">@QuantumTumbler：时间线梳理</a>
+      <a href="https://x.com/trailofbits/status/2130275035818422647" target="_blank">@trailofbits：补丁手册</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag warn">AI 治理</span> Anthropic 禁止用 Claude 研究破解主流加密；Nadella：现在有「主权」和「商用」两条前沿</div>
+    <div class="item-body">据 @WatcherGuru，Anthropic 宣布禁止用 Claude 开发破解广泛使用的密码学的新方法或改进方法，也不能用来求解这些密码学安全性所依赖的数学难题。@TechCrunch 的评论是：糟糕的沟通加上信息真空，让「网上加密已经被攻破」的恐慌迅速蔓延，而真实威胁要复杂得多，<strong>大概率还有一段距离</strong>。<br>@satyanadella 给出一个框架：按扩展定律，前沿模型不断「涌现」新能力（例如密码学与网络安全），于是出现两条前沿：<br>• <strong>主权前沿</strong>：具备军民两用能力，应由它承担安全构建和风险管理的成本；<br>• <strong>商用前沿</strong>：在经济中广泛扩散，开源与闭源权重模型都应有竞争和选择。<br>他认为是时候把「交通规则」正式化。反方观点见 HN 栏目里密码学者 Paul Grubbs 的长文。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">177</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">26</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:15%"></i></span></span>
+      <span class="metric"><span class="metric-num">16</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">13</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2130366475424735670" target="_blank">@WatcherGuru：Anthropic 新规</a>
+      <a href="https://x.com/TechCrunch/status/2130415897118433741" target="_blank">@TechCrunch：威胁更复杂</a>
+      <a href="https://x.com/satyanadella/status/2130367291191968139" target="_blank">@satyanadella：两条前沿</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔭</span>
+      <h2>AI 做科研：Claude 在公开望远镜数据里找到矮行星候选</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">科研发现</span> 5 小时、自写叠图程序：Claude 在 TESS 数据里找到约 700–900km 的海外天体候选</div>
+    <div class="item-body">@AnthropicAI 的连续帖：研究星系的博士生 Nolan Koblischke（@astro_nolan）让 Claude Fable 5.2 去找可能存在的「第九行星」。Claude <strong>自己写了把大量天文图像叠加的软件</strong>，让暗弱天体显形，并选择沿银河方向搜索：那里背景恒星密集、最难找，也正因为如此以往的搜索大多绕开了它。<br>• 没找到第九行星，但 <code>5</code> 小时内在 NASA TESS 望远镜图像中发现一个异常明亮的候选体，又在可追溯到 <code>2010</code> 年的图像里再次找到它；<br>• 另一台望远镜随后在 Claude 预测的位置观测到该天体；<br>• 估计直径 <code>700–900km</code>，约为冥王星的三分之一。MIT 团队独立发现了同一天体，Nolan 已作为合著者加入他们的论文。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/tweet_video_thumb/HZChPMlW0AAQrpg.jpg" alt="TESS TNO-2 示意图：左为 2014 年 12 月 3 日的叠加图像中的暗弱目标，右为其轨道与海王星、冥王星轨道对比，下方为与冥王星（2,377 km）和 Hygiea（434 km）的大小对比，TESS TNO-2 约 700 km" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>候选天体图像、轨道与尺寸对比（原帖配图）</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1.2万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1148</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">486</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">1921</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/AnthropicAI/status/2130380794904317956" target="_blank">@AnthropicAI：发现经过</a>
+      <a href="https://x.com/AnthropicAI/status/2130380802764746820" target="_blank">@AnthropicAI：结果与尺寸</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛠️</span>
+      <h2>Agent 工程：持久 agent 成为新品类，评测揭示「越新不一定越好」</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">白皮书</span> LangChain「持久 agent」白皮书：目标超越单次运行、常驻、会自我改进、多人多端</div>
+    <div class="item-body">@LangChain 把 Grok Bot、Dots、Muse 列为「持久 agent（persistent agents）」的早期例子，并发布白皮书，内容分三块：四个关键特征、如何构建（harness 与 runtime）、如何运营（评测与治理）。@sydneyrunkle 概括的四个特征：<br>1）追求<strong>超越任何单次运行</strong>的目标；<br>2）常驻在线，响应真实世界事件并<strong>自己安排工作</strong>；<br>3）从过往运行中学习，越用越好；<br>4）多人协作、多端可用，直接工作在团队已有的系统里。<br>@hwchase17 的判断是「每个 agent 都在变成这样」。这篇帖子收藏数 <code>5,170</code>，远高于点赞数。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2011</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:39%"></i></span></span>
+      <span class="metric"><span class="metric-num">185</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">69</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:1%"></i></span></span>
+      <span class="metric"><span class="metric-num">5170</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/LangChain/status/2130360468778999901" target="_blank">@LangChain：白皮书</a>
+      <a href="https://x.com/sydneyrunkle/status/2130361320331772379" target="_blank">@sydneyrunkle：四个特征</a>
+      <a href="https://x.com/hwchase17/status/2130361119625879797" target="_blank">@hwchase17：解读</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">产品更新</span> ChatGPT 的 dot 有了自己的邮箱：发邮件派活、转发、抄送，它从自己的地址回信</div>
+    <div class="item-body">@ChatGPT 推出 dotmail：你的 dot 可以拥有一个 <code>@dotmail.com</code> 地址，你可以给它发任务、转发消息或在邮件线程里抄送它，它完成后<strong>用自己的邮箱回复</strong>。官方截图示例：转发一份装修尾款账单，dot 对照报价单指出其中 <code>$850</code> 是重复收费。地址设定后不能更改，且只有你本人能通过邮件给它下指令。今天起向 Pro 和 Business 用户推出，Enterprise 为预览，Plus 即将跟进。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZDJZm3aAAASus9.jpg?name=medium" alt="dotmail 截图：左侧手机里 dot 询问邮箱用户名并确认 felipe@dotmail.com，右侧邮件中 dot 回复说账单里额外的 850 美元是重复收费" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>设置邮箱与邮件回复示例（官方截图）</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">5388</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">478</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">344</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">1707</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:32%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/ChatGPT/status/2130424188087533570" target="_blank">@ChatGPT：发布</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">评测</span> SalesBench：前沿模型做销售工作参差不齐，有的每代都在变差</div>
+    <div class="item-body">Actively 研究团队（@mgarimella）联合 Vals AI 和 Fireworks 发布 SalesBench，评测模型在销售工作上的表现。动机是：企业约 <code>40%</code> 的收入花在市场与销售上，美国每 <code>12</code> 人就有 1 人从事销售，但模型在这类流程上「极不均衡」。官方图表要点：<br>• 三项任务的榜首不同：交易复盘 Claude Opus 5.5（<code>61.8%</code>）、邮件撰写 GPT-6.2 Sol（<code>77.0%</code>）、产出物 Claude Opus 5.5（<code>49.9%</code>）；<br>• <strong>新不等于好</strong>：Claude 写邮件从 Opus 4.6 到 4.8 再到 5 一代比一代差，OpenAI 也有类似退步；<br>• <strong>贵不等于好</strong>：Claude Opus 5.5 每任务 <code>$2.10</code>，GPT-6.2 Sol 只要 <code>$0.79</code> 且总分更高；GLM 5.3 Flash 在产出物任务上以约二十分之一的成本胜过 GPT-6.2 Sol。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZCUxgcawAAR8cp.jpg?name=medium" alt="SalesBench 三张散点图：交易复盘、邮件撰写、产出物三项任务的得分与每任务成本，以及五条主要发现" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>得分 vs 每任务成本（官方图）</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">476</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">72</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:15%"></i></span></span>
+      <span class="metric"><span class="metric-num">52</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">163</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:34%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/mgarimella/status/2130370780836090110" target="_blank">@mgarimella：SalesBench</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">实践经验</span> 多 agent 沙箱的真瓶颈是内存和磁盘，不是 CPU</div>
+    <div class="item-body">@lidangzzz 的复盘：让 agent 写并运行一门语言时，生态不是问题（大多数东西都能手搓、能测试）；LLM 推理本身慢到连 I/O 都不是瓶颈，所以多数场景不必追求极致性能。真正吃资源的是：<br>• <strong>内存</strong>：解释型语言的虚拟机内存利用率低，稍大的 struct 或 vector 就能膨胀几十倍；CPU 不够可以等，内存不够只能崩；<br>• <strong>磁盘</strong>：编译型语言产生大量缓存和二进制，多 agent 并行时如果不及时回收，很容易塞满一块 <code>4TB</code> 的盘。<br>他的解法是用一个会主动计数、主动回收未使用构建产物的 Rust 构建服务。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">12</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:17%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">7</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:58%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/lidangzzz/status/2130453418313474138" target="_blank">@lidangzzz：原帖</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">📈</span>
+      <h2>市场与政策：401(k) 放行加密，GameStop 清仓比特币</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">快讯合集</span> 401(k) 可投加密资产、英国测试稳定币结算、养老金平台停摆近一周</div>
+    <div class="item-body">• 据 @WatcherGuru，美国正式敲定规则，允许 401(k) 退休计划投资加密资产；<br>• 英国央行和 FCA 批准用 USDC 和 EURC 测试代币化证券的结算；<br>• 美国大型 401(k) 服务商 Principal Financial Group 因安全事件停摆近一周，用户无法在线访问退休账户，恢复时间未定；<br>• 据《华盛顿邮报》报道，CIA 正与 AI 公司分享绝密经济情报，以保持对中国的优势；<br>• 据 @Polymarket，2026 年前 9 个月中国占全球人形机器人出货量的 <code>97%</code>。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1.5万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1988</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+      <span class="metric"><span class="metric-num">537</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">856</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2130351051739988128" target="_blank">@WatcherGuru：401(k)</a>
+      <a href="https://x.com/WatcherGuru/status/2130386233222406387" target="_blank">@WatcherGuru：USDC/EURC</a>
+      <a href="https://x.com/WatcherGuru/status/2130403227413692836" target="_blank">@WatcherGuru：Principal 停摆</a>
+      <a href="https://x.com/WatcherGuru/status/2130454913066959271" target="_blank">@WatcherGuru：CIA</a>
+      <a href="https://x.com/Polymarket/status/2130364283930157469" target="_blank">@Polymarket：人形机器人</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag warn">公司动态</span> GameStop 清仓比特币：买入 4,710 枚，预计净亏损超 1.5 亿美元</div>
+    <div class="item-body">据 @WatcherGuru，GameStop 在 2025 年 5 月以 <code>5</code> 亿美元买入 <code>4,710</code> 枚比特币。最新披露显示，公司已卖出 <code>3,858</code> 枚，另有约 <code>864</code> 枚转出用于结算备兑看涨期权，整笔比特币投资预计净亏损超过 <code>1.5</code> 亿美元。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">GameStop 比特币：买入与处置</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 132" width="100%" height="132" role="img" aria-label="GameStop 比特币：买入与处置" preserveAspectRatio="xMidYMid meet"><title>GameStop 比特币：买入与处置</title><text x="116" y="38.0" text-anchor="end" class="chart-label">2025 年 5 月买入</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">4,710</text><text x="116" y="74.0" text-anchor="end" class="chart-label">卖出</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="375.2" height="14" rx="3"></rect><text x="509.2" y="74.0" text-anchor="start" class="chart-val">3,858</text><text x="116" y="110.0" text-anchor="end" class="chart-label">转出结算期权</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="84.0" height="14" rx="3"></rect><text x="218.0" y="110.0" text-anchor="start" class="chart-val">约 864</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/WatcherGuru/status/2130445945179418941" target="_blank" rel="noopener">https://x.com/WatcherGuru/status/2130445945179418941</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">3828</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">446</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+      <span class="metric"><span class="metric-num">545</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+      <span class="metric"><span class="metric-num">274</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2130445945179418941" target="_blank">@WatcherGuru：快讯</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">趋势判断</span> harness 工程正在走向「苦涩的教训」：模型越强，脚手架越该变薄</div>
+    <div class="item-body">@cyrusasg 把本周两条信号放在一起：<br>1）微软 Freehand 论文：约 200 词提示词、一个 bash 工具、模型自管上下文、不规定工作流，在前沿模型上以约一半成本胜过 Codex、Claude Code 和 Gemini CLI，较重的脚手架只在较弱模型上占优；<br>2）Anthropic 的「unhobbling agent harnesses」文章：为旧模型打的补丁和额外控制，在新模型上变成负担和成本拖累。<br>他的结论：今天大多数复杂编排只是针对当前模型局限的临时拐杖，harness 最终会收缩为<strong>干净的原语加可观测性</strong>。@xjli1972 给了一个一手例子：他叫停过一个跑了 <code>80</code> 分钟、烧掉 <code>2.79M</code> token 却只完成 1 个子任务的 24-agent 流程，改用单个 agent 约 2 小时做完；他引用 Anthropic 指南称，强制委派给专门子 agent 的规则让每张工单成本上升约 <code>55%</code>。建议：子 agent 可用但不强制，并审视「再检查一遍」这类老规则。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">286</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:96%"></i></span></span>
+      <span class="metric"><span class="metric-num">15</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">23</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">297</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/cyrusasg/status/2130429874271895705" target="_blank">@cyrusasg：两条信号</a>
+      <a href="https://x.com/xjli1972/status/2130450953635852451" target="_blank">@xjli1972：24-agent 教训</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">成本拆解</span> HarnessTax：同一模型、同样准确率，账单最多差 5 倍，钱主要花在 harness 上</div>
+    <div class="item-body">@FReza1984 介绍的 HarnessTax 研究：在 Claude Code、Codex、Pi、Cursor 上测了 <code>8</code> 个模型、<code>4</code> 套基准（TB4、TB-Science、TB2、SWE-bench Lite），共 <code>11,887</code> 次运行、检查 <code>601,000</code> 次模型调用。钱花在哪：<br>• <strong>闲置工具定义</strong>：Claude Code 的 23 个工具里有 18 个从未调用，最多占短任务成本的 <code>31%</code>；<br>• <strong>子 agent</strong>：受控测试中成本为 <code>3–24</code> 倍，准确率零提升，还可能钻奖励漏洞；<br>• <strong>上下文滚雪球</strong>：长任务里过期的工具输出被重复计费 <code>20–112</code> 次；<br>• <strong>便宜的改进</strong>：把工具输出限制在 2K token，同等准确率下省 <code>14–26%</code>。<br>全部运行轨迹（约 <code>$76k</code>）公开可审计。作者也提示：这是单一团队、四套基准、按标价 API 计算的结果，实际账单会随缓存和套餐变化。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:20%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:20%"></i></span></span>
+      <span class="metric"><span class="metric-num">5</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/FReza1984/status/2130476512231170259" target="_blank">@FReza1984：HarnessTax</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Knuth 遇上 Claude…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">用量与成本：agent 吃掉大…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Knuth 圣诞讲座「Claude 与…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">671 分</span></li>
+        <li><span class="ov-label">OpenRouter 年度报告</span><span class="ov-bar" aria-hidden="true"><i style="width:47%"></i></span><span class="ov-count">316 分</span></li>
+        <li><span class="ov-label">密码学者 Paul Grubbs</span><span class="ov-bar" aria-hidden="true"><i style="width:31%"></i></span><span class="ov-count">207 分</span></li>
+        <li><span class="ov-label">GitHub Copilot Fusi…</span><span class="ov-bar" aria-hidden="true"><i style="width:24%"></i></span><span class="ov-count">162 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">📚</span>
+      <h2>Knuth 遇上 Claude，密码学者反对设限</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-671">HN · 671 分 · 481 评论</span> Knuth 圣诞讲座「Claude 与计算机程序设计艺术」：AI 勘误多到暂停 $2.56 支票</div>
+    <div class="item-body">一篇 LessWrong 转载的现场记录：Knuth 今年的年度圣诞讲座讲的是「那个 Claude」。他先回顾自己的 AI 怀疑史，包括 2022 年回绝 Wolfram 发来的 GPT 生成 MMIX 程序，再展示各种幻觉案例。转折在 2025 年 12 月前后：从今年 5 月起，他收到的勘误邮件从涓涓细流变成洪水，一封 <code>17</code> 处、一封 <code>91</code> 处，后来一封超过 <code>200</code> 处，他不得不<strong>暂停每处 <code>$2.56</code> 的勘误支票</strong>。更进一步，AI 来信开始附上他在章节末尾提出的「未来研究」问题的解答，他在网站上为此开了「BREAKING NEWS」栏目。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">671</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">481</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:72%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://news.ycombinator.com/item?id=50809071" target="_blank">HN 讨论</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-207">HN · 207 分 · 71 评论</span> 密码学者 Paul Grubbs：限制用 LLM 做密码学研究是坏主意</div>
+    <div class="item-body">密歇根大学的 Paul Grubbs 写道：AI 辅助的密码分析发现已严重到促使美国政府紧急呼吁迁移现有密码体系，随之而来的是越来越宽泛的限制提议，从前沿实验室内部规则演变为政府介入，而范围和执行方式仍不清楚。他已听到同事反映，普通学术密码学研究被模型拒绝，其中一些工作几周前模型还乐于协助；写作期间 Anthropic 又宣布了新的密码学使用限制。他的论点是：安全顾虑合理，但这类限制本身弊大于利。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">207</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">71</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:34%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://news.ycombinator.com/item?id=50813672" target="_blank">HN 讨论</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">📊</span>
+      <h2>用量与成本：agent 吃掉大部分 token，路由压低每任务成本</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-316">HN · 316 分 · 114 评论</span> OpenRouter 年度报告：每周 token 从 5.4 万亿涨到 250 万亿，agent 占 79%</div>
+    <div class="item-body">OpenRouter 用全年 <code>3.1</code> 千万亿（quadrillion）token 回顾 AI 使用情况。2025 年 12 月 1 日那一周平台处理 <code>5.4</code> 万亿 token（Grok 4.1 Fast 以 6,520 亿居首）；到 2026 年 11 月最后一个完整周已达 <code>250</code> 万亿，9 月 28 日以来每周的量都超过 2024 年 12 月至 2025 年 11 月整年。主因是自主 agent：2026 年初 agent 的 token 用量超过人类，到 11 月 <strong>agent API key 发出的 token 占 <code>79%</code></strong>，而 2025 年 12 月只有 <code>19%</code>。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">agent API key 发出的 token 占比</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="agent API key 发出的 token 占比" preserveAspectRatio="xMidYMid meet"><title>agent API key 发出的 token 占比</title><text x="116" y="38.0" text-anchor="end" class="chart-label">2025 年 12 月</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="110.2" height="14" rx="3"></rect><text x="244.2" y="38.0" text-anchor="start" class="chart-val">19%</text><text x="116" y="74.0" text-anchor="end" class="chart-label">2026 年 11 月</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="74.0" text-anchor="start" class="chart-val">79%</text></svg>
+      <div class="item-chart-source">来源：<a href="https://openrouter.ai/state-of-ai/2026" target="_blank" rel="noopener">https://openrouter.ai/state-of-ai/2026</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">316</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">114</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:36%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://news.ycombinator.com/item?id=50810899" target="_blank">HN 讨论</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-162">HN · 162 分 · 99 评论</span> GitHub Copilot Fusion：逐轮选模型和工作流，编程 agent 榜首、成本约三分之一</div>
+    <div class="item-body">GitHub 的思路：一个小时的编程任务可能有上百次模型调用，多数是读文件、跑测试这类例行步骤，只有少数决定成败，所以按轮次决定用哪个模型、怎么协作、推理多深。每轮从三种模式中选：单模型；<strong>级联</strong>（便宜模型先做，只读评审打 1–5 分，3 分以上通过，否则交给更强模型修）；<strong>互评</strong>（一个模型起草，至多三个其他家族模型挑错再修改）。在 Artificial Analysis 编程 agent 指数上 Fusion Max 排第一，每任务成本约为 Claude Code + Opus 5.5（max）的三分之一；Terminal-Bench 4.1 解决率 <code>71.2%</code>，领先 Opus 5.5 和 Fable 5.2 <code>5.4</code> 个百分点，成本分别低 <code>57%</code> 和 <code>88%</code>。已在所有 Copilot 套餐可用。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Fusion Max 在 Terminal-Bench 4.1 上的成本降幅</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="Fusion Max 在 Terminal-Bench 4.1 上的成本降幅" preserveAspectRatio="xMidYMid meet"><title>Fusion Max 在 Terminal-Bench 4.1 上的成本降幅</title><text x="116" y="38.0" text-anchor="end" class="chart-label">对比 Fable 5.2</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">88%</text><text x="116" y="74.0" text-anchor="end" class="chart-label">对比 Opus 5.5</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="296.7" height="14" rx="3"></rect><text x="430.7" y="74.0" text-anchor="start" class="chart-val">57%</text></svg>
+      <div class="item-chart-source">来源：<a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" target="_blank" rel="noopener">https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">162</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">99</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:61%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://news.ycombinator.com/item?id=50811663" target="_blank">HN 讨论</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
