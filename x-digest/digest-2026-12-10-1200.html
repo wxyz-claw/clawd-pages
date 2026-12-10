@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年12月10日（周四）12:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年12月10日（周四）12:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>网络安全：</strong>一个上午连出多条入侵快讯——Nestlé 确认被黑、黑客索要 <code>8,000 万美元</code>加密货币赎金；Axios 称 AI 驱动的攻击受害者达数千、远超公开披露；FBI 与美国网络司令部也传出遭入侵。密码学迁移同步提速：Coinbase 计划 2027 年 1 月前完成所持比特币的抗量子保护，Vitalik 称以太坊开发者同意加速抗量子升级。</li>
+      <li><strong>Agent 工程：</strong>MiniMax 开源编程 agent <code>MiniMax Code</code>，同一 M4 模型、8 个 harness、230 个任务中得分 <code>57.59%</code>（Claude Code 为 <code>58.18%</code>），单任务原始 token 少 <code>57.1%</code>；Linear 发布含 Workbench、Review Agent 和 Autopilot 的「新 Linear」；Next.js 公开整应用 agent 评测，最佳 pass@1 也只有 <code>41%</code>。</li>
+      <li><strong>科学与宏观：</strong>Google DeepMind 发布 AlphaFold Kinome，公开 <code>1.5 亿+</code>条激酶—底物预测。美国通胀维持 <code>3.7%</code>，Goldman 称加息可能来得更早。HN 上，众议院 SAFE AI Act 草案、Qwen-SVG「用代码统一图文声」、Meta 的通用脑信号模型最受关注。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">网络安全：入侵快讯密集，抗量子…</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">Agent 工程</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">AI for Science</span><span class="ov-bar" aria-hidden="true"><i style="width:33%"></i></span><span class="ov-count">1</span></li>
+        <li><span class="ov-label">宏观：通胀 3.7%，加息预期…</span><span class="ov-bar" aria-hidden="true"><i style="width:33%"></i></span><span class="ov-count">1</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Nestlé 确认被黑、被索 8,00…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">7504 赞</span></li>
+        <li><span class="ov-label">AlphaFold Kinome</span><span class="ov-bar" aria-hidden="true"><i style="width:43%"></i></span><span class="ov-count">3319 赞</span></li>
+        <li><span class="ov-label">美国通胀维持 3.7%，11 月就业减…</span><span class="ov-bar" aria-hidden="true"><i style="width:42%"></i></span><span class="ov-count">3378 赞</span></li>
+        <li><span class="ov-label">抗量子迁移提速：Coinbase 定下…</span><span class="ov-bar" aria-hidden="true"><i style="width:35%"></i></span><span class="ov-count">2816 赞</span></li>
+        <li><span class="ov-label">「新 Linear」</span><span class="ov-bar" aria-hidden="true"><i style="width:16%"></i></span><span class="ov-count">1320 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔐</span>
+      <h2>网络安全：入侵快讯密集，抗量子迁移提速</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag warn">安全快讯</span> Nestlé 确认被黑、被索 8,000 万美元赎金；Axios 称 AI 驱动攻击受害者达数千，FBI 与网络司令部也遭入侵</div>
+    <div class="item-body">据 <code>@WatcherGuru</code> 快讯：1）全球最大食品饮料公司 <strong>Nestlé</strong> 确认遭入侵，黑客索要 <code>80,000,000</code> 美元加密货币赎金；2）Axios 报道，近期 <strong>AI 驱动的网络攻击</strong>已让数千人受害，规模远超公开披露；3）近期针对 FBI 的攻击窃取了 <code>100,000</code> 多人的个人信息，包括法官、白宫工作人员和美国政府高级官员；4）NBC 报道，黑客入侵了美国网络司令部（Cyber Command）网络，并试图攻击五角大楼软件系统。另据 <code>@TechCrunch</code>，一名安全研究员发现多国移民系统暴露在公网上，泄露数百万人的记录，漏洞现已修复。以上均为快讯转述，原帖未附技术细节或官方通报，攻击是否与 AI 直接相关仍待核实。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">7504</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1046</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+      <span class="metric"><span class="metric-num">638</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">465</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2131051575024226670" target="_blank">@WatcherGuru：Nestlé 被黑</a>
+      <a href="https://x.com/WatcherGuru/status/2130972010004058620" target="_blank">@WatcherGuru：Axios 报道 AI 攻击</a>
+      <a href="https://x.com/WatcherGuru/status/2131063618246734300" target="_blank">@WatcherGuru：FBI 数据被窃</a>
+      <a href="https://x.com/WatcherGuru/status/2131065743248908357" target="_blank">@WatcherGuru：网络司令部遭入侵</a>
+      <a href="https://x.com/TechCrunch/status/2131012322734883254" target="_blank">@TechCrunch：移民系统暴露</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">密码学</span> 抗量子迁移提速：Coinbase 定下 2027 年 1 月时间表，以太坊同意加速升级；Matt Corallo 警告比特币「等证据就是等失败」</div>
+    <div class="item-body">延续本周 Anthropic × OpenAI 密码学声明的余波：<code>@WatcherGuru</code> 称 <strong>Coinbase</strong> 计划在 <code>2027 年 1 月</code>前让其持有的全部比特币免受量子计算攻击；<strong>Vitalik Buterin</strong> 表示以太坊开发者已同意加速推进抗量子网络升级。比特币开发者 <strong>Matt Corallo</strong> 警告，如果不采取预防措施，比特币可能面临「大规模盗窃」和系统「失效」：「Anthropic、OpenAI 和 NSA 不会花十亿美元、甚至几百万美元去向你证明攻击存在……也许不存在，但坐等证明只会导致比特币系统的失败。」另一条快讯中，Anthropic CEO Dario Amodei 称他「毫不怀疑」俄罗斯、中国等国正试图在大型 AI 公司安插间谍。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2816</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">222</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">220</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">68</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:2%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2131031438460080489" target="_blank">@WatcherGuru：Coinbase 抗量子计划</a>
+      <a href="https://x.com/WatcherGuru/status/2131037124644196641" target="_blank">@WatcherGuru：Matt Corallo 警告</a>
+      <a href="https://x.com/WatcherGuru/status/2131061023985824138" target="_blank">@WatcherGuru：以太坊加速升级</a>
+      <a href="https://x.com/WatcherGuru/status/2131043201972875628" target="_blank">@WatcherGuru：Dario Amodei 谈间谍</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛠️</span>
+      <h2>Agent 工程：harness 效率、工作台与发布节奏</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">开源</span> MiniMax 开源 MiniMax Code：同一 M4 模型下与 Claude Code 只差 0.59 分，原始 token 少 57.1%</div>
+    <div class="item-body">1）<strong>实验</strong>：MiniMax 用<strong>同一个 M4 检查点</strong>套 8 个编程 harness，跑 230 个任务（软件工程、终端、浏览器和深度检索）。前六名分数只差 1.31 分（58.18% vs 56.87%），但单任务原始 token 相差近三倍（17.35M 到 48.23M）。MiniMax Code 得分 <code>57.59%</code>，Claude Code 为 <code>58.18%</code>，配对自助法 95% 置信区间跨过零，统计上无显著差异；单任务原始 token <code>20.68M</code> vs <code>48.23M</code>。<br>2）<strong>省在哪里</strong>：对工具名、描述和参数做 BM25 检索，工具 schema 按需加载；保持提示词前缀稳定以复用缓存；浏览器动作合并成一轮；页面快照裁成每个可操作元素一行。论文还指出，Claude Code 缓存命中率高达 97.7%，加权成本仍是 MiniMax Code 的两倍多（11.16M vs 5.01M/任务，低 <code>55.1%</code>）。<br>3）<strong>其他结果</strong>：WebArena Verified 210 个任务上 token 少 40%，得分从 81.0 升到 82.9；在 162 个工具的评测中，Tool Search 让估算加权 token 成本降 43.8%，通过率从 88.5% 升到 93.0%。社区帖补充：代码默认 MIT（第三方组件另有许可），含终端 TUI、无头 CI 运行器 <code>mcode exec</code> 和 TS/Python SDK。注意这是 MiniMax 自家基准、单次运行。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZFDqSGbgAARMsB.jpg?name=medium" alt="MiniMax Code 效率图：8 个 harness 的基准分数 vs 单任务原始 token 散点图，MiniMax Code 20.68M token / 57.59%，Claude Code 48.23M token / 58.18%，虚线为帕累托前沿" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>官方图：同一 M4 模型下各 harness 的分数与 token</figcaption>
+    </figure>
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZMESoZWcAAMu8f.jpg?name=medium" alt="论文表 15：八个 harness 在 230 任务基准上的版本、得分、原始候选 token 总量与单任务量，以及加权成本" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>论文表 15：八个 harness 的得分、token 与加权成本</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">505</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">38</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">100</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:20%"></i></span></span>
+      <span class="metric"><span class="metric-num">98</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:19%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/MiniMax_AI/status/2130561610251149464" target="_blank">@MiniMax_AI：发布帖</a>
+      <a href="https://x.com/MiniMax_AI/status/2130562277208420363" target="_blank">@MiniMax_AI：省 token 的做法</a>
+      <a href="https://x.com/Adham__Khaled__/status/2131051912736756174" target="_blank">@Adham__Khaled__：论文表 15 解读</a>
+      <a href="https://x.com/KOF97AI/status/2131037277073936839" target="_blank">@KOF97AI：中文介绍</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">产品发布</span> 「新 Linear」：Workbench 云端 IDE、按产品计划审 PR 的 Review Agent、自动推进工作的 Autopilot</div>
+    <div class="item-body">Linear 在 Orbit 大会上发布「新 Linear」，目标是在一个工具里从客户反馈走到可运行代码，再对照原问题评审。组件包括：<strong>Workbench</strong>（给所有 agent 用的云端 IDE）、<strong>Linear Code</strong>（自动化或把修复交给 Linear 的云端 agent，在实时预览中测试）、<strong>Review Agent</strong>（对照产品计划和过往决策审查 PR）、<strong>Signals</strong>（看客户卡在哪里、下一步最值得修什么）、<strong>Autopilot</strong>（无需人工跟进就推进分诊、项目和 PR）和 <strong>Documents</strong>（把计划和决策放在它们所塑造的工作旁边）。CEO Karri Saarinen 的公开信称 Linear 已有 <code>50,000</code> 多家客户；Dick Costolo 评价其「再次示范了产品发布该怎么做」。这条线和近来「把产品历史与决策喂给 agent」的做法一致：审查依据不只是代码，而是代码背后的计划。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZIYnfyakAAIG5L.jpg?name=medium" alt="Karri Saarinen 的公开信《We created the new Linear for you》，附架构示意：Signals、Workbench、Reviews 三块建立在共享上下文基础之上，底层是 Automations and Autopilots" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>公开信附图：Signals / Workbench / Reviews 共享同一上下文层</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1320</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">79</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">77</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">918</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:70%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/linear/status/2130790323647631450" target="_blank">@linear：发布帖</a>
+      <a href="https://x.com/karrisaarinen/status/2130793051539079410" target="_blank">@karrisaarinen：公开信</a>
+      <a href="https://x.com/dickc/status/2130858722306183393" target="_blank">@dickc：评价</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">版本</span> Claude Code 2.1.341：90 项 CLI 改动，支持为网关发送短期 HTTP 头，后台会话可跨登出保持</div>
+    <div class="item-body">据 <code>@ClaudeCodeLog</code>，本版共 <code>90</code> 项 CLI 改动、1 处系统提示词改动。要点：新增 <code>customHeadersHelper</code>，可为需要临时令牌的网关发送短期 HTTP 头；提高后台运行上限以支持更长的任务，并读取导出的环境变量；macOS 后台会话在用户登出后仍保持登录和网络，再次打开 <code>claude agents</code> 时 agent 可以继续运行。对在企业网关后面跑长任务的团队，这几项比新功能更实用。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">117</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">9</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">22</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:19%"></i></span></span>
+      <span class="metric"><span class="metric-num">21</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:18%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/ClaudeCodeLog/status/2131038056245272626" target="_blank">@ClaudeCodeLog：更新说明</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧬</span>
+      <h2>AI for Science：AlphaFold 从结构走向信号</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">模型发布</span> AlphaFold Kinome：预测哪种激酶修饰哪个位点，公开 1.5 亿+ 条预测</div>
+    <div class="item-body">细胞里，蛋白质上的分子开关（磷酸化位点）控制生长、DNA 修复和分裂，由激酶来拨动；但对 <strong>95% 以上</strong>的位点，科学家并不知道是哪种激酶负责，癌症等疾病中的关键环节因此缺失。Google DeepMind 的 <strong>AlphaFold Kinome</strong> 基于 AlphaFold 3，对全长蛋白做三维建模，表现优于多肽实验室检测，把激酶的搜索范围缩小近 <code>3</code> 倍；在<strong>零酵母训练数据</strong>的情况下预测了新的酵母靶点，并经 Paul Nurse 爵士在 Francis Crick 研究所的实验室在活细胞中确认。DeepMind 与 EMBL-EBI 在 AlphaFold 数据库中发布 6 个物种的预测，Demis Hassabis 称全部 <code>1.5 亿+</code>条预测免费开放，并为 Antigravity 提供了一个让 AI agent 把信号通路与其他生物数据关联起来的新工具。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZLtF8nWUAE88gd.jpg?name=medium" alt="裂殖酵母激酶—底物网络图：按应激与细胞壁、营养与能量感知、信息素信号、细胞极性与有丝分裂、DNA 损伤检查点、动粒与胞质分裂六个模块，标注已知与新预测的激酶—底物边及置信度" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>预测的酵母激酶—底物网络（实线为已注释，虚线为新预测）</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">3319</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">474</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+      <span class="metric"><span class="metric-num">190</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">787</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:24%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/GoogleDeepMind/status/2131026645905551768" target="_blank">@GoogleDeepMind：发布线程</a>
+      <a href="https://x.com/GoogleDeepMind/status/2131026651496476765" target="_blank">@GoogleDeepMind：实验验证</a>
+      <a href="https://x.com/demishassabis/status/2131052223035810213" target="_blank">@demishassabis：开放 1.5 亿+ 预测</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">📈</span>
+      <h2>宏观：通胀 3.7%，加息预期前移</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">宏观</span> 美国通胀维持 3.7%，11 月就业减少 6,000 个；Goldman 称进一步加息可能早于预期</div>
+    <div class="item-body">昨天美联储加息 25 个基点之后，今天公布的数据显示美国通胀仍为 <code>3.7%</code>（<code>@WatcherGuru</code>）。<code>@Stocktwits</code> 汇总称：11 月美国经济减少 <code>6,000</code> 个就业岗位，工资增速低于通胀，2027 年预计再加息两次，食品杂货价格仍在上涨，并配了一张几乎全红的大盘热力图（苹果 −0.72%、英伟达 −2.35%、谷歌 −1.07%）。<code>@WatcherGuru</code> 另称 Goldman Sachs 认为美联储进一步加息可能比预期来得更早。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">3378</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">292</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">203</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">58</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:2%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2131018651260363082" target="_blank">@WatcherGuru：通胀 3.7%</a>
+      <a href="https://x.com/Stocktwits/status/2131044687259844688" target="_blank">@Stocktwits：数据汇总</a>
+      <a href="https://x.com/WatcherGuru/status/2130998383347372297" target="_blank">@WatcherGuru：Goldman 观点</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">评测</span> Next.js 公开整应用 agent 评测：最佳组合 pass@1 也只有 41%，单次平均 5.94 美元</div>
+    <div class="item-body">Next.js 团队的新评测让编码 agent 在干净沙箱里一次性构建和维护完整的 Next.js 应用（电商、内容、仪表盘和 agent 类应用；涵盖开发功能、修 bug、性能优化和升级），所有功能检查和浏览器 UX 检查全部通过才算通过，并记录 token、成本和耗时。在 Next.js 16.5.1 上：Claude Fable 5.2（Claude Code）pass@1 <code>41%</code>，平均 7.6M token、<code>$5.94</code>、22.1 分钟；Gemini 4 Neon 20%；Claude Opus 5.5 与 GPT 6.2 Astra（Codex）均为 15%；GPT 6.2 Sol 10%，但只要 <code>$0.88</code>、8.3 分钟；Claude Haiku 5.5 为 0%。前沿模型通过率从 16.3.8 的 15% 升到 16.5.1 的 22%。团队强调这些结果用于改进框架而非给模型排名，且套件尚早、95% 置信区间很宽（例如 41% 的区间是 25%–59%）。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Next.js 16.5.1 agent 评测：pass@1</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 240" width="100%" height="240" role="img" aria-label="Next.js 16.5.1 agent 评测：pass@1" preserveAspectRatio="xMidYMid meet"><title>Next.js 16.5.1 agent 评测：pass@1</title><text x="116" y="38.0" text-anchor="end" class="chart-label">Fable 5.2</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">41%</text><text x="116" y="74.0" text-anchor="end" class="chart-label">Gemini 4 Neon</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="223.4" height="14" rx="3"></rect><text x="357.4" y="74.0" text-anchor="start" class="chart-val">20%</text><text x="116" y="110.0" text-anchor="end" class="chart-label">Opus 5.5</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="167.6" height="14" rx="3"></rect><text x="301.6" y="110.0" text-anchor="start" class="chart-val">15%</text><text x="116" y="146.0" text-anchor="end" class="chart-label">GPT 6.2 Astra</text><rect class="chart-track" x="126" y="135.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="135.0" width="167.6" height="14" rx="3"></rect><text x="301.6" y="146.0" text-anchor="start" class="chart-val">15%</text><text x="116" y="182.0" text-anchor="end" class="chart-label">GPT 6.2 Sol</text><rect class="chart-track" x="126" y="171.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="171.0" width="111.7" height="14" rx="3"></rect><text x="245.7" y="182.0" text-anchor="start" class="chart-val">10%</text><text x="116" y="218.0" text-anchor="end" class="chart-label">Haiku 5.5</text><rect class="chart-track" x="126" y="207.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="207.0" width="0.0" height="14" rx="3"></rect><text x="134.0" y="218.0" text-anchor="start" class="chart-val">0%</text></svg>
+      <div class="item-chart-source">来源：<a href="https://nextjs.org/evals" target="_blank" rel="noopener">https://nextjs.org/evals</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/nextjs/status/2131067783165440276" target="_blank">@nextjs：评测发布</a>
+      <a href="https://nextjs.org/evals" target="_blank">nextjs.org/evals</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">长文</span> 同一个 bug 交给 Claude Code、Codex 和 Antigravity：前十秒一模一样，之后分成三台不同的机器</div>
+    <div class="item-body"><code>@siddharthmanjul</code> 的 X 长文系列第三篇，拆解三种 harness 的「机房」。三者头十秒的动作几乎相同：读文件、搜索出错的函数、跑命令复现错误；之后开始分叉——Claude Code 先查权限规则，要么问你、要么直接继续；Codex 在操作系统强制的沙箱里跑修复，模型无法「说服」自己逃出去；Antigravity 交给你一份书面计划和修复生效的浏览器录屏，然后像等代码评审的同事一样等你评论。作者的主线是：所有严肃的编码 agent 跑的是同一个循环（思考、调用工具、读结果、重复），差别从来不在循环本身，而在构建者把它弯成了什么形状。文章用通俗比喻解释工具层、记忆、上下文引擎、权限系统和沙箱，适合想搞清楚「从提示词到 diff 之间发生了什么」的读者。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">16</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:25%"></i></span></span>
+      <span class="metric"><span class="metric-num">10</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:62%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/siddharthmanjul/status/2131048263549943822" target="_blank">@siddharthmanjul：长文</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">AI 监管</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">开源模型</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">众议院 SAFE AI Act 草案</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">397 分</span></li>
+        <li><span class="ov-label">Qwen-SVG</span><span class="ov-bar" aria-hidden="true"><i style="width:91%"></i></span><span class="ov-count">362 分</span></li>
+        <li><span class="ov-label">Meta 通用脑模型</span><span class="ov-bar" aria-hidden="true"><i style="width:77%"></i></span><span class="ov-count">307 分</span></li>
+        <li><span class="ov-label">Anthropic 推出 Explore</span><span class="ov-bar" aria-hidden="true"><i style="width:39%"></i></span><span class="ov-count">154 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🏛️</span>
+      <h2>AI 监管</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-397">HN · 397 分 · 311 评论</span> 众议院 SAFE AI Act 草案：联邦监督前沿 AI，训练算力门槛 10^26 次运算</div>
+    <div class="item-body">议员 Sara Jacobs 公布的《安全与问责的联邦 AI 评估法案》（SAFE AI Act）草案，把训练算力超过 <code>10^26</code> 次整数或浮点运算的模型定义为前沿模型，且算力按原始训练加后续微调、强化学习等修改累计；过去 12 个月在训练上花费不少于 <code>1 亿美元</code>的开发者纳入监管，修改他人前沿模型且花费不少于 <code>1,000 万美元</code>者也被覆盖。草案共九编：设立 AI 标准与创新中心（CAISI）并引入第三方验证机构，规定最低联邦安全要求和前沿安全框架、部署前测试与透明度文件、持续监测与安全论证、自动化 AI 研发的披露、安全事件报告与吹哨人保护，以及执法与紧急命令、对第三方伤害的责任条款。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">397</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">311</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:78%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://news.ycombinator.com/item?id=50833479" target="_blank">HN 讨论</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-154">HN · 154 分 · 110 评论</span> Anthropic 推出 Explore：在团队内分享和复用 Claude artifact 的「应用商店」</div>
+    <div class="item-body">同事用 Claude 做出的有用东西（比如仪表盘、定价计算器）可以发布到 Explore 页面，别人直接使用，或点「Make your own」得到私有副本，再告诉 Claude 哪里不同。Team 和 Enterprise 公司有各自的 Explore 页面，也有一个任何人都能浏览的公开页面。Artifact 可以接入实时数据、在其中向 Claude 提问，还能作为应用安装到 Mac 或 Windows 上；Anthropic 做 artifact 的团队连每周例会都在一个 artifact 里开。目前为 Web 和桌面端测试版，Enterprise 默认关闭，公开页面在欧盟和英国不可用。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">154</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">110</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:71%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://news.ycombinator.com/item?id=50829443" target="_blank">HN 讨论</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧪</span>
+      <h2>开源模型</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-362">HN · 362 分 · 58 评论</span> Qwen-SVG：用一份 SVG 代码同时生成图像、视频、文字和声音</div>
+    <div class="item-body">通义千问团队认为，视觉和音频通常被映射到隐式的潜空间，难以解释，于是提出用<strong>完全由代码写成的共享表示</strong>来生成视觉、语言和音频：图像用路径画形状、用渐变表现光影，视频用 <code>animateTransform</code> 做动画，文字用排版和描边呈现字形与书法，声音则以量化余弦系数加噪声存储、由 JavaScript 解码重建语音、音效和音乐。示例中，哆啦 A 梦端茶的场景把外观、动作、字幕和配音全部放在同一个 SVG 文件里，由浏览器渲染。仓库附技术报告 PDF 和中英文 README。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">362</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">58</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://news.ycombinator.com/item?id=50837516" target="_blank">HN 讨论</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-307">HN · 307 分 · 188 评论</span> Meta 通用脑模型：一个编码器读 EEG、MEG、iEEG、fMRI、fNIRS 五种设备，预训练 11.3 万小时</div>
+    <div class="item-body">Meta FAIR 开源的 Universal Brain Model 为五种脑记录设备各配一个输入层，把信号切成 token 交给同一个模型；在 <code>113k</code> 小时记录上预训练，目标是重建被遮蔽的脑信号并预测刺激（文本、语音、图像、视频）。在 NeuralBench（74 项任务、60 个模型）上，它在每种设备上都排名第一，性能随模型规模和算力增长。已发布 1.6M 到 85M 参数的检查点（v0.1，仅用部分预训练数据），308M 的 large 版即将推出；代码 MIT，权重 CC BY-NC 4.0，附可在 CPU 上几分钟跑完的教程。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">307</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">188</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:61%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://news.ycombinator.com/item?id=50832741" target="_blank">HN 讨论</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
