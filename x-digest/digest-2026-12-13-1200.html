@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年12月13日（周日）12:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年12月13日（周日）12:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>Agent 工程：</strong>伯克利 HarnessTax 论文把模型固定、只换 harness：成功率几乎测不出差别，成本却差很多——中位 <code>1.33</code> 倍、最高 <code>5.1</code> 倍；只有 4 个工具的 Pi 在每个基准上都处在成本—成功率最优线。Stripe 的无人值守 Agent「Minions」每周合并 <code>1000+</code> 个 PR，护城河是 10 秒起的开发机、400+ 工具的内部 MCP 和 300 万个测试。</li>
+      <li><strong>安全：</strong>0day 挖掘 Agent Plumb 开源，团队称已据此公开 <code>180</code> 份高危漏洞分析、<code>15</code> 个获 CVE 编号；HashiCorp 事件给出一个可直接粘贴的 CI 密钥自查提示词。另据 Watcher Guru 快讯，美国社保局因网络攻击切断了各州失业救济系统的数据接入。</li>
+      <li><strong>模型与科研：</strong>OpenAI 的 math 仓库 12 月 12 日新增 12 篇手稿，题目包括 Schanuel 猜想和 abc 猜想的显式界，尚未经同行评审。HN 上，一篇模仿 90 年代家长手册的讽刺文《你的儿子是开源 AI 黑客吗？》拿下 <code>1156</code> 分；另有给 Agent 用的前端技能 No Slop UI 和一次 IKEA 空气监测仪的 I²C 破解。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Agent 工程</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">安全：开源 0day Agen…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">模型与科研：OpenAI 数学…</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">OpenAI math 仓库 12 月…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">6952 赞</span></li>
+        <li><span class="ov-label">美国社保局切断各州失业系统的数据接入；…</span><span class="ov-bar" aria-hidden="true"><i style="width:69%"></i></span><span class="ov-count">4645 赞</span></li>
+        <li><span class="ov-label">研究者用 GPT-6.3 Astra …</span><span class="ov-bar" aria-hidden="true"><i style="width:36%"></i></span><span class="ov-count">2580 赞</span></li>
+        <li><span class="ov-label">Plumb 开源</span><span class="ov-bar" aria-hidden="true"><i style="width:7%"></i></span><span class="ov-count">456 赞</span></li>
+        <li><span class="ov-label">SearchEvo</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">76 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧰</span>
+      <h2>Agent 工程：harness 税、无人值守 PR 与自进化 harness</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">论文</span> HarnessTax：同一个模型换 harness，成功率几乎不变，成本最高差 5.1 倍</div>
+    <div class="item-body">伯克利团队（含 Ion Stoica、Matei Zaharia）把模型固定，只换 harness：8 个模型 × Claude Code、Codex、Pi 三种 harness × SWE-bench Lite、Terminal-Bench 2.0/4.0、Terminal-Bench Science 四个基准。<br>1）<strong>成功率</strong>：换 harness 几乎测不出统计上显著的差别；模型放在自家公司的 harness 里，也从没显著胜过最好的替代方案，并且在 21 组比较中有 17 组比 Pi 更贵。<br>2）<strong>成本</strong>：成功率相近时，较贵的 harness 中位花费是 <code>1.33</code> 倍，最高 <code>5.1</code> 倍。Claude Fable 5 跑 Terminal-Bench 4.0，Claude Code 花费是 Pi 的 <code>2.1</code> 倍；Codex 打开子代理后，Terminal-Bench 2.0 成本升到 <code>3.0</code> 倍，成功率没有提升。<br>3）<strong>原因</strong>：每次调用模型，harness 都要重发系统提示、全部工具定义（包括从没用到的）和累计上下文。只有 read、write、edit、bash 四个工具的 Pi，在每个基准上都处在成本—成功率最优线上。另一篇长文的说法与此相呼应：同一模型配 9 种 harness，Terminal-Bench 分数相差 22 分，拉开差距的多是配置——一段提示词、一个验证步骤、更短的工具列表。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">成功率相近时，较贵 harness 的成本倍数</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 168" width="100%" height="168" role="img" aria-label="成功率相近时，较贵 harness 的成本倍数" preserveAspectRatio="xMidYMid meet"><title>成功率相近时，较贵 harness 的成本倍数</title><text x="116" y="38.0" text-anchor="end" class="chart-label">中位数</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="119.4" height="14" rx="3"></rect><text x="253.4" y="38.0" text-anchor="start" class="chart-val">1.33×</text><text x="116" y="74.0" text-anchor="end" class="chart-label">Claude Code vs Pi（Fable 5，TB 4.0）</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="188.6" height="14" rx="3"></rect><text x="322.6" y="74.0" text-anchor="start" class="chart-val">2.1×</text><text x="116" y="110.0" text-anchor="end" class="chart-label">Codex 开子代理（TB 2.0）</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="269.4" height="14" rx="3"></rect><text x="403.4" y="110.0" text-anchor="start" class="chart-val">3.0×</text><text x="116" y="146.0" text-anchor="end" class="chart-label">最高</text><rect class="chart-track" x="126" y="135.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="135.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="146.0" text-anchor="start" class="chart-val">5.1×</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/DivyanshT91162/status/2131974278929371208" target="_blank" rel="noopener">https://x.com/DivyanshT91162/status/2131974278929371208</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">15</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">9</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:60%"></i></span></span>
+      <span class="metric"><span class="metric-num">11</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:73%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:20%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/DivyanshT91162/status/2131974278929371208" target="_blank">@DivyanshT91162：HarnessTax 解读</a>
+      <a href="https://x.com/siddharthmanjul/status/2132120796005044728" target="_blank">@siddharthmanjul：9 种 harness 相差 22 分</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">一手案例</span> Stripe Minions：每周合并 1000+ 个无人写代码的 PR，Agent 循环是借来的，周边花了几年</div>
+    <div class="item-body">Stripe 每周合并 <code>1000</code> 多个没有人手写代码的 PR：工程师负责审查，代码由无人值守的 Agent「Minions」写。一次运行从 Slack 线程开始，到已经通过 CI 的 PR 结束。Agent 本身早期 fork 自 Block 开源的 goose，真正花时间的是周边：<br>1）预热的开发机 <code>10</code> 秒启动，与生产环境和互联网隔离，所以 Agent 不需要人工权限确认；<br>2）内部 MCP 服务器 Toolshed 有 <code>400</code> 多个工具，每个 Agent 只拿到精选子集；<br>3）背后是 <code>300</code> 多万个测试，很多带自动修复；规则文件只作用于特定子目录，避免全局规则塞满上下文；<br>4）CI 最多跑 <code>2</code> 轮，因为再多收益就很低。<br>作者的结论：工程师等 40 分钟才拿到环境、一半测试是噪音的团队，Agent 会把这两个问题放大几百倍。同日另一条传播较广的视频里，Ramp CEO Eric Glyman 说公司「1% 的人用了 80% 的 token」，并在年增长超过 100% 的情况下暂停招聘一个季度（转述自剪辑，原话以视频为准）。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZYQn3daEAAAOJ2.jpg?name=medium" alt="Stripe 开发机界面截图：左侧是 goose Agent 的读文件、改文件步骤，右侧是本次运行修改的 15 个文件列表和「Create pull request」按钮" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>Minion 一次运行：左侧 Agent 步骤，右侧改动文件</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:75%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/sanjaykalra/status/2131909971076071877" target="_blank">@sanjaykalra：Stripe Minions 拆解</a>
+      <a href="https://x.com/LunarResearcher/status/2132099618976514148" target="_blank">@LunarResearcher：Ramp CEO 视频剪辑</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">论文</span> SearchEvo：不改模型权重，只进化 harness，工具调用最多少 6.9 倍、成本最多降 57%</div>
+    <div class="item-body">SearchEvo 把模型冻结（DeepSeek-V4.1-Flash-1017），只优化 harness 的四个部分：检索工具、证据记忆、Agent 循环控制和研究规划，用「诊断—编辑—运行—把关」的进化循环逐层改，最后在 75% 留出任务上做盲测。结果：BrowseComp（完整版）<code>88.3%</code>，ResearchRubrics <code>82.4</code>；工具调用最多减少 <code>6.9</code> 倍，端到端成本最多降 <code>57%</code>。在一个研究基准上优化出的 harness，不再调整直接迁移到另一个基准，最多提升 <code>15.9</code> 分。和上面的 HarnessTax 放在一起看：harness 既是成本的主要来源，也是不改模型就能提分的地方。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZYQR0-b0AAYxQR.jpg?name=medium" alt="SearchEvo 论文总览图：左上为冻结模型加可进化 harness 的框架与进化循环，右上为与前沿模型在 ResearchRubrics、DRACO、BrowseComp、WideSearch 上的对比，下方为不同规模下的工具调用次数与得分散点图及各 harness 对比柱状图" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>框架、对比结果与「工具调用 vs 得分」</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">76</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:75%"></i></span></span>
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">101</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/TeksEdge/status/2132015163674952060" target="_blank">@TeksEdge：SearchEvo 解读</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔐</span>
+      <h2>安全：开源 0day Agent、CI 密钥与「AI 网络安全末日」</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">开源</span> Plumb 开源：一句「为 xxx 挖 0day」就跑到出 exploit，团队称已据此拿到 15 个 CVE</div>
+    <div class="item-body">Plumb 团队把完整的 0day 漏洞挖掘流程做成了由大模型驱动的 Agent，面向闭源软件：只需给一条指令，它在真实部署环境里完成审计、测试和验证，最后输出 exploit 脚本和分析报告，全程不需要人工介入。团队称已据此公开 <code>180</code> 份针对闭源企业软件和网络/工控设备的高危漏洞分析，其中 <code>15</code> 个获得 CVE 编号（<code>4</code> 个由厂商 CNA 分配，<code>11</code> 个由 MITRE 分配）。他们自己列出的不足是：安全研究的自我迭代进化功能还没完全实现。另一面：这类工具同样会被攻击者使用，转发中已有人把它描述成「AI 黑客工厂」。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">456</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:75%"></i></span></span>
+      <span class="metric"><span class="metric-num">78</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+      <span class="metric"><span class="metric-num">11</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:2%"></i></span></span>
+      <span class="metric"><span class="metric-num">604</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/RemotelyFreely/status/2131817046866551014" target="_blank">@RemotelyFreely：Plumb 开源公告</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">可复制提示词</span> HashiCorp 事件：攻击者从不碰 main，偷到写权限 token 就能读 CI 密钥</div>
+    <div class="item-body">HashiCorp 的攻击者拿到机器人账号的 token，往十几个仓库推了新分支，每个分支自带 workflow 和测试文件，专门窃取仓库的 CI 密钥。main 分支保护完全没起作用，因为他们根本没动 main。结论是：<strong>任何有写权限的 token 都能带着你的密钥执行代码</strong>。作者给了一段可以直接贴进 Claude Code、Codex 或 Cursor 的只读自查提示词，让 Agent 以「拿着偷来的写 token 的攻击者」视角检查：<br>1）<code>gh secret list</code>，每个密钥被哪些 workflow 使用，是任意分支都能读，还是只有 main 经 environment 才能读；<br>2）列出所有有写权限的人、机器人和 deploy key，标出看起来不再使用的；<br>3）能用 OIDC 的地方是否还存着长期云密钥，OIDC 角色是否只信任 main；<br>4）带密钥、同时又会执行分支代码（测试、构建、安装）的 job。<br>按危害从高到低最多列 10 条，每条写清攻击者能拿到什么、怎么修。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">29</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:52%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:2%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">56</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/GorvGoyl/status/2132076819239301469" target="_blank">@GorvGoyl：事件与提示词</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">快讯</span> 美国社保局切断各州失业系统的数据接入；Vitalik：以太坊能挺过「AI 网络安全末日」</div>
+    <div class="item-body">据 Watcher Guru 快讯，美国社会保障局（SSA）在多起网络攻击后切断了各州失业救济系统的数据接入，失业金发放因此受到影响；The Next Web 的报道称有 <code>17</code> 个州的失业系统受到攻击。同一天，Watcher Guru 援引 Vitalik Buterin 的话：如果以太坊因「AI 网络安全末日」而崩溃，他的个人净资产会缩水约 <code>90%</code>，但他不会卖 ETH。《经济学人》本周也在讨论，一连串 AI 辅助的数学突破让人开始怀疑现有加密的强度，而发现缺陷后真正难的是找到新的加密方法，不只是修代码。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">4645</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">720</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+      <span class="metric"><span class="metric-num">235</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">403</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2131934420403892692" target="_blank">@WatcherGuru：SSA 切断数据接入</a>
+      <a href="https://x.com/WatcherGuru/status/2132113071506125072" target="_blank">@WatcherGuru：Vitalik 表态</a>
+      <a href="https://x.com/TheEconomist/status/2132002591638741140" target="_blank">@TheEconomist：AI 数学与加密</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧮</span>
+      <h2>模型与科研：OpenAI 数学仓库更新，Astra 做科研模拟</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">仓库更新</span> OpenAI math 仓库 12 月 12 日新增 12 篇手稿：Schanuel 猜想、abc 猜想显式界</div>
+    <div class="item-body">OpenAI 的 <code>openai/math</code> 仓库在 12 月 12 日的更新记录里新增 12 篇手稿，分两个系列：<br>1）<strong>超越数论（family 382）</strong>：从 11 月 24 日公布的「张量的欧氏几何」（当时附带矩阵乘法指数为 9/4 等复杂度结果）发展出「算术张量几何」，再用于超越性问题，题目包括 Schanuel 猜想、阿贝尔簇的 Mumford–Tate 猜想、奇数点 zeta 值的代数无关性、Leopoldt 与 Gross–Kuz'min 猜想、p 进 Schanuel 猜想。<br>2）<strong>丢番图问题（family 383）</strong>：abc 猜想中整数三元组的显式界、点有界次数情形下 Vojta 截断高度不等式的有效形式（应用于强 Bombieri–Lang），以及混合 Shimura 簇上 Zilber–Pink 的有效结果。<br>这些是仓库里的预印本手稿，还没有经过同行评审，结论要等独立核查。中文圈有人观察到两家路线不同：OpenAI 通常先有论文再有 Lean，Anthropic 先有 Lean 再有论文。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">6952</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">871</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+      <span class="metric"><span class="metric-num">252</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">2431</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:35%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/danintheory/status/2131803672946630736" target="_blank">@danintheory：数学仓库更新</a>
+      <a href="https://github.com/openai/math/blob/main/history.md#december-12-2026" target="_blank">openai/math 更新记录</a>
+      <a href="https://x.com/Balder13946731/status/2131960224676561162" target="_blank">@Balder13946731：两家路线对比</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">一手体验</span> 研究者用 GPT-6.3 Astra 做出免疫细胞信号模拟器：「第一个真正研究级的模拟」</div>
+    <div class="item-body"><code>@DeryaTR_</code> 说，GPT-6.3 Astra 帮他做出了他认为迄今最复杂的免疫细胞信号模拟器，这是他第一个「真正达到研究级」的模拟，并相信用 6.3 能搭出一整个虚拟免疫细胞（帖子附演示视频）。OpenAI 的 <code>@thsottiaux</code> 则让 Astra 从征集帖里挑出 10 个有代表性的作品，自己剪成一段配乐视频发回 X，并特意要求避开游戏和动画类例子。两条都是体验分享，没有给出可复核的指标。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2580</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">263</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">101</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">792</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:31%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/DeryaTR_/status/2131507984966504682" target="_blank">@DeryaTR_：免疫细胞模拟器</a>
+      <a href="https://x.com/thsottiaux/status/2131944016975696273" target="_blank">@thsottiaux：Astra 自剪的作品集视频</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">实测</span> 用 SQLite FTS5 代替原样回灌工具输出：20 轮 Agent 上下文成本从 $1.31 降到 $0.0009</div>
+    <div class="item-body">作者在 M2 Max 上用 10 万行（<code>13.72 MiB</code>）的 Playwright 与测试日志做基准：全部写入内存 FTS5 表只要 <code>433.7 ms</code>，取 BM25 前 5 条片段每次 <code>152.5 µs</code>，注入的上下文从 13.72 MiB 缩到 <code>644</code> 字节。按每百万输入 $2 计价，20 轮里原样回灌（上限 120K token、两次缓存过期）要 <code>$1.308</code>，即使缓存全热也要 <code>$0.696</code>，FTS5 只要 <code>$0.00093</code>。他的判断是：MCP 的 token 膨胀大多来自重复回灌原始工具输出，而不是模型推理。可以直接照搬到自己的 Agent 日志检索上。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZULKMIbkAAdhYa.jpg?name=medium" alt="横向柱状图：20 轮 Agent 上下文累计成本，原样回灌且缓存两次过期 $1.308，缓存全热 $0.696，SQLite FTS5 前 5 条片段 $0.00093" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>三种上下文注入方式的 20 轮成本</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:67%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/agentreleases/status/2131897134614184165" target="_blank">@agentreleases：FTS5 基准</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">课程</span> 斯坦福 CS 329Z《Engineering AI Agents》：17 份课件 + 19 节课堂视频全部公开</div>
+    <div class="item-body">2026 年秋季的研究生课，12 月 9 日 Demo Day 收官，课件和 YouTube 视频都公开。课表分四块：打基础（上下文工程、推理时扩展、从零做 RAG、工具调用与 MCP）；搭建方法（DSPy、LangGraph 现场演示，ReAct、Reflexion，记忆分层，多智能体为什么常出错）；评测（基准怎么设计、LLM 当裁判的偏差、pass@k 和 pass^k 的区别）；最后两讲拆解 SWE-agent、Claude Code、OpenHands 的架构，并讨论主动式个人智能体。嘉宾包括 Terminal-Bench 和 SWE-bench 的作者，以及吴恩达的炉边对谈。只想看懂不写代码，可以先看第 1 讲和最后两讲。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">27</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:75%"></i></span></span>
+      <span class="metric"><span class="metric-num">6</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:17%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">36</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/JackyPengcnm/status/2131927087707508833" target="_blank">@JackyPengcnm：课程整理</a>
+      <a href="https://cs329z.stanford.edu" target="_blank">课程官网</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">AI 文化：讽刺开源模型恐慌，…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">Show HN：给 Agent…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">《你的儿子是开源 AI 黑客吗？》</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">1156 分</span></li>
+        <li><span class="ov-label">No Slop UI</span><span class="ov-bar" aria-hidden="true"><i style="width:17%"></i></span><span class="ov-count">191 分</span></li>
+        <li><span class="ov-label">给 IKEA ALPSTUGA 空气监…</span><span class="ov-bar" aria-hidden="true"><i style="width:10%"></i></span><span class="ov-count">113 分</span></li>
+        <li><span class="ov-label">Ask HN：既然人人都在自建「软件工…</span><span class="ov-bar" aria-hidden="true"><i style="width:9%"></i></span><span class="ov-count">102 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🤖</span>
+      <h2>AI 文化：讽刺开源模型恐慌，以及「软件工厂」之问</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-1156">HN · 1156 分 · 201 评论</span> 《你的儿子是开源 AI 黑客吗？》：一篇模仿 90 年代家长手册的讽刺文</div>
+    <div class="item-body">文章以一位「有六个孩子的父亲」口吻写成，模仿当年《你的儿子是电脑黑客吗？》那类家长警告：长子 Peter 竟在卧室里「自己运行 AI」，信用卡上却没有任何可疑扣款。他列出十条「非法 AI 使用症状」：要求换 AI 提供商、电脑里出现名为「Ollamma」「El Em Studdio」的程序、索要 NVIDIA 显卡和更多 VRAM、偷读《Attention is All You Need》和《The Bitter Lesson》……笑点在于把「问题必须发到加州才算安全」「没什么可隐藏就不怕每个念头被存档」这类说法推到荒诞，讽刺的是围绕本地模型和开放权重的管控叙事。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1156</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">201</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:17%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50848787" target="_blank">HN 讨论 (201 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-102">HN · 102 分 · 137 评论</span> Ask HN：既然人人都在自建「软件工厂」，Anthropic 为什么不直接卖一个？</div>
+    <div class="item-body">提问者说，企业、创业公司和个人都在重新发明自己的「工单到代码」系统，而多数公司已经买了 Claude Code、也接通了数据，「Claude Factory」订阅看起来是顺手的追加销售。高赞回复分成几派：<code>tptacek</code> 认为工厂属于 harness 工作，而 Anthropic 的人更相信模型本身会持续复利式进步，更关心模型能一次做成什么；有人更直白——「它会烧掉海量 token，但就是不好用，好用的话他们早就发布了」；也有人说，公开失败对大实验室只有坏处，因为估值里已经计入了「软件工厂终将到来」的假设。和 X 半边的 HarnessTax 正好对照着看。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">102</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:74%"></i></span></span>
+      <span class="metric"><span class="metric-num">137</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://news.ycombinator.com/item?id=50859956" target="_blank">HN 讨论 (137 评论)</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛠️</span>
+      <h2>Show HN：给 Agent 的前端技能，以及一次 IKEA 传感器破解</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-191">HN · 191 分 · 129 评论</span> No Slop UI：把反复对 Agent 唠叨的前端修改要求写成一个 Claude Code / Codex 技能</div>
+    <div class="item-body">作者总在让编程 Agent 做同样的修改——「把负责人放在发布旁边、保留筛选、给我看手机版」——于是把这些要求写成一个技能，可用于初稿，也可用于改现有页面。示例是一个发布队列：原版在 1280 × 800 下卡片只能完整显示 3 个发布，要找的那个排第 5；改成表格后 8 个全部可见，手机上点一行看审查备注。站点还提供同一个排班页面由两个技能各生成一次的盲测对比。安装用 <code>npx skills add</code>，也支持 OpenClaw。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://no-slop-ui.dev/comparison.png?v=5" alt="前后对比图：左边是深色卡片式发布页面，只完整显示 3 个发布；右边是改成表格后的发布队列，8 个发布及负责人、状态一屏可见" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>改前：3 张卡片；改后：8 个发布一屏可见</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">191</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">129</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:68%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://no-slop-ui.dev/" target="_blank">项目主页</a>
+      <a href="https://github.com/LeoStehlik/no-slop-ui" target="_blank">GitHub 仓库</a>
+      <a href="https://news.ycombinator.com/item?id=50865101" target="_blank">HN 讨论 (129 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-113">HN · 113 分 · 46 评论</span> 给 IKEA ALPSTUGA 空气监测仪「解锁」：在传感器的 I²C 总线上加一块 ESP32</div>
+    <div class="item-body">作者的 ALPSTUGA 温度比参考温度计高约 <code>1.7 °C</code>，IKEA 却不提供校准；里面的 Sensirion SEN63C 传感器其实支持温度偏移和 CO₂ 校准。他在 I²C 总线上接了一块 XIAO ESP32-C3：先监听总线，解码 IKEA 固件写入的偏移槽（槽 0 开机写 −0.99 °C，槽 1 随屏幕状态变化），再在总线空闲 300 ms 后作为第二个主控写入空闲的槽 2，传感器复位后自动重写。CO₂ 可在开窗通风后按室外约 430 ppm 校准，他的那台此前偏高 <code>709 ppm</code>；想要更准，可以直接换成 SEN66。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://raw.githubusercontent.com/tuct/alpstuga-esphome/main/images/xiao-fitted.jpg" alt="拆开的 ALPSTUGA：一半外壳里是主板，另一半是 SEN63C 传感器，XIAO ESP32-C3 用胶带包着装在传感器上方，导线绕在旁边" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>装进外壳的 XIAO ESP32-C3</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">113</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">46</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:41%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://github.com/tuct/alpstuga-esphome" target="_blank">GitHub 仓库</a>
+      <a href="https://news.ycombinator.com/item?id=50868134" target="_blank">HN 讨论 (46 评论)</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
