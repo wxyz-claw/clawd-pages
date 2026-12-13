@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年12月12日（周六）21:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年12月12日（周六）21:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>Agent 工程：</strong>LangChain 按「需求是否明确」给内部 Agent Robin 做模型路由，每个线程的平均成本从 <code>$1.94</code> 降到 <code>$1.13</code>（<code>-42%</code>），质量没有可测下降；Wavestone 读了 11 个编码 Agent 约 400 万行源码，没有一个引入通用 Agent 框架，也没有一个用向量检索找代码。</li>
+      <li><strong>Astra 第二天：</strong>OpenAI 称从未见过采用增长这么快的模型，套餐速度一度下降，数小时后恢复；Agent Arena 上 Astra（Max）只比 Fable 5.2（Max）低 46 分，单任务成本 <code>$4.00</code> 对 <code>$10.99</code>；ArXivLean 上 Astra 为 <code>94%</code>，第二名 Gemini 4 Neon 为 <code>46%</code>。HN 上，OpenAI 广义黎曼猜想证明的 Lean 形式化通过了一次独立复核。</li>
+      <li><strong>市场：</strong>FactSet 显示标普 500 第四季度盈利同比增速预期升到 <code>29.4%</code>（9 月 30 日为 <code>27.6%</code>），营收增速预期 <code>14.6%</code>；另一边，OpenAI 被报道 11 月没有达成多数营收目标。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Agent 工程</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">GPT-6.3 Astra 第…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+        <li><span class="ov-label">市场：盈利预期上修，OpenA…</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">OpenAI：从未见过采用增长这么快的…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">1.3万 赞</span></li>
+        <li><span class="ov-label">清明上河图、三体古筝计划、桃花源记</span><span class="ov-bar" aria-hidden="true"><i style="width:42%"></i></span><span class="ov-count">5251 赞</span></li>
+        <li><span class="ov-label">「技能压缩」正在实时发生</span><span class="ov-bar" aria-hidden="true"><i style="width:19%"></i></span><span class="ov-count">2681 赞</span></li>
+        <li><span class="ov-label">MathArena</span><span class="ov-bar" aria-hidden="true"><i style="width:8%"></i></span><span class="ov-count">1006 赞</span></li>
+        <li><span class="ov-label">Agent Arena</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">245 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧭</span>
+      <h2>Agent 工程：按需求清晰度路由，把前沿模型留给模糊任务</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">一手经验</span> LangChain 的 Robin：按「需求是否明确」路由，每线程成本降 42%，质量不变</div>
+    <div class="item-body">Robin 是 LangChain 的内部通用 Agent。团队回看 <code>658</code> 条人工线程，按需求的开放程度分组：在开放式问题（如排查未知 bug）上，Opus 的「无摩擦」评分平均高 <code>0.17</code>（p &lt; 0.001）；在需求明确的任务（如在已知位置修改）上，Opus 没有优势，成本却是 Sol 的 <code>3.9</code> 倍；两组的任务完成率差不多。于是路由只在线程第一条消息上做一次：决策模型 Jev 回答两个是/否问题，开放式交给 Opus，明确的交给 Sol（约 70% 线程走 Sol）。线上结果：每线程平均成本从 <code>$1.94</code> 降到 <code>$1.13</code>，任务完成、用户摩擦和合并 PR 没有明显变化。可迁移的教训：<strong>只看任务完成率，两个模型看起来可以互换</strong>，差异只出现在摩擦指标上，所以两个都要打分。<code>@Klaudnin3</code> 的评论是「42% 是模糊税」：把需求写清楚本身就是一项成本。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZXBmRTbYAAYCMf.png?name=medium" alt="箱线图：按请求类型的无摩擦评分。开放式请求上 Claude Opus 5.5 比 GPT-6.1 Sol 高 0.17，需求明确的请求上低 0.04" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>无摩擦评分：开放式 vs 需求明确</figcaption>
+    </figure>
+    </div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Robin 每线程平均成本</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="Robin 每线程平均成本" preserveAspectRatio="xMidYMid meet"><title>Robin 每线程平均成本</title><text x="116" y="38.0" text-anchor="end" class="chart-label">全部走 Opus</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">$1.94</text><text x="116" y="74.0" text-anchor="end" class="chart-label">按需求路由</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="266.8" height="14" rx="3"></rect><text x="400.8" y="74.0" text-anchor="start" class="chart-val">$1.13</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/sydneyrunkle/status/2131819899458932764" target="_blank" rel="noopener">https://x.com/sydneyrunkle/status/2131819899458932764</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">97</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">6</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">60</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:62%"></i></span></span>
+      <span class="metric"><span class="metric-num">86</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:89%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/hwchase17/status/2131822875237912928" target="_blank">@hwchase17：按任务路由降本 42%</a>
+      <a href="https://x.com/sydneyrunkle/status/2131819899458932764" target="_blank">@sydneyrunkle：长文</a>
+      <a href="https://x.com/Klaudnin3/status/2131831758169555211" target="_blank">@Klaudnin3：模糊税</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">工作流</span> 用 Codex + Astra 剪发布视频：OpenCV 对齐镜头、FFmpeg 渲染、子 Agent 逐帧验收</div>
+    <div class="item-body"><code>@reach_vb</code> 介绍了 GPT-6.3 Astra 发布视频的制作流程（<code>@OpenAIDevs</code> 转发）：在 Codex 里，Astra 写 Python 脚本用 OpenCV 对齐镜头，用 Bandit v2 分离音效，用 FFmpeg 渲染，再用视频插件<strong>逐帧检查转场</strong>；过程中它还会启动子 Agent 验证自己的工作、发现问题并打磨每个剪辑点，幕后花絮视频也由 Astra 制作。同组的 <code>@romainhuet</code> 演示了让 Astra 跟着旋律剪完整支音乐视频。可迁移的模式：把创意方向留给人，把可脚本化的对齐、渲染和验收交给 Agent，并让验收由独立的子 Agent 来做。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">100</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">11</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">13</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+      <span class="metric"><span class="metric-num">48</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:48%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/reach_vb/status/2131819093120471546" target="_blank">@reach_vb：发布视频流程</a>
+      <a href="https://x.com/romainhuet/status/2131499393945899177" target="_blank">@romainhuet：按旋律剪辑</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">观点</span> 「技能压缩」正在实时发生：专家门槛变成创作者的新玩法</div>
+    <div class="item-body"><code>@poteto</code> 引用自己早前的长帖，称「我们正在实时看到这件事」。原帖的论点：软件工程原则仍然重要，但用 Agent 时，直觉也许能补上你不明确知道的细节；他用第一代 iPhone 类比，过去需要专业设备才能拍的内容，现在一部手机加创意就够了，他把这叫做<strong>技能压缩</strong>（skill compression）：曾被专家把守的能力向新一代创作者开放，手艺从「懂设备」转向「怎么用」。原帖收藏 <code>2,000+</code>。这是观点而非数据，但正好对应今天大量「几小时用 Astra 做出作品」的晒图。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2681</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">78</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">118</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">727</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:27%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/poteto/status/2131814953074192871" target="_blank">@poteto：实时发生</a>
+      <a href="https://x.com/poteto/status/2108697834581340358" target="_blank">@poteto：技能压缩原帖</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🚀</span>
+      <h2>GPT-6.3 Astra 第二天：流量、性价比与数学</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">官方</span> OpenAI：从未见过采用增长这么快的模型，套餐速度一度下降，数小时后恢复</div>
+    <div class="item-body">OpenAI 的 <code>@thsottiaux</code> 称，他们「真的从没见过一个模型的采用增长得这么快」：通常的流量高峰过后会回落，这次却一直在涨。订阅套餐上 GPT-6.3 Astra 的默认速度和快速档都略有下降，团队在快速调配算力，API 不受影响。之后他更新：速度已回到目标范围。<code>@sama</code> 同日的说法是 Astra 能构建复杂软件系统、发现新数学、自动化大块无聊工作、控制机器人，「甚至能帮你点一份龙虾沙拉」。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1.3万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">410</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">1163</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">713</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thsottiaux/status/2131814510151516209" target="_blank">@thsottiaux：采用增长与降速</a>
+      <a href="https://x.com/thsottiaux/status/2131869234397696476" target="_blank">@thsottiaux：速度恢复</a>
+      <a href="https://x.com/sama/status/2131870791688175710" target="_blank">@sama：能力清单</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">独立评测</span> Agent Arena：Astra（Max）只比 Fable 5.2（Max）低 46 分，单任务成本约为其 1/2.7</div>
+    <div class="item-body">据 <code>@arena</code>，在 Agent Arena 的帕累托前沿上，GPT-6.3 Astra（Max）只落后 Claude Fable 5.2（Max）<code>46</code> 分，每个任务成本 <code>$4.00</code> 对 <code>$10.99</code>，低 <code>2.7</code> 倍，并以一半的成本超过 Claude Opus 5.5（Max）。这与 HN 上 Artificial Analysis 的结论方向一致（见 HN 标签页）：Astra 未必最强，但在「每美元能力」上明显领先。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Agent Arena 单任务成本</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="Agent Arena 单任务成本" preserveAspectRatio="xMidYMid meet"><title>Agent Arena 单任务成本</title><text x="116" y="38.0" text-anchor="end" class="chart-label">GPT-6.3 Astra (Max)</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="166.7" height="14" rx="3"></rect><text x="300.7" y="38.0" text-anchor="start" class="chart-val">$4.00</text><text x="116" y="74.0" text-anchor="end" class="chart-label">Claude Fable 5.2 (Max)</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="74.0" text-anchor="start" class="chart-val">$10.99</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/arena/status/2131885144026108002" target="_blank" rel="noopener">https://x.com/arena/status/2131885144026108002</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">245</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">33</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+      <span class="metric"><span class="metric-num">18</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">41</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:17%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/arena/status/2131885144026108002" target="_blank">@arena：Agent Arena 结果</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">基准</span> MathArena：Astra 预期得分 97.7%，ArXivLean 上 94% 对第二名的 46%</div>
+    <div class="item-body">MathArena 的 <code>@j_dekoninck</code> 称 GPT-6.3 Astra 的预期得分为 <code>97.7%</code>，比第二名 GPT-6.2 Astra（<code>86.4%</code>）高 10 个百分点以上。附图的 ArXivLean（11/2026）表里，Astra（max）准确率 <code>94.00%</code>、成本 <code>$33.79</code>；Gemini 4 Neon（high）<code>46.00%</code>、<code>$40.80</code>；GPT-6.2 Astra <code>44%</code>；Claude Fable 5.2 <code>10%</code>；Claude Opus 5.5 <code>4%</code>。<code>@thsottiaux</code> 转发时只写了一句「数学无处不在」。同一天 OpenAI 的 math 仓库更新了进展记录，HN 标签页有其广义黎曼猜想证明的独立 Lean 复核。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZVeD8yaMAAVntR.jpg?name=medium" alt="ArXivLean 11/2026 排行表：GPT-6.3 Astra (max) 准确率 94.00%、成本 33.79 美元；Gemini 4 Neon (high) 46.00%；GPT-6.2 Astra (max) 44.00%；GPT-6.2 Sol 32.00%；Claude Fable 5.2 10.00%；Claude Opus 5.5 4.00%" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>ArXivLean（11/2026）准确率、成本与 token</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1006</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">92</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">30</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">136</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/j_dekoninck/status/2131713423331443025" target="_blank">@j_dekoninck：MathArena 结果</a>
+      <a href="https://github.com/openai/math/blob/main/history.md#december-12-2026" target="_blank">openai/math 进展记录</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">中文实测</span> 清明上河图、三体古筝计划、桃花源记：中文创作者用 Astra 跑数小时的 3D 作品</div>
+    <div class="item-body"><code>@Khazix0918</code> 称 Astra 用 3 小时做出一个《清明上河图》3D 世界，并说开着持续模式还能继续迭代（收藏 <code>1,400+</code>）。<code>@bai_kang14431</code> 用一句提示词让 Astra 在 Blender 里复刻《三体》古筝计划片段，耗时 3 小时、花掉 <code>30%</code> 周额度；提示词的关键是要求它「充分利用子 Agent 持续优化结构、环境、细节、尺度感、光影和摄影机运动」。<code>@dotey</code> 用 Astra 重做了「桃花源记」场景，来回改了很多次，并公开了在线地址和项目源码。三者都是个人演示，但「3 小时、30% 周额度」比形容词更有参考价值。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">5251</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">386</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">554</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">1433</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:27%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Khazix0918/status/2131535183144996911" target="_blank">@Khazix0918：清明上河图</a>
+      <a href="https://x.com/bai_kang14431/status/2131651483255124366" target="_blank">@bai_kang14431：古筝计划</a>
+      <a href="https://x.com/dotey/status/2131909617349480880" target="_blank">@dotey：桃花源记</a>
+      <a href="https://github.com/JimLiu/taohuayuan" target="_blank">桃花源记源码</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">📊</span>
+      <h2>市场：盈利预期上修，OpenAI 营收承压</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">数据</span> FactSet：标普 500 第四季度盈利增速预期 29.4%，高于 9 月底的 27.6%</div>
+    <div class="item-body">FactSet 数据：标普 500 第四季度预计盈利同比增长 <code>29.4%</code>（9 月 30 日预期为 <code>27.6%</code>），营收同比增长 <code>14.6%</code>（此前 <code>12.2%</code>）。分析师自 9 月 30 日以来把第四季度 EPS 预期上调了 <code>1.5%</code>；<code>57</code> 家公司给出正面 EPS 指引，其中信息技术板块 <code>40</code> 家。分板块看，能源（<code>152.5%</code>）和信息技术（<code>60.5%</code>）领涨，工业为 <code>-2.4%</code>。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZXwx9QXAAAhsui.png?name=medium" alt="FactSet 柱状图：标普 500 第四季度各板块盈利同比增速，今日与 9 月 30 日对比；能源 152.5%、信息技术 60.5%、材料 33.5%、标普 500 29.4%，工业 -2.4%" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>标普 500 第四季度分板块盈利增速（FactSet）</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">19</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">6</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:32%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/FactSet/status/2131874741933809803" target="_blank">@FactSet：盈利增速</a>
+      <a href="https://x.com/FactSet/status/2131890597484966347" target="_blank">@FactSet：营收增速</a>
+      <a href="https://x.com/FactSet/status/2131828437455130657" target="_blank">@FactSet：EPS 预期上调</a>
+      <a href="https://x.com/FactSet/status/2131855623583068510" target="_blank">@FactSet：正面指引</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">散户数据</span> Robinhood 散户连续 20 天净买入 NVDA，股价同期跌 27%；净卖 META，股价涨 9.3%</div>
+    <div class="item-body">据一则被 <code>@maitian99</code> 引用的数据：Robinhood 散户已连续 <code>20</code> 个交易日净买入 <code>$NVDA</code>，同期股价下跌 <code>27%</code>；而在其中 <code>16</code> 天净卖出 <code>$META</code>，同期股价上涨 <code>9.3%</code>。<code>@maitian99</code> 的配套观点：交易不要研究标的「值多少」，而要研究此刻的多空博弈；事业越成功、越有主见的人，兼职炒股越容易失败。数据只覆盖一个平台的 20 个交易日，不能推广为普遍规律。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">11</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:27%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/maitian99/status/2131911062983229766" target="_blank">@maitian99：散户数据</a>
+      <a href="https://x.com/i/status/2131731833129742769" target="_blank">原始数据帖</a>
+      <a href="https://x.com/maitian99/status/2131819135281566109" target="_blank">@maitian99：研究多空博弈</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">行业</span> 报道称 OpenAI 11 月未达成多数营收目标；前安全员工推动立法放慢前沿 AI</div>
+    <div class="item-body">TechCrunch 援引报道称 OpenAI 11 月没有达成大部分营收目标；The Next Web 称其年营收据报停滞在约 <code>$500 亿</code>，并抛出「OpenAI 能否跟上 Anthropic」的问题；HN 上《华尔街日报》「OpenAI 营收明显放缓」一文也有 135 分。另据 TechCrunch，一批前 OpenAI 和 Anthropic 安全团队员工正推动立法放慢前沿 AI 开发，理由是实验室内部的竞争压力削弱了安全工作。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">69</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">14</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:20%"></i></span></span>
+      <span class="metric"><span class="metric-num">12</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:17%"></i></span></span>
+      <span class="metric"><span class="metric-num">11</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/TechCrunch/status/2131803543812145193" target="_blank">@TechCrunch：营收目标</a>
+      <a href="https://x.com/thenextweb/status/2131892513510170984" target="_blank">@thenextweb：营收停滞</a>
+      <a href="https://x.com/TechCrunch/status/2131812097096921435" target="_blank">@TechCrunch：前安全员工推动立法</a>
+      <a href="https://news.ycombinator.com/item?id=50869544" target="_blank">HN 讨论：WSJ 报道</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">源码研究</span> 读完 11 个编码 Agent 约 400 万行源码：都是同样 7 个部件，没人用通用框架和向量检索</div>
+    <div class="item-body">Wavestone AI Lab 阅读了 Claude Code、Codex CLI、Gemini CLI、Mistral Vibe、OpenHands、Aider、Mini-SWE-Agent、Hermes、Pi、OpenCode 和 OpenClaw 的源码，发现每个都由同样 7 个部件组成：Agent 循环、LLM 集成、工具、记忆与上下文、安全与权限、编排、可扩展性。没有一个引入 LangChain 等通用 Agent 框架，Gemini CLI 也没用 Google 自家的框架；没有一个用向量嵌入检索代码，用的是手写异步循环、ripgrep、tree-sitter、glob 和 Markdown 上下文文件。Skill 文件的采用率已超过 MCP（11 个中 9 个对 8 个）。门槛很低：Mini-SWE-Agent 用约 <code>100</code> 行覆盖全部 7 个部件，论文最后给出 18 条设计建议和一个 90 行的最小 harness 脚手架。注意：这是构造描述，不是排名。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZVojA9acAAJ8eQ.jpg?name=medium" alt="表格：11 个编码 Agent 的 7 个部件（Agent 循环、LLM 集成、工具、记忆与上下文、安全与权限、编排、可扩展性），每项列出最小与最大实现；下方列出约 400 万行代码中没有的东西" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>11 个编码 Agent 的 7 个部件（Wavestone AI Lab）</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/webtkdev/status/2131866180633715137" target="_blank">@webtkdev：7 部件表</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">研究</span> UC Berkeley 72 次编码 Agent 运行：harness 之间成功率只差 2 次，成本却最高差 5.1 倍</div>
+    <div class="item-body">据 <code>@PatchOnChain</code> 的总结，UC Berkeley 在 Claude Code、Codex 和 Pi 上跑了 <code>72</code> 次编码 Agent 任务：不同 harness 的成功次数只差 <code>2/72</code>，同一个模型的成本最多相差 <code>5.1</code> 倍，子 Agent 让成本增加 <code>3.0</code> 倍而成功率没有提升。他称之为「harness 税」。这是二手总结，样本也小，但和 LangChain 路由、Wavestone 源码研究指向同一件事：先测量 harness 本身的花费。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">7</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:88%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/PatchOnChain/status/2131872490024833370" target="_blank">@PatchOnChain：harness 税</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">评测与证明：Astra 的性价…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">Show HN：去中心化的「另…</span><span class="ov-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="ov-count">1</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Artificial Analysis</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">501 分</span></li>
+        <li><span class="ov-label">PlainWeb</span><span class="ov-bar" aria-hidden="true"><i style="width:43%"></i></span><span class="ov-count">215 分</span></li>
+        <li><span class="ov-label">OpenAI 的广义黎曼猜想证明通过独…</span><span class="ov-bar" aria-hidden="true"><i style="width:31%"></i></span><span class="ov-count">155 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧮</span>
+      <h2>评测与证明：Astra 的性价比，以及一次独立的 Lean 复核</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-501">HN · 501 分 · 231 评论</span> Artificial Analysis：Astra 智能指数第二，比 Fable 5.2 低 1 分，单任务成本约为其 1/4</div>
+    <div class="item-body">在 Artificial Analysis 智能指数上，GPT-6.3 Astra（max）比 GPT-6.2 Astra 高 2 分到 <code>64</code>，仅次于 Claude Fable 5.2（<code>65</code>），高于 Gemini 4 Neon（<code>62</code>）。每个指数任务成本 <code>$6.13</code>，Fable 5.2 为 <code>$26.54</code>，输出 token 约少 6 倍；成本大头是输入，缓存读写占 <code>$4.28</code>，推理和回答 token 只占 <code>$1.79</code>。弱点也写得很清楚：AA-Omniscience 幻觉率上升 5 点到 <code>64%</code>（Fable 5.2 为 59%），原因是它弃答更少、自信猜错更多。新的持久推理模式用截止时间代替推理档位，最长可连续工作 24 小时，得分 63，成本是 max 的 3 倍。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">每个智能指数任务的成本</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 132" width="100%" height="132" role="img" aria-label="每个智能指数任务的成本" preserveAspectRatio="xMidYMid meet"><title>每个智能指数任务的成本</title><text x="116" y="38.0" text-anchor="end" class="chart-label">GPT-6.3 Astra</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="105.8" height="14" rx="3"></rect><text x="239.8" y="38.0" text-anchor="start" class="chart-val">$6.13</text><text x="116" y="74.0" text-anchor="end" class="chart-label">Gemini 4 Neon</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="111.1" height="14" rx="3"></rect><text x="245.1" y="74.0" text-anchor="start" class="chart-val">$6.44</text><text x="116" y="110.0" text-anchor="end" class="chart-label">Claude Fable 5.2</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="110.0" text-anchor="start" class="chart-val">$26.54</text></svg>
+      <div class="item-chart-source">来源：<a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" target="_blank" rel="noopener">https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">501</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">231</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:46%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" target="_blank">阅读文章</a>
+      <a href="https://news.ycombinator.com/item?id=50859326" target="_blank">HN 讨论 (231 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-155">HN · 155 分 · 94 评论</span> OpenAI 的广义黎曼猜想证明通过独立 Lean 复核：1,081 个模块、近 20 万行</div>
+    <div class="item-body">这份验证页检查的是 openai/math 仓库第 384 族问题：Dedekind zeta 函数的扩展黎曼猜想（ERH）、RH、本原 Dirichlet 特征的 GRH，以及 Hecke 与 Artin L 函数。证明模块及其依赖共 <code>1,081</code> 个模块、<code>199,784</code> 行 Lean，只依赖 Mathlib。在无网络沙箱中构建 210 秒、0 错误；5 个定理的 <code>#print axioms</code> 只依赖 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>；leanchecker 和 lean4lean 重放 <code>2,008</code> 个模块（含 abc 证明）全部通过。页面也提醒：检查的是 OpenAI 挑战文件里的形式化陈述，它们是否等于论文所声称的结论，是另一个问题，这些检查无法回答。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">155</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">94</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:61%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://math.mit.edu/~drew/erh/" target="_blank">验证页</a>
+      <a href="https://news.ycombinator.com/item?id=50870672" target="_blank">HN 讨论 (94 评论)</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🌐</span>
+      <h2>Show HN：去中心化的「另一个互联网」</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-215">HN · 215 分 · 121 评论</span> PlainWeb：用 Rust 写的无服务器 Web 栈，索引、排名和域名分配都由网络自己完成</div>
+    <div class="item-body">PlainWeb（pwb）想做一个没有中心服务器的 Web：洋葱路由域名、节点互相证明的信用经济、盲签名隐私、基于 CRDT 的 gossip 网络合并，以及一个浏览自定义压缩 <code>.pwb</code> 包的浏览器。项目自称「没有中心服务器、没有矿池、没有重复劳动」，索引、排名、验证和域名分配都分片到各节点完成；内置官方页面走 <code>.plain</code>，非官方站点用 <code>.pwb</code> 发布，并内置去中心化搜索和域名注册。目前仍是早期个人项目（约 75 次提交），值得看的是设计取舍，而不是可用性。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">215</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">121</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:56%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://github.com/plainprince/pwb" target="_blank">GitHub 仓库</a>
+      <a href="https://news.ycombinator.com/item?id=50864434" target="_blank">HN 讨论 (121 评论)</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
