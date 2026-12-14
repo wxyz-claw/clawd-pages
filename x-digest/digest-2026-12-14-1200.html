@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年12月14日（周一）12:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年12月14日（周一）12:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>Agent 工程：</strong>iii 的发布演示里，Codex CLI 等一个 5 小时任务时反复轮询，烧掉 <code>5000 万</code> token；改由观察者盯任务、完成后再唤醒 Agent，只用 <code>190 万</code>。OpenAI 的人把 GPT-6.3 Astra 的 Persistent 模式细则讲清楚了：API 里可以给 24 小时期限加一个 clock 工具。另有团队用大模型辅助黑盒逆向，重写了苹果 GPU 驱动，性能翻倍。</li>
+      <li><strong>安全：</strong>微软 IIS 漏洞 NemesIIS 补丁发布后几小时就遭批量利用，至少 <code>80</code> 个美国政府系统被 AI 攻击工具 Artex 打中；一个 Vite 开发服务器漏洞的植入程序第一步就偷 <code>~/.claude</code>、<code>~/.codex</code> 登录凭据；Optimizely 脚本被投毒，178 家机构的网站向 iPhone 推送零点击漏洞利用。</li>
+      <li><strong>模型与市场：</strong>a16z：4 月以来 token 用量涨约 <code>10</code> 倍、单价降约 70%，总花费仍涨约 3 倍；Agent 每百万 token 的综合价格从 $1.00 降到 $0.12。DeepSeek V4.1 Flash 1214 登上 HN 第一（1104 分）；一份浏览器 Agent 测试中它的成功率为 76.0%，单任务成本 $0.092。Dario Amodei 称 AI 对 Anthropic 研发的提速已从约 5% 升到 20%–30%。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Agent 工程</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+        <li><span class="ov-label">安全：补丁发布后几小时就被批量…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+        <li><span class="ov-label">模型：DeepSeek 低价追…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+        <li><span class="ov-label">行业与市场：token 越便宜…</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">3</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">创业者私下坦白：越来越多软件创始人私下…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">8395 赞</span></li>
+        <li><span class="ov-label">Dario Amodei 上 60 M…</span><span class="ov-bar" aria-hidden="true"><i style="width:46%"></i></span><span class="ov-count">3782 赞</span></li>
+        <li><span class="ov-label">a16z：4 月以来 token 用量…</span><span class="ov-bar" aria-hidden="true"><i style="width:36%"></i></span><span class="ov-count">2884 赞</span></li>
+        <li><span class="ov-label">xAI 晒 NLL 曲线</span><span class="ov-bar" aria-hidden="true"><i style="width:20%"></i></span><span class="ov-count">1650 赞</span></li>
+        <li><span class="ov-label">FBI 打掉勒索团伙 Akira</span><span class="ov-bar" aria-hidden="true"><i style="width:17%"></i></span><span class="ov-count">1349 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧪</span>
+      <h2>Agent 工程：等待别烧 token，长任务交给 Persistent 模式</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">省 token</span> 等一个 5 小时的任务：Codex CLI 轮询烧掉 5000 万 token，事件唤醒只用 190 万</div>
+    <div class="item-body">iii 的发布演示对比了两种「等待」方式（数字来自厂商演示）：<br>1）<strong>Codex CLI</strong>：反复询问任务是否完成，总共用掉 <code>50M</code> token，大部分花在「好了没」上；<br>2）<strong>iii harness</strong>：harness 跑在应用内部，由一个观察者盯着任务，等待期间不调用模型，任务结束时才唤醒 Agent，总共 <code>1.9M</code> token，几乎全部用在实际工作上。<br>可复用的做法：长时间的构建、训练、批处理，别让 Agent 自己轮询；让任务完成时发事件或回调，Agent 只在有新状态时才醒来。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">等待同一个 5 小时任务的 token 消耗</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="等待同一个 5 小时任务的 token 消耗" preserveAspectRatio="xMidYMid meet"><title>等待同一个 5 小时任务的 token 消耗</title><text x="116" y="38.0" text-anchor="end" class="chart-label">Codex CLI（轮询）</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">50M</text><text x="116" y="74.0" text-anchor="end" class="chart-label">iii harness（事件唤醒）</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="17.4" height="14" rx="3"></rect><text x="151.4" y="74.0" text-anchor="start" class="chart-val">1.9M</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/sairahul1/status/2132514542131536196" target="_blank" rel="noopener">https://x.com/sairahul1/status/2132514542131536196</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">12</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">5</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:42%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:17%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/sairahul1/status/2132514542131536196" target="_blank">@sairahul1：两种等待方式的对比</a>
+      <a href="https://x.com/aymanemsi/status/2132509171883127178" target="_blank">@aymanemsi：演示概要</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">官方细则</span> GPT-6.3 Astra 的 Persistent 模式：API 可设 24 小时期限加 clock 工具，开 128 个子 Agent 前先看额度</div>
+    <div class="item-body">OpenAI 的 <code>@charlierguo</code> 在发布次日写了一串「细则」，澄清几处误解：<br>1）发布会上那些「Astra 做的视频」不是视频模型生成的，而是 Astra 写<strong>代码</strong>做出来的（Blender、WebGPU，甚至自写渲染引擎）。<br>2）音频理解是模型原生的输入模态；视频理解则是一个工具：Codex 里已预装成插件，第三方 harness 需要在 API 中启用 <code>video_read</code>，由模型自己决定看视频的哪几段。<br>3）Persistent 模式给模型一个时间窗口完成工作；API 里也能用（实验性），可设期限（目前 24 小时），并给模型一个 <code>clock</code> 工具查时间。他的体感是：Persistent 的 token 用量通常多于 Max、少于 Ultra。<br>4）API 的 Standard 和 Fast 档位都提速了 25%。<br><code>@thsottiaux</code> 给主播 xQc 的「起飞」配置是：在 Codex 中允许 128 个子 Agent 并开启 persistent 模式，再往全局 <code>AGENTS.md</code> 追加一条「主动并行派生最多 128 个子 Agent」的指令——随后他自己补了一句：别在家这么干，会把用量烧光。<br><code>@Dimillian</code> 的做法可作对照：用 persistent 线程跑写实渲染项目，但人始终在环里，频繁要进度截图和测试链接，尽早纠偏，免得在错误方向上浪费 token。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZbsdQBXAAAfpJR.jpg?name=medium" alt="GPT-6.3 Astra 在浏览器自制引擎里渲染的写实场景：废弃的室内泳池，阳光从拱形窗射入，墙上有海豚马赛克和涂鸦" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>@Dimillian 用 persistent 线程做的写实渲染成果</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">743</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:97%"></i></span></span>
+      <span class="metric"><span class="metric-num">77</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">24</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">763</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/charlierguo/status/2131872357224681683" target="_blank">@charlierguo：6.3 Astra 细则串</a>
+      <a href="https://x.com/thsottiaux/status/2132327938427425201" target="_blank">@thsottiaux：128 子 Agent 配置</a>
+      <a href="https://x.com/thsottiaux/status/2132328102026199477" target="_blank">@thsottiaux：用量警告</a>
+      <a href="https://x.com/Dimillian/status/2132153148768985162" target="_blank">@Dimillian：persistent 模式实战串</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">逆向工程</span> 大模型辅助黑盒逆向：Gravity Linux 重写苹果 GPU 驱动，性能翻倍，M4 Mac mini 跑《艾尔登法环》1080p 42 帧</div>
+    <div class="item-body">苹果芯片 Linux 发行版 Gravity Linux 发布大更新：工程师配合大模型黑盒逆向，把苹果 GPU 内核驱动彻底重写，性能翻倍，并支持 M4 全系和 MacBook Neo 的 Vulkan 1.4 与 D3D12。基础款 M4 Mac mini 刷原生 Linux、装 Steam 后，跨架构跑《艾尔登法环》能稳在 1080p 约 <code>42</code> 帧。<br>更新日志里还有一段：带光追和网格着色的 M5 GPU 驱动逆向其实已经写完，唯一卡住的是团队里没人有 M5 Pro 或 M5 Max 的笔记本做实机测试；他们估计凑够约 <code>$10,000</code> 的测试硬件，1–2 周内就能支持全部 M5 机型。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZe9swCbQAA-hK3.jpg?name=medium" alt="左侧为《艾尔登法环》运行截图，性能浮层显示 1920x1080、42 FPS；右侧为更新日志「M5 and M6」段落，红框标出 M5 驱动已完成、因缺测试硬件暂不发布，以及约 1 万美元硬件即可支持全部 M4、M5、M6 机型" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>游戏实测帧数与更新日志原文</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">978</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">74</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">59</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">367</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:38%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Curingieul/status/2132381538805534735" target="_blank">@Curingieul：更新解读与截图</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">一手实践</span> 让 GPT-6.3 Astra 冲 Tetris 世界纪录：自建玩家、专门训练「脱困」模型，比公开纪录高 6,026 分</div>
+    <div class="item-body"><code>@nickbaumann_</code> 只给了一个目标：打破 Tetris.com 的世界纪录。Astra 的做法：<br>1）先造一个只靠截图和键盘输入就能玩的玩家程序；<br>2）收集玩家卡住的 <code>186</code> 个局面，训练一个模型专门负责脱困；<br>3）找到用一记价值 54,000 分的 T-spin double 收尾的方法。<br>最终版本拿到 <code>4,013,359</code> 分，比公开纪录高 6,026 分（作者没有提交成绩）。值得借鉴的是拆解方式：先搭可观测的执行环境，再针对失败局面单独补一个小模型。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">107</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">10</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">13</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+      <span class="metric"><span class="metric-num">20</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:19%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/nickbaumann_/status/2132264306628804724" target="_blank">@nickbaumann_：过程与完整录像</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔐</span>
+      <h2>安全：补丁发布后几小时就被批量利用，攻击先偷 Agent 凭据</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">漏洞</span> NemesIIS：微软 Web 服务器漏洞补丁后几小时即遭批量利用，至少 80 个美国政府系统被 AI 攻击工具打中</div>
+    <div class="item-body">据 TechCrunch：微软 IIS 漏洞 NemesIIS（CVE-2026-142748）无需凭据即可接管服务器。微软 12 月 8 日发布紧急补丁，但漏洞披露后几小时内就出现批量利用。SOCRadar、InfraWatch 等安全公司发现，有攻击者用 AI 自动化攻击工具 Artex 打中了至少 <code>80</code> 个政府系统——攻击者把自己的 Artex 系统暴露在公网上，研究者才得以看到目标清单，笔记用中文写成。据路透社对数据的核查，NASA、国家公园管理局、能源部都在被入侵的域名之列；美国专利局确认了「非常有限」的入侵。另有研究者称，联邦 .gov 域名下至少还有 <code>1,800</code> 台服务器未打补丁。<br>.NET 开发者 <code>@Aaronontheweb</code> 的结论：AI 攻击者能轻易找到「冷门」系统，漏洞披露到被扫描只隔几小时，IT 的响应时间必须从「天/周」压到「小时」。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">11</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:27%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:27%"></i></span></span>
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:36%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/TechCrunch/status/2132515734974574682" target="_blank">@TechCrunch：报道</a>
+      <a href="https://spr.ly/6012BJecX6" target="_blank">TechCrunch 原文</a>
+      <a href="https://x.com/WatcherGuru/status/2132502528684073383" target="_blank">@WatcherGuru：快讯</a>
+      <a href="https://x.com/Aaronontheweb/status/2132520045901160912" target="_blank">@Aaronontheweb：响应要按小时算</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">供应链</span> Vite 开发服务器漏洞的植入程序，第一步就偷 ~/.claude 和 ~/.codex 登录凭据</div>
+    <div class="item-body">据 Lupovis 的发现（转述）：一个借 CVE-2026-140097 打进公网暴露的 Vite 开发服务器的植入程序，会挂钩 Node 的 HTTP 处理函数，藏在你自己 dev server 的 <code>/_sw_rpc</code> 路径下，执行任何 POST 上来的 JavaScript；没有 C2，偷到的东西直接放在攻击者自己请求的响应里带走。它第一站就是 <code>~/.claude</code>、<code>~/.codex</code> 以及 Antigravity 和 Gemini CLI 的 token，然后是 <code>.env</code>、<code>~/.aws</code>、kube 配置、Supabase 和 Firebase；有免密 sudo 或 Docker socket 权限时会提权到 root 并写入 SSH 公钥。被盗的 AI 订阅会被转卖，而且往往附带仓库和云权限。<br>自查清单：检查 package scripts 和 vite 配置里有没有 <code>--host</code>，升级 Vite；只要 dev server 曾经能被外网访问，就轮换所有凭据。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/SaifuddinAmri/status/2132502121140658676" target="_blank">@SaifuddinAmri：植入程序细节</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">供应链</span> Optimizely 脚本被投毒：178 家机构的网站向 iPhone 推送零点击漏洞利用</div>
+    <div class="item-body">据 Lifehacker 转述 Report URI 的分析：攻击者利用 Optimizely Web Experimentation（A/B 测试脚本）的漏洞改写了脚本，访客一打开网页，脚本就读取 iOS 版本，匹配 Coruna 或 DarkSword 两套零点击漏洞利用工具，窃取截图、信用卡、加密钱包和浏览器会话 cookie。11 月 16 日 04:21 UTC 首先在 BBC 网站发现，随后在 CNN、Salesforce、GitLab、IKEA、HSBC、Zoom 等站点也发现了；研究者分析了 <code>1,611</code> 个 Optimizely 脚本，<code>188</code> 个被感染，分布在 178 家机构，当天 23:11 UTC 前全部清理干净。没及时更新 iOS 的设备有风险，应检查系统版本。第三方分析脚本本身就是供应链入口。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/lifehacker/status/2132385121474953474" target="_blank">@lifehacker：自查指南</a>
+      <a href="https://lifehacker.com/tech/these-popular-websites-may-have-infected-your-iphone" target="_blank">Lifehacker 原文</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">执法</span> FBI 打掉勒索团伙 Akira：涉及 1,800 多起美国网络攻击、4 亿美元赎金</div>
+    <div class="item-body">据快讯：FBI 瓦解了总部在俄罗斯的勒索软件团伙 Akira，该团伙被认为制造了 <code>1,800</code> 多起针对美国的网络攻击，收取赎金约 <code>4 亿</code>美元；执法部门查扣了 300 多万美元加密货币，并让数百台服务器和域名下线。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1349</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">182</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+      <span class="metric"><span class="metric-num">126</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">78</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2132507994399080778" target="_blank">@WatcherGuru：快讯</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧠</span>
+      <h2>模型：DeepSeek 低价追近，xAI 晒训练曲线，Gemini 上线 Agent</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">实测</span> DeepSeek V4.1 Flash 1214 实测：浏览器 Agent 成功率 76.0%，单任务 $0.092</div>
+    <div class="item-body">DeepSeek 12 月 14 日更新了 V4.1 Flash（详见 HN 标签页的官方更新日志），X 上很快出现第三方实测。ego lite 团队的内部浏览器 Agent 基准结果：<br>• GPT-6.3 Astra：<code>88.0%</code>，$0.67/任务<br>• GPT-6.2 Sol：<code>82.1%</code>，$0.31/任务<br>• DeepSeek V4.1 Flash 1214：<code>76.0%</code>，$0.092/任务<br>作者的结论：成功率接近 GPT-6.2 Sol，成本不到其三分之一。另一条帖子附了 Artificial Analysis 的智能指数图，箭头标出新版相对 1017 版的跃升。DeepSeek 照旧只更新日期后缀、不改版本号。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZgflYBa8AA7RZf.jpg?name=medium" alt="Artificial Analysis 智能指数柱状图，从左到右按分数排列各模型；红色箭头从 DeepSeek V4.1 Flash 1017 版的柱子（32）指向 1214 版的柱子（56）" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>Artificial Analysis 指数：箭头标出 DeepSeek 新旧版本的位置</figcaption>
+    </figure>
+    </div>
+    <figure class="item-chart">
+      <div class="item-chart-title">ego lite 浏览器 Agent 基准：单任务成本</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 132" width="100%" height="132" role="img" aria-label="ego lite 浏览器 Agent 基准：单任务成本" preserveAspectRatio="xMidYMid meet"><title>ego lite 浏览器 Agent 基准：单任务成本</title><text x="116" y="38.0" text-anchor="end" class="chart-label">GPT-6.3 Astra（88.0%）</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">$0.67</text><text x="116" y="74.0" text-anchor="end" class="chart-label">GPT-6.2 Sol（82.1%）</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="211.9" height="14" rx="3"></rect><text x="345.9" y="74.0" text-anchor="start" class="chart-val">$0.31</text><text x="116" y="110.0" text-anchor="end" class="chart-label">DeepSeek V4.1 Flash 1214（76.0%）</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="62.9" height="14" rx="3"></rect><text x="196.9" y="110.0" text-anchor="start" class="chart-val">$0.092</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/Aute_citro/status/2132503018050666589" target="_blank" rel="noopener">https://x.com/Aute_citro/status/2132503018050666589</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Aute_citro/status/2132503018050666589" target="_blank">@Aute_citro：浏览器 Agent 基准</a>
+      <a href="https://x.com/manateelazycat/status/2132489352383238349" target="_blank">@manateelazycat：Artificial Analysis 排名图</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">训练</span> xAI 晒 NLL 曲线：未发布的 1.7T 胜过 2.5T，1.8T「循环」版训练约一半时就预计超过 1.7T 的最终损失</div>
+    <div class="item-body">马斯克称，尚未发布的 1.7T 是 xAI 目前最好的模型，明显胜过 2.5T；采用循环（looped）结构的 1.8T「显然会比 1.7T 好得多」。他贴出的 NLL 训练曲线里，1.8T 在训练早期就大幅低于 1.7T 同期的水平。<code>@eliebakouch</code> 按曲线解读：1.8T 预计在训练约 50% 时就低于 1.7T 的最终损失，最终约为 <code>0.398</code> NLL（这部分是预测线）。循环 Transformer 的含义：同一组中间层对每个 token 重复使用多次，计算量增加，参数量不变。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZetEWdWEAAoy7p.jpg?name=medium" alt="训练曲线图「xGift · pre-ai-coding 32k」：横轴为训练完成百分比，纵轴为 NLL；白线为 1p7T 全程曲线，虚线为 1p7T 最终损失，橙线为 1p8T 训练早期曲线，下降速度明显更快" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>马斯克贴出的 1.7T 与 1.8T 训练曲线</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1650</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">112</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">201</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+      <span class="metric"><span class="metric-num">106</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/elonmusk/status/2132511126512431471" target="_blank">@elonmusk：1.7T 与 1.8T</a>
+      <a href="https://x.com/elonmusk/status/2132363243188625855" target="_blank">@elonmusk：NLL 曲线</a>
+      <a href="https://x.com/eliebakouch/status/2132386070713319618" target="_blank">@eliebakouch：曲线解读</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">发布</span> Google 上线新版 Gemini Agent：一条连续对话，免费，先在美加澳韩推出</div>
+    <div class="item-body">Google 的 <code>@joshwoodward</code> 宣布新版 Gemini Agent：做成一条连续的对话线程，像给可信的助理发消息一样，可以问快问题，也能交代后台任务；免费，从今天起在美国、加拿大、澳大利亚和韩国陆续推出。内部和受信测试者已经用了一段时间，他说上周临时关掉它时，大家抱怨着要求恢复。普通聊天保留，仍适合写作、编码和深度工作；团队正在内部测试升级版聊天 harness，以追平这次的 Agent harness。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">129</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">12</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">16</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+      <span class="metric"><span class="metric-num">22</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:17%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/joshwoodward/status/2132521071551402326" target="_blank">@joshwoodward：发布说明</a>
+      <a href="https://x.com/GeminiApp/status/2132521556450701476" target="_blank">@GeminiApp：官方介绍</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">一手表态</span> Dario Amodei 上 60 Minutes：AI 对 Anthropic 研发的提速从 5% 升到 20%–30%，主张给「AI 造 AI」立法限速</div>
+    <div class="item-body">据 The Next Web 整理的 CBS 60 Minutes 采访：Amodei 说没人真正知道这些模型如何工作，Anthropic 也一样，「更像种一棵植物，而不是设计一座桥」。他把递归自我改进比作滚雪球：两年前模型给下一代模型研发带来的提速约 <code>5%</code>，一年前约 10%，半年前可能达到 <code>20%–30%</code>。他主张由政府机构给这个循环装一个「断路器」，把速度降到「人类速度」，而不是禁止——禁止就等于禁止用 AI 写代码。被问到是否有太危险而不能发布的模型时，他回答「没有」，并说安全上要达到高把握需要时间：「蛋糕还没烤好」。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">3782</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">313</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">425</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">295</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2132326962831966340" target="_blank">@WatcherGuru：采访快讯</a>
+      <a href="https://x.com/thenextweb/status/2132402678617481407" target="_blank">@thenextweb：采访整理</a>
+      <a href="https://thenextweb.com/news/dario-amodei-60-minutes-dont-know-how-ai-speed-limit" target="_blank">The Next Web 原文</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">📊</span>
+      <h2>行业与市场：token 越便宜，花得越多</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">数据</span> a16z：4 月以来 token 用量涨约 10 倍、单价降约 70%，总花费仍涨约 3 倍；Agent 的综合单价降到人类的三分之一以下</div>
+    <div class="item-body">a16z 本周图表（数据来自 Ornn Data、OpenRouter）：<br>1）<strong>杰文斯悖论</strong>：自 4 月以来 token 用量涨约 <code>10</code> 倍，总花费涨约 3 倍，单价降约 70%。同期大部分 GPU 的租金反而上涨：H200 约 2.2 倍、B200 约 2.1 倍、H100 +68%、RTX PRO 6000 +47%，只有 A100 降了 16%。<br>2）<strong>Agent 比人更会省</strong>：每百万付费 token 的综合价格，1 月到 11 月 Agent 从 <code>$1.00</code> 降到 <code>$0.12</code>（-88%），人类从 $0.82 降到 $0.41（-50%）。主要原因是缓存（-32% 对 -9%）和开放权重模型（-34% 对 -14%）；换用新模型对人类的降幅反而更大（-24% 对 -18%）。<br>对做 Agent 的人来说，缓存命中率和模型选择对成本的影响，可能比厂商降价更大。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZbeXiba0AA-C0z.jpg?name=medium" alt="a16z 图表「Token Spend &amp; GPU Prices Continue To Rise」：以 2026 年 4 月 10 日为 100% 的指数化曲线，token 用量 1,040%，token 花费 303%，H200 218%，B200 210%，H100 SXM 168%，RTX PRO 6000 WS 147%，A100 SXM4 84%，单价 29%" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>token 用量、花费、单价与 GPU 租金的指数化走势</figcaption>
+    </figure>
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZWlerdbMAA3b8V.jpg?name=medium" alt="a16z 瀑布图「Agents Saved More $/Token By Paying In Cache」：Agent 密钥从 $1.00 降到 $0.12（-88%），分解为缓存 -32%、开放权重 -34%、I/O 结构 -3%、新模型 -18%、账单与标价差 -1%；人类密钥从 $0.82 降到 $0.41（-50%），分解为 -9%、-14%、-4%、-24%、&lt;1%" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>Agent 与人类 token 单价下降的拆解</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2884</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">451</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+      <span class="metric"><span class="metric-num">168</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">967</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:34%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/a16z/status/2132135972896936425" target="_blank">@a16z：token 花费与 GPU 租金</a>
+      <a href="https://x.com/a16z/status/2131791947857846670" target="_blank">@a16z：Agent 与人类的 token 单价</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">观点</span> 创业者私下坦白：越来越多软件创始人私下承认，已经不再相信自己的公司</div>
+    <div class="item-body"><code>@nicbstme</code> 的长文（7,000 多次收藏）：几乎每天都有创始人私下告诉他，他们不再相信自己有护城河，担心做的是功能而不是产品，觉得无论做什么前沿实验室最终都会做得更好——软件创始人中正在蔓延一种「AGI 虚无主义」。他认为两件事在同时发生：一是代码正在变得免费，有技术的人能让一群 Agent 检查你的 UI、交互和网络请求，几天复刻你团队几年的工作；二是前沿模型像黑洞一样吸收整类软件，专用应用先变成模型的工具，有时连工具都不需要了。「过去智能是软件的一个功能，现在软件正在变成智能的一个功能。」数据、分发、品牌和网络效应仍是护城河，但大公司和前沿实验室在这些方面的规模，多数创业公司比不了。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">8395</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">893</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">469</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">7177</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:85%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/nicbstme/status/2131856039742144753" target="_blank">@nicbstme：全文</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">量化</span> 财报周期权定价：ORCL 隐含波动 15.0%、MU 11.5%，都比历史平均反应贵约 1.3–1.4 倍</div>
+    <div class="item-body"><code>@Balder13946731</code> 的「Earnings Radar」用财报后第一个到期日的平值跨式价格除以现价，算出期权为财报跳空定的价，再与过去 9 次财报的平均绝对反应对比：<br>• ORCL（12 月 14 日盘后）：隐含 <code>15.0%</code>，历史平均 11.2%，约 1.34 倍<br>• MU（12 月 17 日盘后）：隐含 <code>11.5%</code>，历史平均 8.4%，约 1.37 倍<br>两只都被标为「RICH」，即买期权赌财报，付的钱比股票通常的实际波动更多。作者在另一条帖子里提到，与其直接交易财报，不如等财报后下杀再找隔日机会。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZd8gDyboAAvcSB.jpg?name=medium" alt="Earnings Radar 卡片（12 月 14–20 日这一周）：ORCL 隐含 15.0% 对历史 11.2%，标注 RICH 1.34x；MU 隐含 11.5% 对历史 8.4%，标注 RICH 1.37x；右侧为过去 8 次财报反应的小柱图" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>隐含波动与历史平均反应对比</figcaption>
+    </figure>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Balder13946731/status/2132309843583308090" target="_blank">@Balder13946731：Earnings Radar</a>
+      <a href="https://x.com/Balder13946731/status/2132322909268201506" target="_blank">@Balder13946731：MU 与 ORCL 交易思路</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">长文</span> Forward Deployed Engineering 101 第 2 部分：Agent 从演示到上线，时间都花在 Agent 之外</div>
+    <div class="item-body">wonderful_ai 的 FDE <code>@Nicolo_Tognoni</code> 写的落地指南（第 1 部分讲用评测证明 Agent 可行，第 2 部分讲如何在企业里上线）。开篇引用的数据：Deloitte 调查中只有 <code>25%</code> 的受访者把 40% 以上的 AI 试点推进到生产；S&P Global 发现，大多数 AI 项目在上线前就被放弃的公司占比从 17% 升到 42%。原因在于试点用的是精挑细选的数据和小型专家团队，未来真正负责系统的人往往不在场，于是数据访问缺口、不断变化的验收标准、上线前一周才做的首次安全评审都在后期集中爆发。正文覆盖工作流选择、旧系统集成、护栏与人工审批、影子模式与正式上线，以及前 30 天的计划。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">167</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:71%"></i></span></span>
+      <span class="metric"><span class="metric-num">12</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">16</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">234</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Nicolo_Tognoni/status/2132485026151334164" target="_blank">@Nicolo_Tognoni：第 2 部分</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">长文</span> 为什么你的多 Agent 系统打不过单 Agent：失去 KV 缓存复用，每次交接都是有损压缩</div>
+    <div class="item-body"><code>@ErwinWu000</code> 写完多 Agent 编排器教程并在真实项目里跑过之后的反思：UC Berkeley 2025 年测得 7 个主流多 Agent 框架的失败率在 41%–86% 以上；他认为市面上 80% 的「多 Agent」框架只是同一个模型套几个角色互相传话，等于更贵的单 Agent。两个原因：拆成多个角色就失去了前缀/KV 缓存复用；一旦把思考 token 预算拉平，单 Agent 在各项上都能追平或超过多 Agent，而每次摘要式交接都是有损压缩。他给出的门槛：至少满足一条才值得上多 Agent，比如不同阶段确实需要不同的底座模型，或者需要隔离权限、工具或上下文。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">29</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:56%"></i></span></span>
+      <span class="metric"><span class="metric-num">7</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+      <span class="metric"><span class="metric-num">11</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:21%"></i></span></span>
+      <span class="metric"><span class="metric-num">52</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/ErwinWu000/status/2132495996567572641" target="_blank">@ErwinWu000：全文</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">教程</span> 从零讲透 LLM 后训练与 RL：PPO、GRPO、pass@k、异步 RL，附作者自己的小实验</div>
+    <div class="item-body"><code>@iykshani</code> 的长篇教程，从「语言模型是下一个 token 的猜测器」讲起，一路到奖励模型与 verifier、PPO 与 GRPO、0/1 奖励下 GRPO 实际在做什么、pass@k 与「锐化」、RL 需要多少数据、更新落在权重的哪部分、RL 为何遗忘更少，以及 rollout 与异步 RL 里常见的系统 bug，最后一节讲循环 Transformer。实验多数是作者用 Qwen2.5 0.5B Instruct 在单张小 GPU 上跑的，每个数字都注明设置，推测会明确标出，早先说错的观点也附了更正。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">49</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:56%"></i></span></span>
+      <span class="metric"><span class="metric-num">6</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:1%"></i></span></span>
+      <span class="metric"><span class="metric-num">88</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/iykshani/status/2132494929977065958" target="_blank">@iykshani：全文</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">模型：DeepSeek 新版登…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">用户与工具：年轻观众不买账 A…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">DeepSeek-V4.1-Flash…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">1104 分</span></li>
+        <li><span class="ov-label">Luminate 调查</span><span class="ov-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="ov-count">556 分</span></li>
+        <li><span class="ov-label">Show HN：把卡在旧版 iOS 的…</span><span class="ov-bar" aria-hidden="true"><i style="width:10%"></i></span><span class="ov-count">113 分</span></li>
+        <li><span class="ov-label">1.1 万亿参数的 Ergo 跑在 4…</span><span class="ov-bar" aria-hidden="true"><i style="width:8%"></i></span><span class="ov-count">86 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧠</span>
+      <h2>模型：DeepSeek 新版登顶，1.1T 模型跑在 499 美元笔记本上</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-1104">HN · 1104 分 · 522 评论</span> DeepSeek-V4.1-Flash-1214：英伟达 GPU 与昇腾 950DT 联合训练，主打并行工具调用和电脑操作</div>
+    <div class="item-body">DeepSeek 官方更新日志：V4.1 Flash 迭代到 1214 版，网页、App 与 API 同步切换，API 调用方式和价格不变（仍用 <code>deepseek-flash</code>）。新版由英伟达 GPU 和昇腾 950DT 联合训练，公布的分数包括 Terminal Bench 4.1 <code>61.1</code>、OSWorld V2.1 <code>83.3</code>（官方无网子集 82 题）、THU-ResearchMath 65.7（清华 65 道研究级数学题的私有测试集）；编码 Agent 分数用 Claude Code 框架测得。重点改进有三项：并行工具调用减少等待工具返回的时间，端到端耗时明显缩短；强化在后台自主操作电脑完成长程任务（可在 DeepSeek Harness、Codex、Claude Code、OpenCode 中调用）；从零构建完整项目、编写自我训练所需算子和基础设施的能力增强。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1104</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">522</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:47%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank">更新日志</a>
+      <a href="https://news.ycombinator.com/item?id=50889013" target="_blank">HN 讨论 (522 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-86">HN · 86 分 · 27 评论</span> 1.1 万亿参数的 Ergo 跑在 499 美元、16 GB 内存的笔记本上：完全离线，一页回答约 90 分钟</div>
+    <div class="item-body">Ken Rheingans 在 Costco 特价买的 Acer Aspire Go 15（16 GB 内存、4 核 Ryzen 5）上，只用 CPU 离线跑了 Amazon 1.1T 参数的 Ergo 模型（622 GB，约为内存的 36 倍），保持官方的 4-bit MXFP4 专家权重，不做额外量化或剪枝。做法是流式读取：3 块硬盘合计约 3.7 GB/s，126 个读取线程最多领先处理器 3 层预取。实测输出速度 0.109–0.248 tok/s，一页 596 token 的说明要 93 分钟。作者明确说这不适合 Agent 或「氛围编程」，而是面向「一个难问题、一台自己的机器、问题不出房间」的隐私场景。另一个发现：笔记本内置 SSD 的链路只有 PCIe Gen 3 x2，长时间满负荷读取时，QLC 盘的后台维护会让速度掉到约三分之一。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Ergo 1.1T 在 16 GB 笔记本上的实测输出速度</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 204" width="100%" height="204" role="img" aria-label="Ergo 1.1T 在 16 GB 笔记本上的实测输出速度" preserveAspectRatio="xMidYMid meet"><title>Ergo 1.1T 在 16 GB 笔记本上的实测输出速度</title><text x="116" y="38.0" text-anchor="end" class="chart-label">短输出（24 token）</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">0.248</text><text x="116" y="74.0" text-anchor="end" class="chart-label">翻译（84 token）</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="389.7" height="14" rx="3"></rect><text x="523.7" y="74.0" text-anchor="start" class="chart-val">0.211</text><text x="116" y="110.0" text-anchor="end" class="chart-label">自由写作（48 token）</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="326.9" height="14" rx="3"></rect><text x="460.9" y="110.0" text-anchor="start" class="chart-val">0.177</text><text x="116" y="146.0" text-anchor="end" class="chart-label">HTML 一页说明（580 token）</text><rect class="chart-track" x="126" y="135.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="135.0" width="273.3" height="14" rx="3"></rect><text x="407.3" y="146.0" text-anchor="start" class="chart-val">0.148</text><text x="116" y="182.0" text-anchor="end" class="chart-label">纯文本一页说明（596 token）</text><rect class="chart-track" x="126" y="171.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="171.0" width="201.3" height="14" rx="3"></rect><text x="335.3" y="182.0" text-anchor="start" class="chart-val">0.109</text></svg>
+      <div class="item-chart-source">来源：<a href="https://burrittcenter.com/insights/ergo-on-a-16gb-laptop/" target="_blank" rel="noopener">https://burrittcenter.com/insights/ergo-on-a-16gb-laptop/</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">86</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">27</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:31%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://burrittcenter.com/insights/ergo-on-a-16gb-laptop/" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50868221" target="_blank">HN 讨论 (27 评论)</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎬</span>
+      <h2>用户与工具：年轻观众不买账 AI 内容，旧 iPad 变挂墙看板</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-556">HN · 556 分 · 723 评论</span> Luminate 调查：Gen Alpha 和 Gen Z 对 AI 制作的影视和音乐越来越反感</div>
+    <div class="item-body">Kidscreen 报道的 Luminate《音乐、影视中的生成式 AI》报告（调查 2,000 名 13 岁以上用户，文章发于 2026 年 5 月）：从 2025 年 5 月到 11 月，美国 Gen Alpha 与 Gen Z 对观看 AI 编剧的电影和剧集的净接受度从 <code>-6%</code> 降到 <code>-13%</code>；对 AI 生成音乐的兴趣降幅更大，从 -6% 降到 -16%。在用数字替身替代演员、AI 写剧本、AI 作曲、AI 特效（如减龄）等每一类用法上，年轻人的接受度都下降了。HN 上 700 多条评论主要在争论这是对「AI 粗制滥造」的反感，还是对 AI 本身的排斥。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">556</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:77%"></i></span></span>
+      <span class="metric"><span class="metric-num">723</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50883914" target="_blank">HN 讨论 (723 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-113">HN · 113 分 · 56 评论</span> Show HN：把卡在旧版 iOS 的 iPad 改成常亮的天气看板或相框</div>
+    <div class="item-body">作者 Johnny Huang 的教程：抽屉里的旧 iPad 屏幕和电池都还好，但系统停在 iOS 12–14，App Store 几乎装不了新应用。他做了一个开源网页版看板，专门兼容这些旧系统（自托管在 Vercel，通过 fork GitHub 仓库和配置文件部署），可以挂墙显示天气或当相框。不想自己托管的话，还有一个原生 iPadOS 版本 Solari（iPadOS 15+），内置 WeatherKit、空气质量、日历、世界地图和带 AI 摘要的新闻。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">113</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">56</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://hzqtc.github.io/2026/11/turn-an-old-ipad-into-a-wall-dashboard-with-glance.html" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50863119" target="_blank">HN 讨论 (56 评论)</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
