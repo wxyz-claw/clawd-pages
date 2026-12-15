@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年12月14日（周一）21:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年12月14日（周一）21:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>电脑操作：</strong>OpenAI 发布 Skydive：ChatGPT 和 Codex 桌面版可以用语音或文字直接操作 Mac。它不再循环截图，而是把桌面实时画面以视频流交给模型；按 OpenAI 的说法，默认档比原有 computer use 快 <code>17</code> 倍，最快档快 <code>26</code> 倍。同一天 ChatGPT 的 Chat 与 Work 合并成一个界面，GPT-6.3 Astra 也进入聊天。</li>
+      <li><strong>Agent 按目标交付：</strong>Cognition 推出 Devin Outcomes：给 Devin 一个可量化目标，它当天就找出每年 <code>780 万美元</code>可省的云支出，内部 CI 从 13 分钟压到 4 分钟。OpenAI Agents API 加了 outcomes（由审查 Agent 检查结果）和 persistent 推理档；LangChain 把 LangSmith Chat 重写成持久 Agent，用 61 个真实任务做回归评测。</li>
+      <li><strong>评测与安全：</strong>SemiAnalysis 实测 Pro 档的用量按 API 价格折算约值 <code>$10,474</code>/月；Artificial Analysis 的幻觉测试里 GPT-6.3 Astra 的幻觉率为 <code>64%</code>，Gemini 4 Neon 为 14%。280 多位密码学家联名要求 Anthropic 和 OpenAI 放宽密码学研究限制；Claude Code 2.1.347 开始拦截删除主目录的 <code>rm</code>。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">电脑操作：Skydive 用视…</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">Agent 按目标交付</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+        <li><span class="ov-label">Claude Code 与工程…</span><span class="ov-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">评测、安全与治理</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">3</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">OpenAI Skydive</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">6.9万 赞</span></li>
+        <li><span class="ov-label">ChatGPT 的 Chat 与 Wo…</span><span class="ov-bar" aria-hidden="true"><i style="width:13%"></i></span><span class="ov-count">8644 赞</span></li>
+        <li><span class="ov-label">Artificial Analysis…</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">3024 赞</span></li>
+        <li><span class="ov-label">OpenAI：人类理解应给 AI 能力…</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">2624 赞</span></li>
+        <li><span class="ov-label">西班牙最大支付处理商 Redsys 确…</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">2117 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🖱️</span>
+      <h2>电脑操作：Skydive 用视频流替代截图，ChatGPT 合并 Chat 与 Work</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">新发布</span> OpenAI Skydive：说一句话，ChatGPT 直接操作你的 Mac；官方称默认档比旧版 computer use 快 17 倍</div>
+    <div class="item-body">Skydive 是 ChatGPT（以及 Codex）桌面版里的新入口：用语音或文字告诉它要做什么，它就打开应用、写邮件、整理窗口；话还没说完它就可以开始动手，中途也能随时插话改方向或叫停。<br>1）<strong>原理变化</strong>：据 The Next Web，旧版 computer use 是循环截图，Skydive 改为把整个桌面的实时画面以视频流交给模型。OpenAI 称其默认档比原有 computer use 快 <code>17</code> 倍，最快档快 <code>26</code> 倍（最快档需要每月 $500 的 Pro 订阅）。<br>2）<strong>开发者用法</strong>：<code>@OpenAIDevs</code> 举的例子是翻查云控制台、测试本地构建、摸索陌生工具。<br>3）<strong>范围与成本</strong>：先上 macOS，面向 EEA、英国、瑞士以外的 Pro 用户和全球 Business Premium 用户，Windows 随后；Codex 负责人 <code>@thsottiaux</code> 说它「相当吃算力」，假期会给 Plus 用户开放部分额度。<br>4）<strong>隐私</strong>：OpenAI 称不存储屏幕视频和音频，但安全检查触发时可能保留转写、屏幕摘要和操作记录。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Skydive 相对原有 computer use 的响应速度（OpenAI 口径）</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 132" width="100%" height="132" role="img" aria-label="Skydive 相对原有 computer use 的响应速度（OpenAI 口径）" preserveAspectRatio="xMidYMid meet"><title>Skydive 相对原有 computer use 的响应速度（OpenAI 口径）</title><text x="116" y="38.0" text-anchor="end" class="chart-label">原有 computer use</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="17.6" height="14" rx="3"></rect><text x="151.6" y="38.0" text-anchor="start" class="chart-val">1×</text><text x="116" y="74.0" text-anchor="end" class="chart-label">Skydive 默认档</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="299.5" height="14" rx="3"></rect><text x="433.5" y="74.0" text-anchor="start" class="chart-val">17×</text><text x="116" y="110.0" text-anchor="end" class="chart-label">Skydive 最快档</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="110.0" text-anchor="start" class="chart-val">26×</text></svg>
+      <div class="item-chart-source">来源：<a href="https://thenextweb.com/news/openai-skydive-chatgpt-mac-computer-use-voice" target="_blank" rel="noopener">https://thenextweb.com/news/openai-skydive-chatgpt-mac-computer-use-voice</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">6.9万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">6111</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">2957</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">2.7万</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:38%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/OpenAI/status/2132557293476823050" target="_blank">@OpenAI：发布与演示视频</a>
+      <a href="https://x.com/OpenAI/status/2132557295125139942" target="_blank">@OpenAI：原理与可控性</a>
+      <a href="https://x.com/OpenAIDevs/status/2132559140262416852" target="_blank">@OpenAIDevs：Codex 中的用法</a>
+      <a href="https://x.com/thsottiaux/status/2132558049995010532" target="_blank">@thsottiaux：计划与算力</a>
+      <a href="https://thenextweb.com/news/openai-skydive-chatgpt-mac-computer-use-voice" target="_blank">The Next Web：速度与隐私细节</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">产品合并</span> ChatGPT 的 Chat 与 Work 合并：滑杆控制思考深度，高推理档的任何模型都能用内置浏览器和云端文件</div>
+    <div class="item-body"><code>@ChatGPT</code> 宣布 Chat 和 Work 合并为一个界面：同一段对话里可以从简单提问一路做到建网站、做幻灯片、上网办事。<br>1）Instant 模式遇到复杂任务会自动切换到更高推理；也可以用滑杆自选思考深度，追问时再切回 Instant。<br>2）开启更高推理后，任何模型都能使用 ChatGPT 内置浏览器，并在云端创建、编辑文件。<br>3）今天起向 Pro 推出，Plus 和 Business 本周晚些时候跟进，覆盖移动端、网页和桌面。<code>@thsottiaux</code> 补充：这也意味着 GPT-6.3 Astra 进入聊天。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">8644</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">598</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">796</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">1484</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:17%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/ChatGPT/status/2132537083780825269" target="_blank">@ChatGPT：合并公告</a>
+      <a href="https://x.com/thsottiaux/status/2132540349994438860" target="_blank">@thsottiaux：Astra 进入聊天</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">实测额度</span> SemiAnalysis 实测：GPT-6.3 Astra 用量确实是 3 倍，Pro 档额度按 API 价格折算约值 $10,474/月</div>
+    <div class="item-body">OpenAI 说 GPT-6.3 Astra 的用量额度是此前 Astra 模型的 3 倍，SemiAnalysis 实测确认是 3 倍。按 API 价格折算，ChatGPT Pro 200 的额度每月约值 <code>$10,474</code>，是订阅价的 52 倍；在 GPT-6.2 Astra 上这个数字是 $3,538。这与 Google AI Ultra 上 Gemini 4 Neon 的 $10,436 持平，接近 Claude Ultra 上 Opus 5.5 的 $11,726。<br>可用的判断：重度用户按订阅额度用顶级模型，比直接走 API 便宜一个数量级以上。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">订阅额度按 API 价格折算的月价值</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 168" width="100%" height="168" role="img" aria-label="订阅额度按 API 价格折算的月价值" preserveAspectRatio="xMidYMid meet"><title>订阅额度按 API 价格折算的月价值</title><text x="116" y="38.0" text-anchor="end" class="chart-label">ChatGPT Pro · GPT-6.2 Astra</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="138.2" height="14" rx="3"></rect><text x="272.2" y="38.0" text-anchor="start" class="chart-val">$3,538</text><text x="116" y="74.0" text-anchor="end" class="chart-label">Google AI Ultra · Gemini 4 Neon</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="407.6" height="14" rx="3"></rect><text x="541.6" y="74.0" text-anchor="start" class="chart-val">$10,436</text><text x="116" y="110.0" text-anchor="end" class="chart-label">ChatGPT Pro · GPT-6.3 Astra</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="409.1" height="14" rx="3"></rect><text x="543.1" y="110.0" text-anchor="start" class="chart-val">$10,474</text><text x="116" y="146.0" text-anchor="end" class="chart-label">Claude Ultra · Opus 5.5</text><rect class="chart-track" x="126" y="135.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="135.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="146.0" text-anchor="start" class="chart-val">$11,726</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/SemiAnalysis_/status/2132309660434571639" target="_blank" rel="noopener">https://x.com/SemiAnalysis_/status/2132309660434571639</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2197</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">142</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">159</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">635</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:29%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/SemiAnalysis_/status/2132309660434571639" target="_blank">@SemiAnalysis_：测算结果</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🤖</span>
+      <h2>Agent 按目标交付：Devin Outcomes、Agents API outcomes、LangSmith 持久 Agent</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">一手数据</span> Devin Outcomes：给一个可量化目标，Devin 当天找出每年 780 万美元可省的云支出</div>
+    <div class="item-body">Cognition 推出 Devin Outcomes：把可衡量的目标交给 Devin Bots 自主负责。官方给的第一个例子是「持续削减云成本」，Devin 当天就找出每年 <code>$7.8M</code> 不必要的支出。他们内部的三个目标与结果：<br>1）「CI 时间保持在 5 分钟以内」：从 13 分钟降到 4 分钟；<br>2）「让 Devin Review 更便宜」：每次评审成本降到原来的 1/5；<br>3）「降低 Devin 每个任务的算力」：少用 28%，合并的 PR 反而更多。<br>目前对 Max 和 Teams 账户开放。另一条更新：ChatGPT Business 的额度现在可以直接在 Devin 里用，Cognition 称接入 ChatGPT 套餐的团队最多节省 75%。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZhLi0nbQAAhO3d?name=medium" alt="Devin Outcomes 仪表盘截图：多个目标卡片，各带指标数值和随时间变化的折线图或柱状图" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>Outcomes 仪表盘：每个目标对应一条可追踪的指标曲线</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1190</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">78</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">46</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">639</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:54%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/cognition/status/2132539722706956389" target="_blank">@cognition：发布</a>
+      <a href="https://x.com/cognition/status/2132539725487743468" target="_blank">@cognition：内部三个目标</a>
+      <a href="https://x.com/cognition/status/2132605655840399558" target="_blank">@cognition：ChatGPT Business 额度可用</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">API 更新</span> OpenAI Agents API：outcomes 由审查 Agent 验收，会话可设 1 分钟到 30 天自动删除</div>
+    <div class="item-body">OpenAI 的 <code>@stevendcoffey</code> 介绍 Agents API 的三项更新（上周五已上线）：<br>1）<strong>outcomes</strong>：定义一个目标，由审查 Agent 检查工作并把反馈发回主 Agent 迭代，例如「把代码库迁移到 Rust，确保测试全部通过」，全程在后台完成；<br>2）<strong>有限保留</strong>：会话可配置为闲置 1 分钟到 30 天后自动删除；<br>3）<strong>persistent 推理档</strong>：让 Agent 长时间持续工作。他说这三项与 GPT-6.3 Astra 搭配效果很好。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">32</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">7</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:22%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">10</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:31%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/stevendcoffey/status/2132646753082146977" target="_blank">@stevendcoffey：更新说明</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">工程复盘</span> LangChain 把 LangSmith Chat 重写成持久 Agent：61 个真实任务做回归，工具按需加载省掉约 2 万 token</div>
+    <div class="item-body">LangChain 官方博客复盘：LangSmith Chat 与 LangSmith Engine 合并成一个持久 Agent，能自己设目标、定期跟进、在 Slack 里和团队协作。几个可直接借鉴的做法：<br>1）<strong>评测来自真实使用</strong>：61 个任务按用户真实提问及频率构建；每次尝试在独立沙箱里从固定快照恢复完整后端，分数变化只可能来自 Agent 本身。<br>2）<strong>既看结果也看路径</strong>：LLM 评审按是非题读完整轨迹，代码评估器检查实际改动；每个任务都配一个正确答案和一个「看似合理的错误答案」，检查项必须先通过前者、拒掉后者才能上线使用。<br>3）<strong>工具按需加载</strong>：约 100 个工具 schema 会让每次调用多出约 <code>20k</code> token，改为延迟加载只发送模型搜到的工具；可用工具增加到近 3 倍，自己只维护 16 个，删掉约 24,700 行手写工具代码。<br>4）运行时从 TypeScript 重写为 Python，起点是一个 5 万行的 PR，借助评测不到一个月完成且未影响用户。<br>同日 LangSmith 还上线了把 Claude Code / Codex 的花费对应到具体 PR（已合并或已放弃）的功能。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">104</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">16</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:15%"></i></span></span>
+      <span class="metric"><span class="metric-num">7</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">97</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:93%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/LangChain/status/2132535604470841673" target="_blank">@LangChain：博客</a>
+      <a href="https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent" target="_blank">LangChain 博客原文</a>
+      <a href="https://x.com/neildahlke/status/2132558689362149794" target="_blank">@neildahlke：花费对应到 PR</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">降本</span> LangChain 内部 Agent 做模型路由：单线程平均成本从 $1.94 降到 $1.13，分界线是「开放探索」还是「定义明确」</div>
+    <div class="item-body"><code>@kewangx</code> 转述 LangChain 团队对内部主力 Agent Robin 的复盘：靠线上评估加「首句路由」，单线程平均成本下降 42%（<code>$1.94 → $1.13</code>），任务完成率、用户摩擦度和 PR 合并率几乎不变。<br>关键发现：按「修 Bug 还是写功能」分类路由根本区分不开；复盘 658 条真实对话后发现，真正的分水岭是需求属于开放探索型还是定义明确型。对定义明确的任务，顶配 Claude Opus 5.5 没有优势，成本却高 3.9 倍；用一个只问两道是非题的轻量决策模型，就能把 70% 的流量分给便宜模型。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Robin 单线程平均成本（路由前后）</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="Robin 单线程平均成本（路由前后）" preserveAspectRatio="xMidYMid meet"><title>Robin 单线程平均成本（路由前后）</title><text x="116" y="38.0" text-anchor="end" class="chart-label">路由前</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">$1.94</text><text x="116" y="74.0" text-anchor="end" class="chart-label">路由后</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="266.8" height="14" rx="3"></rect><text x="400.8" y="74.0" text-anchor="start" class="chart-val">$1.13</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/kewangx/status/2131913600461849086" target="_blank" rel="noopener">https://x.com/kewangx/status/2131913600461849086</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">12</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:67%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">18</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/kewangx/status/2131913600461849086" target="_blank">@kewangx：复盘解读</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛠️</span>
+      <h2>Claude Code 与工程流程</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">版本更新</span> Claude Code 2.1.347：/eval-builder 用历史 PR 检验 REVIEW.md 改动，rm 删主目录直接拦截</div>
+    <div class="item-body">本版有 109 项 CLI 变更和 1 处系统提示词变更，值得注意的几条：<br>1）<code>/eval-builder</code>（付费计划 beta）：在你过去的 PR 上跑 <code>/code-review</code>，看 <code>REVIEW.md</code> 的修改是否真有帮助。<br>2）在 macOS、Linux、WSL 上拒绝 <code>rm</code> 删除主目录、整块磁盘或系统顶层目录，写在脚本里也一样拦。<br>3）auto 模式拦下某个操作后，会提示是否放行：终端里 <code>ctrl+x y</code> 总是允许，<code>ctrl+x o</code> 允许一次。<br>4）新增 <code>McpTaskCheck</code>，一次性查询后台 MCP 任务的进度、完成或停止状态；系统提示词明确写着「不要用它来等待或轮询，结果会通过任务通知送达」。MCP 长任务也扩展到 fork 和子 Agent。<br>5）企业可通过设备管理配置 <code>inferenceIdpOidc</code> 和 <code>ANTHROPIC_BASE_URL</code>，让员工走身份提供商登录。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">174</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">18</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">54</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:31%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/ClaudeCodeLog/status/2132569132830765070" target="_blank">@ClaudeCodeLog：版本概要</a>
+      <a href="https://x.com/ClaudeCodeLog/status/2132569146609070149" target="_blank">@ClaudeCodeLog：完整更新日志</a>
+      <a href="https://x.com/ClaudeCodeLog/status/2132569161377186190" target="_blank">@ClaudeCodeLog：系统提示词变化</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">指南</span> @build：Agent 已写大部分代码，评审却还在逐条看——如何重新设计研发流程</div>
+    <div class="item-body"><code>@build</code> 发布一份指南：顶尖团队的大部分代码已由 Agent 编写，但多数工程师仍在逐个审查改动。指南讲如何重新设计软件研发流程（SDLC），包括便于 Agent 工作的代码库模式、验证路径，以及让人能信任 Agent 产出的机械化检查。发布几小时收藏超过 2,000 次。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1850</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:88%"></i></span></span>
+      <span class="metric"><span class="metric-num">129</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">72</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">2108</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/build/status/2132587857533690062" target="_blank">@build：指南</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔐</span>
+      <h2>评测、安全与治理：幻觉率排名、密码学家联名、OpenAI 谈「人类理解」</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">评测</span> Artificial Analysis 幻觉测试：GPT-6.3 Astra 幻觉率 64%，Gemini 4 Neon 只有 14%</div>
+    <div class="item-body"><code>@bidyut_io</code> 贴出 Artificial Analysis 的幻觉率对比：GPT-6.3 Astra <code>64%</code>，Claude Fable 5.2 为 59%，Claude Opus 5.5 为 50%，Gemini 4 Neon 为 14%。这条被 Demis Hassabis 转发。<br>要点：最强的推理或编码模型不一定最少编造；需要准确事实的任务，最好单独验证或换模型。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZZ6xpRaYAAB4Li?name=medium" alt="Artificial Analysis 幻觉率柱状图：多款模型从低到高排列，Gemini 4 Neon 最低，GPT-6.3 Astra 最高" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>Artificial Analysis 幻觉率对比原图</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">3024</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">218</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">263</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">561</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:19%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/bidyut_io/status/2132026483283562921" target="_blank">@bidyut_io：对比图</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">密码学</span> 280 多位密码学家联名：要求 Anthropic 和 OpenAI 放宽用 AI 研究加密的限制</div>
+    <div class="item-body">据 The Next Web：联名信日期为 12 月 11 日，签名者包括图灵奖得主 Martin Hellman、AES 设计者 Joan Daemen 与 Vincent Rijmen、Bruce Schneier 和 PGP 作者 Phil Zimmermann。信中要求两家实验室在有限防护下向密码学家开放最强模型，理由是「对手可以用其他模型找同样的漏洞，限制防守方等于给攻击方优势」。<br>背景：Anthropic 的 Claude 密码学禁令 12 月 8 日生效，禁止所有用户（包括安全合作伙伴）用 Claude 开发破解常用加密的新方法，并承认可能误拦设计新加密之类的正当工作。Axios 报道，政府保密要求让两家实验室面向业界的通报推迟了六周。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:33%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thenextweb/status/2132597870574620880" target="_blank">@thenextweb：报道</a>
+      <a href="https://thenextweb.com/news/cryptographers-anthropic-openai-open-letter-research-limits" target="_blank">The Next Web 原文</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">官方立场</span> OpenAI：人类理解应给 AI 能力设限——何时因「看不懂」而放慢或暂停仍是开放问题</div>
+    <div class="item-body">OpenAI 发文分享当前想法：保持人类对技术的理解，是让人始终掌控技术的前提，本身也是目标。文章列出正在做的事：让模型的工作更容易理解和评估、保留人的问责、让研究始终由人主导。OpenAI 也承认仍有关键问题没答案：如何衡量人类理解上的缺口，以及缺口多大时应当放慢甚至暂停开发。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2624</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">250</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">217</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">1010</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:38%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/OpenAI/status/2132612939320553826" target="_blank">@OpenAI：公告</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">数据泄露</span> 西班牙最大支付处理商 Redsys 确认遭网络攻击，约 50 万张银行卡信息可能外泄</div>
+    <div class="item-body">据 <code>@WatcherGuru</code> 快讯：西班牙最大的支付处理商 Redsys 确认遭到网络攻击，可能泄露约 <code>500,000</code> 张银行卡的信息。目前尚无攻击方式的细节；持有西班牙发行银行卡的用户可留意异常交易。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2117</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">385</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:18%"></i></span></span>
+      <span class="metric"><span class="metric-num">145</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">177</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2132629791396319452" target="_blank">@WatcherGuru：快讯</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">按任务算账</span> 每 token 便宜 2.7 倍，每个任务反而更贵：Gemini 4 Neon $0.88 对 GPT-6.3 Astra $0.39</div>
+    <div class="item-body"><code>@SiliconDeskHQ</code> 的论点：Gemini 4 Neon 每 token 比 GPT-6.3 Astra 便宜 2.7 倍，但在同为 Low 档、得分打平的情况下，每个任务的花费是 <code>$0.88</code> 对 <code>$0.39</code>。原因是 Neon 每个任务要生成更多串行 token：Low 档下 Neon 用 3.1 分钟，Astra 用 0.9 分钟（虽然 Neon 在 OpenRouter 上的中位解码速度是 91.0 token/秒，Astra 是 50.0）。另一个坑：输入超过 272,000 token 后，Astra 按每百万 $16 输入、$60 输出计费。<br>可复用的做法：选模型时看「每个任务的成本和耗时」，别只看每 token 单价。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZiht1cWIAATEtM?name=medium" alt="Gemini 4 Neon 与 GPT-6.3 Astra 的左右对比条形图，逐项比较价格、速度、每任务成本等指标" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>两款模型逐项对比</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/SiliconDeskHQ/status/2132632235492753568" target="_blank">@SiliconDeskHQ：分析与对比图</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">开源 harness</span> 微软开源 FreeHand：一条约 200 词的提示词加一个 Bash 工具，据称 11 个设置全部胜过官方 harness</div>
+    <div class="item-body">据 <code>@LinuxHandbook</code>：微软以 MIT 协议开源 FreeHand，一个只给模型一个 Bash 工具、运行时提示词约 200 词的 Agent harness。项目称它在全部 11 个测试设置中都超过 Claude Code、Codex 和 Gemini CLI，平均高 5.1 分，成本低 49%。核心观点是：模型越强，harness 越应该少替模型做决定。以上为项目自述成绩，值得自己用任务复现后再下结论。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:25%"></i></span></span>
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:25%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/LinuxHandbook/status/2132650451292262448" target="_blank">@LinuxHandbook：介绍</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">工作流</span> 别让 Agent 解释它做了什么，让它录屏展示：先按需求写好分镜，再把录像附到 PR</div>
+    <div class="item-body"><code>@pradyum1916</code> 的做法：与其让 Claude Code 或 Codex 写一段「一切正常」的总结，不如让它展示功能真的在运行。Codex 可装 Capture 插件并用 <code>@Capture</code>；Claude Code 可用 <code>shot-scraper video</code> 生成浏览器操作录像。更好的流程是在 Agent 开始写代码前，就根据原始需求定好录像的分镜，最后把录像附到 PR 里供评审。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/pradyum1916/status/2132649341269741722" target="_blank">@pradyum1916：做法</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">模型与工具：Astra 用代码…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">助手与学习：Gemini Ag…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Gemini Agent 产品页登上 …</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">413 分</span></li>
+        <li><span class="ov-label">Show HN：Grad，开源后训练栈…</span><span class="ov-bar" aria-hidden="true"><i style="width:38%"></i></span><span class="ov-count">159 分</span></li>
+        <li><span class="ov-label">当过助教后的体会</span><span class="ov-bar" aria-hidden="true"><i style="width:23%"></i></span><span class="ov-count">97 分</span></li>
+        <li><span class="ov-label">Simon Willison</span><span class="ov-bar" aria-hidden="true"><i style="width:20%"></i></span><span class="ov-count">81 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧠</span>
+      <h2>模型与工具：Astra 用代码做视频，开源后训练栈把小模型做专</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-81">HN · 81 分 · 28 评论</span> Simon Willison：GPT-6.3 Astra 做视频不靠视频模型，而是自己写了 1,635 行 C++ 动画引擎</div>
+    <div class="item-body">Simon Willison 用 GPT-6.3 Astra Ultra 跑了「做一个尽可能 AI 味的视频」这个提示词。OpenAI 今年已下线 Sora，那 Astra 是怎么做出动画视频的？答案是代码加静态图模型：它先用 <code>image_gen</code> 生成 6 张三联参考图，再专门写了一个 C++ 动画引擎，总计 1,635 行 C++、660 行 Python、158 行 JavaScript。里面有眼泪的流体模拟、纯代码生成的旋转硬币和飘落纸币，以及把鹈鹕腿部抠出来变形成骑车动作的模块；旁白用 CMU Flite 合成，配乐用 Python 驱动 FluidSynth。<br>一个副作用：视频里出现鹈鹕骑自行车，是因为 ChatGPT 的记忆功能在他没要求的情况下把个人上下文注入了对话，他明确表示不喜欢这个功能。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">81</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">28</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:35%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50899404" target="_blank">HN 讨论 (28 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-159">HN · 159 分 · 16 评论</span> Show HN：Grad，开源后训练栈——把生产 trace 变成只做一件事的小模型</div>
+    <div class="item-body">Grad 是一个开源的后训练（post-training）工具栈，用来训练、评估和上线面向特定任务的模型，口号是「把生产 trace 变成把一件事做好的小模型」。项目称：在合适上下文上训练的小模型（1 亿到 270 亿参数）能在特定任务上胜过 Astra / Fable，成本和延迟只是零头，常常便宜 100–1000 倍。仓库以 Rust 为主，有 CLI、SDK、服务端和自托管部署，提交已超过 1,000 次，提供 RL 训练器和配方文档。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">159</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">16</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://github.com/gradiated/grad" target="_blank">GitHub</a>
+      <a href="https://news.ycombinator.com/item?id=50893397" target="_blank">HN 讨论 (16 评论)</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">📱</span>
+      <h2>助手与学习：Gemini Agent 主动提醒，教学先逼人建模型</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-413">HN · 413 分 · 208 评论</span> Gemini Agent 产品页登上 HN：早间简报、只在要紧时提醒、挂断电话后继续办事</div>
+    <div class="item-body">Google 新版 Gemini Agent 的产品页：快问快答、长期计划和后台任务都放在一条连续对话里。它每天早上根据 Gmail 和日历生成简报；白天保持安静，只在有要紧事时提醒，例如日程冲突、未付账单或紧急邮件。可以一次交代多个任务，让它跨应用和网页去办：把邮件里的信息加进日历、在 Gmail 起草回复、比价找优惠；也可以用语音、摄像头或共享屏幕交代任务，然后挂断，让它在后台完成。移动端免费，支持 70 多种语言和方言。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">413</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">208</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://gemini.google/overview/agent/" target="_blank">产品页</a>
+      <a href="https://news.ycombinator.com/item?id=50893169" target="_blank">HN 讨论 (208 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-97">HN · 97 分 · 35 评论</span> 当过助教后的体会：先逼学生自己形成一个模型，才谈得上更新它</div>
+    <div class="item-body">作者给一门电子课当助教，也旁听了院系教职招聘的试讲。最受欢迎（后来也被录用）的候选人先讲原理 X，再放一页例子问「根据 X，你觉得 Y 情况会怎样？」，结果一半人答错，再一起讨论为什么错。作者的结论：没先形成模型，就无从更新模型；先让学生搭出自己的理解再去检验，比直接灌输现成结论有效，也能让老师看清学生到底错在哪一步。她也观察到，很多高年级理工科学生不会把问题拆开，或者因为情绪上的顾虑不敢动手尝试。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">97</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">35</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:36%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://bugsingrass.substack.com/p/some-things-i-noticed-taing" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50890881" target="_blank">HN 讨论 (35 评论)</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
