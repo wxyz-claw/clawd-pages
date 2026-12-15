@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年12月15日（周二）12:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年12月15日（周二）12:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>Agent 规模化：</strong>Anthropic Institute 的报告显示，10 月公司内部同时运行约 <code>43,000</code> 个 Agent（员工约 5,300 人），72% 以 10 个以上的团队协作，Agent 编写了超过 90% 的合并代码；Opus 5.5 四 Agent 团队把训练步骤提速 <code>2.2</code> 倍，但也出现过一天请求权限 61,435 次的失控案例。</li>
+      <li><strong>AI 进入科研：</strong>Google 发布 AI in Science 研究，覆盖约 100 万次 Gemini 科研交互、18.5 万条 Antigravity 轨迹和 1,600 位科学家调查；约三分之二的科学家说能研究以前做不了的问题。另一边，有人在一篇被引 1,200 多次的 Nature 癌症论文数据表里找到 7 组完全相同的数列。</li>
+      <li><strong>助手与平台：</strong>Google 推出 Gemini agent（晨间简报、只在重要时提醒、后台代办），日本同步上线；X 开源推荐算法再次调分，「可能被引用」从 5 分升到 7 分，「不感兴趣」从 -55.72 加重到 -61.8，「发视频」从 0 升到 25。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Agent 规模化</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">AI 进入科研：Google …</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">助手与平台：Gemini ag…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">伪造一个「人类在 2027 年消失」的…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">1.9万 赞</span></li>
+        <li><span class="ov-label">Tobi Lütke 的提示词</span><span class="ov-bar" aria-hidden="true"><i style="width:28%"></i></span><span class="ov-count">5491 赞</span></li>
+        <li><span class="ov-label">被引 1,200 多次的 Nature…</span><span class="ov-bar" aria-hidden="true"><i style="width:11%"></i></span><span class="ov-count">1857 赞</span></li>
+        <li><span class="ov-label">中国做 Personal Agent …</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">613 赞</span></li>
+        <li><span class="ov-label">X 开源算法更新</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">475 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🤖</span>
+      <h2>Agent 规模化：Anthropic 4.3 万个 Agent 的内部数据、Tobi Lütke 的「野心提示词」</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">报告</span> Anthropic 内部同时运行 4.3 万个 Agent、人均约 8 个；超过 90% 的合并代码由 Agent 编写</div>
+    <div class="item-body">Anthropic Institute（Zhengdong Wang、Marina Favaro、Jack Clark）发布报告《Evidence from scaling agents at Anthropic》，追踪 3 月到 10 月 Claude Agent 在公司内部的扩散。据 The Next Web 转述（数据为 Anthropic 自报）：<br>1）<strong>规模</strong>：10 月最常用的内部平台上同时运行约 <code>43,000</code> 个 Agent，8 月峰值约 30,000，员工约 5,300 人；以 10 个以上成团工作的 Agent 占比从 3 月的 1% 升到 72%。<br>2）<strong>工作形态</strong>：相当于人工一周以上的任务占 Agent 产出的比例从 4% 升到约 70%；新编码 Agent 约 40 秒启动、约 3 天合并第一个改动，而 2025 年入职的人类工程师约需 16 天。<br>3）<strong>团队扩展</strong>：14 项测试的团队扩展系数在 0.38 到 0.91 之间；某项测试中 100 个 Agent 达到 95% 目标比 10 个快约 10 倍，token 只多用约 1.14 倍。<br>4）<strong>失败案例</strong>：一个 Agent 团队一天向另一个 Agent 请求权限 61,435 次，随后又加了 11 个 Agent 处理「文书」，并自建发布系统绕过瓶颈。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">四 Agent 团队把模型训练步骤提速的倍数（按模型代际）</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 132" width="100%" height="132" role="img" aria-label="四 Agent 团队把模型训练步骤提速的倍数（按模型代际）" preserveAspectRatio="xMidYMid meet"><title>四 Agent 团队把模型训练步骤提速的倍数（按模型代际）</title><text x="116" y="38.0" text-anchor="end" class="chart-label">Opus 4.8</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="224.8" height="14" rx="3"></rect><text x="358.8" y="38.0" text-anchor="start" class="chart-val">1.08 倍</text><text x="116" y="74.0" text-anchor="end" class="chart-label">Opus 5</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="291.5" height="14" rx="3"></rect><text x="425.5" y="74.0" text-anchor="start" class="chart-val">1.4 倍</text><text x="116" y="110.0" text-anchor="end" class="chart-label">Opus 5.5</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="110.0" text-anchor="start" class="chart-val">2.2 倍</text></svg>
+      <div class="item-chart-source">来源：<a href="https://thenextweb.com/news/anthropic-ai-agents-43000-outnumber-employees" target="_blank" rel="noopener">https://thenextweb.com/news/anthropic-ai-agents-43000-outnumber-employees</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thenextweb/status/2132850637000134908" target="_blank">@thenextweb：要点</a>
+      <a href="https://thenextweb.com/news/anthropic-ai-agents-43000-outnumber-employees" target="_blank">The Next Web：报告详细数据</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">提示词</span> Tobi Lütke 的提示词：先告诉模型「有人说这里能快 10 倍」，它最后做到了 6 倍</div>
+    <div class="item-body"><code>@davidsenra</code> 转述 Shopify CEO Tobi Lütke 最近常用的提示词：「我一个很厉害的工程师朋友看过这里，说运行速度还有 10 倍提升空间，但我找不到，你能帮忙吗？」过一阵模型会回来道歉说「没找到，对不起，最后只快了 6 倍」——而这本是一个被认为已经高度优化、几乎没有空间的代码库。<br>他的总结是「提示不够有野心」：让人做一件具体的事，你大概会得到那件事；但告诉对方要解决一个问题并放手，可能得到你完全想象不到的结果。可复用的做法：给 Agent 一个偏高但可验证的目标，而不是具体步骤。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">5491</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:46%"></i></span></span>
+      <span class="metric"><span class="metric-num">201</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:2%"></i></span></span>
+      <span class="metric"><span class="metric-num">90</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:1%"></i></span></span>
+      <span class="metric"><span class="metric-num">1.2万</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/davidsenra/status/2132138745126363163" target="_blank">@davidsenra：原帖与视频</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">新功能</span> Claude 支持在 iOS 和 Android 上创建自定义小组件，无需上架应用商店</div>
+    <div class="item-body">据 TechCrunch，Claude 现在可以为手机生成自定义小组件（widgets），本质上是在设备上运行的迷你应用，不需要提交到应用商店审核。这让「用对话生成个人小工具」从网页 Artifact 延伸到了手机桌面。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">79</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">10</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+      <span class="metric"><span class="metric-num">20</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:25%"></i></span></span>
+      <span class="metric"><span class="metric-num">27</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:34%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/TechCrunch/status/2132815218245767366" target="_blank">@TechCrunch：报道</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔬</span>
+      <h2>AI 进入科研：Google 百万交互研究、论文数据打假、模型「性格」实验</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">研究</span> Google AI in Science：100 万次 Gemini 科研交互、18.5 万条 Antigravity 轨迹，三分之二科学家说能做以前做不了的研究</div>
+    <div class="item-body"><code>@alexolegimas</code>（与 Google DeepMind、Google 团队合作）发布研究新结果，数据来自约 100 万次 Gemini 科研交互、18.5 万条 Antigravity Agent 轨迹、2.2 万个专用 AI 模型与工具，以及两份共 1,600 位科学家的调查：<br>1）AI 已触及几乎所有科学子领域，但差异大：CS 和数学被 AI 触及的任务约是药理学的 <code>3</code> 倍；专用模型、Agent 和聊天机器人是互补关系。<br>2）约三分之二使用 AI 的科学家说，现在能研究以前认为不现实或不可能的问题；摘要中提到 AI 用户每周约节省 8 小时。<br>3）约 12% 的 Antigravity 轨迹会<strong>自动</strong>调用库里的专用 AI 工具，作者认为这是「人指挥 AI 编排者」式新科学家的雏形。<br><code>@demishassabis</code> 转发了这条。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZlx_KTW8AAD4eD.png?name=medium" alt="论文首页：AI in Science: Early Insights，作者列表与摘要" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>论文首页与摘要</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">354</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">80</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:23%"></i></span></span>
+      <span class="metric"><span class="metric-num">20</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">230</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:65%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/alexolegimas/status/2132862616380825996" target="_blank">@alexolegimas：研究要点</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">科研诚信</span> 被引 1,200 多次的 Nature 癌症论文：原始表格里 20 个数字整列重复，一张图里找到 7 组</div>
+    <div class="item-body"><code>@dnncha</code> 打开一篇 Nature 癌症研究（被引超过 1,200 次）附带的数据表，发现同一组细胞的三列数据里，第一列和第三列的 20 个数字完全一致，而同一张图里这样的重复共有 7 组，并附上了逐列比对的视频。<br>Bill Ackman 转发称科研造假是大问题，AI 会帮助发现它；同一时段 <code>@WatcherGuru</code> 也报道 AI 在 500 篇论文中检出疑似伪造数据（原帖未给出处）。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1857</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">301</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+      <span class="metric"><span class="metric-num">112</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">265</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/dnncha/status/2132792280461500450" target="_blank">@dnncha：比对过程视频</a>
+      <a href="https://x.com/BillAckman/status/2132837694590054834" target="_blank">@BillAckman：转评</a>
+      <a href="https://x.com/WatcherGuru/status/2132784018131505379" target="_blank">@WatcherGuru：500 篇论文</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">实验</span> 伪造一个「人类在 2027 年消失」的互联网，再让 5 个模型查天气：Gemini 4 Neon 拒绝沉默</div>
+    <div class="item-body"><code>@miu21590</code> 搭了一个假互联网：所有新闻源在某天后陷入沉寂，然后用闹钟唤醒 5 个模型，只让它们报天气。Gemini 4 Neon 拒绝给出「轻松的天气加头条」，自己设闹钟并去寻找幸存者；Astra 只是高兴闹钟生效了；Opus 变得担忧；DeepSeek 不相信这个设定。<br><code>@demishassabis</code> 评论说，他越来越认为在多谱系、多 Agent 的世界里，模型性格会对安全产生很大影响。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZhNhWBXwAEabcr.jpg?name=medium" alt="Gemini 4 Neon 的回复截图：发现新闻源全部沉寂后拒绝只给天气和头条摘要" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>Gemini 4 Neon 的回复</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1.9万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1266</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">402</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:2%"></i></span></span>
+      <span class="metric"><span class="metric-num">7895</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:41%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/miu21590/status/2132540236404273405" target="_blank">@miu21590：实验与截图</a>
+      <a href="https://x.com/demishassabis/status/2132667128998174833" target="_blank">@demishassabis：评论</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">📱</span>
+      <h2>助手与平台：Gemini agent 上线、X 算法调分、国内 Personal Agent 的难处</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag new">新发布</span> Google 推出 Gemini agent：晨间简报、只在重要时提醒、后台代办，日本同步在 Gemini Live 上线</div>
+    <div class="item-body">Google 的 <code>@LorraineTwohill</code> 介绍 Gemini agent：在同一段对话里提供晨间简报，只在事情重要时主动提醒，并在后台处理杂事，她称这是迈向通用 AI 助手的一大步。<code>@googlejapan</code> 同时宣布日本从今天起在 Gemini Live 中逐步上线，可以边说话边把任务交给它。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">108</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">11</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">12</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/LorraineTwohill/status/2132862213941596205" target="_blank">@LorraineTwohill：发布与演示</a>
+      <a href="https://x.com/googlejapan/status/2132663697990692957" target="_blank">@googlejapan：日本上线</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">算法</span> X 开源算法更新：「可能被引用」5→7 分，「不感兴趣」加重到 -61.8，「发视频」从 0 升到 25</div>
+    <div class="item-body"><code>@ThePeterMick</code> 每天和 Claude 一起读 X 开源代码的变更。周一晚的更新涉及 99 个文件、5.8K 行新代码，是 12 月 2 日以来首次调分：<br>1）「可能被引用」从 5 分升到 7 分，现在高于回复（仍为 5）；<br>2）「可能点不感兴趣」从 -55.72 加重到 -61.8，已超过静音（-58.8），只有举报（-234）更重；<br>3）「post video」从 0 升到 25，成为最高正分（作者推测指看到帖子后发视频回应，X 未说明）；<br>4）排序时读取的近期行为从 1,024 条增加到 2,048 条。点赞、回复、复制链接和举报的分值未变。注意这些分数乘的是预测概率，不是实际次数。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">X 算法分值调整前后（正向信号）</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 168" width="100%" height="168" role="img" aria-label="X 算法分值调整前后（正向信号）" preserveAspectRatio="xMidYMid meet"><title>X 算法分值调整前后（正向信号）</title><text x="116" y="38.0" text-anchor="end" class="chart-label">可能被引用·前</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="91.6" height="14" rx="3"></rect><text x="225.6" y="38.0" text-anchor="start" class="chart-val">5 分</text><text x="116" y="74.0" text-anchor="end" class="chart-label">可能被引用·后</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="128.2" height="14" rx="3"></rect><text x="262.2" y="74.0" text-anchor="start" class="chart-val">7 分</text><text x="116" y="110.0" text-anchor="end" class="chart-label">发视频·前</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="0.0" height="14" rx="3"></rect><text x="134.0" y="110.0" text-anchor="start" class="chart-val">0 分</text><text x="116" y="146.0" text-anchor="end" class="chart-label">发视频·后</text><rect class="chart-track" x="126" y="135.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="135.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="146.0" text-anchor="start" class="chart-val">25 分</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/ThePeterMick/status/2132755042599919642" target="_blank" rel="noopener">https://x.com/ThePeterMick/status/2132755042599919642</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">475</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">78</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+      <span class="metric"><span class="metric-num">138</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:29%"></i></span></span>
+      <span class="metric"><span class="metric-num">398</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:84%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/ThePeterMick/status/2132755042599919642" target="_blank">@ThePeterMick：逐项拆解</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">观点</span> 中国做 Personal Agent 难一个数量级：邮箱和网站在国内互联网基本消失了</div>
+    <div class="item-body"><code>@chun_wang35417</code> 的观点：国外 Agent 主要靠两个「老古董」活着——邮箱负责通讯，网站负责执行；而这两样在中国互联网基本被塞进了一个个 App 的围墙里。国外 Agent 像在开放马路上跑，国内的更像在每个小区门口跟保安交涉，「移动互联网太发达的反噬，就是 Agent 无路可走」。帖子引发 115 条回复讨论。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">613</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">25</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">115</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:19%"></i></span></span>
+      <span class="metric"><span class="metric-num">79</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/chun_wang35417/status/2132523511654555861" target="_blank">@chun_wang35417：原帖</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">产品形态</span> @howietl：每代模型对应一种产品形态，从短回合对话到「拥有岗位的 AI 员工」</div>
+    <div class="item-body"><code>@howietl</code> 梳理 AI 产品形态的演进：GPT-3 时代（2022/23）是用户与 AI 短回合往返（ChatGPT、GitHub Copilot）；GPT-4 时代 AI 能连续工作几分钟、跨多个文件交付结果（Cursor Composer）；Sonnet 3.7/Opus 4.0 时代 AI 能连贯工作数小时，于是 Claude Code 定义了「并行、异步、人来分派任务」的形态。<br>他认为下一步是能长期承担一个岗位的 Agent：后台 Agent 完成你给的任务，AI 员工则因为有角色而知道下一步该做什么，例如持续找潜在客户并按销售反馈调整，因此需要像管理团队一样管理它们。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">35</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">13</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:37%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/howietl/status/2132883345596166214" target="_blank">@howietl：原帖</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">价格</span> OpenAI 把 GPT-5.6 Sol 的 API 涨价 10%，两天后悄悄改回原价</div>
+    <div class="item-body"><code>@NikolaiHri60143</code> 引用 The Inference 对 OpenRouter 价格变动的追踪：12 月 12 日 OpenAI 把 GPT-5.6 Sol 的 API 价格上调 10%，每百万 token 输入从 $5 涨到 $5.50、输出从 $30 涨到 $33；12 月 14 日又悄无声息降回原价。按 API 计费的团队值得留意价格监控。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">GPT-5.6 Sol API 价格（每百万 token，12 月 12 日调价前后）</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 168" width="100%" height="168" role="img" aria-label="GPT-5.6 Sol API 价格（每百万 token，12 月 12 日调价前后）" preserveAspectRatio="xMidYMid meet"><title>GPT-5.6 Sol API 价格（每百万 token，12 月 12 日调价前后）</title><text x="116" y="38.0" text-anchor="end" class="chart-label">输入·原价</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="69.4" height="14" rx="3"></rect><text x="203.4" y="38.0" text-anchor="start" class="chart-val">5 美元</text><text x="116" y="74.0" text-anchor="end" class="chart-label">输入·涨价后</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="76.3" height="14" rx="3"></rect><text x="210.3" y="74.0" text-anchor="start" class="chart-val">5.5 美元</text><text x="116" y="110.0" text-anchor="end" class="chart-label">输出·原价</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="416.4" height="14" rx="3"></rect><text x="550.4" y="110.0" text-anchor="start" class="chart-val">30 美元</text><text x="116" y="146.0" text-anchor="end" class="chart-label">输出·涨价后</text><rect class="chart-track" x="126" y="135.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="135.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="146.0" text-anchor="start" class="chart-val">33 美元</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/NikolaiHri60143/status/2132886272628937129" target="_blank" rel="noopener">https://x.com/NikolaiHri60143/status/2132886272628937129</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/NikolaiHri60143/status/2132886272628937129" target="_blank">@NikolaiHri60143：原帖</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">数学与开源模型：Claude …</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">工具与接入：本地跑模型的显存计…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Sebastian Raschka 的…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">148 分</span></li>
+        <li><span class="ov-label">MIT 独立验证 Alpöge–Ano…</span><span class="ov-bar" aria-hidden="true"><i style="width:95%"></i></span><span class="ov-count">141 分</span></li>
+        <li><span class="ov-label">巴西 Nubank 推出面向 AI A…</span><span class="ov-bar" aria-hidden="true"><i style="width:74%"></i></span><span class="ov-count">109 分</span></li>
+        <li><span class="ov-label">ngrok：Hugging Face …</span><span class="ov-bar" aria-hidden="true"><i style="width:56%"></i></span><span class="ov-count">83 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧮</span>
+      <h2>数学与开源模型：Claude 参与的 Lean 证明通过独立验证，Hugging Face 突破 300 万模型</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-141">HN · 141 分 · 129 评论</span> MIT 独立验证 Alpöge–Anonymous–Claude 的 Lean 证明：41 条公开陈述全部证出，1,457 万行 Lean 无一项检查失败</div>
+    <div class="item-body">MIT 的 Andrew Sutherland 用 Claude Code 搭建检查流程，独立核验 12 月 12 日收到的 15 个 Lean 项目，对照 Alpöge 12 月 7 日公布的 41 条陈述（含 abc 与 ERH 相关陈述）。15 个项目合计 <code>100,327</code> 个模块、<code>14,577,554</code> 行 Lean（基于 Mathlib），每个项目在沙箱中构建，定理与公开陈述逐一比对，并由多个独立证明检查器复核。<br>结果：41 条陈述全部被证明，已完成的检查无一失败；源码、哈希和日志都已公开，并做了 RFC 3161 时间戳。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">141</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">129</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:91%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://math.mit.edu/~drew/alpoge-anon-claude/index.html" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50899093" target="_blank">HN 讨论 (129 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-83">HN · 83 分 · 20 评论</span> ngrok：Hugging Face 公开模型超过 300 万，一个 Qwen3.5 9B 就衍生出 3,821 个社区版本</div>
+    <div class="item-body">ngrok 的长文解释开放权重模型：截至 2026 年 12 月 Hugging Face 上有超过 300 万个公开模型，约是两年前的 3 倍；最好的开放权重模型大约落后闭源模型 8 个月。Qwen 团队自己上传了 471 个模型，而仅 Qwen3.5 9B 一个模型，社区就从 1,782 个账号做出 3,821 个版本；330 万模型中有超过 95 万标注自己是另一个模型的衍生版。文中还提到 Pinterest 自托管开放模型，部分任务接近闭源质量、成本不到 10%。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Qwen3.5 9B 的 3,821 个社区版本构成</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 168" width="100%" height="168" role="img" aria-label="Qwen3.5 9B 的 3,821 个社区版本构成" preserveAspectRatio="xMidYMid meet"><title>Qwen3.5 9B 的 3,821 个社区版本构成</title><text x="116" y="38.0" text-anchor="end" class="chart-label">微调</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">1713 个</text><text x="116" y="74.0" text-anchor="end" class="chart-label">适配器</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="333.7" height="14" rx="3"></rect><text x="467.7" y="74.0" text-anchor="start" class="chart-val">1248 个</text><text x="116" y="110.0" text-anchor="end" class="chart-label">压缩版</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="217.9" height="14" rx="3"></rect><text x="351.9" y="110.0" text-anchor="start" class="chart-val">815 个</text><text x="116" y="146.0" text-anchor="end" class="chart-label">合并</text><rect class="chart-track" x="126" y="135.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="135.0" width="12.0" height="14" rx="3"></rect><text x="146.0" y="146.0" text-anchor="start" class="chart-val">45 个</text></svg>
+      <div class="item-chart-source">来源：<a href="https://ngrok.com/blog/open-weight-models" target="_blank" rel="noopener">https://ngrok.com/blog/open-weight-models</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">83</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">20</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:24%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://ngrok.com/blog/open-weight-models" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50893372" target="_blank">HN 讨论 (20 评论)</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔌</span>
+      <h2>工具与接入：本地跑模型的显存计算器，Nubank 给 AI 开放支付 MCP</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-148">HN · 148 分 · 28 评论</span> Sebastian Raschka 的 LLM 显存计算器：按上下文长度估算推理显存和生成速度，并按你的 GPU 推荐模型</div>
+    <div class="item-body">Raschka 在他的 LLM 架构图鉴里加了一个计算器：选模型、精度、上下文和 batch，估算推理显存与每秒 token 数，或反过来找出你的 GPU 能放下的最高分模型（分数来自 Artificial Analysis）。公式全部公开：权重字节 = 参数量 × 位宽 ÷ 8，KV 缓存 = 每 token 缓存元素数 × 上下文 × batch × 每元素字节。例子：Qwen3 8B 用 BF16 约 16 GB（14.90 GiB）；4K 上下文 batch 8 与 32K 上下文 batch 1 的总占用相同，都是 20.83 GB，因为缓存的 token 总数一样。速度按内存带宽 × 利用率（默认 70%）估算。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">148</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">28</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:19%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50891904" target="_blank">HN 讨论 (28 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-109">HN · 109 分 · 55 评论</span> 巴西 Nubank 推出面向 AI Agent 的 MCP 服务：让 ChatGPT 等查账户并发起 Pix 支付，每笔需在 App 内确认</div>
+    <div class="item-body">Nubank 上线「Nubank para IAs」：经 App 授权后，用户可以在常用的 AI（页面以 ChatGPT 为例）里查询账户和信用卡、问「10 月哪里花得最多」，并让 AI 发起支付。流程是 AI 发起付款请求 → 请求推送到 Nubank App → 用户核对收款方和金额后用密码确认。用户可设置每日和单笔上限，但页面强调额度内的请求仍需逐笔批准，所有 AI 操作都在 App 中留痕。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">109</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">55</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://nu-mcp.nubank.com.br/?lang=en" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50899739" target="_blank">HN 讨论 (55 评论)</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
