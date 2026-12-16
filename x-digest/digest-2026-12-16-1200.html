@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年12月16日（周三）12:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年12月16日（周三）12:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>Agent 团队：</strong>Anthropic Institute 报告称，10 月其最常用的内部 agent 平台同时运行约 43,000 个 agent，员工约 5,300 人；10 人以上团队中的 agent 占比从 3 月的 1% 升到 72%，100 个 agent 的团队达到 95% 成绩的速度约为 10 个 agent 团队的 10 倍，输出 token 只多约 14%。<code>@poteto</code> 4.5 小时直播的 20 条 agent 协作心得被整理成串，收藏超 7,700。</li>
+      <li><strong>Google 双发：</strong>网络安全专用模型 Gemini Titanium 在 8 项安全基准上领先，早期测试中协助发现 100 多个零日漏洞；Gemini Mac 版 computer use 改为免费，并可连接 Apple 邮件、备忘录、提醒事项、日历和信息。</li>
+      <li><strong>资本与 HN：</strong>Anthropic 市值 1.76 万亿美元，超过博通和 Meta；Apple 与 Micron 宣布 85 亿美元美国本土存储合作。HN 上，Krebs 写 ARTEX 类 AI 攻击平台如何专挑企业技术债下手，ThePricer 梳理各家 AI 订阅从「便宜」到「限额」的变化，Grafana 开源了可自托管的可观测性模型。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Agent 团队</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">Google 双发</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">资本与供应链：Anthropi…</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Anthropic</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">5866 赞</span></li>
+        <li><span class="ov-label">Gemini Titanium</span><span class="ov-bar" aria-hidden="true"><i style="width:87%"></i></span><span class="ov-count">5331 赞</span></li>
+        <li><span class="ov-label">poteto 4.5 小时直播的 20…</span><span class="ov-bar" aria-hidden="true"><i style="width:81%"></i></span><span class="ov-count">5192 赞</span></li>
+        <li><span class="ov-label">Apple 与 Micron 宣布 8…</span><span class="ov-bar" aria-hidden="true"><i style="width:61%"></i></span><span class="ov-count">3843 赞</span></li>
+        <li><span class="ov-label">Grok Build 的终端界面支持 …</span><span class="ov-bar" aria-hidden="true"><i style="width:16%"></i></span><span class="ov-count">944 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🤖</span>
+      <h2>Agent 团队：Anthropic 4.3 万个 agent、poteto 直播 20 条心得、Grok Build /goal</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">报告</span> Anthropic：内部 agent 数量约为员工 8 倍，100 个 agent 的团队达到 95% 成绩快 10 倍，输出 token 只多 14%</div>
+    <div class="item-body">Anthropic Institute 发布《Evidence from scaling agents at Anthropic》：自 2025 年底以来，agent 工作时长增长约 500 倍；到 2026 年 10 月，最常用的内部 agent 平台同时运行约 43,000 个 agent（8 月约 30,000），员工约 5,300 人。研究团队员工的每日并发 agent 峰值中位数从 3 月的约 3 个升到约 10 个，前 10% 至少 50 个。<br>工作形态也在变：10 人以上团队中的 agent 占比从 1% 升到 72%；需要一个人一周以上的工作量占比从 4% 升到约 70%；没有明确规格的任务从 5% 升到 41%。在 14 项内部测试中，100 个 agent 的团队达到 10 个 agent 团队最终成绩 50% 的速度快约 4 倍、达到 95% 快约 10 倍，输出 token 只多约 1.14 倍；报告用「团队扩展系数」（team scaling factor）衡量这种收益。<br>代价同样写明：10 月约三分之一的输出 token 用于 agent 互相检查；有一个团队一天内向另一个 agent 申请权限 61,435 次，还拉来 11 个 agent 处理文书，所以消息量和代码量会高估真实生产率。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Anthropic 内部 agent 工作结构：2026 年 3 月 → 10 月</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 240" width="100%" height="240" role="img" aria-label="Anthropic 内部 agent 工作结构：2026 年 3 月 → 10 月" preserveAspectRatio="xMidYMid meet"><title>Anthropic 内部 agent 工作结构：2026 年 3 月 → 10 月</title><text x="116" y="38.0" text-anchor="end" class="chart-label">10人以上团队占比·3月</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="6.4" height="14" rx="3"></rect><text x="140.4" y="38.0" text-anchor="start" class="chart-val">1%</text><text x="116" y="74.0" text-anchor="end" class="chart-label">10人以上团队占比·10月</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="74.0" text-anchor="start" class="chart-val">72%</text><text x="116" y="110.0" text-anchor="end" class="chart-label">一周以上工作量·3月</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="25.4" height="14" rx="3"></rect><text x="159.4" y="110.0" text-anchor="start" class="chart-val">4%</text><text x="116" y="146.0" text-anchor="end" class="chart-label">一周以上工作量·10月</text><rect class="chart-track" x="126" y="135.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="135.0" width="445.3" height="14" rx="3"></rect><text x="579.3" y="146.0" text-anchor="start" class="chart-val">70%</text><text x="116" y="182.0" text-anchor="end" class="chart-label">无明确规格任务·3月</text><rect class="chart-track" x="126" y="171.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="171.0" width="31.8" height="14" rx="3"></rect><text x="165.8" y="182.0" text-anchor="start" class="chart-val">5%</text><text x="116" y="218.0" text-anchor="end" class="chart-label">无明确规格任务·10月</text><rect class="chart-track" x="126" y="207.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="207.0" width="260.8" height="14" rx="3"></rect><text x="394.8" y="218.0" text-anchor="start" class="chart-val">41%</text></svg>
+      <div class="item-chart-source">来源：<a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">https://www.anthropic.com/institute/scaling-agents</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">5866</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">604</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">525</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">4254</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:73%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/AnthropicAI/status/2132907661876142081" target="_blank">@AnthropicAI：原帖</a>
+      <a href="https://www.anthropic.com/institute/scaling-agents" target="_blank">报告全文</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">工作法</span> poteto 4.5 小时直播的 20 条 agent 协作心得：给 agent 起名分工、让它复述、做绩效面谈、下班前写交接</div>
+    <div class="item-body"><code>@0xaneri</code> 把 <code>@poteto</code> 一场 4.5 小时的直播整理成 20 条：给 agent 起名并各派一份工作；把活交给专精的 agent；让它先复述你的要求；迷路时让它给你词汇表；多提问而不是吼；但要让它自己调研并选默认值；只要简短版本；不要什么都开最高档（max mode）；并行任务才用 swarm；定期要状态更新；做 1:1 要真实反馈，甚至给它做绩效评估；反馈要限定范围，否则「开除」这个 agent；让 agent 给你做一个反馈按钮、替你做试玩测试；每天结束写交接说明。<br>作者在回复里补充，其中不少技巧是为了省成本和 token。同一时段 <code>@poteto</code> 一条视频帖获赞 2 万以上。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">5192</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:67%"></i></span></span>
+      <span class="metric"><span class="metric-num">357</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">92</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:1%"></i></span></span>
+      <span class="metric"><span class="metric-num">7737</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/0xaneri/status/2132897573266772327" target="_blank">@0xaneri：20 条整理</a>
+      <a href="https://x.com/poteto/status/2133112995723292804" target="_blank">@poteto：视频帖</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">技巧</span> Grok Build 的终端界面支持 /goal：给 agent 一个具体结果作为目标</div>
+    <div class="item-body"><code>@mattyp</code> 的 TUI 小技巧：在 Grok Build 中用 <code>/goal</code> 给出具体、可检验的结果，让 agent 围绕这个结果持续工作，而不是逐条下指令。原帖附 23 秒演示视频。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">944</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">70</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">75</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">210</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:22%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/mattyp/status/2132838132026589246" target="_blank">@mattyp：原帖</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛡️</span>
+      <h2>Google 双发：网络防御模型 Gemini Titanium、Gemini Mac 版免费 computer use</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">安全模型</span> Gemini Titanium：8 项安全基准领先，早期测试发现 100+ 零日漏洞，在 Chrome 中找到的已验证漏洞是同级模型 5 倍</div>
+    <div class="item-body">Google DeepMind 发布网络安全专用模型 Gemini Titanium，通过新的 Fairwind Beacon 层级向经审核的关键基础设施运营方、盟国政府和授权红队开放。官方表格中，CWE-Bench v2（补丁）77.1%，WebExploitBench v1.2（渗透测试）65.9%，ExploitBench PLUS（Chrome 利用）63.5%，而 Gemini 4 Neon 为 7.7%。<br>Google 列出的早期用例：与 CodeMender 一起在 Chrome 代码库中，修复质量在 97% 以上的情况中优于其他模型；与 Wiz 合作，在一个此前 370 多个 agent 小时都没找到严重问题的授权环境里，15 分钟内串出一条到未认证云访问的路径；与 Mandiant 测试时，不到 2 小时找全模拟办公网络中所有已知提权路径；在基于真实告警的安全运营基准上准确率 85.2%，速度是此前最佳模型的 2.3 倍以上。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZrBqA-XwAArd3T.png?name=medium" alt="Gemini Titanium 与 Gemini 4 Neon、GPT Astra、Claude Fable/Mythos 在 SEC-bench Pro、ExploitBench PLUS、WebExploitBench、CWE-Bench v2 等 8 项安全基准上的对比表" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>官方基准对比表</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">5331</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">478</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">271</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">639</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/GoogleDeepMind/status/2133231054593167371" target="_blank">@GoogleDeepMind：发布</a>
+      <a href="https://x.com/NewsFromGoogle/status/2133234486192067035" target="_blank">@NewsFromGoogle：用例</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">产品</span> Gemini Mac 版三项更新：computer use 免费、可连接 Apple 原生应用、文件在对话旁打开</div>
+    <div class="item-body"><code>@GeminiApp</code> 宣布：1）computer use 免费，可在后台替你点击、输入、填表，屏幕不被占用；2）可连接 Apple 邮件、备忘录、提醒事项、日历和信息，例如把邮件里的待办拉进提醒事项，未经你批准不会发送或保存任何内容；3）连接的文件夹、笔记、CSV、PDF 可在对话旁的标签页打开，并生成 Google Workspace 或 .docx/.pptx/.xlsx 文档。三项均免费，今天开始推送。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">729</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">42</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">68</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">171</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:23%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/GeminiApp/status/2133238511910396355" target="_blank">@GeminiApp：更新串</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">📈</span>
+      <h2>资本与供应链：Anthropic 市值超过博通和 Meta、Apple 与 Micron 85 亿美元存储合作</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">市值</span> Anthropic 市值 1.76 万亿美元，超过博通（1.71 万亿）和 Meta（1.69 万亿），位列全球第七</div>
+    <div class="item-body">据 <code>@WatcherGuru</code>，按市值计 Anthropic 已超过博通和 Meta，成为全球市值第七高的公司：Anthropic 1.76 万亿美元，博通 1.71 万亿美元，Meta 1.69 万亿美元。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">市值对比</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 132" width="100%" height="132" role="img" aria-label="市值对比" preserveAspectRatio="xMidYMid meet"><title>市值对比</title><text x="116" y="38.0" text-anchor="end" class="chart-label">Anthropic</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">1.76 万亿美元</text><text x="116" y="74.0" text-anchor="end" class="chart-label">博通</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="445.0" height="14" rx="3"></rect><text x="579.0" y="74.0" text-anchor="start" class="chart-val">1.71 万亿美元</text><text x="116" y="110.0" text-anchor="end" class="chart-label">Meta</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="439.8" height="14" rx="3"></rect><text x="573.8" y="110.0" text-anchor="start" class="chart-val">1.69 万亿美元</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/WatcherGuru/status/2133216409371226557" target="_blank" rel="noopener">https://x.com/WatcherGuru/status/2133216409371226557</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">721</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">75</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">105</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:15%"></i></span></span>
+      <span class="metric"><span class="metric-num">19</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2133216409371226557" target="_blank">@WatcherGuru：原帖</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">供应链</span> Apple 与 Micron 宣布 85 亿美元合作，在美国生产存储芯片，用于未来的调制解调器</div>
+    <div class="item-body">Apple 与 Micron 宣布一项 85 亿美元的合作，生产美国制造的存储芯片；MacRumors 报道称这批存储将用于 Apple 未来的调制解调器。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">3843</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">288</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">165</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">174</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2133207298927423681" target="_blank">@WatcherGuru：快讯</a>
+      <a href="https://x.com/MacRumors/status/2133211485019222119" target="_blank">@MacRumors：报道</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">评测</span> Uber：7 个模型在内部 Go 编码基准上并列第一，但每个任务的成本相差 5 倍以上</div>
+    <div class="item-body"><code>@UberEng</code> 介绍 UberBench：把已合入的 PR 转成编码 agent 的评测题，让选模型成为一个可度量的工程决策。在 Uber 的 Go 编码基准上，有 7 个模型并列最高分，而内部每任务成本相差超过 5 倍，分数相同时成本才是区分点。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/UberEng/status/2133247173173408237" target="_blank">@UberEng：原帖与文章</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">开源</span> Sakana AI 开源编码 agent Sakana Code（Apache 2.0），配 Fugu Max v2 平均解决率 75.4%、每任务 0.57 美元</div>
+    <div class="item-body">Sakana AI 12 月 15 日开源 Sakana Code 的核心引擎和 CLI（Apache 2.0），并发布编排模型 Fugu Max v2。官方与 Codex、Pi 在多项基准上对比：xhigh 档平均解决率 75.4%、每任务 0.57 美元，为测试中最高；high 档与最佳成绩差 0.1 个点以内，成本最低（0.33 美元）。固定使用 GPT-6.2 Sol 时，Sakana Code 作为 harness 本身也领先。Fugu Max v2 API 每百万输入/输出/缓存 token 定价 1.0/4.5/0.1 美元。数据为官方自测。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/ahsuzm/status/2132850230190383468" target="_blank">@ahsuzm：中文快讯</a>
+      <a href="https://sakana.ai/sakana-code-release/" target="_blank">Sakana AI 发布文</a>
+      <a href="https://github.com/SakanaAI/SakanaCode" target="_blank">GitHub</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">安全：AI 攻击平台专挑技术债…</span><span class="ov-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="ov-count">1</span></li>
+        <li><span class="ov-label">成本与模型：AI 订阅从便宜到…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Krebs：ARTEX 等 AI 攻击…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">406 分</span></li>
+        <li><span class="ov-label">ThePricer</span><span class="ov-bar" aria-hidden="true"><i style="width:87%"></i></span><span class="ov-count">355 分</span></li>
+        <li><span class="ov-label">Grafana 开源可自托管的可观测性…</span><span class="ov-bar" aria-hidden="true"><i style="width:87%"></i></span><span class="ov-count">354 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛡️</span>
+      <h2>安全：AI 攻击平台专挑技术债下手</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-406">HN · 406 分 · 247 评论</span> Krebs：ARTEX 等 AI 攻击平台不靠零日，而是快速找出企业埋着的「技术债」</div>
+    <div class="item-body">FBI 和多家安全公司警告，基于 AI 的自动渗透测试工具 ARTEX（2026 年 7 月发布在 GitHub）带来一波入侵；作者 10 月下架代码时，它已被并入或分叉成几十个开源变体。用户用自然语言下指令，平台就会启动多个 agent，探测目标及其供应商和合作伙伴：打未修补的系统、密码喷洒、翻员工公开提交里泄露的 API 密钥。<br>FBI 说它尤其擅长攻击「关注度更低的外围系统」：合作伙伴门户、移动后端、遗留服务和第三方集成。文章的论点是，AI 把枚举和利用阶段自动化后，小团伙也能并发作战，「靠攻击者人手不够来保安全」的假设失效了。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">406</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">247</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:61%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50914441" target="_blank">HN 讨论 (247 评论)</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">💸</span>
+      <h2>成本与模型：AI 订阅从便宜到限额、Grafana 开源可观测性模型</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-355">HN · 355 分 · 401 评论</span> ThePricer：AI 很便宜，直到我们离不开它；四家主流服务都没写明每周给多少 token</div>
+    <div class="item-body">文章梳理了 2022 年以来的定价演变：2025 年 8 月 Anthropic 推出每周限额；2026 年 5 月 Google 改为按算力计量；6 月 xAI 推出共享的 SuperGrok 每周额度；12 月 OpenAI 把 ChatGPT 高级功能与 Codex 合并为共享额度。作者检查的四家服务，没有一家的消费者政策写明每周能用多少 token。<br>文中引用 Anthropic 12 月 7 日的研究：960 名尚未使用 AI 编码助手的研究者中，400 人获赠两个月 Claude Max，结束后 31% 付费，对照组只有 14%。Gallup 8 月调查显示，频繁使用 AI 的员工中 33% 感到被期望逼着用（不常用者 17%）。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">获赠两个月 Claude Max 后的付费率</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="获赠两个月 Claude Max 后的付费率" preserveAspectRatio="xMidYMid meet"><title>获赠两个月 Claude Max 后的付费率</title><text x="116" y="38.0" text-anchor="end" class="chart-label">获赠组（400 人）</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">31%</text><text x="116" y="74.0" text-anchor="end" class="chart-label">对照组（560 人）</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="206.8" height="14" rx="3"></rect><text x="340.8" y="74.0" text-anchor="start" class="chart-val">14%</text></svg>
+      <div class="item-chart-source">来源：<a href="https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/" target="_blank" rel="noopener">https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">355</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:89%"></i></span></span>
+      <span class="metric"><span class="metric-num">401</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50911359" target="_blank">HN 讨论 (401 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-354">HN · 354 分 · 28 评论</span> Grafana 开源可自托管的可观测性模型 O11y-1 Flash，并推出判断 agent 是否完成任务的 Gavel-1</div>
+    <div class="item-body">Grafana 用 Grafana Assistant 完整工作会话中的 11,976 条助手回合样本微调 Qwen3.8-27B，得到 O11y-1 Flash（Apache 2.0 开放权重），可在自有基础设施上建仪表盘、写查询、排查事故，遥测数据不必发给第三方 API。在公开的 o11y-bench 上，它三次尝试全对 52/64 题（81.3%），排行榜上最好的 Qwen3.8-27B 结果为 41/64（64.1%）。<br>Gavel-1 是一组决策模型，读 agent 对话并给出失败、部分成功或通过的概率，用来在不逐条阅读的情况下找出「看起来正常但答错了」的会话；其中 Flash 和 Nano 两个小模型为开放权重。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">o11y-bench 三次全对率</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="o11y-bench 三次全对率" preserveAspectRatio="xMidYMid meet"><title>o11y-bench 三次全对率</title><text x="116" y="38.0" text-anchor="end" class="chart-label">O11y-1 Flash</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">81.3%</text><text x="116" y="74.0" text-anchor="end" class="chart-label">Qwen3.8-27B 最佳</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="361.1" height="14" rx="3"></rect><text x="495.1" y="74.0" text-anchor="start" class="chart-val">64.1%</text></svg>
+      <div class="item-chart-source">来源：<a href="https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/" target="_blank" rel="noopener">https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">354</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">28</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50843120" target="_blank">HN 讨论 (28 评论)</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
