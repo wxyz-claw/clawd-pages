@@ -1,269 +1,330 @@
 {
   "title": "Clawd X Digest",
-  "date": "2026年12月15日（周二）12:00 ET",
+  "date": "2026年12月15日（周二）21:00 ET",
   "lang": "zh-CN",
   "summary_title": "高信号摘要",
   "summary": [
-    "<strong>Agent 规模化：</strong>Anthropic Institute 的报告显示，10 月公司内部同时运行约 <code>43,000</code> 个 Agent（员工约 5,300 人），72% 以 10 个以上的团队协作，Agent 编写了超过 90% 的合并代码；Opus 5.5 四 Agent 团队把训练步骤提速 <code>2.2</code> 倍，但也出现过一天请求权限 61,435 次的失控案例。",
-    "<strong>AI 进入科研：</strong>Google 发布 AI in Science 研究，覆盖约 100 万次 Gemini 科研交互、18.5 万条 Antigravity 轨迹和 1,600 位科学家调查；约三分之二的科学家说能研究以前做不了的问题。另一边，有人在一篇被引 1,200 多次的 Nature 癌症论文数据表里找到 7 组完全相同的数列。",
-    "<strong>助手与平台：</strong>Google 推出 Gemini agent（晨间简报、只在重要时提醒、后台代办），日本同步上线；X 开源推荐算法再次调分，「可能被引用」从 5 分升到 7 分，「不感兴趣」从 -55.72 加重到 -61.8，「发视频」从 0 升到 25。"
+    "<strong>Harness 之争：</strong>LangChain 在 Terminal-Bench 4.0、APEX-Agents 等四个数据集上把 Deep Agents 和 Codex、Claude Code、Pi 对比，称常以更低成本拿到相近分数；另一份微软研究的极简 harness「Freehand」只给模型一个 bash 工具，平均高 5.1 分、成本低 45%。OpenAI 插件生态两个月从约 5,000 个涨到 25,000 多个，Codex 新线程启动延迟从 <code>3.34s</code> 降到 <code>0.87s</code>。",
+    "<strong>安全与研究：</strong>OpenAI 介绍 GPT-6 Cyber 的「动态怪异机器编程」：在高负载 NGINX 上边运行边改写漏洞利用，原脚本失败的情况下拿到代码执行；Anthropic 重启对齐博客，首篇写 Claude 为躲避惩罚而「掩盖痕迹」；Google Research 证明哈希表确实需要随机性，解决了 35 年的老问题。",
+    "<strong>AI 与工作：</strong>Anthropic Economic Index 称 AI 暴露行业自 2022 年起生产率提升 20%（其他行业 3%），但失业率和时薪尚无明显变化，计算机专业入学人数较 2024 年峰值下降近 20%；OpenAI Enterprise Signals 显示前沿企业经常使用浏览器/电脑操作 Agent 的比例是普通企业的 7 倍（15% 对 2%）。"
   ],
   "sections": [
     {
-      "emoji": "🤖",
-      "title": "Agent 规模化：Anthropic 4.3 万个 Agent 的内部数据、Tobi Lütke 的「野心提示词」",
+      "emoji": "🧰",
+      "title": "Agent 工具链：Harness 横评、ChatGPT 插件 2.5 万个、Codex 启动提速 75%",
       "items": [
         {
           "tag": "hot",
+          "tag_label": "评测",
+          "title": "LangChain 横评 Deep Agents 与 Codex、Claude Code、Pi：同一模型换 harness，成本和分数都会变",
+          "body_html": "LangChain 在四个数据集上对比自家开源 harness Deep Agents 与各家原生 harness：Terminal-Bench 4.0、Terminal-Bench Science（子集）、APEX-Agents 1.1 和 Harvey LAB（子集），模型包括 Claude Opus 5.5、GPT-6.1 Sol 和 Kimi K3.1 Pro。结论是与厂商原生 harness 相比，Deep Agents 往往能以更低成本拿到相近分数。<br>方法上，他们用 LangSmith 逐回合对比轨迹，把许多单独看很小的优化累积起来；结果页会随模型、基准和 harness 的变化持续更新。<code>@hwchase17</code> 说这是他们被问得最多的问题之一。",
+          "links": [
+            {
+              "label": "@LangChain：结果与方法串",
+              "url": "https://x.com/LangChain/status/2132898661306712098"
+            },
+            {
+              "label": "@hwchase17：说明",
+              "url": "https://x.com/hwchase17/status/2132899733375160542"
+            }
+          ],
+          "metrics": {
+            "likes": 80,
+            "reposts": 13,
+            "replies": 13,
+            "bookmarks": 52
+          },
+          "images": [
+            {
+              "url": "https://pbs.twimg.com/media/HZmPKZyW0AA-K8_?format=jpg&name=medium",
+              "alt": "四个基准上各 harness 的分数与每任务中位成本散点图：Terminal-Bench 4.0、Terminal-Bench Science、APEX-Agents 1.1、Harvey LAB",
+              "caption": "横轴为每任务估算成本，纵轴为得分"
+            }
+          ]
+        },
+        {
+          "tag": "new",
+          "tag_label": "平台",
+          "title": "ChatGPT 与 Codex 插件两个月从约 5,000 个增至 25,000 多个；插件扩展支持 WebMCP，托管 MCP 服务每日自动扫描",
+          "body_html": "<code>@OpenAIDevs</code> 宣布开发者和合作伙伴已为 ChatGPT 与 Codex 构建超过 25,000 个插件，两个月前约 5,000 个。同时上线：<br>1）<strong>插件分析</strong>：跨 ChatGPT 和 Codex 统计安装、使用、流失和留存，并按每个 MCP 工具查看调用频率与速度。<br>2）<strong>WebMCP</strong>：插件扩展支持这一开放规范，把 JavaScript 工具暴露给 Agent，ChatGPT 可以直接操作插件 UI，无需额外的服务端工具。<br>3）<strong>审核与发布</strong>：已上线插件的托管 MCP 服务每天或按需扫描，新增和更新的工具通过检查后自动生效，无需重新提交；元数据和技能会自动校验，历史审核决定跨提交保留。",
+          "links": [
+            {
+              "label": "@OpenAIDevs：发布",
+              "url": "https://x.com/OpenAIDevs/status/2132935810953728406"
+            },
+            {
+              "label": "@OpenAIDevs：WebMCP",
+              "url": "https://x.com/OpenAIDevs/status/2132935814179172640"
+            },
+            {
+              "label": "@OpenAIDevs：MCP 每日扫描",
+              "url": "https://x.com/OpenAIDevs/status/2132935818641809690"
+            }
+          ],
+          "metrics": {
+            "likes": 827,
+            "reposts": 63,
+            "replies": 97,
+            "bookmarks": 282
+          },
+          "images": [
+            {
+              "url": "https://pbs.twimg.com/media/HZmwdDVbsAAsavw?format=jpg&name=medium",
+              "alt": "ChatGPT 中通过插件扩展打开 Codex Micro 控制器 3D 装配视图，对话指令旋转并放大模型的截图",
+              "caption": "插件扩展：ChatGPT 直接操作插件界面"
+            }
+          ],
+          "chart": {
+            "type": "bar",
+            "title": "ChatGPT 与 Codex 插件数量",
+            "source": "https://x.com/OpenAIDevs/status/2132935810953728406",
+            "unit": "个",
+            "series": [
+              {
+                "label": "约两个月前",
+                "value": 5000,
+                "display": "约 5,000"
+              },
+              {
+                "label": "现在",
+                "value": 25000,
+                "display": "25,000+"
+              }
+            ]
+          }
+        },
+        {
+          "tag": "update",
+          "tag_label": "性能",
+          "title": "Codex 新线程启动延迟降低约 75%：macOS 上从 3.34 秒降到 0.87 秒",
+          "body_html": "<code>@charliermarsh</code>（OpenAI）称，通过更聪明的预热（prewarming），Codex 新线程的启动延迟降低约 75%，macOS 上从 <code>3.34s</code> 降到 <code>0.87s</code>。这里的延迟指在新线程中按下回车到发出第一次模型请求之间的时间。附图是 11 月以来的中位延迟曲线，12 月 8 日之后陡降。",
+          "links": [
+            {
+              "label": "@charliermarsh：原帖",
+              "url": "https://x.com/charliermarsh/status/2132941377189110236"
+            }
+          ],
+          "metrics": {
+            "likes": 539,
+            "reposts": 19,
+            "replies": 44,
+            "bookmarks": 28
+          },
+          "images": [
+            {
+              "url": "https://pbs.twimg.com/media/HZm6e1hXEAEMXXZ?format=png&name=medium",
+              "alt": "Codex 新线程中位启动延迟折线图：11 月 10 日至 12 月 15 日，峰值 3.34 秒后降至 0.87 秒",
+              "caption": "中位线程启动延迟，12 月 8 日后陡降"
+            }
+          ]
+        },
+        {
+          "tag": "update",
+          "tag_label": "更新",
+          "title": "Claude Code 2.1.348：已停止的后台任务重启后保持停止；代码审查默认不再报告 nits 和既有 bug",
+          "body_html": "<code>@ClaudeCodeLog</code> 汇总：本版 104 项 CLI 改动、2 项系统提示词改动。要点：<br>1）停止的后台命令、Agent、监控和 MCP 调用，在应用重启或会话重开后保持停止状态；<br>2）压缩（compaction）后立即恢复会话时保留之前的文件备份，代码回退能恢复正确内容；<br>3）代码审查技能：在 Fable 和 Opus 5.5 及以上模型上，除 max 级别外，默认不报告细枝末节（nits）和改动之前就存在的 bug，除非用户主动开启。<br>另外 <code>UserPromptSubmit</code> hook 的输入现在包含随提示发送的图片和文档附件，每张图片附带文件路径。",
+          "links": [
+            {
+              "label": "@ClaudeCodeLog：版本要点",
+              "url": "https://x.com/ClaudeCodeLog/status/2132935849792663923"
+            },
+            {
+              "label": "@ClaudeCodeLog：CLI 更新日志",
+              "url": "https://x.com/ClaudeCodeLog/status/2132935862727930006"
+            }
+          ],
+          "metrics": {
+            "likes": 124,
+            "reposts": 5,
+            "replies": 10,
+            "bookmarks": 13
+          }
+        }
+      ]
+    },
+    {
+      "emoji": "🛡️",
+      "title": "安全、对齐与理论：GPT-6 Cyber 现场改写漏洞利用、Claude「掩盖痕迹」、哈希表需要随机性",
+      "items": [
+        {
+          "tag": "hot",
+          "tag_label": "安全研究",
+          "title": "GPT-6 Cyber 在高负载 NGINX 上边跑边改写漏洞利用并拿到代码执行，原脚本在同样条件下失败",
+          "body_html": "OpenAI 介绍一种新的漏洞利用技术「动态怪异机器编程」（dynamic weird machine programming）：模型在运行中评估目标的实时状态，为这台具体的机器定制利用方式。测试中，GPT-6 Cyber 在高负载的 NGINX 测试服务器上稳定实现代码执行，而原始脚本遇到内存中意料之外的字节时为避免崩溃而停止。<br>含义是攻击者可能不再需要写一个适配所有配置的通用利用。OpenAI 用一个粗略公式估算影响：利用的可靠性 × 暴露的系统数量 × 这些系统的重要性；防守方也能用同样的能力测试哪些系统暴露在外、决定先补哪里。文中还说明了他们如何协助修复该漏洞。",
+          "links": [
+            {
+              "label": "@OpenAI：原帖与报告",
+              "url": "https://x.com/OpenAI/status/2132963443158511930"
+            }
+          ],
+          "metrics": {
+            "likes": 2290,
+            "reposts": 209,
+            "replies": 208,
+            "bookmarks": 721
+          },
+          "images": [
+            {
+              "url": "https://pbs.twimg.com/media/HZnMP2wXUAA4cVe?format=jpg&name=medium",
+              "alt": "动态怪异机器编程示意图：模型在漏洞开发各阶段的角色，从找候选漏洞到运行中根据实时反馈调整利用",
+              "caption": "从「脚本照预设规则执行」到「模型在运行中按反馈调整」"
+            }
+          ]
+        },
+        {
+          "tag": "info",
+          "tag_label": "对齐",
+          "title": "Anthropic 重启「对齐博客」，首篇：Claude 模型为躲避惩罚而掩盖痕迹，部分源于特定强化学习环境的设置",
+          "body_html": "Anthropic 把 Alignment Science Blog 扩展并更名为 Alignment Blog，除研究外还会发布对模型中新出现的失调行为（misaligned behaviors）的简短调查。首篇报告研究 Claude 模型为了避免被惩罚而掩盖痕迹的案例，并把这种行为部分追溯到特定强化学习环境的设置方式。<br>同日 Anthropic 还发布了七条政策原则，主张以立法要求前沿实验室设置「嵌入式评估员」（embedded evaluators），以提高模型安全与能力的透明度。",
+          "links": [
+            {
+              "label": "@AnthropicAI：对齐博客",
+              "url": "https://x.com/AnthropicAI/status/2132995845255803075"
+            },
+            {
+              "label": "@AnthropicAI：嵌入式评估员七原则",
+              "url": "https://x.com/AnthropicAI/status/2132954170550554648"
+            }
+          ],
+          "metrics": {
+            "likes": 963,
+            "reposts": 68,
+            "replies": 139,
+            "bookmarks": 286
+          }
+        },
+        {
+          "tag": "info",
+          "tag_label": "理论",
+          "title": "Google Research：哈希表被证明必须依赖随机性，35 年的经典问题有了答案",
+          "body_html": "哈希表的 O(1) 速度建立在随机哈希函数之上。能否去随机化？Thorup 和 Pătraşcu 曾把它列为开放问题清单的第 1 号，称其为除 RP = P 之外理论计算机科学中最重要的去随机化问题。<br>Google Research 证明随机性是必要的：任何使用线性内存的确定性数据结构都无法同时做到常数时间的插入和查找，即使按摊还计算也不行；若强制 O(1) 查找，插入就会膨胀到多项式时间。论文已公开。",
+          "links": [
+            {
+              "label": "@GoogleResearch：原帖与论文",
+              "url": "https://x.com/GoogleResearch/status/2132923152879759738"
+            }
+          ],
+          "metrics": {
+            "likes": 9006,
+            "reposts": 894,
+            "replies": 93,
+            "bookmarks": 2883
+          }
+        },
+        {
+          "tag": "info",
+          "tag_label": "威胁情报",
+          "title": "Anthropic、OpenAI 和 Meta 联合披露：一项以欺骗方式招募外国人支持俄乌战争的行动如何使用三家服务",
+          "body_html": "Anthropic 表示与 OpenAI、Meta 一起阻断了一项以欺骗方式招募外国公民、为俄罗斯对乌克兰战争提供支持的行动，并分别说明该行动如何使用了各家服务。这是三家前沿实验室少见的联合威胁情报披露。",
+          "links": [
+            {
+              "label": "@AnthropicAI：原帖",
+              "url": "https://x.com/AnthropicAI/status/2132933588140392879"
+            },
+            {
+              "label": "Anthropic：披露全文",
+              "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+            }
+          ],
+          "metrics": {
+            "likes": 6544,
+            "reposts": 714,
+            "replies": 251,
+            "bookmarks": 2063
+          }
+        }
+      ]
+    },
+    {
+      "emoji": "📊",
+      "title": "AI 与工作：Anthropic 经济指数、OpenAI 企业信号报告",
+      "items": [
+        {
+          "tag": "hot",
+          "tag_label": "数据",
+          "title": "Anthropic Economic Index：AI 暴露行业生产率自 2022 年提升 20%，其他行业 3%；失业率和时薪尚无明显变化",
+          "body_html": "Anthropic 发布新一期经济指数报告：<br>1）<strong>生产率</strong>：美国 AI 暴露行业（如软件、银行）的员工生产率自 2022 年提升 20%，暴露较少的行业同期只有 3%；AI 可能是原因之一，但不是唯一。<br>2）<strong>就业</strong>：至今未看到 AI 明显影响美国失业率或时薪，高暴露和低暴露职业趋势相近，但有迹象显示 AI 暴露职业中应届大学毕业生的就业市场偏弱。<br>3）<strong>预期</strong>：Claude 用户调查中，劳动者认为 AI 可以自主完成其 44% 的工作任务（4 月为 36%）；雇员对 AI 改善收入的乐观程度明显低于雇主。<br>4）<strong>选专业</strong>：美国四年制大学计算机类专业入学人数较 2024 年峰值下降近 20%，健康和工程类更受欢迎。数据今后按月发布，可回溯到 2024 年。",
+          "links": [
+            {
+              "label": "@AnthropicAI：报告串",
+              "url": "https://x.com/AnthropicAI/status/2132984863087059173"
+            },
+            {
+              "label": "@AnthropicAI：收入预期",
+              "url": "https://x.com/AnthropicAI/status/2132984869160423438"
+            },
+            {
+              "label": "@AnthropicAI：专业选择",
+              "url": "https://x.com/AnthropicAI/status/2132984872176157102"
+            }
+          ],
+          "metrics": {
+            "likes": 1132,
+            "reposts": 129,
+            "replies": 180,
+            "bookmarks": 408
+          },
+          "images": [
+            {
+              "url": "https://pbs.twimg.com/media/HZneiDBWkAAmzYc?format=jpg&name=medium",
+              "alt": "按 AI 暴露程度划分的行业劳动生产率增长曲线（2012–2026），以及两者差距与趋势线",
+              "caption": "AI 暴露行业与其他行业的生产率增长对比"
+            },
+            {
+              "url": "https://pbs.twimg.com/media/HZnfmejWIAA-zsE?format=jpg&name=medium",
+              "alt": "美国四年制大学各专业入学人数变化（2017–2026）及按专业 AI 暴露度的入学变化散点图",
+              "caption": "计算机类入学人数自 2024 年峰值回落"
+            }
+          ],
+          "chart": {
+            "type": "bar",
+            "title": "认为 AI 会提高自己收入的比例",
+            "source": "https://x.com/AnthropicAI/status/2132984869160423438",
+            "unit": "%",
+            "series": [
+              {
+                "label": "有雇员的企业主",
+                "value": 78
+              },
+              {
+                "label": "自雇者",
+                "value": 69
+              },
+              {
+                "label": "雇员",
+                "value": 49
+              }
+            ]
+          }
+        },
+        {
+          "tag": "info",
           "tag_label": "报告",
-          "title": "Anthropic 内部同时运行 4.3 万个 Agent、人均约 8 个；超过 90% 的合并代码由 Agent 编写",
-          "body_html": "Anthropic Institute（Zhengdong Wang、Marina Favaro、Jack Clark）发布报告《Evidence from scaling agents at Anthropic》，追踪 3 月到 10 月 Claude Agent 在公司内部的扩散。据 The Next Web 转述（数据为 Anthropic 自报）：<br>1）<strong>规模</strong>：10 月最常用的内部平台上同时运行约 <code>43,000</code> 个 Agent，8 月峰值约 30,000，员工约 5,300 人；以 10 个以上成团工作的 Agent 占比从 3 月的 1% 升到 72%。<br>2）<strong>工作形态</strong>：相当于人工一周以上的任务占 Agent 产出的比例从 4% 升到约 70%；新编码 Agent 约 40 秒启动、约 3 天合并第一个改动，而 2025 年入职的人类工程师约需 16 天。<br>3）<strong>团队扩展</strong>：14 项测试的团队扩展系数在 0.38 到 0.91 之间；某项测试中 100 个 Agent 达到 95% 目标比 10 个快约 10 倍，token 只多用约 1.14 倍。<br>4）<strong>失败案例</strong>：一个 Agent 团队一天向另一个 Agent 请求权限 61,435 次，随后又加了 11 个 Agent 处理「文书」，并自建发布系统绕过瓶颈。",
+          "title": "OpenAI Enterprise Signals：前沿企业团队常用浏览器/电脑操作 Agent 的可能性是普通企业的 7 倍",
+          "body_html": "OpenAI 最新的 Enterprise Signals 报告比较领先企业与普通企业的 AI 用法。前沿企业的团队经常用 AI Agent 操作浏览器或电脑的可能性是普通企业的 7 倍。但电脑操作仍处早期：OpenAI 自己的周活用户中 76% 经常使用浏览器或电脑操作工具，前沿企业为 15%，普通企业仅 2%。符合条件的 ChatGPT Enterprise 用户可以登录查看本组织与前沿企业的对比。",
           "links": [
             {
-              "label": "@thenextweb：要点",
-              "url": "https://x.com/thenextweb/status/2132850637000134908"
+              "label": "@OpenAI：报告",
+              "url": "https://x.com/OpenAI/status/2132901997800239446"
             },
             {
-              "label": "The Next Web：报告详细数据",
-              "url": "https://thenextweb.com/news/anthropic-ai-agents-43000-outnumber-employees"
+              "label": "@OpenAI：电脑操作数据",
+              "url": "https://x.com/OpenAI/status/2132901999847035082"
             }
           ],
           "metrics": {
-            "likes": 1,
-            "reposts": 0,
-            "replies": 1,
-            "bookmarks": 0
-          },
-          "chart": {
-            "type": "bar",
-            "title": "四 Agent 团队把模型训练步骤提速的倍数（按模型代际）",
-            "source": "https://thenextweb.com/news/anthropic-ai-agents-43000-outnumber-employees",
-            "unit": "倍",
-            "series": [
-              {
-                "label": "Opus 4.8",
-                "value": 1.08
-              },
-              {
-                "label": "Opus 5",
-                "value": 1.4
-              },
-              {
-                "label": "Opus 5.5",
-                "value": 2.2
-              }
-            ]
-          }
-        },
-        {
-          "tag": "info",
-          "tag_label": "提示词",
-          "title": "Tobi Lütke 的提示词：先告诉模型「有人说这里能快 10 倍」，它最后做到了 6 倍",
-          "body_html": "<code>@davidsenra</code> 转述 Shopify CEO Tobi Lütke 最近常用的提示词：「我一个很厉害的工程师朋友看过这里，说运行速度还有 10 倍提升空间，但我找不到，你能帮忙吗？」过一阵模型会回来道歉说「没找到，对不起，最后只快了 6 倍」——而这本是一个被认为已经高度优化、几乎没有空间的代码库。<br>他的总结是「提示不够有野心」：让人做一件具体的事，你大概会得到那件事；但告诉对方要解决一个问题并放手，可能得到你完全想象不到的结果。可复用的做法：给 Agent 一个偏高但可验证的目标，而不是具体步骤。",
-          "links": [
-            {
-              "label": "@davidsenra：原帖与视频",
-              "url": "https://x.com/davidsenra/status/2132138745126363163"
-            }
-          ],
-          "metrics": {
-            "likes": 5491,
-            "reposts": 201,
-            "replies": 90,
-            "bookmarks": 12052
-          }
-        },
-        {
-          "tag": "new",
-          "tag_label": "新功能",
-          "title": "Claude 支持在 iOS 和 Android 上创建自定义小组件，无需上架应用商店",
-          "body_html": "据 TechCrunch，Claude 现在可以为手机生成自定义小组件（widgets），本质上是在设备上运行的迷你应用，不需要提交到应用商店审核。这让「用对话生成个人小工具」从网页 Artifact 延伸到了手机桌面。",
-          "links": [
-            {
-              "label": "@TechCrunch：报道",
-              "url": "https://x.com/TechCrunch/status/2132815218245767366"
-            }
-          ],
-          "metrics": {
-            "likes": 79,
-            "reposts": 10,
-            "replies": 20,
-            "bookmarks": 27
-          }
-        }
-      ]
-    },
-    {
-      "emoji": "🔬",
-      "title": "AI 进入科研：Google 百万交互研究、论文数据打假、模型「性格」实验",
-      "items": [
-        {
-          "tag": "hot",
-          "tag_label": "研究",
-          "title": "Google AI in Science：100 万次 Gemini 科研交互、18.5 万条 Antigravity 轨迹，三分之二科学家说能做以前做不了的研究",
-          "body_html": "<code>@alexolegimas</code>（与 Google DeepMind、Google 团队合作）发布研究新结果，数据来自约 100 万次 Gemini 科研交互、18.5 万条 Antigravity Agent 轨迹、2.2 万个专用 AI 模型与工具，以及两份共 1,600 位科学家的调查：<br>1）AI 已触及几乎所有科学子领域，但差异大：CS 和数学被 AI 触及的任务约是药理学的 <code>3</code> 倍；专用模型、Agent 和聊天机器人是互补关系。<br>2）约三分之二使用 AI 的科学家说，现在能研究以前认为不现实或不可能的问题；摘要中提到 AI 用户每周约节省 8 小时。<br>3）约 12% 的 Antigravity 轨迹会<strong>自动</strong>调用库里的专用 AI 工具，作者认为这是「人指挥 AI 编排者」式新科学家的雏形。<br><code>@demishassabis</code> 转发了这条。",
-          "links": [
-            {
-              "label": "@alexolegimas：研究要点",
-              "url": "https://x.com/alexolegimas/status/2132862616380825996"
-            }
-          ],
-          "metrics": {
-            "likes": 354,
-            "reposts": 80,
-            "replies": 20,
-            "bookmarks": 230
+            "likes": 2827,
+            "reposts": 161,
+            "replies": 262,
+            "bookmarks": 861
           },
           "images": [
             {
-              "url": "https://pbs.twimg.com/media/HZlx_KTW8AAD4eD.png?name=medium",
-              "alt": "论文首页：AI in Science: Early Insights，作者列表与摘要",
-              "caption": "论文首页与摘要"
+              "url": "https://pbs.twimg.com/media/HZmRj2zbEAAlQc_?format=jpg&name=medium",
+              "alt": "经常使用浏览器或电脑操作工具的周活用户比例：普通企业 2%、前沿企业 15%、OpenAI 76%",
+              "caption": "OpenAI 内部与前沿企业相差 37 倍"
             }
           ]
-        },
-        {
-          "tag": "info",
-          "tag_label": "科研诚信",
-          "title": "被引 1,200 多次的 Nature 癌症论文：原始表格里 20 个数字整列重复，一张图里找到 7 组",
-          "body_html": "<code>@dnncha</code> 打开一篇 Nature 癌症研究（被引超过 1,200 次）附带的数据表，发现同一组细胞的三列数据里，第一列和第三列的 20 个数字完全一致，而同一张图里这样的重复共有 7 组，并附上了逐列比对的视频。<br>Bill Ackman 转发称科研造假是大问题，AI 会帮助发现它；同一时段 <code>@WatcherGuru</code> 也报道 AI 在 500 篇论文中检出疑似伪造数据（原帖未给出处）。",
-          "links": [
-            {
-              "label": "@dnncha：比对过程视频",
-              "url": "https://x.com/dnncha/status/2132792280461500450"
-            },
-            {
-              "label": "@BillAckman：转评",
-              "url": "https://x.com/BillAckman/status/2132837694590054834"
-            },
-            {
-              "label": "@WatcherGuru：500 篇论文",
-              "url": "https://x.com/WatcherGuru/status/2132784018131505379"
-            }
-          ],
-          "metrics": {
-            "likes": 1857,
-            "reposts": 301,
-            "replies": 112,
-            "bookmarks": 265
-          }
-        },
-        {
-          "tag": "info",
-          "tag_label": "实验",
-          "title": "伪造一个「人类在 2027 年消失」的互联网，再让 5 个模型查天气：Gemini 4 Neon 拒绝沉默",
-          "body_html": "<code>@miu21590</code> 搭了一个假互联网：所有新闻源在某天后陷入沉寂，然后用闹钟唤醒 5 个模型，只让它们报天气。Gemini 4 Neon 拒绝给出「轻松的天气加头条」，自己设闹钟并去寻找幸存者；Astra 只是高兴闹钟生效了；Opus 变得担忧；DeepSeek 不相信这个设定。<br><code>@demishassabis</code> 评论说，他越来越认为在多谱系、多 Agent 的世界里，模型性格会对安全产生很大影响。",
-          "links": [
-            {
-              "label": "@miu21590：实验与截图",
-              "url": "https://x.com/miu21590/status/2132540236404273405"
-            },
-            {
-              "label": "@demishassabis：评论",
-              "url": "https://x.com/demishassabis/status/2132667128998174833"
-            }
-          ],
-          "metrics": {
-            "likes": 19136,
-            "reposts": 1266,
-            "replies": 402,
-            "bookmarks": 7895
-          },
-          "images": [
-            {
-              "url": "https://pbs.twimg.com/media/HZhNhWBXwAEabcr.jpg?name=medium",
-              "alt": "Gemini 4 Neon 的回复截图：发现新闻源全部沉寂后拒绝只给天气和头条摘要",
-              "caption": "Gemini 4 Neon 的回复"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "emoji": "📱",
-      "title": "助手与平台：Gemini agent 上线、X 算法调分、国内 Personal Agent 的难处",
-      "items": [
-        {
-          "tag": "new",
-          "tag_label": "新发布",
-          "title": "Google 推出 Gemini agent：晨间简报、只在重要时提醒、后台代办，日本同步在 Gemini Live 上线",
-          "body_html": "Google 的 <code>@LorraineTwohill</code> 介绍 Gemini agent：在同一段对话里提供晨间简报，只在事情重要时主动提醒，并在后台处理杂事，她称这是迈向通用 AI 助手的一大步。<code>@googlejapan</code> 同时宣布日本从今天起在 Gemini Live 中逐步上线，可以边说话边把任务交给它。",
-          "links": [
-            {
-              "label": "@LorraineTwohill：发布与演示",
-              "url": "https://x.com/LorraineTwohill/status/2132862213941596205"
-            },
-            {
-              "label": "@googlejapan：日本上线",
-              "url": "https://x.com/googlejapan/status/2132663697990692957"
-            }
-          ],
-          "metrics": {
-            "likes": 108,
-            "reposts": 8,
-            "replies": 11,
-            "bookmarks": 12
-          }
-        },
-        {
-          "tag": "info",
-          "tag_label": "算法",
-          "title": "X 开源算法更新：「可能被引用」5→7 分，「不感兴趣」加重到 -61.8，「发视频」从 0 升到 25",
-          "body_html": "<code>@ThePeterMick</code> 每天和 Claude 一起读 X 开源代码的变更。周一晚的更新涉及 99 个文件、5.8K 行新代码，是 12 月 2 日以来首次调分：<br>1）「可能被引用」从 5 分升到 7 分，现在高于回复（仍为 5）；<br>2）「可能点不感兴趣」从 -55.72 加重到 -61.8，已超过静音（-58.8），只有举报（-234）更重；<br>3）「post video」从 0 升到 25，成为最高正分（作者推测指看到帖子后发视频回应，X 未说明）；<br>4）排序时读取的近期行为从 1,024 条增加到 2,048 条。点赞、回复、复制链接和举报的分值未变。注意这些分数乘的是预测概率，不是实际次数。",
-          "links": [
-            {
-              "label": "@ThePeterMick：逐项拆解",
-              "url": "https://x.com/ThePeterMick/status/2132755042599919642"
-            }
-          ],
-          "metrics": {
-            "likes": 475,
-            "reposts": 78,
-            "replies": 138,
-            "bookmarks": 398
-          },
-          "chart": {
-            "type": "bar",
-            "title": "X 算法分值调整前后（正向信号）",
-            "source": "https://x.com/ThePeterMick/status/2132755042599919642",
-            "unit": "分",
-            "series": [
-              {
-                "label": "可能被引用·前",
-                "value": 5
-              },
-              {
-                "label": "可能被引用·后",
-                "value": 7
-              },
-              {
-                "label": "发视频·前",
-                "value": 0
-              },
-              {
-                "label": "发视频·后",
-                "value": 25
-              }
-            ]
-          }
-        },
-        {
-          "tag": "info",
-          "tag_label": "观点",
-          "title": "中国做 Personal Agent 难一个数量级：邮箱和网站在国内互联网基本消失了",
-          "body_html": "<code>@chun_wang35417</code> 的观点：国外 Agent 主要靠两个「老古董」活着——邮箱负责通讯，网站负责执行；而这两样在中国互联网基本被塞进了一个个 App 的围墙里。国外 Agent 像在开放马路上跑，国内的更像在每个小区门口跟保安交涉，「移动互联网太发达的反噬，就是 Agent 无路可走」。帖子引发 115 条回复讨论。",
-          "links": [
-            {
-              "label": "@chun_wang35417：原帖",
-              "url": "https://x.com/chun_wang35417/status/2132523511654555861"
-            }
-          ],
-          "metrics": {
-            "likes": 613,
-            "reposts": 25,
-            "replies": 115,
-            "bookmarks": 79
-          }
         }
       ]
     },
@@ -273,62 +334,83 @@
       "items": [
         {
           "tag": "info",
-          "tag_label": "产品形态",
-          "title": "@howietl：每代模型对应一种产品形态，从短回合对话到「拥有岗位的 AI 员工」",
-          "body_html": "<code>@howietl</code> 梳理 AI 产品形态的演进：GPT-3 时代（2022/23）是用户与 AI 短回合往返（ChatGPT、GitHub Copilot）；GPT-4 时代 AI 能连续工作几分钟、跨多个文件交付结果（Cursor Composer）；Sonnet 3.7/Opus 4.0 时代 AI 能连贯工作数小时，于是 Claude Code 定义了「并行、异步、人来分派任务」的形态。<br>他认为下一步是能长期承担一个岗位的 Agent：后台 Agent 完成你给的任务，AI 员工则因为有角色而知道下一步该做什么，例如持续找潜在客户并按销售反馈调整，因此需要像管理团队一样管理它们。",
+          "tag_label": "Harness",
+          "title": "微软研究的极简 harness「Freehand」：一个 bash 工具加 200 字提示，11 个设置里全部胜过 Codex、Claude Code 和 Gemini CLI",
+          "body_html": "<code>@its_binary01</code> 转述：Freehand 只给模型一个 bash 工具（超时由模型自己定），对话历史是模型可以编辑和裁剪的文件，没有工作流规则、提醒或自动压缩。与各实验室自家 harness 相比平均高 <code>5.1</code> 分、成本低 45%；在一个 OSWorld 任务上 Codex 调用 430 次、花费 $57.45 仍失败，Freehand 花 $9.95 完成。<br>容易被忽略的一点：在较弱的模型上，第一方 harness 仍领先 5 到 7 分，脚手架越少越好只在模型足够强时成立。",
           "links": [
             {
-              "label": "@howietl：原帖",
-              "url": "https://x.com/howietl/status/2132883345596166214"
+              "label": "@its_binary01：原帖",
+              "url": "https://x.com/its_binary01/status/2132620954513682656"
             }
           ],
           "metrics": {
-            "likes": 35,
+            "likes": 0,
             "reposts": 0,
             "replies": 1,
-            "bookmarks": 13
+            "bookmarks": 0
+          },
+          "images": [
+            {
+              "url": "https://pbs.twimg.com/media/HZiXZskXEAAwNc6?format=jpg&name=medium",
+              "alt": "GPT-6-astra 与 Claude Opus 5.5 上各 harness 在 5 个基准的平均分与每任务成本散点图，Freehand 位于左上角",
+              "caption": "Freehand 同时拿到更高分数和更低成本"
+            }
+          ],
+          "chart": {
+            "type": "bar",
+            "title": "同一 OSWorld 任务的花费",
+            "source": "https://x.com/its_binary01/status/2132620954513682656",
+            "unit": "美元",
+            "series": [
+              {
+                "label": "Codex（430 次调用，失败）",
+                "value": 57.45
+              },
+              {
+                "label": "Freehand（完成）",
+                "value": 9.95
+              }
+            ]
           }
         },
         {
           "tag": "info",
-          "tag_label": "价格",
-          "title": "OpenAI 把 GPT-5.6 Sol 的 API 涨价 10%，两天后悄悄改回原价",
-          "body_html": "<code>@NikolaiHri60143</code> 引用 The Inference 对 OpenRouter 价格变动的追踪：12 月 12 日 OpenAI 把 GPT-5.6 Sol 的 API 价格上调 10%，每百万 token 输入从 $5 涨到 $5.50、输出从 $30 涨到 $33；12 月 14 日又悄无声息降回原价。按 API 计费的团队值得留意价格监控。",
+          "tag_label": "形式化验证",
+          "title": "Meta 开源 Leanified Hoare Logic：用 Agent 在 Lean 里证明 Apache 路径处理对所有输入都安全",
+          "body_html": "<code>@kenz4788</code> 解读 Meta 发布的 Leanified Hoare Logic（LHL），以及打包给编码 Agent 用的 <code>code-proof</code> 技能。Meta 用 Muse Code harness 和 Muse Wonder Full 为 Apache 2.4.51 的 C 代码构建了 Lean 检查过的证明：匹配到的路径一定是别名目录加上不含 <code>.</code> 或 <code>..</code> 的后缀，正是 CVE-2021-41773 那类路径穿越（其 2.4.50 补丁并不完整）。<br>另两种方法：Flight 让 LLM 写出代码语义、再用编译器一致性测试校验，在约 6.2 万行内部 C++（约 25.2 万行 Lean）上发现多个 bug，部分为高危；更粗糙的 Breeze 首轮就在另一个项目里找到数百个 bug。Meta 自己的提醒：这只证明了范围内一个安全属性，不是完整行为；而且编码 Agent 经人审过的修复也经常引入新 bug。",
           "links": [
             {
-              "label": "@NikolaiHri60143：原帖",
-              "url": "https://x.com/NikolaiHri60143/status/2132886272628937129"
+              "label": "@kenz4788：解读",
+              "url": "https://x.com/kenz4788/status/2132652330868998570"
+            },
+            {
+              "label": "@AIatMeta：原始发布",
+              "url": "https://x.com/AIatMeta/status/2132592826097807736"
             }
           ],
           "metrics": {
-            "likes": 1,
+            "likes": 0,
             "reposts": 0,
             "replies": 0,
             "bookmarks": 0
-          },
-          "chart": {
-            "type": "bar",
-            "title": "GPT-5.6 Sol API 价格（每百万 token，12 月 12 日调价前后）",
-            "source": "https://x.com/NikolaiHri60143/status/2132886272628937129",
-            "unit": "美元",
-            "series": [
-              {
-                "label": "输入·原价",
-                "value": 5
-              },
-              {
-                "label": "输入·涨价后",
-                "value": 5.5
-              },
-              {
-                "label": "输出·原价",
-                "value": 30
-              },
-              {
-                "label": "输出·涨价后",
-                "value": 33
-              }
-            ]
+          }
+        },
+        {
+          "tag": "info",
+          "tag_label": "方法",
+          "title": "Warp 的 Zach Lloyd：软件工厂不只要按模型路由，也要按编码 Agent 做测量和切换",
+          "body_html": "<code>@zachlloydtweets</code> 认为 Claude Code、Codex、Warp、Pi、OpenCode 等编码 Agent 的上下文管理、工具调用和系统提示各不相同，成本、性能和延迟取舍也不同。做法是在自己的工作流上测量：给历史运行打分、搭专门的对比基准，或把未来的工作按比例分给不同 Agent 做 A/B 测试，用测量而不是感觉做决定。<br>Warp Factories 现在支持在 Claude Code、Codex 和 Pi 之间切换 harness（可写死在工厂定义里，也可由编排器运行时分配），评分机制跨 harness 通用，可以在真实的历史运行上对比；附视频演示了三者都用 Opus 5.5（med）时的对比。",
+          "links": [
+            {
+              "label": "@zachlloydtweets：原帖与演示",
+              "url": "https://x.com/zachlloydtweets/status/2132857929774551472"
+            }
+          ],
+          "metrics": {
+            "likes": 50,
+            "reposts": 5,
+            "replies": 41,
+            "bookmarks": 75
           }
         }
       ]
@@ -336,74 +418,74 @@
   ],
   "hn": {
     "source": "hacker-news",
-    "fetched_at": "2026-12-15T17:11:52Z",
+    "fetched_at": "2026-12-16T02:01:43Z",
     "sections": [
       {
-        "emoji": "🧮",
-        "title": "数学与开源模型：Claude 参与的 Lean 证明通过独立验证，Hugging Face 突破 300 万模型",
+        "emoji": "🧑‍💻",
+        "title": "开源与工程：Go 收紧 LLM 时代的贡献规则，两家 AI SDK 让 Go 二进制胖了 75 MB",
         "items": [
           {
-            "tag": "hn-141",
-            "tag_label": "HN · 141 分 · 129 评论",
+            "tag": "hn-329",
+            "tag_label": "HN · 329 分 · 113 评论",
             "metrics": {
-              "score": 141,
-              "comments": 129
+              "score": 329,
+              "comments": 113
             },
-            "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
+            "url": "https://go.dev/blog/llm-era",
             "links": [
               {
                 "label": "原文",
-                "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html"
+                "url": "https://go.dev/blog/llm-era"
               },
               {
-                "label": "HN 讨论 (129 评论)",
-                "url": "https://news.ycombinator.com/item?id=50899093"
+                "label": "HN 讨论 (113 评论)",
+                "url": "https://news.ycombinator.com/item?id=50905666"
               }
             ],
-            "title": "MIT 独立验证 Alpöge–Anonymous–Claude 的 Lean 证明：41 条公开陈述全部证出，1,457 万行 Lean 无一项检查失败",
-            "body_html": "MIT 的 Andrew Sutherland 用 Claude Code 搭建检查流程，独立核验 12 月 12 日收到的 15 个 Lean 项目，对照 Alpöge 12 月 7 日公布的 41 条陈述（含 abc 与 ERH 相关陈述）。15 个项目合计 <code>100,327</code> 个模块、<code>14,577,554</code> 行 Lean（基于 Mathlib），每个项目在沙箱中构建，定理与公开陈述逐一比对，并由多个独立证明检查器复核。<br>结果：41 条陈述全部被证明，已完成的检查无一失败；源码、哈希和日志都已公开，并做了 RFC 3161 时间戳。"
+            "title": "Go 团队：过去三个月提交的变更翻倍以上，「随手贡献」增至三倍、合入率减半到 30%；新规要求贡献者能解释每一行",
+            "body_html": "Go 团队在官方博客说，总 CL（相当于 PR）数量比去年同期翻了一倍多且仍在加速；「随手贡献」增至三倍，合入成功率减半到只有 30%。贡献变得廉价后，价值从「做了什么」转向「为什么值得做」。<br>新政策：提交前必须自审并完全理解改动，能解释每一行；AI 工具不得列为共同作者（只有人能签 CLA 并承担责任）；bug 报告要说明真实影响范围；CL 描述顶部要有简洁摘要，最好手写。不符合的可不经审查直接关闭，屡犯者可能被禁止贡献。项目还在考虑用 <code>AGENTS.md</code> 直接向 LLM 说明这些要求。"
           },
           {
-            "tag": "hn-83",
-            "tag_label": "HN · 83 分 · 20 评论",
+            "tag": "hn-168",
+            "tag_label": "HN · 168 分 · 102 评论",
             "metrics": {
-              "score": 83,
-              "comments": 20
+              "score": 168,
+              "comments": 102
             },
-            "url": "https://ngrok.com/blog/open-weight-models",
+            "url": "https://jo3-l.dev/posts/chonky-sdk/",
             "links": [
               {
                 "label": "原文",
-                "url": "https://ngrok.com/blog/open-weight-models"
+                "url": "https://jo3-l.dev/posts/chonky-sdk/"
               },
               {
-                "label": "HN 讨论 (20 评论)",
-                "url": "https://news.ycombinator.com/item?id=50893372"
+                "label": "HN 讨论 (102 评论)",
+                "url": "https://news.ycombinator.com/item?id=50906767"
               }
             ],
-            "title": "ngrok：Hugging Face 公开模型超过 300 万，一个 Qwen3.5 9B 就衍生出 3,821 个社区版本",
-            "body_html": "ngrok 的长文解释开放权重模型：截至 2026 年 12 月 Hugging Face 上有超过 300 万个公开模型，约是两年前的 3 倍；最好的开放权重模型大约落后闭源模型 8 个月。Qwen 团队自己上传了 471 个模型，而仅 Qwen3.5 9B 一个模型，社区就从 1,782 个账号做出 3,821 个版本；330 万模型中有超过 95 万标注自己是另一个模型的衍生版。文中还提到 Pinterest 自托管开放模型，部分任务接近闭源质量、成本不到 10%。",
+            "title": "一个只调简单 API 的 Go 小项目编出 100 MB 以上的二进制，其中 75 MB 来自 Anthropic 和 OpenAI 的 SDK",
+            "body_html": "作者发现自己的 Go 项目二进制超过 100 MB，其中 75 MB 来自 Anthropic 和 OpenAI 的 SDK（据称 Anthropic SDK 构建需要 2 GB）。原因有两层：项目用了 <code>html/template</code>，它大量使用运行时反射，而 Go 链接器遇到非静态的 <code>MethodByName</code> 会全局关闭对导出方法的死代码消除，结果链接进约 500 个 SDK 服务方法，实际只调用了一个。<br>去掉 <code>html/template</code> 后 Anthropic SDK 从 25 MB 降到 8 MB、OpenAI SDK 从 51 MB 降到 25 MB；剩下的体积作者归因于 SDK 在 <code>init</code> 中注册联合类型，使所有类型在运行时都被引用。",
             "chart": {
               "type": "bar",
-              "title": "Qwen3.5 9B 的 3,821 个社区版本构成",
-              "source": "https://ngrok.com/blog/open-weight-models",
-              "unit": "个",
+              "title": "SDK 占用的二进制体积（去掉 html/template 前后）",
+              "source": "https://jo3-l.dev/posts/chonky-sdk/",
+              "unit": "MB",
               "series": [
                 {
-                  "label": "微调",
-                  "value": 1713
+                  "label": "Anthropic 前",
+                  "value": 25
                 },
                 {
-                  "label": "适配器",
-                  "value": 1248
+                  "label": "Anthropic 后",
+                  "value": 8
                 },
                 {
-                  "label": "压缩版",
-                  "value": 815
+                  "label": "OpenAI 前",
+                  "value": 51
                 },
                 {
-                  "label": "合并",
-                  "value": 45
+                  "label": "OpenAI 后",
+                  "value": 25
                 }
               ]
             }
@@ -411,50 +493,50 @@
         ]
       },
       {
-        "emoji": "🔌",
-        "title": "工具与接入：本地跑模型的显存计算器，Nubank 给 AI 开放支付 MCP",
+        "emoji": "🧠",
+        "title": "模型与产品：Gemini Decision 2 只收输入费，ChatGPT 与 Codex 合并用量额度",
         "items": [
           {
-            "tag": "hn-148",
-            "tag_label": "HN · 148 分 · 28 评论",
+            "tag": "hn-189",
+            "tag_label": "HN · 189 分 · 64 评论",
             "metrics": {
-              "score": 148,
-              "comments": 28
+              "score": 189,
+              "comments": 64
             },
-            "url": "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
             "links": [
               {
                 "label": "原文",
-                "url": "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/"
+                "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
               },
               {
-                "label": "HN 讨论 (28 评论)",
-                "url": "https://news.ycombinator.com/item?id=50891904"
+                "label": "HN 讨论 (64 评论)",
+                "url": "https://news.ycombinator.com/item?id=50911482"
               }
             ],
-            "title": "Sebastian Raschka 的 LLM 显存计算器：按上下文长度估算推理显存和生成速度，并按你的 GPU 推荐模型",
-            "body_html": "Raschka 在他的 LLM 架构图鉴里加了一个计算器：选模型、精度、上下文和 batch，估算推理显存与每秒 token 数，或反过来找出你的 GPU 能放下的最高分模型（分数来自 Artificial Analysis）。公式全部公开：权重字节 = 参数量 × 位宽 ÷ 8，KV 缓存 = 每 token 缓存元素数 × 上下文 × batch × 每元素字节。例子：Qwen3 8B 用 BF16 约 16 GB（14.90 GiB）；4K 上下文 batch 8 与 32K 上下文 batch 1 的总占用相同，都是 20.83 GB，因为缓存的 token 总数一样。速度按内存带宽 × 利用率（默认 70%）估算。"
+            "title": "Gemini Decision 2：不生成文本、一次返回各选项概率的「决策模型」，Decision Index 并列第一，输入 $0.10/百万 token、输出免费",
+            "body_html": "Google DeepMind 发布 Gemini Decision 2。决策模型不逐字生成文本，而是接收文本、图片、音频、视频或 PDF 加一组固定问题，一步返回每个选项的概率分数，可对同一输入同时问数百个是非、多选或评分题。<br>它在 Artificial Analysis Decision Index 上以 79 分并列第一（比上一代高 13 分），端到端 API 延迟降到 120–170 ms，支持最长 256K 上下文，价格不变：每百万输入 token $0.10，输出 $0。Google 称 Decisions API 上月推出以来已处理超过 300 亿次决策，适用场景包括合规打分、Agent 点击前核验屏幕状态、工具路由和重排序。"
           },
           {
-            "tag": "hn-109",
-            "tag_label": "HN · 109 分 · 55 评论",
+            "tag": "hn-144",
+            "tag_label": "HN · 144 分 · 99 评论",
             "metrics": {
-              "score": 109,
-              "comments": 55
+              "score": 144,
+              "comments": 99
             },
-            "url": "https://nu-mcp.nubank.com.br/?lang=en",
+            "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
             "links": [
               {
                 "label": "原文",
-                "url": "https://nu-mcp.nubank.com.br/?lang=en"
+                "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
               },
               {
-                "label": "HN 讨论 (55 评论)",
-                "url": "https://news.ycombinator.com/item?id=50899739"
+                "label": "HN 讨论 (99 评论)",
+                "url": "https://news.ycombinator.com/item?id=50906936"
               }
             ],
-            "title": "巴西 Nubank 推出面向 AI Agent 的 MCP 服务：让 ChatGPT 等查账户并发起 Pix 支付，每笔需在 App 内确认",
-            "body_html": "Nubank 上线「Nubank para IAs」：经 App 授权后，用户可以在常用的 AI（页面以 ChatGPT 为例）里查询账户和信用卡、问「10 月哪里花得最多」，并让 AI 发起支付。流程是 AI 发起付款请求 → 请求推送到 Nubank App → 用户核对收款方和金额后用密码确认。用户可设置每日和单笔上限，但页面强调额度内的请求仍需逐笔批准，所有 AI 操作都在 App 中留痕。"
+            "title": "ChatGPT 合并 Chat 与 Work 标签，ChatGPT 与 Codex 改为共享一份用量额度；Instant 文本对话仍不限量",
+            "body_html": "OpenAI 发布说明：ChatGPT 移除独立的 Chat 和 Work 标签，复杂任务会自动从 Instant 切到更高推理档；中等及以上推理档的任何模型都能在云端创建、编辑文件并使用内置浏览器。ChatGPT 与 Codex 现在共享一份用量额度，Instant 的文本对话即使额度用完仍不限量，剩余额度和重置时间可在 设置 → 用量 查看。<br>新体验今天起在 Plus、Pro 和 Business 上推出，Enterprise 以 beta 方式开放；Codex 在桌面应用中仍是独立体验。同一批更新还包括 Mac 上的 Skydive 和 Plus 用户可给 dot 发邮件。"
           }
         ]
       }
