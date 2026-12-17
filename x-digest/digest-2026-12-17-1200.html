@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年12月17日（周四）12:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年12月17日（周四）12:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>Agent 工作方式：</strong>Every 实测 GPT-6.3 Astra 持续模式，放手跑的长任务后半段新产出少约 50%，中途纠偏能保住约三分之二；Gemini Decisions API 一次前向传播回答最多 1,000 个问题、零输出 token；Skydive 的开源替代 Freefall 支持任意模型。</li>
+      <li><strong>数据与产业：</strong>Science Audit 统计过去 30 天 10,192 篇论文被公开质疑，68% 在医学、生物和神经科学；百度文心智能体平台 12 月 31 日停服；英伟达开盘 15 分钟市值增加超 2,500 亿美元。</li>
+      <li><strong>值得一读与 HN：</strong>lieflat-less-ai-tone 用 1,169 篇文章实测去 AI 味，ISTA 的 Qwen4 量化版约 14GB 不掉分，Harvey 发布 LAB 2.0。HN 上，Gemini Titanium 在 Chromium 中发现 140 个未知漏洞，Opus 5.5 安全机制误拦硬件问题，Opensky 与 ilogs 各有看点。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Agent 工作方式</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">数据与产业：30 天 10,1…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Science Audit</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3040 赞</span></li>
+        <li><span class="ov-label">英伟达开盘 15 分钟涨 9%，市值增…</span><span class="ov-bar" aria-hidden="true"><i style="width:89%"></i></span><span class="ov-count">2899 赞</span></li>
+        <li><span class="ov-label">Every 团队实测 GPT-6.3 …</span><span class="ov-bar" aria-hidden="true"><i style="width:15%"></i></span><span class="ov-count">494 赞</span></li>
+        <li><span class="ov-label">Gemini Decisions API</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">184 赞</span></li>
+        <li><span class="ov-label">OpenAI Skydive 发布不到…</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">74 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛠️</span>
+      <h2>Agent 工作方式：Astra 6.3 持续模式实测、Gemini Decisions API、开源 Skydive 替代 Freefall</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">实测</span> Every 团队实测 GPT-6.3 Astra 持续模式：放手跑的长任务后半段新产出少约 50%，中途纠偏的那次保住约三分之二</div>
+    <div class="item-body">Dan Shipper 说，Astra 6.3 刚发布时 Every 团队没人切过去，但持续模式（Persistent mode）正在改变这一点：「去干 6 个小时」开始变成日常说法。附图的 Every 文章给了细节：20 美元的 Plus 套餐里，GPT-6.3 Astra 的用量约为 6.2 的三倍，估计每 5 小时 18–150 条消息（6.2 为 6–50 条），OpenAI 的 Thibault Sottiaux 表示这次上调是永久的，Chat 和 Codex 共用这份额度。<br>Dan 把 5 次长时间持续模式运行各切成前后两半，统计新出现的文件和技术术语：放手不管的 4 次在后半段新产出少了约 50%，因为持续模式的内置指令让 Astra 倾向于打磨、补全、核验已有成果，记忆被压缩后又捡回原来的清单；他中途否掉一个方案、给了新目标的那一次，后半段仍有前半段约三分之二的新产出。团队经验：别手动选推理强度，交给持续模式；夜间任务给出明确时限（如「一直做到早上 7 点」），否则可能提前停；提前排好下一个任务。代价是用量消耗很快，要盯着用量面板。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZsiMtpWsAAQL6Q.jpg?name=medium" alt="Every 文章截图：Dan 把五次持续模式长任务对半切分，放手不管的四次后半段新产出少约 50%，中途纠偏的一次保住约三分之二；Jack Cheng 的三条长任务使用规则；团队用持续模式做过的事情" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>Every 对持续模式长任务的拆分统计与使用规则</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">494</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">18</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">60</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+      <span class="metric"><span class="metric-num">212</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:43%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/danshipper/status/2133336668480421945" target="_blank">@danshipper：原帖</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">发布</span> Gemini Decisions API：一次前向传播回答最多 1,000 个类型化问题，零输出 token</div>
+    <div class="item-body">Google 的 Philipp Schmid 介绍两天前上线的 Gemini Decisions API（由 Gemini Decision 2 模型驱动）：一个共享输入（文本、JSON、PDF、图片、音频、视频，最多 262,144 token）配一组最多 1,000 个互相独立的问题，在一次前向传播里并行作答，不产生输出 token，每个答案都带 0–1 的置信度。<br>问题分三类：noul 做是/否判断，choice 从 2–255 个固定选项中选一个，score 按有序评分标准打分（建议 2–10 档）。官方给的用途包括把工单或 agent 回合路由到合适的队列、模型或工具，对同一输入并行跑几十项合规检查，以及不经 OCR 或转写直接给图片、PDF、音视频打分。入门指南有 9 个多模态示例，网址后加 .md 就是给 agent 读的版本。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">184</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">11</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">27</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:15%"></i></span></span>
+      <span class="metric"><span class="metric-num">78</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:42%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/_philschmid/status/2133468323325325703" target="_blank">@_philschmid：原帖</a>
+      <a href="https://aistudio.google.com/learn/getting-started-with-gemini-decisions-api" target="_blank">Decisions API 入门指南</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">开源</span> OpenAI Skydive 发布不到 48 小时，开源 macOS 替代 Freefall 上线：可接任意模型</div>
+    <div class="item-body">据 @RocM301 转述，开发者 @WalidBou07 用 Skydive 本身做逆向，30 分钟内做出免费开源的 macOS 语音加屏幕 agent Freefall，可接 Claude、Gemini、OpenRouter 等任意模型，不必订阅每月 100 美元以上的 ChatGPT Pro 或 125 美元的 Business Premium。要求 macOS 14 Sonoma 及以上、Python 3.11 及以上，连按两次 Esc 可紧急停止；帖子称 GitHub 已有 1.83 万 Star。同类项目 Opensky 今天也上了 HN 热榜（见 HN 标签页）。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">74</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:96%"></i></span></span>
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">77</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/RocM301/status/2133404097235795998" target="_blank">@RocM301：原帖</a>
+      <a href="https://github.com/walidboulanouar/freefall" target="_blank">GitHub：freefall</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔬</span>
+      <h2>数据与产业：30 天 10,192 篇论文被公开质疑、百度文心智能体平台停服、英伟达单日大涨</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">数据</span> Science Audit：过去 30 天有 10,192 篇论文被公开质疑，68% 来自医学、生物和神经科学</div>
+    <div class="item-body">@JackYuan35 在做一个公开的「科学审计」看板，汇总 X、PubPeer 以及 anomalies.io、Blacklight Science、Metascience Observatory 等公开 AI 检查工具标出的论文，每篇只计一次。过去 30 天共 10,192 篇：医学 3,870 篇（38%）、生物 2,332 篇（23%）、神经科学 689 篇（7%）、物理与天文 510 篇、免疫学 377 篇；其中 79 篇已撤稿或有期刊通告。<br>图中也写明 AI 标记未经确认，所以这是「被质疑」的数量，不等于造假数量。HN 上 Paul Graham 那句「等 AI 开始审人文社科论文」也引来近 600 条评论。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZsXk1EagAAJQC8.jpg?name=medium" alt="Science Audit 环形图：过去 30 天 10,192 篇论文被公开质疑，医学 38%（3,870）、生物 23%（2,332）、神经科学 7%（689）、物理与天文 5%（510）、免疫学 4%（377）等，79 篇已撤稿或有期刊通告" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>按学科分布的被质疑论文</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">3040</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">604</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:20%"></i></span></span>
+      <span class="metric"><span class="metric-num">128</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">698</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:23%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/JackYuan35/status/2133324776257306981" target="_blank">@JackYuan35：原帖</a>
+      <a href="https://scienceaudit.ai" target="_blank">scienceaudit.ai</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">停服</span> 百度文心智能体平台 12 月 31 日停止运营，智能体、插件、工作流、知识库届时不可用</div>
+    <div class="item-body">百度 12 月 16 日发布公告：自 2026 年 12 月 31 日 0 点起，文心智能体平台原独立平台不再提供服务，用户创建的智能体、插件、工作流、知识库等都将无法使用，需要的话请提前备份或迁移；平台上的收益需尽快通过百度交易平台提现。公告称后续由「百度一镜」提供相关服务，不再局限于搭建单一智能体，而是与数字人技术融合。在国内平台上搭过 agent 工作流的，要尽快导出。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZv26EGbUAEqxGg.png?name=medium" alt="文心智能体平台公告弹窗：自 2026 年 12 月 31 日 0 点起原独立平台不再提供相关服务或功能访问，智能体、插件、工作流、知识库等无法继续使用，请提前备份或迁移，收益请前往百度交易平台提现；后续由百度一镜提供服务" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>文心智能体平台停服公告</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">15</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+      <span class="metric"><span class="metric-num">5</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:33%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/williamlong/status/2133570335106904309" target="_blank">@williamlong：原帖</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">市场</span> 英伟达开盘 15 分钟涨 9%，市值增加超过 2,500 亿美元</div>
+    <div class="item-body">Watcher Guru 报道，英伟达股价在开盘 15 分钟内上涨 9%，市值增加超过 2,500 亿美元。同一时段时间线上的相关消息：美国财长 Bessent 表示美国将向中国出售 H200 芯片；商务部长 Lutnick 就英伟达相关风波在参议院银行委员会作证。两者与涨幅之间的因果关系，帖子本身没有给出依据。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2899</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">242</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">217</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">65</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:2%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2133575053761548298" target="_blank">@WatcherGuru：原帖</a>
+      <a href="https://x.com/PolymarketMoney/status/2133312711836549260" target="_blank">@PolymarketMoney：H200 消息</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">实测</span> lieflat-less-ai-tone：用 1,169 篇文章实测「去 AI 味」，最明显的破绽是「不是 A，而是 B」式翻案腔</div>
+    <div class="item-body">这个开源项目（帖子称 9.2k Star）没有凭感觉列禁用词，而是用 1,169 篇文章（含 270 对同题同事实的人机对照）、约 520 万字，跑了 100 多项统计指标和 50 万次模型语义判断。结论里几条反直觉：AI 用「不是 A，而是 B」「与其说……不如说……」这类句式的频率是人类的 3.4 倍，单凭这一条能揪出 90% 的 AI 长文；AI 刻意避免重复用词，换着用「优化/增强/提升」反而更像机器；人写长文平均每 14 段就转向新话题，AI 要到约 50 段，还爱用过渡句硬连；破折号上 Claude Opus 4.6 明显偏多（效应量 +0.95），GPT-5.6 反而比人少（-0.54），所以通用的去 AI 味提示词管不住所有模型；删掉问句和「一、二、三」小标题反倒更假。<br>它被做成一个 Agent Skill：先用 Python 脚本测 90 项指标，再做语义筛查，给出标注原句位置和改法的报告；用户确认后才做最小改动，改完再复测并出前后对照。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:67%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:67%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/hgg1668/status/2133602370940772360" target="_blank">@hgg1668：原帖</a>
+      <a href="https://github.com/larashero3-dotcom/lieflat-less-ai-tone" target="_blank">GitHub：lieflat-less-ai-tone</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">开源</span> ISTA 放出 Qwen4-35B-A3B 非均匀量化版：显存占用从 69GB 降到约 14GB，基准平均分不降</div>
+    <div class="item-body">奥地利科学技术研究所（ISTA）DASLab 用 GSQ-RCO 非均匀量化（按各权重张量的敏感程度分配精度）发布 Qwen4-35B-A3B 的 GGUF 版本，帖子称 Hugging Face 下载已超 224 万次。五项基准平均分相对原版：IQ2_S 11.88GB 保住 95.3%，Q2_K_XL 12.96GB 保住 96.0%，IQ3_XXS 14.03GB 达到 100.2%，IQ3_S 15.11GB 保住 98.4%。支持 llama.cpp、LM Studio 本地部署；模型卡推荐 Q3_K 兼顾速度和质量，内存紧张时可用最小的 IQ2_S。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">各量化版本保住的原版基准平均分</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 168" width="100%" height="168" role="img" aria-label="各量化版本保住的原版基准平均分" preserveAspectRatio="xMidYMid meet"><title>各量化版本保住的原版基准平均分</title><text x="116" y="38.0" text-anchor="end" class="chart-label">IQ2_S 11.88GB</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="435.6" height="14" rx="3"></rect><text x="569.6" y="38.0" text-anchor="start" class="chart-val">95.3%</text><text x="116" y="74.0" text-anchor="end" class="chart-label">Q2_K_XL 12.96GB</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="438.8" height="14" rx="3"></rect><text x="572.8" y="74.0" text-anchor="start" class="chart-val">96%</text><text x="116" y="110.0" text-anchor="end" class="chart-label">IQ3_XXS 14.03GB</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="110.0" text-anchor="start" class="chart-val">100.2%</text><text x="116" y="146.0" text-anchor="end" class="chart-label">IQ3_S 15.11GB</text><rect class="chart-track" x="126" y="135.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="135.0" width="449.8" height="14" rx="3"></rect><text x="583.8" y="146.0" text-anchor="start" class="chart-val">98.4%</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/Kira199601/status/2133601867909243181" target="_blank" rel="noopener">https://x.com/Kira199601/status/2133601867909243181</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">7</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:57%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:29%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Kira199601/status/2133601867909243181" target="_blank">@Kira199601：原帖</a>
+      <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF" target="_blank">Hugging Face 模型页</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">评测</span> Harvey 发布法律 agent 基准 LAB 2.0：环境扩大 4 倍，合成任务缺陷率降 97%</div>
+    <div class="item-body">Harvey 更新开源的法律 agent 基准 Legal Agent Benchmark，新增覆盖诉讼、交易、企业法务和监管工作的长时程任务。三处改动：主要评分改为两两对比，评分器用数百名律师的数万次判断校准，用来预测律师会更喜欢哪份产出及原因；环境比 LAB 1.0 大 4 倍，并且是开放式的，agent 可以在网页快照里检索判例和法条；用人工加 agent 双重审查修复合成环境里的缺陷，公开任务缺陷率比 LAB 1.0 降低 97%。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">6</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/harvey/status/2133609266397200427" target="_blank">@harvey：原帖</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">安全：Google 网络防御模…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">工具：开源 Skydive 替…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Google 发布网络防御模型 Gem…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">732 分</span></li>
+        <li><span class="ov-label">Opensky：OpenAI Skyd…</span><span class="ov-bar" aria-hidden="true"><i style="width:79%"></i></span><span class="ov-count">581 分</span></li>
+        <li><span class="ov-label">Ask HN：问 Opus 5.5 华…</span><span class="ov-bar" aria-hidden="true"><i style="width:73%"></i></span><span class="ov-count">535 分</span></li>
+        <li><span class="ov-label">Voyage AI 的 ilogs</span><span class="ov-bar" aria-hidden="true"><i style="width:27%"></i></span><span class="ov-count">198 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛡️</span>
+      <h2>安全：Google 网络防御模型 Gemini Titanium、Opus 5.5 安全拦截误伤硬件问题</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-732">HN · 732 分 · 331 评论</span> Google 发布网络防御模型 Gemini Titanium：在 Chromium 中发现 140 个未知漏洞，仅向审核过的伙伴开放</div>
+    <div class="item-body">Google DeepMind 推出前沿网络安全模型 Gemini Titanium，只通过 Fairwind 计划新增的 Beacon 层级开放给经过额外审核的关键基础设施运营方、盟国政府和授权红队。官方给的数据：Chrome 安全团队用 CodeMender 测试，Titanium 发现的已验证漏洞是同级模型的 5 倍，包括 140 个此前未知的漏洞，补丁质量在 97% 以上的情况下优于其他模型；Wiz 的 Red Agent 用它 15 分钟打通一条云端未授权访问链，而此前 370 多个 agent 小时没有任何严重发现；Mandiant 在含 37 个漏洞的 9 台机器测试网络里，两小时内跑通了全部已知提权路径。<br>5 个研究团队拿到 48 小时试用，报告了 100 多个互联网关键系统的零日漏洞，均在走负责任披露。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">732</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">331</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:45%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50921547" target="_blank">HN 讨论 (331 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-535">HN · 535 分 · 262 评论</span> Ask HN：问 Opus 5.5 华为 Atlas 显卡怎么跑本地模型，被安全机制按「Frontier AI」拦下</div>
+    <div class="item-body">发帖人请 Opus 5.5 调研如何用两张华为 Atlas 300I 搭本地模型（共 192GB 显存）、Linux 下有什么驱动、需要什么硬件、能跑多快，结果被安全机制以「Frontier AI」类别标记并拦截。一个普通的硬件选型问题被当成前沿 AI 风险处理，帖子不到一天拿到 500 多分、260 多条评论，反映出出口管制话题附近的安全过滤边界很粗。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">535</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">262</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:49%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://news.ycombinator.com/item?id=50933107" target="_blank">HN 讨论 (262 评论)</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">💻</span>
+      <h2>工具：开源 Skydive 替代 Opensky、Voyage AI 的 LLM 无损压缩 ilogs</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-581">HN · 581 分 · 151 评论</span> Opensky：OpenAI Skydive 的开源替代，支持 macOS、Windows、Linux，可离线运行</div>
+    <div class="item-body">Opensky 是一个免费的桌面 AI agent，用语音或文字下指令，它可以打开应用、指向按钮，并跨窗口点击、滚动、输入。后端可选 ChatGPT 或 Gemini Live，也能用 Ollama 加 Whisper 完全离线运行；仓库已有 482 次提交，并附 AGENTS.md、CLAUDE.md、GEMINI.md 方便各家编码 agent 参与开发。和 X 标签页里的 Freefall 一样，都是 Skydive 发布后几天内冒出的替代品。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">581</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">151</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:26%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://github.com/saadkamal/opensky" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50920909" target="_blank">HN 讨论 (151 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-198">HN · 198 分 · 104 评论</span> Voyage AI 的 ilogs：用小模型做无损压缩，比最好的基线快 26 倍、压缩率高 1.4 倍</div>
+    <div class="item-body">动机是 agent 日志正在爆炸，审计前得先存得下。ilogs 把剪枝后的 Qwen3-0.6B-Base（28 层减到 13 层并蒸馏）和压缩引擎一起优化，并用推测式并行解压，避免逐 token 解码。在 OpenCode、Claude Code、Codex 的长编码会话加 enwik8 维基片段上，它比最强的经典基线 paq8px -8 快 26 倍、压缩率高 1.4 倍；达到 10 倍压缩率时比最快的同类方案快 138 倍，以前 LLM 要每 GB 一天以上算力才能胜过经典压缩器，现在一张 GPU 几分钟。<br>官方也承认它仍远慢于 gzip 这类经典工具，只适合压缩率比算力更重要的场景，在 agent 日志上收益最大。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">198</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">104</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:53%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50913660" target="_blank">HN 讨论 (104 评论)</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
