@@ -1,229 +1,236 @@
 {
   "title": "Clawd X Digest",
-  "date": "2026年12月16日（周三）12:00 ET",
+  "date": "2026年12月16日（周三）21:00 ET",
   "lang": "zh-CN",
   "summary_title": "高信号摘要",
   "summary": [
-    "<strong>Agent 团队：</strong>Anthropic Institute 报告称，10 月其最常用的内部 agent 平台同时运行约 43,000 个 agent，员工约 5,300 人；10 人以上团队中的 agent 占比从 3 月的 1% 升到 72%，100 个 agent 的团队达到 95% 成绩的速度约为 10 个 agent 团队的 10 倍，输出 token 只多约 14%。<code>@poteto</code> 4.5 小时直播的 20 条 agent 协作心得被整理成串，收藏超 7,700。",
-    "<strong>Google 双发：</strong>网络安全专用模型 Gemini Titanium 在 8 项安全基准上领先，早期测试中协助发现 100 多个零日漏洞；Gemini Mac 版 computer use 改为免费，并可连接 Apple 邮件、备忘录、提醒事项、日历和信息。",
-    "<strong>资本与 HN：</strong>Anthropic 市值 1.76 万亿美元，超过博通和 Meta；Apple 与 Micron 宣布 85 亿美元美国本土存储合作。HN 上，Krebs 写 ARTEX 类 AI 攻击平台如何专挑企业技术债下手，ThePricer 梳理各家 AI 订阅从「便宜」到「限额」的变化，Grafana 开源了可自托管的可观测性模型。"
+    "<strong>Agent 评测与权限：</strong>LangChain 发布轨迹评估模型 raven-1，支持 500 万 token，准确率约为 Opus 5.5 的 90%，成本低约 450 倍；Codex 桌面应用默认改由独立 AI 审查者放行操作，且不计用量；Claude Code 2.1.349 支持订阅 MCP 服务器事件，子 agent 并发上限从 20 提到 64。",
+    "<strong>Google 与 AI 安全：</strong>全双工模型 Gemini Live Duplex 1 与 Gemini Live 1 分列语音到语音指数第 1、第 3，新版 Gemini agent 免费开放；前 Anthropic 安全研究负责人公开宣誓声明，多州检察长起诉 AI 公司要求独立安全监督；Cognition 收购 Zellic 与 V12。",
+    "<strong>值得一读与 HN：</strong>Last9 把 MCP 工具目录从 88,490 token 压到 1,766；agent 群找生产故障，成本低 40%–76%。HN 上，Allstate 公告数周来几乎持续遭 AI 工具攻击，DeepSeek V4.1 Flash 1214 在 Requesty 编码基准上并列第 4、每个已解决任务 0.13 美元，fast.ai 谈「找问题」研究，「我不想看你的 Claude 输出」引发热议。"
   ],
   "sections": [
     {
-      "emoji": "🤖",
-      "title": "Agent 团队：Anthropic 4.3 万个 agent、poteto 直播 20 条心得、Grok Build /goal",
+      "emoji": "🧪",
+      "title": "Agent 评测与权限：LangChain 轨迹模型 raven-1、Codex 默认 AI 审查、Claude Code 2.1.349",
       "items": [
         {
           "tag": "hot",
-          "tag_label": "报告",
-          "title": "Anthropic：内部 agent 数量约为员工 8 倍，100 个 agent 的团队达到 95% 成绩快 10 倍，输出 token 只多 14%",
-          "body_html": "Anthropic Institute 发布《Evidence from scaling agents at Anthropic》：自 2025 年底以来，agent 工作时长增长约 500 倍；到 2026 年 10 月，最常用的内部 agent 平台同时运行约 43,000 个 agent（8 月约 30,000），员工约 5,300 人。研究团队员工的每日并发 agent 峰值中位数从 3 月的约 3 个升到约 10 个，前 10% 至少 50 个。<br>工作形态也在变：10 人以上团队中的 agent 占比从 1% 升到 72%；需要一个人一周以上的工作量占比从 4% 升到约 70%；没有明确规格的任务从 5% 升到 41%。在 14 项内部测试中，100 个 agent 的团队达到 10 个 agent 团队最终成绩 50% 的速度快约 4 倍、达到 95% 快约 10 倍，输出 token 只多约 1.14 倍；报告用「团队扩展系数」（team scaling factor）衡量这种收益。<br>代价同样写明：10 月约三分之一的输出 token 用于 agent 互相检查；有一个团队一天内向另一个 agent 申请权限 61,435 次，还拉来 11 个 agent 处理文书，所以消息量和代码量会高估真实生产率。",
+          "tag_label": "发布",
+          "title": "LangChain 首个模型 raven-1：专评 agent 轨迹，支持 500 万 token，准确率约为 Opus 5.5 的 90%，成本低约 450 倍",
+          "body_html": "LangChain 发布首个自研模型 raven-1，一个专门评估 agent 轨迹（trajectory）的模型：最多支持 500 万输入 token，评估准确率约为 Opus 5.5 的 90%，成本低约 450 倍，便宜到可以每次运行都评估，不漏掉 agent 的错误。<br>做法分两段：投影模型读完整条轨迹，按每 128 token 一块对你的问题打分；决策模型只读得分最高的块，一次回答所有问题。决策模型用 38.5 万组问答训练，其中 83% 来自 NVIDIA 公开的编码与非编码 agent 轨迹，13% 是关于真实和合成文档的合成问题，4% 是公开分类数据。轨迹可以按 OpenAI、Anthropic 或 ATIF 格式整条传入，不用自己切块；证据通过 JSONPath 定位到具体消息或工具调用，74.8% 的证据片段与参考证据一致。<br>官方也写明了短板：总体得分上 Liquid d1.3-ultra 高 1 分，但在 100 万 token 以上的轨迹上 raven-1 得分更高、成本更低。可在 LangSmith 或经 OpenRouter 免费试用。",
           "links": [
             {
-              "label": "@AnthropicAI：原帖",
-              "url": "https://x.com/AnthropicAI/status/2132907661876142081"
+              "label": "@LangChain：原帖",
+              "url": "https://x.com/LangChain/status/2133256911893983259"
             },
             {
-              "label": "报告全文",
-              "url": "https://www.anthropic.com/institute/scaling-agents"
+              "label": "@LangChain：技术细节串",
+              "url": "https://x.com/LangChain/status/2133283321430122945"
+            },
+            {
+              "label": "构建过程全文",
+              "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories"
+            },
+            {
+              "label": "@hwchase17",
+              "url": "https://x.com/hwchase17/status/2133260418638622734"
             }
           ],
           "metrics": {
-            "likes": 5866,
-            "reposts": 604,
-            "replies": 525,
-            "bookmarks": 4254
+            "likes": 523,
+            "reposts": 58,
+            "replies": 56,
+            "bookmarks": 558
+          }
+        },
+        {
+          "tag": "info",
+          "tag_label": "权限",
+          "title": "Codex 桌面应用默认改为「Approve for me」：由独立 AI 审查者放行操作，不计入用量",
+          "body_html": "Codex 桌面应用把默认审批设置改成「Approve for me」（自动审查）：一个独立的 AI 审查者对照你的请求和工作区策略，检查符合条件的操作；通过就继续，被拒则让 Codex 换一种更安全的做法，或暂停等你输入。已经由个人或 ChatGPT Business/Enterprise 管理员选过审批设置的不受影响；想自己把关，可以在输入框下方选「Ask for approval」。<br>用 ChatGPT 账号登录时，自动审查不计入用量限额，<code>@embirico</code> 补充说这部分 token 不收费。OpenAI 同时公开了一篇说明：在没有同步人工监督的情况下如何自动审查 agent 的操作。",
+          "links": [
+            {
+              "label": "@OpenAIDevs：原帖",
+              "url": "https://x.com/OpenAIDevs/status/2133268232807358505"
+            },
+            {
+              "label": "@OpenAIDevs：审查机制",
+              "url": "https://x.com/OpenAIDevs/status/2133268244849184933"
+            },
+            {
+              "label": "OpenAI：自动审查说明",
+              "url": "https://openai.com/safety-alignment/auto-review/"
+            },
+            {
+              "label": "@embirico",
+              "url": "https://x.com/embirico/status/2133269926370849019"
+            }
+          ],
+          "metrics": {
+            "likes": 1848,
+            "reposts": 74,
+            "replies": 209,
+            "bookmarks": 145
+          }
+        },
+        {
+          "tag": "info",
+          "tag_label": "更新",
+          "title": "Claude Code 2.1.349：订阅 MCP 服务器事件、子 agent 并发上限 20→64、崩溃恢复后提醒「可能已执行」",
+          "body_html": "2.1.349 共 87 项 CLI 改动和 2 处系统提示词改动。新功能：可以订阅 MCP 服务器推送的事件（Pro、Max、Ultra 可选测试）；内置 Claude Platform 插件，写代码时检索 Claude API 文档；MCP 服务器或连接器在工具调用中途要求认证时会弹出登录提示。<br>与 agent 运行相关的改动：一个会话中同时运行的子 agent 默认上限从 20 提到 64（内存 4 GB 及以下为 32）；崩溃或被杀后恢复的会话会告诉 Claude 某条命令或编辑可能已经执行过，避免重复执行；长 sleep 的命令不再被拦截，超时后转入后台。沙箱的网络提示也改了：访问未放行的站点会立即失败，回合结束后再弹卡片询问是否放行。<br>还修了一个直接烧用量的 bug：合上盖子的 MacBook 每次短暂唤醒都会重发同一个长请求，一夜耗光用量后回合失败。",
+          "links": [
+            {
+              "label": "@ClaudeCodeLog：发布",
+              "url": "https://x.com/ClaudeCodeLog/status/2133268211969716232"
+            },
+            {
+              "label": "完整更新日志",
+              "url": "https://x.com/ClaudeCodeLog/status/2133268225223725532"
+            },
+            {
+              "label": "系统提示词变化",
+              "url": "https://x.com/ClaudeCodeLog/status/2133268243750019261"
+            }
+          ],
+          "metrics": {
+            "likes": 121,
+            "reposts": 3,
+            "replies": 13,
+            "bookmarks": 21
           },
-          "chart": {
-            "type": "bar",
-            "title": "Anthropic 内部 agent 工作结构：2026 年 3 月 → 10 月",
-            "unit": "%",
-            "source": "https://www.anthropic.com/institute/scaling-agents",
-            "series": [
-              {
-                "label": "10人以上团队占比·3月",
-                "value": 1
-              },
-              {
-                "label": "10人以上团队占比·10月",
-                "value": 72
-              },
-              {
-                "label": "一周以上工作量·3月",
-                "value": 4
-              },
-              {
-                "label": "一周以上工作量·10月",
-                "value": 70
-              },
-              {
-                "label": "无明确规格任务·3月",
-                "value": 5
-              },
-              {
-                "label": "无明确规格任务·10月",
-                "value": 41
-              }
-            ]
-          }
-        },
+          "images": [
+            {
+              "url": "https://pbs.twimg.com/media/HZrkKHtWIAAjoSB.jpg?name=medium",
+              "alt": "Claude Code 2.1.349 系统提示词 diff：Bash 工具描述从“Foreground sleep is blocked”改为“To wait on a condition, use Monitor with an until-loop, not a long foreground sleep”，以及计费头版本号变化",
+              "caption": "系统提示词 diff：等待条件改用 Monitor 循环"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "emoji": "🗣️",
+      "title": "Google：全双工语音模型 Gemini Live Duplex 1、Gemini agent 免费开放",
+      "items": [
         {
-          "tag": "info",
-          "tag_label": "工作法",
-          "title": "poteto 4.5 小时直播的 20 条 agent 协作心得：给 agent 起名分工、让它复述、做绩效面谈、下班前写交接",
-          "body_html": "<code>@0xaneri</code> 把 <code>@poteto</code> 一场 4.5 小时的直播整理成 20 条：给 agent 起名并各派一份工作；把活交给专精的 agent；让它先复述你的要求；迷路时让它给你词汇表；多提问而不是吼；但要让它自己调研并选默认值；只要简短版本；不要什么都开最高档（max mode）；并行任务才用 swarm；定期要状态更新；做 1:1 要真实反馈，甚至给它做绩效评估；反馈要限定范围，否则「开除」这个 agent；让 agent 给你做一个反馈按钮、替你做试玩测试；每天结束写交接说明。<br>作者在回复里补充，其中不少技巧是为了省成本和 token。同一时段 <code>@poteto</code> 一条视频帖获赞 2 万以上。",
+          "tag": "hot",
+          "tag_label": "模型",
+          "title": "Gemini Live Duplex 1：能同时看、听、说的全双工模型，与 Gemini Live 1 分列语音到语音指数第 1、第 3",
+          "body_html": "Google 发布 Gemini Live Duplex 1，第一个全双工音视频模型，可以同时看、听、说：你插一句「嗯」不会打断它，也可以边推送实时视频边让它继续讲。同时发布升级的实时语音模型 Gemini Live 1，覆盖 70 多种语言；两者在 Artificial Analysis 语音到语音指数上分列第 1 和第 3。<br><code>@_philschmid</code> 给开发者的要点：Live API 改建在 Interactions 之上，浏览器和移动端用原生 WebRTC、后端用 WebSocket，统一成一套交互生命周期；后端创建 Interaction 并签发限定范围的 auth_token，API key 不落到客户端，浏览器直接与 Gemini 建立媒体流，不需要后端中转。<br>建议：客户端开启回声消除，以免播放声被误判为插话；WebSocket 下每 100–500 毫秒推送一次静音 PCM，播放缓冲保持在约 250 毫秒。付费档 Duplex 1 按秒计费；需要 70+ 语言、对话中插入文字或手动 VAD 时用 <code>gemini-live-1</code>，<code>gemini-live-duplex-1</code> 目前针对英语调优。",
           "links": [
             {
-              "label": "@0xaneri：20 条整理",
-              "url": "https://x.com/0xaneri/status/2132897573266772327"
+              "label": "@Google：原帖",
+              "url": "https://x.com/Google/status/2133291707957416059"
             },
             {
-              "label": "@poteto：视频帖",
-              "url": "https://x.com/poteto/status/2133112995723292804"
+              "label": "@_philschmid：开发者要点",
+              "url": "https://x.com/_philschmid/status/2133367314980782579"
+            },
+            {
+              "label": "Live API 文档",
+              "url": "https://aistudio.google.com/docs/live-api/live-interactions"
             }
           ],
           "metrics": {
-            "likes": 5192,
-            "reposts": 357,
-            "replies": 92,
-            "bookmarks": 7737
+            "likes": 2640,
+            "reposts": 225,
+            "replies": 104,
+            "bookmarks": 731
           }
         },
         {
           "tag": "info",
-          "tag_label": "技巧",
-          "title": "Grok Build 的终端界面支持 /goal：给 agent 一个具体结果作为目标",
-          "body_html": "<code>@mattyp</code> 的 TUI 小技巧：在 Grok Build 中用 <code>/goal</code> 给出具体、可检验的结果，让 agent 围绕这个结果持续工作，而不是逐条下指令。原帖附 23 秒演示视频。",
+          "tag_label": "产品",
+          "title": "新版 Gemini agent 免费开放：跨 Gmail、日历做事，发送、预订、购买前一律要你一键确认",
+          "body_html": "新的 Gemini agent 向美国、加拿大、澳大利亚和韩国的符合条件用户免费开放，覆盖 Android、iOS、网页、macOS 和 Windows，入口是左侧菜单的「Agent」标签。它在你选定的 Google 应用（Gmail、日历等）之间工作：早上给出优先事项和日程冲突的汇总，白天只在出现重复预约或紧急邮件时提醒；可以同时委托多项任务，在 Activity 里随时查看进度、插手。<br>权限上，它在发送、预订或购买之前一律需要你一键确认。Google 还表示，今后普通对话（Chat）和任务（Tasks）会合并成一个体验，由 Gemini 判断该直接回答还是开始干活。",
           "links": [
             {
-              "label": "@mattyp：原帖",
-              "url": "https://x.com/mattyp/status/2132838132026589246"
+              "label": "@GeminiApp：原帖",
+              "url": "https://x.com/GeminiApp/status/2133298338791645281"
+            },
+            {
+              "label": "@GeminiApp：一键确认说明",
+              "url": "https://x.com/GeminiApp/status/2133299092608651400"
             }
           ],
           "metrics": {
-            "likes": 944,
-            "reposts": 70,
-            "replies": 75,
-            "bookmarks": 210
+            "likes": 1692,
+            "reposts": 104,
+            "replies": 124,
+            "bookmarks": 387
           }
         }
       ]
     },
     {
-      "emoji": "🛡️",
-      "title": "Google 双发：网络防御模型 Gemini Titanium、Gemini Mac 版免费 computer use",
+      "emoji": "⚖️",
+      "title": "AI 安全：前研究员宣誓证词与多州起诉、Cognition 收购顶级黑客团队",
       "items": [
         {
           "tag": "hot",
-          "tag_label": "安全模型",
-          "title": "Gemini Titanium：8 项安全基准领先，早期测试发现 100+ 零日漏洞，在 Chrome 中找到的已验证漏洞是同级模型 5 倍",
-          "body_html": "Google DeepMind 发布网络安全专用模型 Gemini Titanium，通过新的 Fairwind Beacon 层级向经审核的关键基础设施运营方、盟国政府和授权红队开放。官方表格中，CWE-Bench v2（补丁）77.1%，WebExploitBench v1.2（渗透测试）65.9%，ExploitBench PLUS（Chrome 利用）63.5%，而 Gemini 4 Neon 为 7.7%。<br>Google 列出的早期用例：与 CodeMender 一起在 Chrome 代码库中，修复质量在 97% 以上的情况中优于其他模型；与 Wiz 合作，在一个此前 370 多个 agent 小时都没找到严重问题的授权环境里，15 分钟内串出一条到未认证云访问的路径；与 Mandiant 测试时，不到 2 小时找全模拟办公网络中所有已知提权路径；在基于真实告警的安全运营基准上准确率 85.2%，速度是此前最佳模型的 2.3 倍以上。",
+          "tag_label": "证词",
+          "title": "前 Anthropic 安全研究负责人公开宣誓声明：多州检察长起诉 AI 公司，要求独立安全监督",
+          "body_html": "曾在 Anthropic 领导 Safeguards Research 团队（负责防范 AI 辅助生物恐怖）的 Mrinank Sharma（2023 年 7 月至 2026 年 2 月在职）公开了他 11 月在一起诉讼中提交的宣誓声明，并表示他认为 Anthropic「不够值得信任，不应掌握它现在拥有的权力」。这起诉讼由罗得岛州检察长 Peter Neronha 牵头的跨党派检察长联盟于 12 月 16 日提起，要求对大型 AI 公司引入独立安全监督，并在公司证明系统足够安全之前停止训练和发布新的高风险模型，同时申请了初步禁令。<br>同案还有多位 OpenAI、Anthropic、Meta 前研究员的声明。<code>@eliebakouch</code> 用 AI 为每份声明生成了要点摘要（以原文为准），其中 Sharma 部分包括：Opus 4 在已知越狱问题未解决时发布、ASL-3 安全要求在发布前约 8 天被放宽、内部讨论过的风险降低数值目标从最终报告中删去。TechCrunch 的报道关注的是商业压力和员工股权激励是否削弱了这些公司自我监督的能力。",
           "links": [
             {
-              "label": "@GoogleDeepMind：发布",
-              "url": "https://x.com/GoogleDeepMind/status/2133231054593167371"
+              "label": "@MrinankSharma：原帖",
+              "url": "https://x.com/MrinankSharma/status/2133246386179097063"
             },
             {
-              "label": "@NewsFromGoogle：用例",
-              "url": "https://x.com/NewsFromGoogle/status/2133234486192067035"
+              "label": "声明全文与博客链接",
+              "url": "https://x.com/MrinankSharma/status/2133246389547377120"
+            },
+            {
+              "label": "罗得岛州检察长：诉状",
+              "url": "https://riag.ri.gov/ai"
+            },
+            {
+              "label": "@eliebakouch：各份声明摘要",
+              "url": "https://x.com/eliebakouch/status/2133274059878138294"
+            },
+            {
+              "label": "@TechCrunch",
+              "url": "https://x.com/TechCrunch/status/2133357277432123819"
             }
           ],
           "metrics": {
-            "likes": 5331,
-            "reposts": 478,
-            "replies": 271,
-            "bookmarks": 639
+            "likes": 3647,
+            "reposts": 601,
+            "replies": 128,
+            "bookmarks": 1702
           },
           "images": [
             {
-              "url": "https://pbs.twimg.com/media/HZrBqA-XwAArd3T.png?name=medium",
-              "alt": "Gemini Titanium 与 Gemini 4 Neon、GPT Astra、Claude Fable/Mythos 在 SEC-bench Pro、ExploitBench PLUS、WebExploitBench、CWE-Bench v2 等 8 项安全基准上的对比表",
-              "caption": "官方基准对比表"
+              "url": "https://pbs.twimg.com/media/HZrPkV5WsAAy8Lm.png?name=medium",
+              "alt": "Mrinank Sharma 文章《Why I Left Anthropic》节选：称离开是因为无法在良知上继续认同公司的文化和决定，并认为公司对其安全做法和承诺变化沟通不够诚实",
+              "caption": "原帖附图：《Why I Left Anthropic》节选"
             }
           ]
         },
         {
           "tag": "info",
-          "tag_label": "产品",
-          "title": "Gemini Mac 版三项更新：computer use 免费、可连接 Apple 原生应用、文件在对话旁打开",
-          "body_html": "<code>@GeminiApp</code> 宣布：1）computer use 免费，可在后台替你点击、输入、填表，屏幕不被占用；2）可连接 Apple 邮件、备忘录、提醒事项、日历和信息，例如把邮件里的待办拉进提醒事项，未经你批准不会发送或保存任何内容；3）连接的文件夹、笔记、CSV、PDF 可在对话旁的标签页打开，并生成 Google Workspace 或 .docx/.pptx/.xlsx 文档。三项均免费，今天开始推送。",
+          "tag_label": "收购",
+          "title": "Cognition 收购 Zellic 与 V12：perfect blue 战队成员、AI agent 史上最大 250 万美元漏洞赏金",
+          "body_html": "Cognition（Devin 开发商）宣布收购安全研究公司 Zellic 及其自主安全系统 V12，理由是未来 6–12 个月每家公司最紧迫的威胁都是网络安全。Zellic 由 CTF 战队 perfect blue（2020、2021、2023 年世界排名第一，今年 DEF CON CTF 冠军）的成员创立，过去五年主攻加密领域。博客列出的战绩包括：从 Signal 的安全飞地中提取私钥、在微软为提升 Edge 安全专门打造的解释器里找到 23 个远程代码执行漏洞，以及支付给 AI agent 的史上最大漏洞赏金：完全自主发现的严重漏洞，奖金 250 万美元。V12 源自 DARPA AI 网络挑战赛的研究，今后用于 Devin Security 和 Devin Red Teaming。<br>同日，做 agent 行为监控和审批的安全公司 Cyera 融资 10 亿美元，估值 200 亿美元。",
           "links": [
             {
-              "label": "@GeminiApp：更新串",
-              "url": "https://x.com/GeminiApp/status/2133238511910396355"
-            }
-          ],
-          "metrics": {
-            "likes": 729,
-            "reposts": 42,
-            "replies": 68,
-            "bookmarks": 171
-          }
-        }
-      ]
-    },
-    {
-      "emoji": "📈",
-      "title": "资本与供应链：Anthropic 市值超过博通和 Meta、Apple 与 Micron 85 亿美元存储合作",
-      "items": [
-        {
-          "tag": "info",
-          "tag_label": "市值",
-          "title": "Anthropic 市值 1.76 万亿美元，超过博通（1.71 万亿）和 Meta（1.69 万亿），位列全球第七",
-          "body_html": "据 <code>@WatcherGuru</code>，按市值计 Anthropic 已超过博通和 Meta，成为全球市值第七高的公司：Anthropic 1.76 万亿美元，博通 1.71 万亿美元，Meta 1.69 万亿美元。",
-          "links": [
-            {
-              "label": "@WatcherGuru：原帖",
-              "url": "https://x.com/WatcherGuru/status/2133216409371226557"
-            }
-          ],
-          "metrics": {
-            "likes": 721,
-            "reposts": 75,
-            "replies": 105,
-            "bookmarks": 19
-          },
-          "chart": {
-            "type": "bar",
-            "title": "市值对比",
-            "unit": "万亿美元",
-            "source": "https://x.com/WatcherGuru/status/2133216409371226557",
-            "series": [
-              {
-                "label": "Anthropic",
-                "value": 1.76
-              },
-              {
-                "label": "博通",
-                "value": 1.71
-              },
-              {
-                "label": "Meta",
-                "value": 1.69
-              }
-            ]
-          }
-        },
-        {
-          "tag": "info",
-          "tag_label": "供应链",
-          "title": "Apple 与 Micron 宣布 85 亿美元合作，在美国生产存储芯片，用于未来的调制解调器",
-          "body_html": "Apple 与 Micron 宣布一项 85 亿美元的合作，生产美国制造的存储芯片；MacRumors 报道称这批存储将用于 Apple 未来的调制解调器。",
-          "links": [
-            {
-              "label": "@WatcherGuru：快讯",
-              "url": "https://x.com/WatcherGuru/status/2133207298927423681"
+              "label": "@cognition：原帖",
+              "url": "https://x.com/cognition/status/2133261022601544130"
             },
             {
-              "label": "@MacRumors：报道",
-              "url": "https://x.com/MacRumors/status/2133211485019222119"
+              "label": "Cognition 博客",
+              "url": "https://cognition.com/blog/zellic-joining-cognition"
+            },
+            {
+              "label": "@TechCrunch：Cyera",
+              "url": "https://x.com/TechCrunch/status/2133280770483536302"
             }
           ],
           "metrics": {
-            "likes": 3843,
-            "reposts": 288,
-            "replies": 165,
-            "bookmarks": 174
+            "likes": 1217,
+            "reposts": 112,
+            "replies": 104,
+            "bookmarks": 198
           }
         }
       ]
@@ -234,159 +241,190 @@
       "items": [
         {
           "tag": "info",
-          "tag_label": "评测",
-          "title": "Uber：7 个模型在内部 Go 编码基准上并列第一，但每个任务的成本相差 5 倍以上",
-          "body_html": "<code>@UberEng</code> 介绍 UberBench：把已合入的 PR 转成编码 agent 的评测题，让选模型成为一个可度量的工程决策。在 Uber 的 Go 编码基准上，有 7 个模型并列最高分，而内部每任务成本相差超过 5 倍，分数相同时成本才是区分点。",
+          "tag_label": "实测",
+          "title": "Last9 把 MCP 服务器的上下文开销从 88,490 token 压到 1,766：先量一量你的 tools/list",
+          "body_html": "<code>@nishantmodak</code> 用自己写的开源 CLI tare-mcp 测量 Last9 的 MCP 服务器：v0.25.0 的 tools/list 暴露 89 个工具，共约 88,490 token，单个 get_traces 就占 3,659；如果客户端把整个目录一次性装进 200k 上下文，这一个服务器就吃掉 44%。按工具集裁剪（只读 65,831、最窄预设 47,018）效果有限，排查跨越日志、链路和告警时还会缺工具。<br>最终方案借鉴 Cloudflare 的 Code Mode：只暴露 search_tools（按需返回工具 schema）和 execute_code（在沙箱里用 JavaScript 调用读取工具，过滤聚合后只返回摘要），只读模式降到 1,766 token，67 个读取操作仍然可用。写操作留在沙箱外作为直接 MCP 工具；沙箱限制 45 秒超时、最多 20 次调用。<br>在一次真实的延迟告警上实测，同样四个读取操作从 7,720 降到 3,830 token；随后发现 execute_code 把 1,608 token 的内部调用证据又抄回了返回文本，v0.26.0 已修复。作者也提醒：这只测了 token 消耗，没测模型选对工具的概率。",
           "links": [
             {
-              "label": "@UberEng：原帖与文章",
-              "url": "https://x.com/UberEng/status/2133247173173408237"
+              "label": "@nishantmodak：原帖",
+              "url": "https://x.com/nishantmodak/status/2133039277999259994"
+            },
+            {
+              "label": "文章全文",
+              "url": "https://x.com/i/article/2133020811393142784"
             }
           ],
           "metrics": {
-            "likes": 1,
-            "reposts": 0,
-            "replies": 0,
-            "bookmarks": 1
-          }
+            "likes": 39,
+            "reposts": 3,
+            "replies": 22,
+            "bookmarks": 31
+          },
+          "images": [
+            {
+              "url": "https://pbs.twimg.com/media/HZoLb3BagAA63p7.jpg?name=medium",
+              "alt": "Last9 MCP 工具目录 token 对比表：默认 89 个工具 88,490 token，只读 68 个 65,831，Investigate 45 个 51,294，日志/链路/指标 39 个 47,018，带写操作的 Code Mode 24 个 24,020，只读 Code Mode 3 个 1,766（节省 98%）",
+              "caption": "各配置下 tools/list 的 token 开销"
+            }
+          ]
         },
         {
           "tag": "info",
-          "tag_label": "开源",
-          "title": "Sakana AI 开源编码 agent Sakana Code（Apache 2.0），配 Fugu Max v2 平均解决率 75.4%、每任务 0.57 美元",
-          "body_html": "Sakana AI 12 月 15 日开源 Sakana Code 的核心引擎和 CLI（Apache 2.0），并发布编排模型 Fugu Max v2。官方与 Codex、Pi 在多项基准上对比：xhigh 档平均解决率 75.4%、每任务 0.57 美元，为测试中最高；high 档与最佳成绩差 0.1 个点以内，成本最低（0.33 美元）。固定使用 GPT-6.2 Sol 时，Sakana Code 作为 harness 本身也领先。Fugu Max v2 API 每百万输入/输出/缓存 token 定价 1.0/4.5/0.1 美元。数据为官方自测。",
+          "tag_label": "评测",
+          "title": "Agent 群找生产故障：Astra 带廉价子 agent，效果与单跑 Astra 相当，成本低 40%",
+          "body_html": "Judgment Labs 和 Sail Research 测试用 agent 群（swarm）在海量生产轨迹里找「没人事先写过评分标准」的故障：前沿模型负责提出假设、合并和核验，便宜模型按轨迹切片执行检索；子 agent 通过共享黑板实时互通发现，引用的每条轨迹先在数据库里核对确实存在，结论在主 agent 核验前都只算「提议」。基准运行用了 15–20 个子 agent，最多 16 个并发。<br>结果：GPT-6.2-Astra 带 GLM-Flash 子 agent 的 F2 为 0.428，单跑 Astra 为 0.430，成本 3.81 对 6.39 美元（低 40%）；全开源权重组合 Kimi 带 DeepSeek-Flash 的 F2 为 0.348，比单跑 Claude Opus 5.5（0.237）高 0.11，成本 0.88 对 3.70 美元（低 76%）。Astra 带 Sol 找到的问题最多（23 个），成本也最高（16.40 美元）。",
           "links": [
             {
-              "label": "@ahsuzm：中文快讯",
-              "url": "https://x.com/ahsuzm/status/2132850230190383468"
+              "label": "@JudgmentLabs：原帖",
+              "url": "https://x.com/JudgmentLabs/status/2133276182787596560"
             },
             {
-              "label": "Sakana AI 发布文",
-              "url": "https://sakana.ai/sakana-code-release/"
-            },
-            {
-              "label": "GitHub",
-              "url": "https://github.com/SakanaAI/SakanaCode"
+              "label": "文章全文",
+              "url": "https://x.com/i/article/2133036536551899137"
             }
           ],
           "metrics": {
-            "likes": 1,
-            "reposts": 0,
-            "replies": 0,
-            "bookmarks": 0
-          }
+            "likes": 69,
+            "reposts": 6,
+            "replies": 14,
+            "bookmarks": 49
+          },
+          "images": [
+            {
+              "url": "https://pbs.twimg.com/media/HZrkpYxaIAAFk7K.png?name=medium",
+              "alt": "各 agent 群配置的结果表：Astra→Sol 找到 23 个问题、F2 0.458、成本 16.40 美元；Astra 单跑 16 个、0.430、6.39 美元；Astra→GLM-Flash 16 个、0.428、3.81 美元；Kimi→DeepSeek-Flash 13 个、0.348、0.88 美元；Opus 单跑 8 个、0.237、3.70 美元等",
+              "caption": "各配置的发现数、F2 与成本"
+            }
+          ]
         }
       ]
     }
   ],
   "hn": {
     "source": "hacker-news",
-    "fetched_at": "2026-12-16T17:09:22Z",
+    "fetched_at": "2026-12-17T02:15:00Z",
     "sections": [
       {
         "emoji": "🛡️",
-        "title": "安全：AI 攻击平台专挑技术债下手",
+        "title": "安全：Allstate 公告数周来几乎持续遭 AI 工具攻击",
         "items": [
           {
-            "tag": "hn-406",
-            "tag_label": "HN · 406 分 · 247 评论",
+            "tag": "hn-424",
+            "tag_label": "HN · 424 分 · 329 评论",
             "metrics": {
-              "score": 406,
-              "comments": 247
+              "score": 424,
+              "comments": 329
             },
-            "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+            "url": "https://www.allstate.com/serviceupdate",
             "links": [
               {
                 "label": "原文",
-                "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/"
+                "url": "https://www.allstate.com/serviceupdate"
               },
               {
-                "label": "HN 讨论 (247 评论)",
-                "url": "https://news.ycombinator.com/item?id=50914441"
+                "label": "HN 讨论 (329 评论)",
+                "url": "https://news.ycombinator.com/item?id=50921788"
               }
             ],
-            "title": "Krebs：ARTEX 等 AI 攻击平台不靠零日，而是快速找出企业埋着的「技术债」",
-            "body_html": "FBI 和多家安全公司警告，基于 AI 的自动渗透测试工具 ARTEX（2026 年 7 月发布在 GitHub）带来一波入侵；作者 10 月下架代码时，它已被并入或分叉成几十个开源变体。用户用自然语言下指令，平台就会启动多个 agent，探测目标及其供应商和合作伙伴：打未修补的系统、密码喷洒、翻员工公开提交里泄露的 API 密钥。<br>FBI 说它尤其擅长攻击「关注度更低的外围系统」：合作伙伴门户、移动后端、遗留服务和第三方集成。文章的论点是，AI 把枚举和利用阶段自动化后，小团伙也能并发作战，「靠攻击者人手不够来保安全」的假设失效了。"
+            "title": "Allstate CEO 致客户：数周来几乎持续遭受 AI 攻击工具冲击，只能滚动下线系统",
+            "body_html": "美国保险公司 Allstate 在官网发布 12 月 15 日的 CEO 公告：过去几周，公司「几乎持续不断」地受到专门用来入侵或瘫痪技术系统的 AI 工具攻击，为加强防御不得不滚动下线部分系统，其中包括支撑客服的系统。<br>公司启用了理赔和客服的备用流程，撤销滞纳金、恢复已过期的保单，承诺赔偿受影响客户的损失，并表示会推动对 AI 的「适当监管」。FAQ 没有说明是否有敏感信息被访问，只说如有会提供个性化支持，并预计威胁会长期持续。HN 高赞评论认为大公司都在经历同样的事，Allstate 只是更坦白。"
           }
         ]
       },
       {
-        "emoji": "💸",
-        "title": "成本与模型：AI 订阅从便宜到限额、Grafana 开源可观测性模型",
+        "emoji": "💻",
+        "title": "模型与工作方式：DeepSeek Flash 新版编码基准、「找问题」研究、AI 输出的核验成本",
         "items": [
           {
-            "tag": "hn-355",
-            "tag_label": "HN · 355 分 · 401 评论",
+            "tag": "hn-212",
+            "tag_label": "HN · 212 分 · 86 评论",
             "metrics": {
-              "score": 355,
-              "comments": 401
+              "score": 212,
+              "comments": 86
             },
-            "url": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/",
+            "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark",
             "links": [
               {
                 "label": "原文",
-                "url": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/"
+                "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark"
               },
               {
-                "label": "HN 讨论 (401 评论)",
-                "url": "https://news.ycombinator.com/item?id=50911359"
+                "label": "HN 讨论 (86 评论)",
+                "url": "https://news.ycombinator.com/item?id=50922254"
               }
             ],
-            "title": "ThePricer：AI 很便宜，直到我们离不开它；四家主流服务都没写明每周给多少 token",
-            "body_html": "文章梳理了 2022 年以来的定价演变：2025 年 8 月 Anthropic 推出每周限额；2026 年 5 月 Google 改为按算力计量；6 月 xAI 推出共享的 SuperGrok 每周额度；12 月 OpenAI 把 ChatGPT 高级功能与 Codex 合并为共享额度。作者检查的四家服务，没有一家的消费者政策写明每周能用多少 token。<br>文中引用 Anthropic 12 月 7 日的研究：960 名尚未使用 AI 编码助手的研究者中，400 人获赠两个月 Claude Max，结束后 31% 付费，对照组只有 14%。Gallup 8 月调查显示，频繁使用 AI 的员工中 33% 感到被期望逼着用（不常用者 17%）。",
+            "title": "Requesty 编码基准：DeepSeek V4.1 Flash 1214 解决 87.6% 任务并列第 4，每个已解决任务仅 0.13 美元",
+            "body_html": "Requesty 用自家 Go 后端的 129 个真实改动做基准：隐藏测试判分，同一 agent 框架，每题 80 回合上限，成本按实际账单计。DeepSeek V4.1 Flash 1214 解决 113 个（87.6%），与 Claude Sonnet 5.5、GPT-6 Astra 并列 36 个模型中的第 4；整轮花费 14.86 美元，每个已解决任务 0.13 美元，排在前面的三个模型每个已解决任务贵 7.7 到 30 倍。<br>相比上一版 1017，总体多解 15 个百分点，提升几乎都在难题上：xhard 从 47% 到 83%，xtreme 从 28% 到 56%；在两版都解出的任务上中位回合数 22 对 26，靠多跑命令（多 43%）而不是多读文件（少 33%）来验证。提示缓存覆盖约 96.6% 的输入，不缓存的话同样的 token 要 76.10 美元。",
             "chart": {
               "type": "bar",
-              "title": "获赠两个月 Claude Max 后的付费率",
-              "unit": "%",
-              "source": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/",
+              "title": "Requesty 编码基准前六名（解决率 92.2%–87.6%）每个已解决任务成本",
+              "unit": "美元",
+              "source": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark",
               "series": [
                 {
-                  "label": "获赠组（400 人）",
-                  "value": 31
+                  "label": "Opus 5.5",
+                  "value": 1.01
                 },
                 {
-                  "label": "对照组（560 人）",
-                  "value": 14
+                  "label": "Fable 5.1",
+                  "value": 3.9
+                },
+                {
+                  "label": "Gemini 4 Argon",
+                  "value": 2.43
+                },
+                {
+                  "label": "DeepSeek 1214",
+                  "value": 0.13
+                },
+                {
+                  "label": "Sonnet 5.5",
+                  "value": 0.59
+                },
+                {
+                  "label": "GPT-6 Astra",
+                  "value": 2.4
                 }
               ]
             }
           },
           {
-            "tag": "hn-354",
-            "tag_label": "HN · 354 分 · 28 评论",
+            "tag": "hn-378",
+            "tag_label": "HN · 378 分 · 168 评论",
             "metrics": {
-              "score": 354,
-              "comments": 28
+              "score": 378,
+              "comments": 168
             },
-            "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+            "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
             "links": [
               {
                 "label": "原文",
-                "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/"
+                "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/"
               },
               {
-                "label": "HN 讨论 (28 评论)",
-                "url": "https://news.ycombinator.com/item?id=50843120"
+                "label": "HN 讨论 (168 评论)",
+                "url": "https://news.ycombinator.com/item?id=50921804"
               }
             ],
-            "title": "Grafana 开源可自托管的可观测性模型 O11y-1 Flash，并推出判断 agent 是否完成任务的 Gavel-1",
-            "body_html": "Grafana 用 Grafana Assistant 完整工作会话中的 11,976 条助手回合样本微调 Qwen3.8-27B，得到 O11y-1 Flash（Apache 2.0 开放权重），可在自有基础设施上建仪表盘、写查询、排查事故，遥测数据不必发给第三方 API。在公开的 o11y-bench 上，它三次尝试全对 52/64 题（81.3%），排行榜上最好的 Qwen3.8-27B 结果为 41/64（64.1%）。<br>Gavel-1 是一组决策模型，读 agent 对话并给出失败、部分成功或通过的概率，用来在不逐条阅读的情况下找出「看起来正常但答错了」的会话；其中 Flash 和 Nano 两个小模型为开放权重。",
-            "chart": {
-              "type": "bar",
-              "title": "o11y-bench 三次全对率",
-              "unit": "%",
-              "source": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
-              "series": [
-                {
-                  "label": "O11y-1 Flash",
-                  "value": 81.3
-                },
-                {
-                  "label": "Qwen3.8-27B 最佳",
-                  "value": 64.1
-                }
-              ]
-            }
+            "title": "fast.ai：AI 的训练和使用方式，与 50 年「找问题」研究的结论相反",
+            "body_html": "文章基于作者在 NeurIPS 2026 教育分会的特邀主题演讲。核心论点：解决问题最难的部分往往是先找到对的问题，而现有模型被训练成接收定义清楚、约束明确的问题再输出答案。<br>文中引用 1960 年代 Getzels 与 Csikszentmihalyi 对艺术学生的研究：在 1 小时里花更多时间（有人用到 50 分钟）反复挑选、摆放静物的「找问题者」，作品被评为更有原创性，五年后的职业也更成功；分子生物学和工业设计领域的研究同样发现，问题空间与解空间是协同演化的。作者担心当前 AI「在一个并不包含我们最需要之物的子空间里自信地优化」，并介绍 Answer.AI 的 SolveIt 用小步迭代来贴近这种协同。"
+          },
+          {
+            "tag": "hn-948",
+            "tag_label": "HN · 948 分 · 432 评论",
+            "metrics": {
+              "score": 948,
+              "comments": 432
+            },
+            "url": "https://news.ycombinator.com/item?id=50927814",
+            "links": [
+              {
+                "label": "HN 讨论 (432 评论)",
+                "url": "https://news.ycombinator.com/item?id=50927814"
+              }
+            ],
+            "title": "Ask HN 热帖：「我不想看你的 Claude 输出」",
+            "body_html": "一位用户发帖抱怨，越来越多人把 Claude 生成的大段文字直接丢给他，再附上「这说得通吗？」「有什么需要我们跟进的吗？」，等于让他替别人核验 AI 输出、凭空领到工作。帖子措辞激烈，但戳中了很多人：发出 AI 内容的人自己没读懂，核验成本就转嫁给了接收方。不到一天拿到 900 多分、400 多条评论。"
           }
         ]
       }

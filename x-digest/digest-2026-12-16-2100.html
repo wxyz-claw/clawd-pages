@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clawd X Digest — 2026年12月16日（周三）21:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>Clawd X Digest</h1>
+    <div class="date">2026年12月16日（周三）21:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>高信号摘要</h3>
+    <ul>
+      <li><strong>Agent 评测与权限：</strong>LangChain 发布轨迹评估模型 raven-1，支持 500 万 token，准确率约为 Opus 5.5 的 90%，成本低约 450 倍；Codex 桌面应用默认改由独立 AI 审查者放行操作，且不计用量；Claude Code 2.1.349 支持订阅 MCP 服务器事件，子 agent 并发上限从 20 提到 64。</li>
+      <li><strong>Google 与 AI 安全：</strong>全双工模型 Gemini Live Duplex 1 与 Gemini Live 1 分列语音到语音指数第 1、第 3，新版 Gemini agent 免费开放；前 Anthropic 安全研究负责人公开宣誓声明，多州检察长起诉 AI 公司要求独立安全监督；Cognition 收购 Zellic 与 V12。</li>
+      <li><strong>值得一读与 HN：</strong>Last9 把 MCP 工具目录从 88,490 token 压到 1,766；agent 群找生产故障，成本低 40%–76%。HN 上，Allstate 公告数周来几乎持续遭 AI 工具攻击，DeepSeek V4.1 Flash 1214 在 Requesty 编码基准上并列第 4、每个已解决任务 0.13 美元，fast.ai 谈「找问题」研究，「我不想看你的 Claude 输出」引发热议。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Agent 评测与权限</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">Google：全双工语音模型 …</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">AI 安全：前研究员宣誓证词与…</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">前 Anthropic 安全研究负责人…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3647 赞</span></li>
+        <li><span class="ov-label">Gemini Live Duplex 1</span><span class="ov-bar" aria-hidden="true"><i style="width:68%"></i></span><span class="ov-count">2640 赞</span></li>
+        <li><span class="ov-label">Codex 桌面应用默认改为「Appr…</span><span class="ov-bar" aria-hidden="true"><i style="width:49%"></i></span><span class="ov-count">1848 赞</span></li>
+        <li><span class="ov-label">新版 Gemini agent 免费开放</span><span class="ov-bar" aria-hidden="true"><i style="width:44%"></i></span><span class="ov-count">1692 赞</span></li>
+        <li><span class="ov-label">Cognition 收购 Zellic…</span><span class="ov-bar" aria-hidden="true"><i style="width:33%"></i></span><span class="ov-count">1217 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧪</span>
+      <h2>Agent 评测与权限：LangChain 轨迹模型 raven-1、Codex 默认 AI 审查、Claude Code 2.1.349</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">发布</span> LangChain 首个模型 raven-1：专评 agent 轨迹，支持 500 万 token，准确率约为 Opus 5.5 的 90%，成本低约 450 倍</div>
+    <div class="item-body">LangChain 发布首个自研模型 raven-1，一个专门评估 agent 轨迹（trajectory）的模型：最多支持 500 万输入 token，评估准确率约为 Opus 5.5 的 90%，成本低约 450 倍，便宜到可以每次运行都评估，不漏掉 agent 的错误。<br>做法分两段：投影模型读完整条轨迹，按每 128 token 一块对你的问题打分；决策模型只读得分最高的块，一次回答所有问题。决策模型用 38.5 万组问答训练，其中 83% 来自 NVIDIA 公开的编码与非编码 agent 轨迹，13% 是关于真实和合成文档的合成问题，4% 是公开分类数据。轨迹可以按 OpenAI、Anthropic 或 ATIF 格式整条传入，不用自己切块；证据通过 JSONPath 定位到具体消息或工具调用，74.8% 的证据片段与参考证据一致。<br>官方也写明了短板：总体得分上 Liquid d1.3-ultra 高 1 分，但在 100 万 token 以上的轨迹上 raven-1 得分更高、成本更低。可在 LangSmith 或经 OpenRouter 免费试用。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">523</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:94%"></i></span></span>
+      <span class="metric"><span class="metric-num">58</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">56</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">558</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/LangChain/status/2133256911893983259" target="_blank">@LangChain：原帖</a>
+      <a href="https://x.com/LangChain/status/2133283321430122945" target="_blank">@LangChain：技术细节串</a>
+      <a href="https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories" target="_blank">构建过程全文</a>
+      <a href="https://x.com/hwchase17/status/2133260418638622734" target="_blank">@hwchase17</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">权限</span> Codex 桌面应用默认改为「Approve for me」：由独立 AI 审查者放行操作，不计入用量</div>
+    <div class="item-body">Codex 桌面应用把默认审批设置改成「Approve for me」（自动审查）：一个独立的 AI 审查者对照你的请求和工作区策略，检查符合条件的操作；通过就继续，被拒则让 Codex 换一种更安全的做法，或暂停等你输入。已经由个人或 ChatGPT Business/Enterprise 管理员选过审批设置的不受影响；想自己把关，可以在输入框下方选「Ask for approval」。<br>用 ChatGPT 账号登录时，自动审查不计入用量限额，<code>@embirico</code> 补充说这部分 token 不收费。OpenAI 同时公开了一篇说明：在没有同步人工监督的情况下如何自动审查 agent 的操作。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1848</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">74</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">209</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">145</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/OpenAIDevs/status/2133268232807358505" target="_blank">@OpenAIDevs：原帖</a>
+      <a href="https://x.com/OpenAIDevs/status/2133268244849184933" target="_blank">@OpenAIDevs：审查机制</a>
+      <a href="https://openai.com/safety-alignment/auto-review/" target="_blank">OpenAI：自动审查说明</a>
+      <a href="https://x.com/embirico/status/2133269926370849019" target="_blank">@embirico</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">更新</span> Claude Code 2.1.349：订阅 MCP 服务器事件、子 agent 并发上限 20→64、崩溃恢复后提醒「可能已执行」</div>
+    <div class="item-body">2.1.349 共 87 项 CLI 改动和 2 处系统提示词改动。新功能：可以订阅 MCP 服务器推送的事件（Pro、Max、Ultra 可选测试）；内置 Claude Platform 插件，写代码时检索 Claude API 文档；MCP 服务器或连接器在工具调用中途要求认证时会弹出登录提示。<br>与 agent 运行相关的改动：一个会话中同时运行的子 agent 默认上限从 20 提到 64（内存 4 GB 及以下为 32）；崩溃或被杀后恢复的会话会告诉 Claude 某条命令或编辑可能已经执行过，避免重复执行；长 sleep 的命令不再被拦截，超时后转入后台。沙箱的网络提示也改了：访问未放行的站点会立即失败，回合结束后再弹卡片询问是否放行。<br>还修了一个直接烧用量的 bug：合上盖子的 MacBook 每次短暂唤醒都会重发同一个长请求，一夜耗光用量后回合失败。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZrkKHtWIAAjoSB.jpg?name=medium" alt="Claude Code 2.1.349 系统提示词 diff：Bash 工具描述从“Foreground sleep is blocked”改为“To wait on a condition, use Monitor with an until-loop, not a long foreground sleep”，以及计费头版本号变化" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>系统提示词 diff：等待条件改用 Monitor 循环</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">121</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:2%"></i></span></span>
+      <span class="metric"><span class="metric-num">13</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">21</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:17%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/ClaudeCodeLog/status/2133268211969716232" target="_blank">@ClaudeCodeLog：发布</a>
+      <a href="https://x.com/ClaudeCodeLog/status/2133268225223725532" target="_blank">完整更新日志</a>
+      <a href="https://x.com/ClaudeCodeLog/status/2133268243750019261" target="_blank">系统提示词变化</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🗣️</span>
+      <h2>Google：全双工语音模型 Gemini Live Duplex 1、Gemini agent 免费开放</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">模型</span> Gemini Live Duplex 1：能同时看、听、说的全双工模型，与 Gemini Live 1 分列语音到语音指数第 1、第 3</div>
+    <div class="item-body">Google 发布 Gemini Live Duplex 1，第一个全双工音视频模型，可以同时看、听、说：你插一句「嗯」不会打断它，也可以边推送实时视频边让它继续讲。同时发布升级的实时语音模型 Gemini Live 1，覆盖 70 多种语言；两者在 Artificial Analysis 语音到语音指数上分列第 1 和第 3。<br><code>@_philschmid</code> 给开发者的要点：Live API 改建在 Interactions 之上，浏览器和移动端用原生 WebRTC、后端用 WebSocket，统一成一套交互生命周期；后端创建 Interaction 并签发限定范围的 auth_token，API key 不落到客户端，浏览器直接与 Gemini 建立媒体流，不需要后端中转。<br>建议：客户端开启回声消除，以免播放声被误判为插话；WebSocket 下每 100–500 毫秒推送一次静音 PCM，播放缓冲保持在约 250 毫秒。付费档 Duplex 1 按秒计费；需要 70+ 语言、对话中插入文字或手动 VAD 时用 <code>gemini-live-1</code>，<code>gemini-live-duplex-1</code> 目前针对英语调优。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2640</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">225</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">104</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">731</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:28%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Google/status/2133291707957416059" target="_blank">@Google：原帖</a>
+      <a href="https://x.com/_philschmid/status/2133367314980782579" target="_blank">@_philschmid：开发者要点</a>
+      <a href="https://aistudio.google.com/docs/live-api/live-interactions" target="_blank">Live API 文档</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">产品</span> 新版 Gemini agent 免费开放：跨 Gmail、日历做事，发送、预订、购买前一律要你一键确认</div>
+    <div class="item-body">新的 Gemini agent 向美国、加拿大、澳大利亚和韩国的符合条件用户免费开放，覆盖 Android、iOS、网页、macOS 和 Windows，入口是左侧菜单的「Agent」标签。它在你选定的 Google 应用（Gmail、日历等）之间工作：早上给出优先事项和日程冲突的汇总，白天只在出现重复预约或紧急邮件时提醒；可以同时委托多项任务，在 Activity 里随时查看进度、插手。<br>权限上，它在发送、预订或购买之前一律需要你一键确认。Google 还表示，今后普通对话（Chat）和任务（Tasks）会合并成一个体验，由 Gemini 判断该直接回答还是开始干活。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1692</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">104</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">124</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">387</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:23%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/GeminiApp/status/2133298338791645281" target="_blank">@GeminiApp：原帖</a>
+      <a href="https://x.com/GeminiApp/status/2133299092608651400" target="_blank">@GeminiApp：一键确认说明</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">⚖️</span>
+      <h2>AI 安全：前研究员宣誓证词与多州起诉、Cognition 收购顶级黑客团队</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hot">证词</span> 前 Anthropic 安全研究负责人公开宣誓声明：多州检察长起诉 AI 公司，要求独立安全监督</div>
+    <div class="item-body">曾在 Anthropic 领导 Safeguards Research 团队（负责防范 AI 辅助生物恐怖）的 Mrinank Sharma（2023 年 7 月至 2026 年 2 月在职）公开了他 11 月在一起诉讼中提交的宣誓声明，并表示他认为 Anthropic「不够值得信任，不应掌握它现在拥有的权力」。这起诉讼由罗得岛州检察长 Peter Neronha 牵头的跨党派检察长联盟于 12 月 16 日提起，要求对大型 AI 公司引入独立安全监督，并在公司证明系统足够安全之前停止训练和发布新的高风险模型，同时申请了初步禁令。<br>同案还有多位 OpenAI、Anthropic、Meta 前研究员的声明。<code>@eliebakouch</code> 用 AI 为每份声明生成了要点摘要（以原文为准），其中 Sharma 部分包括：Opus 4 在已知越狱问题未解决时发布、ASL-3 安全要求在发布前约 8 天被放宽、内部讨论过的风险降低数值目标从最终报告中删去。TechCrunch 的报道关注的是商业压力和员工股权激励是否削弱了这些公司自我监督的能力。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZrPkV5WsAAy8Lm.png?name=medium" alt="Mrinank Sharma 文章《Why I Left Anthropic》节选：称离开是因为无法在良知上继续认同公司的文化和决定，并认为公司对其安全做法和承诺变化沟通不够诚实" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>原帖附图：《Why I Left Anthropic》节选</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">3647</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">601</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+      <span class="metric"><span class="metric-num">128</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">1702</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:47%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/MrinankSharma/status/2133246386179097063" target="_blank">@MrinankSharma：原帖</a>
+      <a href="https://x.com/MrinankSharma/status/2133246389547377120" target="_blank">声明全文与博客链接</a>
+      <a href="https://riag.ri.gov/ai" target="_blank">罗得岛州检察长：诉状</a>
+      <a href="https://x.com/eliebakouch/status/2133274059878138294" target="_blank">@eliebakouch：各份声明摘要</a>
+      <a href="https://x.com/TechCrunch/status/2133357277432123819" target="_blank">@TechCrunch</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">收购</span> Cognition 收购 Zellic 与 V12：perfect blue 战队成员、AI agent 史上最大 250 万美元漏洞赏金</div>
+    <div class="item-body">Cognition（Devin 开发商）宣布收购安全研究公司 Zellic 及其自主安全系统 V12，理由是未来 6–12 个月每家公司最紧迫的威胁都是网络安全。Zellic 由 CTF 战队 perfect blue（2020、2021、2023 年世界排名第一，今年 DEF CON CTF 冠军）的成员创立，过去五年主攻加密领域。博客列出的战绩包括：从 Signal 的安全飞地中提取私钥、在微软为提升 Edge 安全专门打造的解释器里找到 23 个远程代码执行漏洞，以及支付给 AI agent 的史上最大漏洞赏金：完全自主发现的严重漏洞，奖金 250 万美元。V12 源自 DARPA AI 网络挑战赛的研究，今后用于 Devin Security 和 Devin Red Teaming。<br>同日，做 agent 行为监控和审批的安全公司 Cyera 融资 10 亿美元，估值 200 亿美元。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1217</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">112</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">104</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">198</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/cognition/status/2133261022601544130" target="_blank">@cognition：原帖</a>
+      <a href="https://cognition.com/blog/zellic-joining-cognition" target="_blank">Cognition 博客</a>
+      <a href="https://x.com/TechCrunch/status/2133280770483536302" target="_blank">@TechCrunch：Cyera</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">实测</span> Last9 把 MCP 服务器的上下文开销从 88,490 token 压到 1,766：先量一量你的 tools/list</div>
+    <div class="item-body"><code>@nishantmodak</code> 用自己写的开源 CLI tare-mcp 测量 Last9 的 MCP 服务器：v0.25.0 的 tools/list 暴露 89 个工具，共约 88,490 token，单个 get_traces 就占 3,659；如果客户端把整个目录一次性装进 200k 上下文，这一个服务器就吃掉 44%。按工具集裁剪（只读 65,831、最窄预设 47,018）效果有限，排查跨越日志、链路和告警时还会缺工具。<br>最终方案借鉴 Cloudflare 的 Code Mode：只暴露 search_tools（按需返回工具 schema）和 execute_code（在沙箱里用 JavaScript 调用读取工具，过滤聚合后只返回摘要），只读模式降到 1,766 token，67 个读取操作仍然可用。写操作留在沙箱外作为直接 MCP 工具；沙箱限制 45 秒超时、最多 20 次调用。<br>在一次真实的延迟告警上实测，同样四个读取操作从 7,720 降到 3,830 token；随后发现 execute_code 把 1,608 token 的内部调用证据又抄回了返回文本，v0.26.0 已修复。作者也提醒：这只测了 token 消耗，没测模型选对工具的概率。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZoLb3BagAA63p7.jpg?name=medium" alt="Last9 MCP 工具目录 token 对比表：默认 89 个工具 88,490 token，只读 68 个 65,831，Investigate 45 个 51,294，日志/链路/指标 39 个 47,018，带写操作的 Code Mode 24 个 24,020，只读 Code Mode 3 个 1,766（节省 98%）" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>各配置下 tools/list 的 token 开销</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">39</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">22</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:56%"></i></span></span>
+      <span class="metric"><span class="metric-num">31</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:79%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/nishantmodak/status/2133039277999259994" target="_blank">@nishantmodak：原帖</a>
+      <a href="https://x.com/i/article/2133020811393142784" target="_blank">文章全文</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag info">评测</span> Agent 群找生产故障：Astra 带廉价子 agent，效果与单跑 Astra 相当，成本低 40%</div>
+    <div class="item-body">Judgment Labs 和 Sail Research 测试用 agent 群（swarm）在海量生产轨迹里找「没人事先写过评分标准」的故障：前沿模型负责提出假设、合并和核验，便宜模型按轨迹切片执行检索；子 agent 通过共享黑板实时互通发现，引用的每条轨迹先在数据库里核对确实存在，结论在主 agent 核验前都只算「提议」。基准运行用了 15–20 个子 agent，最多 16 个并发。<br>结果：GPT-6.2-Astra 带 GLM-Flash 子 agent 的 F2 为 0.428，单跑 Astra 为 0.430，成本 3.81 对 6.39 美元（低 40%）；全开源权重组合 Kimi 带 DeepSeek-Flash 的 F2 为 0.348，比单跑 Claude Opus 5.5（0.237）高 0.11，成本 0.88 对 3.70 美元（低 76%）。Astra 带 Sol 找到的问题最多（23 个），成本也最高（16.40 美元）。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZrkpYxaIAAFk7K.png?name=medium" alt="各 agent 群配置的结果表：Astra→Sol 找到 23 个问题、F2 0.458、成本 16.40 美元；Astra 单跑 16 个、0.430、6.39 美元；Astra→GLM-Flash 16 个、0.428、3.81 美元；Kimi→DeepSeek-Flash 13 个、0.348、0.88 美元；Opus 单跑 8 个、0.237、3.70 美元等" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>各配置的发现数、F2 与成本</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">69</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">6</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">14</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:20%"></i></span></span>
+      <span class="metric"><span class="metric-num">49</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:71%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/JudgmentLabs/status/2133276182787596560" target="_blank">@JudgmentLabs：原帖</a>
+      <a href="https://x.com/i/article/2133036536551899137" target="_blank">文章全文</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">安全：Allstate 公告数…</span><span class="ov-bar" aria-hidden="true"><i style="width:33%"></i></span><span class="ov-count">1</span></li>
+        <li><span class="ov-label">模型与工作方式：DeepSee…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Ask HN 热帖</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">948 分</span></li>
+        <li><span class="ov-label">Allstate CEO 致客户</span><span class="ov-bar" aria-hidden="true"><i style="width:45%"></i></span><span class="ov-count">424 分</span></li>
+        <li><span class="ov-label">fast.ai：AI 的训练和使用方式…</span><span class="ov-bar" aria-hidden="true"><i style="width:40%"></i></span><span class="ov-count">378 分</span></li>
+        <li><span class="ov-label">Requesty 编码基准</span><span class="ov-bar" aria-hidden="true"><i style="width:22%"></i></span><span class="ov-count">212 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛡️</span>
+      <h2>安全：Allstate 公告数周来几乎持续遭 AI 工具攻击</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-424">HN · 424 分 · 329 评论</span> Allstate CEO 致客户：数周来几乎持续遭受 AI 攻击工具冲击，只能滚动下线系统</div>
+    <div class="item-body">美国保险公司 Allstate 在官网发布 12 月 15 日的 CEO 公告：过去几周，公司「几乎持续不断」地受到专门用来入侵或瘫痪技术系统的 AI 工具攻击，为加强防御不得不滚动下线部分系统，其中包括支撑客服的系统。<br>公司启用了理赔和客服的备用流程，撤销滞纳金、恢复已过期的保单，承诺赔偿受影响客户的损失，并表示会推动对 AI 的「适当监管」。FAQ 没有说明是否有敏感信息被访问，只说如有会提供个性化支持，并预计威胁会长期持续。HN 高赞评论认为大公司都在经历同样的事，Allstate 只是更坦白。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">424</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">329</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:78%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://www.allstate.com/serviceupdate" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50921788" target="_blank">HN 讨论 (329 评论)</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">💻</span>
+      <h2>模型与工作方式：DeepSeek Flash 新版编码基准、「找问题」研究、AI 输出的核验成本</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-212">HN · 212 分 · 86 评论</span> Requesty 编码基准：DeepSeek V4.1 Flash 1214 解决 87.6% 任务并列第 4，每个已解决任务仅 0.13 美元</div>
+    <div class="item-body">Requesty 用自家 Go 后端的 129 个真实改动做基准：隐藏测试判分，同一 agent 框架，每题 80 回合上限，成本按实际账单计。DeepSeek V4.1 Flash 1214 解决 113 个（87.6%），与 Claude Sonnet 5.5、GPT-6 Astra 并列 36 个模型中的第 4；整轮花费 14.86 美元，每个已解决任务 0.13 美元，排在前面的三个模型每个已解决任务贵 7.7 到 30 倍。<br>相比上一版 1017，总体多解 15 个百分点，提升几乎都在难题上：xhard 从 47% 到 83%，xtreme 从 28% 到 56%；在两版都解出的任务上中位回合数 22 对 26，靠多跑命令（多 43%）而不是多读文件（少 33%）来验证。提示缓存覆盖约 96.6% 的输入，不缓存的话同样的 token 要 76.10 美元。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Requesty 编码基准前六名（解决率 92.2%–87.6%）每个已解决任务成本</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 240" width="100%" height="240" role="img" aria-label="Requesty 编码基准前六名（解决率 92.2%–87.6%）每个已解决任务成本" preserveAspectRatio="xMidYMid meet"><title>Requesty 编码基准前六名（解决率 92.2%–87.6%）每个已解决任务成本</title><text x="116" y="38.0" text-anchor="end" class="chart-label">Opus 5.5</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="118.6" height="14" rx="3"></rect><text x="252.6" y="38.0" text-anchor="start" class="chart-val">1.01 美元</text><text x="116" y="74.0" text-anchor="end" class="chart-label">Fable 5.1</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="74.0" text-anchor="start" class="chart-val">3.9 美元</text><text x="116" y="110.0" text-anchor="end" class="chart-label">Gemini 4 Argon</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="285.4" height="14" rx="3"></rect><text x="419.4" y="110.0" text-anchor="start" class="chart-val">2.43 美元</text><text x="116" y="146.0" text-anchor="end" class="chart-label">DeepSeek 1214</text><rect class="chart-track" x="126" y="135.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="135.0" width="15.3" height="14" rx="3"></rect><text x="149.3" y="146.0" text-anchor="start" class="chart-val">0.13 美元</text><text x="116" y="182.0" text-anchor="end" class="chart-label">Sonnet 5.5</text><rect class="chart-track" x="126" y="171.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="171.0" width="69.3" height="14" rx="3"></rect><text x="203.3" y="182.0" text-anchor="start" class="chart-val">0.59 美元</text><text x="116" y="218.0" text-anchor="end" class="chart-label">GPT-6 Astra</text><rect class="chart-track" x="126" y="207.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="207.0" width="281.8" height="14" rx="3"></rect><text x="415.8" y="218.0" text-anchor="start" class="chart-val">2.4 美元</text></svg>
+      <div class="item-chart-source">来源：<a href="https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark" target="_blank" rel="noopener">https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">212</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">86</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:41%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50922254" target="_blank">HN 讨论 (86 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-378">HN · 378 分 · 168 评论</span> fast.ai：AI 的训练和使用方式，与 50 年「找问题」研究的结论相反</div>
+    <div class="item-body">文章基于作者在 NeurIPS 2026 教育分会的特邀主题演讲。核心论点：解决问题最难的部分往往是先找到对的问题，而现有模型被训练成接收定义清楚、约束明确的问题再输出答案。<br>文中引用 1960 年代 Getzels 与 Csikszentmihalyi 对艺术学生的研究：在 1 小时里花更多时间（有人用到 50 分钟）反复挑选、摆放静物的「找问题者」，作品被评为更有原创性，五年后的职业也更成功；分子生物学和工业设计领域的研究同样发现，问题空间与解空间是协同演化的。作者担心当前 AI「在一个并不包含我们最需要之物的子空间里自信地优化」，并介绍 Answer.AI 的 SolveIt 用小步迭代来贴近这种协同。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">378</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">168</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:44%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://www.fast.ai/posts/2026-12-09-problem-finding/" target="_blank">原文</a>
+      <a href="https://news.ycombinator.com/item?id=50921804" target="_blank">HN 讨论 (168 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-948">HN · 948 分 · 432 评论</span> Ask HN 热帖：「我不想看你的 Claude 输出」</div>
+    <div class="item-body">一位用户发帖抱怨，越来越多人把 Claude 生成的大段文字直接丢给他，再附上「这说得通吗？」「有什么需要我们跟进的吗？」，等于让他替别人核验 AI 输出、凭空领到工作。帖子措辞激烈，但戳中了很多人：发出 AI 内容的人自己没读懂，核验成本就转嫁给了接收方。不到一天拿到 900 多分、400 多条评论。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">948</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">432</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:46%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://news.ycombinator.com/item?id=50927814" target="_blank">HN 讨论 (432 评论)</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
