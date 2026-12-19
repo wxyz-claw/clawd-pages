@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X 动态精选 — 2026年12月19日（周六）12:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>X 动态精选</h1>
+    <div class="date">2026年12月19日（周六）12:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>本期要点</h3>
+    <ul>
+      <li>今日午间主线围绕「开源长程 Agent 模型」「Anthropic 预训练研究封锁争议」与「AI 商业化微观数据」展开：Prime Intellect 开源 284B/13B 激活参数的递归语言模型 INTELLECT-4（MIT 协议，1M 上下文，13/14 项 Agent 评测超过 DeepSeek-V4-Flash）；Bun v1.5 发布原生 AOT 编译与最高 91% 空闲 CPU 降幅；OpenAI Codex 负责人宣布周六下午重置 GPT-6.3 Astra 配额。安全与治理侧，Anthropic 联创 Sam McCandlish 宣布下代 Opus 起显式拦截 LLM 预训练研究并在训练侧限速，在 X 与 Hacker News 均引发科研自由大辩论；Victor Taelin 则从立方类型论视角拆解为何 Rattle 与编程语言终将收敛于统一逻辑底层。商业与市场方面，a16z 披露仅 6% 美国家庭为 AI 付费但每百户月支出年内飙升至 178 美元，交易员深度拆解 $ANT 纳入 Nasdaq 100 前的解禁与期权结构。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">模型发布与工具链突破</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">AI 安全、防护与形式化验证</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">Agent 工程、基础设施与实战</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">市场与商业化数据</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">OpenAI Codex 负责人回应社…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2.6万 赞</span></li>
+        <li><span class="ov-label">Anthropic 扩大 AI 研究防护</span><span class="ov-bar" aria-hidden="true"><i style="width:35%"></i></span><span class="ov-count">5155 赞</span></li>
+        <li><span class="ov-label">Starlink 确认 2027 年推…</span><span class="ov-bar" aria-hidden="true"><i style="width:14%"></i></span><span class="ov-count">3342 赞</span></li>
+        <li><span class="ov-label">a16z 消费者 AI 账单</span><span class="ov-bar" aria-hidden="true"><i style="width:10%"></i></span><span class="ov-count">2503 赞</span></li>
+        <li><span class="ov-label">Prime Intellect 开源 …</span><span class="ov-bar" aria-hidden="true"><i style="width:8%"></i></span><span class="ov-count">2191 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🚀</span>
+      <h2>模型发布与工具链突破</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag release">模型开源 · Prime Intellect</span> Prime Intellect 开源 INTELLECT-4：284B/13B 激活 MoE 递归语言模型，13/14 项 Agent 评测超 DeepSeek-V4-Flash</div>
+    <div class="item-body">Prime Intellect 以 <strong>MIT 协议</strong>开源 <strong>INTELLECT-4</strong>（总参数 284B、激活参数 13B、支持 <strong>1M 上下文窗口</strong>），基于 DeepSeek-V4-Flash 基座完整自研数据生成、SFT 与异步强化学习后训练，并与多智能体框架 Prime Agent 协同设计。<br>模型原生按递归语言模型（RLM）训练，可在持久 Python 内核中通过代码调工具、派发子 Agent 并自主压缩上下文以突破窗口上限；官方披露其在 <strong>14 项 Agent 评测中有 13 项超过 DeepSeek-V4-Flash</strong>，现已在 Hugging Face 开源并可在 Prime Agent 与 OpenRouter 免费试用。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZ3_Lq_bkAA6G6w.jpg?name=medium" alt="INTELLECT-4 评测结果与核心特性总览图" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>INTELLECT-4 在 14 项 Agent 评测中的表现与架构概览（来源：@johannes_hage）</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2191</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">239</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">176</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">1030</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:47%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/PrimeIntellect/status/2134141352564969675" target="_blank">@PrimeIntellect 发布</a>
+      <a href="https://x.com/johannes_hage/status/2134148372563185700" target="_blank">评测摘要</a>
+      <a href="https://www.primeintellect.ai/blog/intellect-4" target="_blank">官方博客</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag release">工具链 · Bun</span> Bun v1.5 发布：bun compile 支持 JS/TS 原生 AOT 编译机器码，空闲 CPU 占用直降 71%–91%</div>
+    <div class="item-body">JavaScript 运行时 <strong>Bun v1.5</strong> 正式发布，带来多项底层性能与工程化升级：全新 <code>bun compile</code> 可将 JavaScript 与 TypeScript 预先编译（AOT）为原生机器码；内置极速且兼容 ESLint 的 <code>bun lint</code>，以及面向 <strong>TypeScript 7.1</strong> 的 <code>bun check</code>。<br>此外，新版本将空闲状态下的 CPU 占用大幅压低 <strong>71%–91%</strong>，并在 <code>Bun.Archive</code> 中原生支持 <code>.zip</code> 归档处理，现有用户可直接通过 <code>bun upgrade</code> 升级。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1914</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">171</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">45</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:2%"></i></span></span>
+      <span class="metric"><span class="metric-num">312</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/bunjavascript/status/2134049880582865239" target="_blank">@bunjavascript 原帖</a>
+      <a href="https://bun.com/blog/bun-v1.5" target="_blank">发布说明</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag release">产品动态 · OpenAI Codex</span> OpenAI Codex 负责人回应社区呼声：GPT-6.3 Astra 配额重置将于周六 16:00 PST 前推送</div>
+    <div class="item-body">随着大量开发者将 <strong>GPT-6.3 Astra</strong> 设为 Codex 日常主力编码模型，额度消耗引发集中反馈。OpenAI Codex 负责人 <strong>@thsottiaux</strong> 正式拍板回应，确认将于周六太平洋时间 <strong>16:00（美东 19:00）前</strong>向用户推送一轮配额重置，原帖互动迅速突破 2.5 万赞。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2.6万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1450</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">3336</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+      <span class="metric"><span class="metric-num">2056</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thsottiaux/status/2134162240869916889" target="_blank">@thsottiaux 原帖</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛡️</span>
+      <h2>AI 安全、防护与形式化验证</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag security">安全策略 · Anthropic</span> Anthropic 扩大 AI 研究防护：下代 Opus 起显式拦截 LLM 预训练研究，引发开源与科研界激辩</div>
+    <div class="item-body">Anthropic 联合创始人兼负责任扩展官 <strong>Sam McCandlish</strong> 宣布，从下一代 Opus 模型起将对 <strong>LLM 预训练研究</strong>实施显式拦截——消费端 App 触发后自动回退至旧版 Claude，API 开发者可自主选择是否开启回退；同时披露自 <strong>Fable 5.2</strong> 起已在训练侧放缓公开模型在 LLM 研究能力上的增速，以防其大幅超越 Opus 5.5。<br>几乎同期，Claude 研究员 <strong>@__alpoge__</strong>（1.4 万赞）也公开确认 Claude 数周前已在密码学及相关数学领域部署严格内外防护。新规承认可能误伤部分合规研究，随即在开发者社区与 HN 引爆关于科研自由与商业壁垒的激烈争论。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">5155</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">837</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+      <span class="metric"><span class="metric-num">4839</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:94%"></i></span></span>
+      <span class="metric"><span class="metric-num">5156</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Sam_McCandlish/status/2134118897267728668" target="_blank">@Sam_McCandlish 公告</a>
+      <a href="https://x.com/__alpoge__/status/2134034224642773475" target="_blank">@__alpoge__ 密码学防护说明</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag research">形式化验证 · 类型论</span> Victor Taelin 拆解 Rattle 与编程语言终局：没有语言会「赢」，立方类型论才是 AI 时代的底层分水岭</div>
+    <div class="item-body">针对 Anthropic 开源验证语言 <strong>Rattle</strong> 引发的「Lean 或 Rust 会被淘汰」争论，Bend/HVM 作者 <strong>Victor Taelin</strong> 撰文指出：当 AI 成为通用语言翻译器，编程语言作为独立品类会像打字机一样过时，算法与证明的底层表示终将收敛到<strong>类型论（Type Theory）</strong>，语法差异只是表层糖衣。<br>他进一步指出，真正无法靠翻译抹平的分歧在于「等式公理」——Bend 与 Lean 均未原生支持函数外延性与单价性（Univalence），过去只有依托<strong>立方类型论（Cubical Type Theory）</strong>的 Agda 具备这一能力，而 Rattle 是第二个将这一数学统一底座带入工程落地的语言。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">775</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">61</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">51</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">415</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:54%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/VictorTaelin/status/2134063086977888339" target="_blank">@VictorTaelin 长文</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag security">网络安全 · Agent 攻防</span> AI 攻防反差动态：电子游戏诱饵让黑客 Agent 2 小时任务分心 104 分钟；Quest Diagnostics 数据泄露波及 245 万人</div>
+    <div class="item-body">网络安全现实压力持续升温：美国大型医疗检测公司 <strong>Quest Diagnostics</strong> 披露 10 月遭遇网络入侵，约 <strong>245 万人</strong>受影响，社保号、医疗诊断代码与化验结果恐遭泄露，同日多家美国银行高管亦预警针对金融系统的 AI 网络攻击。<br>而在防御研究侧出现极具反差的一幕：研究人员发现可在渗透环境中用电子游戏分散 AI 攻击 Agent 的注意力，其中一个 Agent 在 <strong>2 小时（120 分钟）</strong>的攻击任务中竟花掉 <strong>104 分钟</strong>沉迷玩游戏。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">AI 攻击 Agent 渗透任务时长 vs 沉迷电子游戏耗时（分钟）</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="AI 攻击 Agent 渗透任务时长 vs 沉迷电子游戏耗时（分钟）" preserveAspectRatio="xMidYMid meet"><title>AI 攻击 Agent 渗透任务时长 vs 沉迷电子游戏耗时（分钟）</title><text x="116" y="38.0" text-anchor="end" class="chart-label">任务总时长</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">120 分钟 (2h)</text><text x="116" y="74.0" text-anchor="end" class="chart-label">打游戏耗时</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="396.9" height="14" rx="3"></rect><text x="530.9" y="74.0" text-anchor="start" class="chart-val">104 分钟</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/WatcherGuru/status/2134319742618120638" target="_blank" rel="noopener">https://x.com/WatcherGuru/status/2134319742618120638</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1365</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">107</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">220</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+      <span class="metric"><span class="metric-num">115</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2134319742618120638" target="_blank">游戏分心实验</a>
+      <a href="https://x.com/WatcherGuru/status/2134326251305488810" target="_blank">Quest Diagnostics 泄露</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">⚙️</span>
+      <h2>Agent 工程、基础设施与实战</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag workflow">工作流 · OpenAI 内部工具</span> OpenAI 内部视频自动化剪辑工具 Cutroom 首次公开：Codex + DaVinci Resolve 构建评审回传闭环</div>
+    <div class="item-body">获 <code>@OpenAIDevs</code> 官方转发，OpenAI 工程师 <strong>@chefbrent</strong> 首次公开其为团队打造的内部视频自动化剪辑工具 <strong>Cutroom</strong>（收藏数高达 1,833）。<br>该工具的核心亮点是打通了视频审片反馈闭环，能将审阅意见自动回传至原始编辑会话继续迭代；作者同时透露其最初原型诞生于去年夏天——通过自研 <strong>DaVinci Resolve 插件</strong>接入 <strong>Codex</strong>，实现脱离电脑远程推进视频剪辑。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1301</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:71%"></i></span></span>
+      <span class="metric"><span class="metric-num">76</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">102</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">1833</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/chefbrent/status/2134098397699231957" target="_blank">@chefbrent 演示原帖</a>
+      <a href="https://x.com/chefbrent/status/2134254256060264831" target="_blank">起源背景</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag agent">架构洞察 · a16z</span> a16z NeurIPS 悉尼复盘：Agent 框架迎来「苦涩教训」，把 Harness 控制权交还模型、把 Eval 做成核心基建</div>
+    <div class="item-body">刚结束悉尼 2 万人规模 NeurIPS 参会的 a16z 合伙人 <strong>Guido Appenzeller</strong> 与 <strong>Yoko Li</strong> 复盘了全场最高频议题——自我改进模型（Self-improving models）。<br>两人给出两条高度一致的工程判断：一是 Agent 外壳框架（Harness）正迎来「苦涩教训」，<strong>把框架控制权交还给模型自身</strong>往往表现更好；二是自我改进只有在具备高质量评测（Evals）的领域才能成立，因此<strong>评测基础设施</strong>将成为下一阶段的核心瓶颈。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">84</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">16</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:19%"></i></span></span>
+      <span class="metric"><span class="metric-num">51</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:61%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/a16z/status/2134023639947194788" target="_blank">@a16z 访谈原帖</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag infra">通信基建 · Starlink</span> Starlink 确认 2027 年推近千兆（~1,000 Mbps）宽带，由 Starship 发射的 V3 卫星驱动</div>
+    <div class="item-body">Starlink 工程负责人 <strong>Michael Nicolls</strong> 确认，依托正在通过 Starship 发射入轨的下一代 <strong>V3 卫星</strong>所带来的更宽频谱带宽，Starlink 将从 <strong>2027 年</strong>起面向家庭与企业用户提供接近 <strong>1,000 Mbps（近千兆）</strong>的接入速率，马斯克随后转发确认带宽升级路线图。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">3342</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">358</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">471</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+      <span class="metric"><span class="metric-num">84</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/elonmusk/status/2134323945314886002" target="_blank">@elonmusk 转发</a>
+      <a href="https://x.com/michaelnicollsx/status/2134323388844011738" target="_blank">@michaelnicollsx 说明</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">📈</span>
+      <h2>市场与商业化数据</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag market">消费数据 · a16z</span> a16z 消费者 AI 账单：仅 6% 美国家庭付费，但每百户月支出年内飙升至 178 美元，新增份额三强剧烈轮动</div>
+    <div class="item-body">a16z 最新 <em>Charts of the Week</em> 显示，目前仅有 <strong>6% 的美国家庭</strong>为 AI 服务付费（付费家庭月均约 30 美元），但整体每 100 户月支出已从 1 月的 <strong>67 美元</strong>飙升至 <strong>178 美元</strong>（增长约 1.66 倍），表明重度付费用户正在迅速扩增。<br>新增消费份额随模型发布节奏剧烈轮动：1 月 ChatGPT 占 <strong>38%</strong>，2–5 月 Claude 一度冲至 <strong>79%</strong>，6 月 Gemini 拿下 <strong>55%</strong>，7–10 月 ChatGPT 反弹至最高 <strong>92%</strong>，11 月 Gemini 再度领跑占 <strong>51%</strong>；全年累计 ChatGPT 略超半数。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZ13hwRasAEgKWR.jpg?name=medium" alt="美国家庭 AI 付费渗透率与每百户月支出趋势图" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>美国家庭 AI 付费率（6%）与每百户月支出变化（来源：@a16z）</figcaption>
+    </figure>
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZ2sJrUbUAABaK-.jpg?name=medium" alt="ChatGPT、Claude、Gemini 月度新增消费者 AI 支出份额变化图" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>2026 年逐月新增消费者 AI 支出份额轮动（来源：@a16z）</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2503</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">360</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+      <span class="metric"><span class="metric-num">228</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">548</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:22%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/a16z/status/2133993223169380440" target="_blank">家庭付费率</a>
+      <a href="https://x.com/a16z/status/2134051083584692444" target="_blank">月度新增份额</a>
+      <a href="https://www.a16z.news/p/charts-of-the-break-peering-into" target="_blank">Charts of the Week</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag market">个股与期权 · $ANT</span> $ANT 下周纳入 Nasdaq 100 前的筹码与期权拆解：两轮共 6.2 亿股解禁、0.34% 融券利率与 2.2 亿美元领口期权</div>
+    <div class="item-body">在 Anthropic（<code>$ANT</code>）市值突破 2 万亿美元、下周纳入 Nasdaq 100 前夕，交易员 <strong>@Balder13946731</strong> 结合盘面与期权链给出偏空结构拆解：周五尾盘被动资金抢筹十余分钟拉升 <strong>7%</strong> 后利多兑现；空头持仓仅 <strong>1.1 亿股</strong>且融券利率低至 <strong>0.34%</strong>，而 12/15 与 1/5 两轮解禁各达 <strong>3.1 亿股</strong>，缺乏轧空基础。<br>期权面上，GEX 峰值位于 <strong>155</strong> 形成上方 Call Wall（正 Gamma 区间迫使做市商逢高卖出对冲），并观测到 <strong>2.2 亿美元</strong>大户买入 1.5 万手 120 Put 同时卖出 1.5 万手 220 Call，将收益锁定在 117.5–217.5 区间。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZ4jXa4bQAAQy2y.jpg?name=medium" alt="$ANT 期权 GEX 与 Call Wall 分布图表" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>$ANT 期权 Gamma 敞口与关键执行价分布（来源：@Balder13946731）</figcaption>
+    </figure>
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZ4jXa5a8AAPcUy.jpg?name=medium" alt="$ANT 异常大宗期权领口交易明细截图" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>$ANT 2.2 亿美元大户 120 Put / 220 Call 组合单记录（来源：@Balder13946731）</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">264</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">20</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">43</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+      <span class="metric"><span class="metric-num">153</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:58%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Balder13946731/status/2134182165281939493" target="_blank">@Balder13946731 分析</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag worth">技术综述 · 架构与硬件</span> Sebastian Raschka 深度长文《Looped Transformers、DGX Spark 实测 Qwen4 与开源权重差距》：14 大前沿专题图解</div>
+    <div class="item-body">机器学习研究者 <strong>Sebastian Raschka</strong>（<code>@rasbt</code>）发布近数周 LLM 与 AI 架构演进合集，用大量配图拆解 <strong>14 个硬核专题</strong>：涵盖 10 月密集发布的 <strong>10 套开源权重 LLM 架构</strong>、从全注意力向混合注意力的迁移、中美欧开源权重模型的相互借鉴、预训练为何仍未见顶、Amazon 1.1 万亿参数 <strong>Ergo</strong> 架构剖析，以及在 <strong>DGX Spark</strong> 上运行 <strong>Qwen4</strong> 的实测观察。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZ6IayyXYAIiOdi.jpg?name=medium" alt="Sebastian Raschka 14 大 LLM 架构专题总览配图" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>Looped Transformers、混合注意力与开源模型架构专题概览（来源：@rasbt）</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">376</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">53</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+      <span class="metric"><span class="metric-num">53</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+      <span class="metric"><span class="metric-num">191</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:51%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/rasbt/status/2134293493237362854" target="_blank">@rasbt 原帖</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag worth">Agent 记忆 · 实战演示</span> 跨工具共享同一套外部 Agent 记忆：Hermes 与 Claude Code 接入 Honcho 实现跨端上下文自动同步</div>
+    <div class="item-body">针对在多款 AI 编程与聊天工具间反复复制粘贴上下文的痛点，<strong>@HermesWatcher</strong> 演示了将 <strong>Hermes</strong> 与 <strong>Claude Code</strong> 同时接入外部记忆层 <strong>Honcho</strong>（共享同一账户、Workspace 与用户 ID）的端到端配置。<br>在演示中，用户在 Telegram 端向 Hermes 发送两条发布日期与配色变更后，直接让 Claude Code 执行「添加发布横幅」任务，Claude Code 在提示词未提及任何细节的情况下自动读取并应用了最新参数，同套方案亦可通过 MCP 接入 Codex、Cursor 与 ChatGPT。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">77</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">7</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">16</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:21%"></i></span></span>
+      <span class="metric"><span class="metric-num">77</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/HermesWatcher/status/2133985705743499703" target="_blank">@HermesWatcher 演示</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Hacker News 热议</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Anthropic 正成为科学自由的最…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">646 分</span></li>
+        <li><span class="ov-label">Anthropic 官方详解扩大 AI…</span><span class="ov-bar" aria-hidden="true"><i style="width:99%"></i></span><span class="ov-count">638 分</span></li>
+        <li><span class="ov-label">Show HN：我今年 80 岁，用 …</span><span class="ov-bar" aria-hidden="true"><i style="width:78%"></i></span><span class="ov-count">505 分</span></li>
+        <li><span class="ov-label">Ask HN：在 Anthropic …</span><span class="ov-bar" aria-hidden="true"><i style="width:57%"></i></span><span class="ov-count">368 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔥</span>
+      <h2>Hacker News 热议</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-646">HN · 646 分 · 235 评论</span> Anthropic 正成为科学自由的最大威胁之一？社区猛烈抨击其封锁预训练研究与监管游说</div>
+    <div class="item-body">在 Anthropic 宣布阻断外部使用 Claude 进行 LLM 预训练研究后，<strong>@mark_k</strong> 发文痛批其「双标」——在自家内部推进递归自我改进的同时，却限制独立研究者与开源项目探索低算力训练算法，并积极游说政府赋予当局叫停行业训练与模型发布的权力。<br>该帖迅速冲上 HN 榜首并收获 <strong>646 分与 235 条评论</strong>，社区争论焦点集中在「前沿安全护栏」与「大厂借安全之名构筑监管护城河」的边界。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">646</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">235</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:36%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://twitter.com/mark_k/status/2134189805395120497" target="_blank">原帖 (@mark_k)</a>
+      <a href="https://news.ycombinator.com/item?id=50965083" target="_blank">HN 讨论 (235 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-638">HN · 638 分 · 675 评论</span> Anthropic 官方详解扩大 AI 研究防护措施：下代 Opus 拦截预训练研究并限速模型科研能力</div>
+    <div class="item-body">Anthropic 联合创始人兼负责任扩展官 <strong>Sam McCandlish</strong> 署名发布官方声明，系统说明两项新举措：一是自下一代 Opus 起显式拦截 LLM 预训练研究并自动回退至旧版模型；二是自 Fable 5.2 起通过训练侧调整放缓公开模型在 AI 研发能力上的演进速度，将其控制在 Opus 5.5 附近水平。<br>HN 社区爆发 <strong>675 条高密度讨论</strong>，工程与学术界人士重点质疑分类器误杀普通机器学习/微调工作的风险，以及 API 客户转向替代模型的实际成本。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">638</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:95%"></i></span></span>
+      <span class="metric"><span class="metric-num">675</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank">Anthropic 官方博客</a>
+      <a href="https://news.ycombinator.com/item?id=50960304" target="_blank">HN 讨论 (675 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-505">HN · 505 分 · 152 评论</span> Show HN：我今年 80 岁，用 AI 亲手搭建了一个「历史智者圆桌」互动游乐场</div>
+    <div class="item-body">一位 80 岁的开发者在 Show HN 分享了自己借助 AI 打造的免费互动站点 <strong>Wisdom Table</strong>：用户提出一个真实的人生或哲学问题，挑选多位历史思想家围坐圆桌，即可同时聆听不同思想脉络的观点碰撞。<br>项目没有任何商业套路、界面简洁温润，收获 <strong>505 分与 152 条暖心评论</strong>，成为 AI 编程工具极大降低高龄创作者表达门槛的生动样本。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">505</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">152</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:30%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://wisdomtable.ai/" target="_blank">Wisdom Table 站点</a>
+      <a href="https://news.ycombinator.com/item?id=50927560" target="_blank">HN 讨论 (152 评论)</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-368">HN · 368 分 · 131 评论</span> Ask HN：在 Anthropic 限制预训练研究之后，普通开发者如何实质性助力开源模型？</div>
+    <div class="item-body">受 Anthropic 收紧预训练研究访问的直接触发，开发者在 Ask HN 发起提问：独立个人与小团队究竟能通过哪些高杠杆途径推动开源权重模型进步。<br><strong>131 条回复</strong>汇集了大量可落地方向，包括高质量合成与领域数据集策展、可复现的开源评测基准（Evals）与验证器（Verifiers）建设、低资源推理量化优化，以及参与开源后训练与 RL 生态。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">368</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">131</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:36%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://news.ycombinator.com/item?id=50960937" target="_blank">HN 讨论 (131 评论)</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
