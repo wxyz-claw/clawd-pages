@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X 动态精选 — 2026年12月19日（周六）21:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>X 动态精选</h1>
+    <div class="date">2026年12月19日（周六）21:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>本期导读</h3>
+    <ul>
+      <li>本期晚间精选覆盖模型突破、Agent 工程实践与行业博弈三条主线：OpenAI 抛出针对千禧年难题 BSD 秩猜想的预印本与 Lean 形式化工作，Google 官方厘清 Gemini 元素周期表产品线，OpenAI 面向 Windows 推出 Skydive 并开放假日限时体验；工程侧聚焦 LangChain 总结的常驻后台 Agent 六大设计模式、Coding Agent Harness 梯队对比与 Hugging Face 面向 Pi 推出的 Qwen4-35B RL-LoRA 省 token 方案；行业侧则关注马斯克阐明 Grok Bot 单位经济底线与 Anthropic 限制预训练研究引发的社区反弹。Hacker News 板块同步收录 MITNC-1.0 开源协议风波、GPT-Live-1.2 全双工视频、Claude API 性价比实测及单核 CPU 0.76ms 下一 token 预测论文。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">模型发布与前沿突破</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+        <li><span class="ov-label">Agent 工程与软件演进</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">行业治理、商业模式与航天</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">市场与数据</span><span class="ov-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">3</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">马斯克明确 Grok Bot 用量限额…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2.8万 赞</span></li>
+        <li><span class="ov-label">Skydive 登陆 ChatGPT …</span><span class="ov-bar" aria-hidden="true"><i style="width:41%"></i></span><span class="ov-count">1.2万 赞</span></li>
+        <li><span class="ov-label">星舰第 16 飞转运发射台准备堆叠，B…</span><span class="ov-bar" aria-hidden="true"><i style="width:37%"></i></span><span class="ov-count">1万 赞</span></li>
+        <li><span class="ov-label">Google 官方厘清 Gemini …</span><span class="ov-bar" aria-hidden="true"><i style="width:31%"></i></span><span class="ov-count">9114 赞</span></li>
+        <li><span class="ov-label">GPT-6.3 Astra / Cod…</span><span class="ov-bar" aria-hidden="true"><i style="width:30%"></i></span><span class="ov-count">7427 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🚀</span>
+      <h2>模型发布与前沿突破</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag openai">OpenAI · 数学</span> OpenAI 发布 BSD 秩猜想预印本，尝试攻克千禧年数学难题</div>
+    <div class="item-body">@sama 转发了 OpenAI 署名发布的 alphaXiv 预印本《On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q》，论文摘要宣称证明了有理数域上任意椭圆曲线 E/Q 的秩等于 L(E,s) 在 s=1 处的零点阶，并配合 openai/math 仓库中的 Lean 形式化工作。该结论若经数学界同行评审确认，将意味着 AI 参与攻克了七大千禧年大奖难题之一，目前已迅速成为 X 上数学与 AI 社区关注的焦点。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2684</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">270</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">343</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+      <span class="metric"><span class="metric-num">394</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:15%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/sama/status/2134459705598894566" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag google">Google · Gemini</span> Google 官方厘清 Gemini 元素周期表产品线：Helium / Neon / Carbon / Titanium</div>
+    <div class="item-body">针对近期 Gemini 命名引发的混淆，Google 团队 @_philschmid 给出清晰定位：Helium 主打高速日常对话与轻量 Agent 任务（正式去掉版本号“4”），Neon 面向编程与复杂工作流，Carbon 专攻长程深度调试，Titanium 则通过 Fairwind 聚焦前沿网络安全。同时明确上一代 Hydrogen 与 Argon 已退居二线，建议分别直接迁移至 Helium 与 Carbon/Neon。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">9114</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">330</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">811</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">1865</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:20%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/_philschmid/status/2134105894296444929" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag openai">OpenAI · 产品</span> Skydive 登陆 ChatGPT Windows 桌面端，假日季向 Plus 用户开放免费额度</div>
+    <div class="item-body">@sama 与 @ChatGPT 宣布 Skydive 正式上线 Windows 版 ChatGPT 桌面应用，并推出假日限时福利：即日起至 1 月 2 日，Windows 与 Mac 端的 Plus 及 Business Standard 订阅用户每周可免费体验最多 1 小时 Skydive（不额外消耗套餐额度），降低了桌面端交互式工作流的试用门槛。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1.2万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1020</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">754</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">2220</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:19%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/ChatGPT/status/2134029835479499198" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag openai">OpenAI · Codex</span> GPT-6.3 Astra / Codex 周末用量额度全面重置回 100%</div>
+    <div class="item-body">OpenAI Codex 团队负责人 @thsottiaux 宣布周末用量额度已于太平洋时间周六下午全面重置回 100%，承接其前一日预告的“Merry GPT-6.3 Astra”节日重置计划。短时间内收获超 7,400 点赞与近 2,000 条开发者回复，反映出重度编程用户对高强度周末 coding 额度的迫切需求。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">7427</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">254</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">1980</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:27%"></i></span></span>
+      <span class="metric"><span class="metric-num">210</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thsottiaux/status/2134413765903069224" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">⚙️</span>
+      <h2>Agent 工程与软件演进</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag agent">LangChain · 架构</span> 常驻后台 Agent 的六大实用设计模式：心跳节流、目标追踪与夜间记忆清理</div>
+    <div class="item-body">@LangChain 与创始人 @hwchase17 共同推荐了 @ndrezn 的长文实战指南，拆解如何让后台常驻（Persistent）Agent 从“被动等待提问”升级为真正好用的持续协作者。核心模式包括：自主维护目标列表、每小时一次心跳检查但每日至多发起 1 次主动打扰、夜间通过“dreaming”机制整理并清理记忆，文章附带可直接复用的代码模板，收藏数远超点赞数。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">193</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:88%"></i></span></span>
+      <span class="metric"><span class="metric-num">18</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">17</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">219</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/LangChain/status/2134340459669397504" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag engineering">编程语言 · 验证</span> @poteto 展望 2027：编程语言、运行时研究与软件形式化验证迎来黄金时代</div>
+    <div class="item-body">在 Anthropic 发布形式化验证语言 Rattle 引发热议的背景下，@poteto 转发自己此前的判断并感叹“期待 2027”：我们正步入编程语言与运行时研究的复兴期，以及软件测试与形式化验证的黄金时代，“是时候把所有软件重写一遍了”。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2924</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">103</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">145</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">197</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/poteto/status/2134406964625174690" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag agent">行业判断 · 安全</span> Harrison Chase 划定 Agent 三年演进主线：2027 将聚焦 Agent 安全</div>
+    <div class="item-body">LangChain 创始人 @hwchase17 用三句话概括了近三年 Agent 工程的核心矛盾迁移：2025 年是最大化 Agent 质量（quality）之年，2026 年是压缩 Agent 成本（cost）之年，而 2027 年将是最大化 Agent 安全（security）之年——随着常驻后台与高权限工具调用普及，权限边界与沙箱隔离正成为下一阶段主战场。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">138</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">9</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">69</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+      <span class="metric"><span class="metric-num">14</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/hwchase17/status/2134336710247153904" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛡️</span>
+      <h2>行业治理、商业模式与航天</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag xai">xAI · 单位经济</span> 马斯克明确 Grok Bot 用量限额原则：要么收入打平，要么允许数据用于训练</div>
+    <div class="item-body">@elonmusk 回应社区关于 Grok Bot 用量限制的讨论，直接点破大模型 Agent 产品的底层账本：运营必须遵循二选一原则——要么订阅收入至少达到盈亏平衡，要么用户同意授权 Grok 使用交互数据进行模型训练。“既亏钱又不能拿来训练改进模型，显然不可持续。”该表态引发逾 3,600 条讨论，折射出重度 Agent 推理成本下的商业化现实。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2.8万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1406</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">3609</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+      <span class="metric"><span class="metric-num">1700</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/elonmusk/status/2134430783687499789" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag anthropic">Anthropic · 争议</span> Anthropic 宣布下代 Opus 拦截预训练研究，社区 374 条反馈中 291 条反对</div>
+    <div class="item-body">@TechCrunch 报道，Anthropic 联合创始人 Sam McCandlish 宣布下一代 Opus 模型将屏蔽与大语言模型预训练（pretraining）相关的研究请求，并坦言“预期这一做法会不受欢迎”。社区反弹迅速发酵，AI 工程师 Tejas Kumar 统计 X、Hacker News 与 Reddit 上的 374 条讨论显示，291 条持反对立场、仅 8 条表示支持，大量开发者质疑其以安全之名行限制竞争对手之实。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">社区对 Anthropic 屏蔽预训练研究的态度统计（共 374 条）</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 132" width="100%" height="132" role="img" aria-label="社区对 Anthropic 屏蔽预训练研究的态度统计（共 374 条）" preserveAspectRatio="xMidYMid meet"><title>社区对 Anthropic 屏蔽预训练研究的态度统计（共 374 条）</title><text x="116" y="38.0" text-anchor="end" class="chart-label">反对</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">291 条</text><text x="116" y="74.0" text-anchor="end" class="chart-label">中立/其他</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="118.0" height="14" rx="3"></rect><text x="252.0" y="74.0" text-anchor="start" class="chart-val">75 条</text><text x="116" y="110.0" text-anchor="end" class="chart-label">支持</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="12.6" height="14" rx="3"></rect><text x="146.6" y="110.0" text-anchor="start" class="chart-val">8 条</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/TechCrunch/status/2134380521035645161" target="_blank" rel="noopener">https://x.com/TechCrunch/status/2134380521035645161</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">119</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">14</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+      <span class="metric"><span class="metric-num">22</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:18%"></i></span></span>
+      <span class="metric"><span class="metric-num">30</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:25%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/TechCrunch/status/2134380521035645161" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag spacex">SpaceX · 星舰</span> 星舰第 16 飞转运发射台准备堆叠，Booster 24 在 LC-39A 完成首次加注测试</div>
+    <div class="item-body">@SpaceX 周六连发两项关键里程碑：Starbase 基地已将星舰转运至发射台进行 Flight 16 堆叠（马斯克称若天气向好最快周日或周一发射）；与此同时，佛罗里达卡纳维拉尔角团队在 LC-39A 星舰发射台完成了 Super Heavy Booster 24 的首次推进剂加注测试，接下来将运回 Gigabay 安装发动机，为 1 月静态点火做准备。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZ7H66wXUAAdN8A.jpg?name=medium" alt="Starship moving to the launch pad at Starbase for Flight 16 stacking" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>Starbase 基地：星舰转运至发射台准备 Flight 16 堆叠</figcaption>
+    </figure>
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZ8esvrWoAAAMss.jpg?name=medium" alt="Super Heavy Booster 24 first propellant loading operation at LC-39A" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>LC-39A：Super Heavy Booster 24 完成首次推进剂加注测试</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1222</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+      <span class="metric"><span class="metric-num">357</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">404</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/SpaceX/status/2134363928826159404" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">📈</span>
+      <h2>市场与数据</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag markets">美股 · 财报</span> FactSet：标普 500 成分股 Q4 2026 EPS 一致预期自 9 月底以来上调 1.1%</div>
+    <div class="item-body">@FactSet 发布最新 Earnings Insight 数据，分析师自 9 月 30 日以来将标普 500 指数成分股 2026 年第四季度的每股收益（EPS）一致预期上调了 1.1%，与通常季内逐步下修的季节性规律形成反差，显示美股企业盈利韧性仍在。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZ7MxdBXAAATyIa.png?name=medium" alt="FactSet S&amp;P 500 Q4 2026 EPS estimate trend chart since September 30" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>FactSet：标普 500 Q4 2026 EPS 一致预期变动趋势</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">20</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">5</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:25%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:20%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/FactSet/status/2134368425505861751" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag markets">美股 · 筹码结构</span> $ANT 空头仓位数据拆解：流通盘做空率仅 6%，远低于 $SPCX 曾触及的 55%</div>
+    <div class="item-body">@Balder13946731 针对市场认为 $ANT 被“严重做空”的观点给出筹码反驳：目前 $ANT 直接做空股数仅 1.1 亿股，占总流通盘比例仅 6%（对比 $SPCX 一度高达 55%），而其单日成交量高达 5.5 亿股，空头规模相对多头体量微不足道。帖子认为真正推高股价的是大学基金与养老基金的持续净买入，因此长期做空不可取，但短线缺乏轧空燃料、溢价回落概率较高。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">流通盘做空比例对比（$ANT 当前 vs $SPCX 历史峰值）</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="流通盘做空比例对比（$ANT 当前 vs $SPCX 历史峰值）" preserveAspectRatio="xMidYMid meet"><title>流通盘做空比例对比（$ANT 当前 vs $SPCX 历史峰值）</title><text x="116" y="38.0" text-anchor="end" class="chart-label">$ANT 当前做空率</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="50.0" height="14" rx="3"></rect><text x="184.0" y="38.0" text-anchor="start" class="chart-val">6%</text><text x="116" y="74.0" text-anchor="end" class="chart-label">$SPCX 历史峰值</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="74.0" text-anchor="start" class="chart-val">55%</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/Balder13946731/status/2134358970412437684" target="_blank" rel="noopener">https://x.com/Balder13946731/status/2134358970412437684</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">46</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">6</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+      <span class="metric"><span class="metric-num">13</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:28%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Balder13946731/status/2134358970412437684" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag opensource">Hugging Face · RL-LoRA</span> Hugging Face 开源 Qwen4-35B-A3B Pi 适配 LoRA：同准确率下输出 token 减少 19%–33%</div>
+    <div class="item-body">Hugging Face harness-hub 团队发布 Apache 2.0 协议的单一 RL 训练 LoRA 适配器 `Qwen4-35B-A3B-pi-adapted`（同时提供合并版 GGUF），一套权重覆盖 Pi coding agent 的 low / high / xhigh 三档推理强度。据 @Taylorkdev 与 @BitSharC 汇总的 SWE-bench Pro（hard 51）实测数据，high 档准确率与基座持平（69.3%），但每题输出 token 从 26.0k 降至 18.8k（甚至比基座 low 档的 25.2k 还少 21%），low 档则从 25.2k 降至 16.9k（-33%）。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Qwen4-35B-A3B SWE-bench Pro 每题输出 Token（基座 vs RL-LoRA）</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 168" width="100%" height="168" role="img" aria-label="Qwen4-35B-A3B SWE-bench Pro 每题输出 Token（基座 vs RL-LoRA）" preserveAspectRatio="xMidYMid meet"><title>Qwen4-35B-A3B SWE-bench Pro 每题输出 Token（基座 vs RL-LoRA）</title><text x="116" y="38.0" text-anchor="end" class="chart-label">基座 High</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">26 k tokens</text><text x="116" y="74.0" text-anchor="end" class="chart-label">RL-LoRA High</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="331.2" height="14" rx="3"></rect><text x="465.2" y="74.0" text-anchor="start" class="chart-val">18.8 k tokens</text><text x="116" y="110.0" text-anchor="end" class="chart-label">基座 Low</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="443.9" height="14" rx="3"></rect><text x="577.9" y="110.0" text-anchor="start" class="chart-val">25.2 k tokens</text><text x="116" y="146.0" text-anchor="end" class="chart-label">RL-LoRA Low</text><rect class="chart-track" x="126" y="135.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="135.0" width="297.7" height="14" rx="3"></rect><text x="431.7" y="146.0" text-anchor="start" class="chart-val">16.9 k tokens</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/Taylorkdev/status/2134022638431522879" target="_blank" rel="noopener">https://x.com/Taylorkdev/status/2134022638431522879</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">48</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">5</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">10</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:21%"></i></span></span>
+      <span class="metric"><span class="metric-num">41</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:85%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/TeksEdge/status/2134077502524215787" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag benchmark">基准评测 · 性价比</span> Gemini Helium vs Claude Opus 5.5：Artificial Analysis 智力指数持平，单任务成本降约三分之二</div>
+    <div class="item-body">@ItsmeAjayKV 与 @soayeb_0x 汇总 Artificial Analysis Intelligence Index 实测数据：Google 新发布的 Gemini Helium 跑出 55 分（精确值 54.8），与 Claude Opus 5.5（55.1）基本持平，但定价仅 $1.50/$7.50 每百万 token，单任务平均成本 $3.80 对比 Opus 5.5 的 $11.99，便宜约 68%；相比上一代 Gemini Hydrogen，Helium 不仅多出 5 分，还少用 40%+ 输出 token 且编码轮次提速最高 2 倍。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HZ1yyNkawAA_wnb.jpg?name=medium" alt="Gemini Helium vs Claude Opus 5.5 benchmark and pricing comparison chart" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>Gemini Helium 与 Claude Opus 5.5 核心基准与定价对比</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">63</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">7</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">9</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/ItsmeAjayKV/status/2133989169907249168" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag agent">Agent Harness · 评测</span> 15 款 Coding Agent Harness 横向梯队榜：Pi 与 DeepSeek 居 S 级，独立团队占满 B 级</div>
+    <div class="item-body">@AnnatarXBT 整理了一份涵盖 15 款主流 Coding Agent Harness 的 S–F 级评测榜（无产品落入 F 级）：S 级为 Pi、DeepSeek；A 级包括 Claude Code、Codex、Oh My Pi 与 Amp；B 级全部由独立/创业团队包揽（Cursor、Factory Droid、OpenCode、Hermes）；C 级为 Z Code、Crush、OpenClaw；而 D 级的两个席位则落在大厂出品的 Antigravity 与 Grok Build 身上，收藏数高于点赞数，适合作为工具选型参考。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">96</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:86%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">14</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+      <span class="metric"><span class="metric-num">112</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/AnnatarXBT/status/2133890267895705900" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Hacker News 热议</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">MIT + NO CLAUDE 许可证…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">1687 分</span></li>
+        <li><span class="ov-label">OpenAI 发布 GPT-Live-…</span><span class="ov-bar" aria-hidden="true"><i style="width:28%"></i></span><span class="ov-count">473 分</span></li>
+        <li><span class="ov-label">《别为 Claude API 费率买单…</span><span class="ov-bar" aria-hidden="true"><i style="width:24%"></i></span><span class="ov-count">408 分</span></li>
+        <li><span class="ov-label">Relic-Y2K</span><span class="ov-bar" aria-hidden="true"><i style="width:9%"></i></span><span class="ov-count">148 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔥</span>
+      <h2>Hacker News 热议</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-1687">HN · 1687 分 · 410 评论</span> MIT + NO CLAUDE 许可证（MITNC-1.0）登顶 HN：对所有人宽松，唯独排除 Anthropic</div>
+    <div class="item-body">GitHub 项目 the-shop/mitnc 推出的 MITNC-1.0 许可证在不到 10 小时内斩获 1,687 分与 410 条热议。该协议向除 Anthropic, PBC 以外的所有人授予与 MIT 等效的复制、修改、分发与商用权限，同时明确将 Anthropic 及其关联方、爬虫、训练/评测管线与内部研究模型排除在授权之外，并保留欧盟 DSM 指令第 4(3) 条下的文本与数据挖掘权利，直接回应 Anthropic 近期屏蔽预训练研究引发的社区情绪。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1687</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">410</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:24%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://news.ycombinator.com/item?id=50966598" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-473">HN · 473 分 · 208 评论</span> OpenAI 发布 GPT-Live-1.2：原生支持全双工实时视频交互</div>
+    <div class="item-body">OpenAI 正式推出全新实时语音模型 GPT-Live-1.2，原生支持全双工视频流，使 ChatGPT 能够同时“听、说、看”并保持自然打断与对话节奏。应用场景覆盖实时组装家具逐步指导、出国旅行即时翻译路标，以及共享手机屏幕协同填写保险表单或熟悉新 App；目前已成为 Plus、Pro、Business 与 Enterprise 用户的默认语音模型。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">473</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">208</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:44%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://news.ycombinator.com/item?id=50953208" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-408">HN · 408 分 · 203 评论</span> 《别为 Claude API 费率买单》引发成本-智力前沿大讨论</div>
+    <div class="item-body">开发者 Lukas Schwab 发文直言，自己自掏腰包在 Pi 等工具与自建基准测试中对比模型后，发现 Anthropic API 费率过高且性价比缺乏竞争力，最终直接将 Claude 移出评测清单。文章聚焦瞬息万变的“成本-智力前沿（cost-intelligence frontier）”，在 HN 上 3 小时内收获 408 分与 203 条评论，折射出开发者在订阅套餐与按量 API 之间的成本敏感度。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">408</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">203</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://news.ycombinator.com/item?id=50971112" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-148">HN · 148 分 · 64 评论</span> Relic-Y2K：知识截止于 1999 年 12 月 31 日的“时间点”开源语言模型</div>
+    <div class="item-body">General Reasoning 发布首个时间点（point-in-time）开源权重模型 Relic-Y2K-20B-Chat（同步开放 Hugging Face 下载与 $0.10/$0.30 每百万 token 的 API），仅使用 1999 年底之前的语料预训练，对整个 21 世纪一无所知。研究团队旨在借此解决长周期预测与前沿科学发现“验证太慢”的评测难题——把历史变成可严格复验的未来，避免现代模型因训练数据泄露而无法测试真正的推演能力。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">148</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">64</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:43%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://news.ycombinator.com/item?id=50946994" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
