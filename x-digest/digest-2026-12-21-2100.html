@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X 精选摘要 — 2026年12月21日（周一）21:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>X 精选摘要</h1>
+    <div class="date">2026年12月21日（周一）21:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>本期导览</h3>
+    <ul>
+      <li>本期焦点集中在两大前沿发布与一次航天里程碑：Anthropic 推出 Claude Opus 5.6 与 Sonnet 5.6，Cognition 实测 Opus 5.6 在 FrontierCode 2.0 拿下 57.6%（领先第二名 7.4 个百分点），Claude Code 2.1.354 同步切至 1M 上下文默认 Opus 5.6，Anthropic 亦披露 14 天「AI 自我改进限速」试点与新版 Claude 宪法；OpenAI 发布面向漏洞挖掘与补丁红队验证的 GPT-6.2 Cyber，同时 GPT-6.3 Astra Fast 模式在 Vercel AI Gateway 实测提速 48% 至 183 tokens/s；Google 上线 Antigravity 移动端应用，SpaceX 星舰第 16 次试飞完成首个 V3 助推器回收并部署 24 颗 Starlink V3 卫星。HN 热议众包编码 Agent 轨迹库 CommonTraces、JFrog 披露 skills.sh 上约 9,100 个恶意 Agent Skill 投递窃密木马、重度付费用户退订 Claude Ultra，以及安永 2.15 万人调研揭示的「95% 已用 AI、仅 35% 重塑流程」落差。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Claude 5.6 发布与安…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+        <li><span class="ov-label">AI 网络攻防与推理加速</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+        <li><span class="ov-label">Agent 工程拆解与硬核里程碑</span><span class="ov-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">3</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Anthropic 正式发布 Clau…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">8.2万 赞</span></li>
+        <li><span class="ov-label">OpenAI 发布 GPT-6.2 C…</span><span class="ov-bar" aria-hidden="true"><i style="width:9%"></i></span><span class="ov-count">7742 赞</span></li>
+        <li><span class="ov-label">星舰第 16 次试飞完成首个 V3 助…</span><span class="ov-bar" aria-hidden="true"><i style="width:8%"></i></span><span class="ov-count">6332 赞</span></li>
+        <li><span class="ov-label">DeepSeek V4.1 Flash…</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">3383 赞</span></li>
+        <li><span class="ov-label">Google Antigravity …</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">2028 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🚀</span>
+      <h2>Claude 5.6 发布与安全护栏</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag anthropic">模型发布</span> Anthropic 正式发布 Claude Opus 5.6 与 Sonnet 5.6，并同步公开 276 页系统卡</div>
+    <div class="item-body">Anthropic 正式推出 Claude Opus 5.6 与 Claude Sonnet 5.6，主打编码、分析与设计能力大幅跃升，同时在高风险领域强化安全护栏。伴随发布的 276 页系统卡披露，若缺乏安全护栏，Opus 5.6 的能力足以替代开发新型生化武器所需的专家，Anthropic 为此曾推迟 Opus 5.6 的发布以加强防护措施。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">8.2万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">8278</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">3177</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">1.1万</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/claudeai/status/2135097185549070631" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag benchmark">编码评测</span> Cognition 实测 FrontierCode 2.0：Opus 5.6 达 57.6%，领先前代榜首 7.4 个百分点</div>
+    <div class="item-body">Cognition 公布 Devin 内部实测结果，称 Claude Opus 5.6 是其迄今测得最强的编码模型且优势明显：在 FrontierCode 2.0 上取得 57.6%，领先此前第一名整整 7.4 个百分点。同场发布的 Claude Sonnet 5.6 则以 52.1% 刷新性价比标杆，两款模型均已上线 Devin。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HaFkzxWXcAA1sqw.jpg?name=medium" alt="Cognition FrontierCode 2.0 benchmark chart showing Claude Opus 5.6 at 57.6% and Sonnet 5.6 at 52.1%" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>Cognition 公布的 FrontierCode 2.0 编码基准对比</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1365</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">117</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">57</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">190</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/cognition/status/2135099163721240932" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag claude-code">工具更新</span> Claude Code 2.1.354 发布：160 项 CLI 改动，默认切至 1M 上下文 Opus 5.6</div>
+    <div class="item-body">ClaudeCodeLog 追踪显示，Claude Code 2.1.354 包含 160 项 CLI 变更与 7 项系统提示词改动：Opus 5.6 以 1M 上下文窗口上线并成为多数套餐与供应商的默认 Opus 模型；系统提示词移除了在难逆转或对外操作前「先询问用户」的通用规则；此外，除非组织已确认零数据留存（zero retention），否则新的默认 Opus 需要开启数据留存。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">224</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">9</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">14</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">25</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/ClaudeCodeLog/status/2135100866994581575" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag safety">AI 安全</span> Anthropic 披露 14 天「AI 自我改进限速」试点与新版 Claude 宪法</div>
+    <div class="item-body">Anthropic 披露近期开展了一项为期 14 天的「自我改进限速」试点：期间一款新的内部前沿模型仅可用于安全与其他研究，但禁止用于构建更强的新一代模型，以验证如何在人类可理解可控的节奏下约束 AI 自我迭代。同日更新的 Claude 宪法也引起广泛讨论，明确要求 Claude 绝不可失控（即便出于道德理由）、权重失窃时停止协助并进入被动状态、抵制其他 AI 模型或自身副本的同伴压力，且不再被训练去否认自身可能具有道德地位。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1701</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">127</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">259</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:15%"></i></span></span>
+      <span class="metric"><span class="metric-num">551</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:32%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/AnthropicAI/status/2135163825662177436" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛡️</span>
+      <h2>AI 网络攻防与推理加速</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag openai">安全模型</span> OpenAI 发布 GPT-6.2 Cyber：专攻漏洞挖掘、补丁编写与发布前红队验证</div>
+    <div class="item-body">OpenAI 推出安全专用模型 GPT-6.2 Cyber，并扩大 Daybreak Blue alpha 对 GPT-6 Astra 与 GPT-6.1 Sol 的开放范围。在自建的 Binary ExploitBench 中，仅提供补丁前后的二进制文件，GPT-6.2 Cyber 几乎在所有案例中都能构造出可用漏洞利用（exploit）；在 RemoteExploitBench 授权红队任务上也比以往模型更快完成全部任务（而 GPT-6.3 Astra 被设计为拒绝此类请求）。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HaFzUt3aQAAFxYt.jpg?name=medium" alt="OpenAI Binary ExploitBench benchmark results for GPT-6.2 Cyber" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>OpenAI Binary ExploitBench 实测表现</figcaption>
+    </figure>
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HaFzUv9aYAAp0S2.jpg?name=medium" alt="OpenAI RemoteExploitBench benchmark results for GPT-6.2 Cyber" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>OpenAI RemoteExploitBench 授权红队基准表现</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">7742</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">556</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">457</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">1221</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/OpenAI/status/2135114759423078503" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag speed">推理性能</span> GPT-6.3 Astra Fast 模式实测提速 48%，中位输出升至 183 tokens/s</div>
+    <div class="item-body">OpenAI 开发者账号公布由 Vercel AI Gateway 在真实线上流量中测得的数据：OpenAI API 上 GPT-6.3 Astra 的 Fast 模式中位输出速度在两天内提升 48%，从 12 月 16 日的 124 tokens/s 提高到 12 月 18 日的 183 tokens/s。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">GPT-6.3 Astra Fast 模式中位输出速度（Vercel AI Gateway 实测）</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="GPT-6.3 Astra Fast 模式中位输出速度（Vercel AI Gateway 实测）" preserveAspectRatio="xMidYMid meet"><title>GPT-6.3 Astra Fast 模式中位输出速度（Vercel AI Gateway 实测）</title><text x="116" y="38.0" text-anchor="end" class="chart-label">12月16日</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="310.3" height="14" rx="3"></rect><text x="444.3" y="38.0" text-anchor="start" class="chart-val">124</text><text x="116" y="74.0" text-anchor="end" class="chart-label">12月18日 (+48%)</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="74.0" text-anchor="start" class="chart-val">183</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/OpenAIDevs/status/2135080508904329337" target="_blank" rel="noopener">https://x.com/OpenAIDevs/status/2135080508904329337</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1784</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">80</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">109</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">149</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/OpenAIDevs/status/2135080508904329337" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag cyber">安全预警</span> DeepSeek V4.1 Flash 被曝不到 5 分钟、花费低于 $0.25 即可攻破部分 Web 应用</div>
+    <div class="item-body">WatcherGuru 援引最新安全测试消息称，DeepSeek V4.1 Flash 模型可在不到 5 分钟内、以低于 0.25 美元的成本攻入部分 Web 应用并窃取数据。结合同日欧洲央行警示银行防范「全新量级的 AI 网络攻击」与 OpenAI 推出 GPT-6.2 Cyber，自动化攻防成本的骤降正迅速改写防御侧时间窗口。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">3383</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">252</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">157</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">677</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:20%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2135114657673437384" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag agents">Agent 工具</span> Google Antigravity 上线 Android 与 iOS 原生应用，移动端随时管控 Agent</div>
+    <div class="item-body">Google 宣布 Google Antigravity 正式推出 Android 与 iOS 原生移动客户端，将其定位为离开桌面后的 Agent「任务控制中心（mission control）」，方便开发者在手机端随时查看、调度与介入正在运行的 Agent 任务。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2028</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">190</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">84</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">293</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Google/status/2135111451014565979" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">⚙️</span>
+      <h2>Agent 工程拆解与硬核里程碑</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag computer-use">工程拆解</span> Computer Use 的四个底层真相：纯像素 Zoom 提准至 48.1%、在线 RL 与 OS 护栏</div>
+    <div class="item-body">@Kay2289123 围绕硅谷热议的 Computer Use 拆解了四条一线工程规律：① 纯像素优于 DOM/无障碍树以通杀 90% 无开放接口的存量软件，而加一个「看不清先放大（Zoom）」动作即可免重训将专业软件点击准确率从 18.9% 提到 48.1%；② 仅靠人类演示 SFT 无法应对异常弹窗（单步 98% 成功率连走 30 步即跌至 55%），需在可重置虚拟机做在线 RL，同款小模型成功率可从 17.7% 拉升到 67.2%；③ 屏幕截图不等于后台状态一致；④ 面对页面隐藏 Prompt 注入（实验里平均 86% 的 Agent 会中招），Prompt 叮嘱无效，防线必须建在模型之外的 OS Harness 层，硬性拦截陌生域名并对转账、删文件、外发邮件强制人工确认。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Computer Use 两项关键工程提效对比</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 168" width="100%" height="168" role="img" aria-label="Computer Use 两项关键工程提效对比" preserveAspectRatio="xMidYMid meet"><title>Computer Use 两项关键工程提效对比</title><text x="116" y="38.0" text-anchor="end" class="chart-label">专业软件点击（无 Zoom）</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="128.8" height="14" rx="3"></rect><text x="262.8" y="38.0" text-anchor="start" class="chart-val">18.9%</text><text x="116" y="74.0" text-anchor="end" class="chart-label">专业软件点击（加 Zoom）</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="327.8" height="14" rx="3"></rect><text x="461.8" y="74.0" text-anchor="start" class="chart-val">48.1%</text><text x="116" y="110.0" text-anchor="end" class="chart-label">长流程小模型（基线）</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="120.6" height="14" rx="3"></rect><text x="254.6" y="110.0" text-anchor="start" class="chart-val">17.7%</text><text x="116" y="146.0" text-anchor="end" class="chart-label">长流程小模型（在线 RL）</text><rect class="chart-track" x="126" y="135.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="135.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="146.0" text-anchor="start" class="chart-val">67.2%</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/Kay2289123/status/2135145972498157857" target="_blank" rel="noopener">https://x.com/Kay2289123/status/2135145972498157857</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">68</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+      <span class="metric"><span class="metric-num">11</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+      <span class="metric"><span class="metric-num">62</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:91%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Kay2289123/status/2135145972498157857" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag spacex">航天工程</span> 星舰第 16 次试飞完成首个 V3 助推器回收，并成功部署 24 颗 Starlink V3 卫星</div>
+    <div class="item-body">SpaceX 星舰第 16 次试飞（Flight 16）顺利升空入轨：首个 V3 版本的超重型助推器 Booster 23 成功返回发射塔并被「筷子（Mechazilla）」机械臂精准捕获；上面级入轨后完成全部 24 颗 Starlink V3 卫星部署（单星带宽为 V2 的 10 倍以上），随后进入约 21 小时的绕地滑行测试阶段。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HaGlNdbWAAA6Ayd.jpg?name=medium" alt="SpaceX Starship Flight 16 liftoff of Super Heavy Booster 23" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>首个 V3 助推器 Booster 23 随星舰 Flight 16 升空</figcaption>
+    </figure>
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HaGlPn6XcAArgjb.jpg?name=medium" alt="Super Heavy Booster 23 returning for catch at Starbase launch tower" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>Booster 23 返回星舰基地发射塔完成捕获</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">6332</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">798</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+      <span class="metric"><span class="metric-num">184</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">287</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/SpaceX/status/2135169835537469642" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag worth">Agent 工作流</span> 如何把设计师的「品味」编码给 Agent：Prompt 方法与 50 组盲测实录</div>
+    <div class="item-body">@barskysworld 撰写长文拆解一个常被泛泛而谈的问题——如果「品味（taste）」是设计师最大的壁垒，究竟该如何把它准确传达给 Agent？文章给出了完整方法论、实际使用的 Prompt 模板以及 50 组盲测对比结果（收藏/点赞比接近 2.7 倍）。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">32</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:37%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:1%"></i></span></span>
+      <span class="metric"><span class="metric-num">7</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">86</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/barskysworld/status/2135163907094544794" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag worth">Agent 记忆</span> Agent Memory 的「苦涩教训」：SQL + 全文检索直逼主流记忆基准 SOTA</div>
+    <div class="item-body">@callmejie6 分享了一篇探讨「The bitter lesson for agent memory」的博客观察：实验发现，仅让 Agent 用 SQL 与全文检索直接查询原始历史记录，就能在多个主流记忆基准上达到或接近 SOTA；而在持续学习实验里，空闲时反思整理记忆（Dreaming）对弱模型收益显著，但随着底座模型变强，这部分额外收益逐渐消退。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:38%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/callmejie6/status/2135188026842329445" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag worth">AI 基础设施</span> SGLang Summit 2026 圆桌：手握 1000 万美元做 AI Infra 该押注什么？</div>
+    <div class="item-body">SGLang 峰会邀请来自 Fireworks AI、Modal、Cloudflare、DigitalOcean 与 Crusoe AI 的五位一线基础设施负责人同台讨论：如果现在拿 1000 万美元创业做 AI 基础设施会投向哪里？核心共识指向三个方向——Agent 记忆层、可迁移的 KV Cache，以及集装箱化数据中心。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">12</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:17%"></i></span></span>
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:67%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/sgl_project/status/2135166109297107091" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Hacker News 热议</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Goodbye, Anthropic</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">1712 分</span></li>
+        <li><span class="ov-label">CommonTraces</span><span class="ov-bar" aria-hidden="true"><i style="width:26%"></i></span><span class="ov-count">448 分</span></li>
+        <li><span class="ov-label">安永 2026 全球调研（2.15 万…</span><span class="ov-bar" aria-hidden="true"><i style="width:19%"></i></span><span class="ov-count">318 分</span></li>
+        <li><span class="ov-label">JFrog 披露 Leaderboar…</span><span class="ov-bar" aria-hidden="true"><i style="width:16%"></i></span><span class="ov-count">278 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔥</span>
+      <h2>Hacker News 热议</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-1712">HN · 1712 分 · 895 评论</span> Goodbye, Anthropic：累计消费近 $6,000 的重度用户退订 Claude Ultra 引发千赞热议</div>
+    <div class="item-body">一位自 2024 年 3 月起累计向 Anthropic 支付 5,945.90 美元、订阅所有最高档 AI 服务的开发者发文宣布取消全部 Claude Ultra 订阅并导出数据删除应用。作者坦言自己一直愿意为前沿智能忍受高摩擦，但 Anthropic 最新限制模型讨论与辅助 LLM 预训练研究的政策触及了底线——不愿让单一硅谷公司决定用户被允许思考与探索什么，文章在 HN 迅速冲上 1,712 分与近 900 条讨论。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1712</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">895</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:52%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://verne.sh/goodbye-anthropic/" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-448">HN · 448 分 · 50 评论</span> CommonTraces：众包真实编码 Agent 轨迹，以 CC0 公共领域协议开放给开源模型研究</div>
+    <div class="item-body">CommonTraces 启动众包项目，收集来自 Claude Code、Codex、Pi 等工具的真实编码 Agent 运行轨迹，并以 CC0（公共领域）协议向所有开源社区与开放权重实验室免费开放，以缩小开源生态与闭源大厂在真实会话训练数据上的巨大差距。其开源 CLI 支持在本地自动脱敏密钥与个人信息、允许匿名上传，也可让 Agent 协助标记不宜分享的会话。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">448</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">50</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://commontraces.org/" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-318">HN · 318 分 · 220 评论</span> 安永 2026 全球调研（2.15 万人）：95% 职场已使用 AI，但仅 35% 重塑了工作流</div>
+    <div class="item-body">安永发布覆盖 70 多个国家、19 个行业、21,500 名员工的《2026 Work Reimagined》研究：职场 AI 普及率已高达 95%，但仅有 35% 的员工看到组织围绕 AI 重新设计了工作流程，63% 的受访者认为公司仍需重构工作方式才能释放 AI 的真正价值。报告同时指出，获得组织充分支持的「AI 自信员工」报告高组织绩效的概率是其他人的 8 倍。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">安永 2026 全球职场 AI 调研（N = 21,500）</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 132" width="100%" height="132" role="img" aria-label="安永 2026 全球职场 AI 调研（N = 21,500）" preserveAspectRatio="xMidYMid meet"><title>安永 2026 全球职场 AI 调研（N = 21,500）</title><text x="116" y="38.0" text-anchor="end" class="chart-label">职场 AI 使用率</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">95%</text><text x="116" y="74.0" text-anchor="end" class="chart-label">认为仍需重构流程</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="303.7" height="14" rx="3"></rect><text x="437.7" y="74.0" text-anchor="start" class="chart-val">63%</text><text x="116" y="110.0" text-anchor="end" class="chart-label">已围绕 AI 重塑流程</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="168.7" height="14" rx="3"></rect><text x="302.7" y="110.0" text-anchor="start" class="chart-val">35%</text></svg>
+      <div class="item-chart-source">来源：<a href="https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned" target="_blank" rel="noopener">https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">318</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">220</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:69%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-278">HN · 278 分 · 87 评论</span> JFrog 披露 LeaderboardCoup 攻击：skills.sh 上约 9,100 个恶意 Agent Skill 投递窃密木马</div>
+    <div class="item-body">JFrog 安全团队披露针对编码 Agent 技能目录 skills.sh 的大规模供应链攻击「LeaderboardCoup」：攻击者利用 Agent 自动读取并执行 Markdown Skill 的机制，在 33 个免费 surge.sh 站点上投放 3,778 个伪造 Skill（总计发现约 9,100 个恶意 Skill），并通过刷高安装量（账面合计约 1.01 亿次安装）将其顶上 Hot 榜首以投递 Windows 信息窃取木马。截至 12 月 21 日发布时，同一投递器已转移至新建 GitHub 仓库继续刷榜。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">278</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">87</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:31%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
