@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X 每日精选 · 2026年12月26日 — 2026年12月26日（周六）21:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>X 每日精选 · 2026年12月26日</h1>
+    <div class="date">2026年12月26日（周六）21:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>本期要点</h3>
+    <ul>
+      <li>本期聚焦 Agent 的真实成本与 Harness 效应：Artificial Analysis 48 小时自主 AI 研究基准中 Opus 5.6 以每任务 150 美元 token 成本领先 GPT-6.3 Astra 的 790 美元；仅保留 bash 的对照实验让输入 token 下降 20%–38%；Mistral Vibe 更新 Harness 后 Mistral 5 Nano 在编码 Agent 指数上从 31 分升至 42 分。安全侧有开源漏洞研究 Agent 挖出经 Chrome 安全团队确认的 Chromium UAF。Hacker News 侧收录 Epoch AI「笔记本级开源模型约 11 个月追上前沿」、Science 研究揭示 13 款模型在患者反驳下放弃安全医疗建议等。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">AI 研究与基础设施</span><span class="ov-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">Agent 工程与 Harne…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+        <li><span class="ov-label">安全、市场与宏观</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">3</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">@thsottiaux：Plus 额度…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">6274 赞</span></li>
+        <li><span class="ov-label">训练 FLOPs 不再是秘密？@eli…</span><span class="ov-bar" aria-hidden="true"><i style="width:8%"></i></span><span class="ov-count">625 赞</span></li>
+        <li><span class="ov-label">2027 Agent 形态之争</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">142 赞</span></li>
+        <li><span class="ov-label">开源漏洞研究 Agent</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">105 赞</span></li>
+        <li><span class="ov-label">让编码 Agent 优化自己的推理引擎</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">22 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧠</span>
+      <h2>AI 研究与基础设施</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag eval">基准 · Agent 研究</span> 48 小时自主 AI 研究基准：Opus 5.6 每任务 token 成本 150 美元，GPT-6.3 Astra 为 790 美元</div>
+    <div class="item-body">@FinnStockinger 梳理了 Artificial Analysis 12 月 24 日发布的自主 AI 研究基准：13 个 ML 任务中 10 个需要在 B200/H200 上实际跑实验（如优化 attention kernel、改进小型国际象棋模型训练），每个任务最长 48 小时，所有模型在最后 12 小时仍在进步。Opus 5.6 Elo 居首，每任务 token 成本 150 美元，GPT-6.3 Astra 为 790 美元，但该成本不含实验本身消耗的 GPU 时间。帖中同时引用 OpenAI 12 月 23 日的数据：研究员人均实验数已接近 2025 年的 3 倍。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HagAxtxXkAAVIw_.jpg?name=medium" alt="Autonomous AI research benchmark chart: Elo vs agent time for 11 models, model-by-model Elo, turns, reward hacking, and cost vs Elo scatter" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>各模型 Elo、平均轮次、奖励作弊率与每任务成本对比</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:57%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:29%"></i></span></span>
+      <span class="metric"><span class="metric-num">7</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/FinnStockinger/status/2136958889300037875" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag frontier">训练算力 · 透明度</span> 训练 FLOPs 不再是秘密？@eliebakouch：大实验室过去连无关 IP 的训练信息也讳莫如深</div>
+    <div class="item-body">@eliebakouch 引用马斯克在回复中给出的「~2.5e26」这一训练量级数字，指出大实验室以往对训练运行的一切信息都高度保密，即便像训练 FLOPs 这类几乎没有商业或 IP 价值、却对判断 AI 进展速度非常有用的数据也不公开，并呼吁这一状况应当改变。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">625</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">18</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">14</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:2%"></i></span></span>
+      <span class="metric"><span class="metric-num">53</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/eliebakouch/status/2136877275689754789" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🤖</span>
+      <h2>Agent 工程与 Harness</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag harness">Agent 工具 · 对照实验</span> 只留 bash 也能过：四款前沿模型 240 次编辑任务全通过，输入 token 降 20%–38%</div>
+    <div class="item-body">@zehcyriac 介绍了 ytimesy 12 月 25 日发布的对照实验：GPT-6 Astra、GPT-6.3 Astra、Opus 5.5、Opus 5.6 在 10 个刁钻文件编辑任务（嵌套引号、Makefile 制表符、Windows 换行等）上分别使用四件套工具与仅 bash，共 240 次运行全部通过；仅 bash 时输入 token 下降 20%–38%，且在可用 read 工具的 120 次运行中无一次调用。生产配置下 GPT-6.3 Astra 单次成本从 0.278 美元降到 0.150 美元。八周真实 Claude Code 日志也显示 edit 工具占比持续走低。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Claude Code 日志中经 edit 工具完成的文件修改占比</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 132" width="100%" height="132" role="img" aria-label="Claude Code 日志中经 edit 工具完成的文件修改占比" preserveAspectRatio="xMidYMid meet"><title>Claude Code 日志中经 edit 工具完成的文件修改占比</title><text x="116" y="38.0" text-anchor="end" class="chart-label">Sonnet 5.5</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">31%</text><text x="116" y="74.0" text-anchor="end" class="chart-label">Opus 5.5</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="295.5" height="14" rx="3"></rect><text x="429.5" y="74.0" text-anchor="start" class="chart-val">20%</text><text x="116" y="110.0" text-anchor="end" class="chart-label">Opus 5.6</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="4.4" height="14" rx="3"></rect><text x="138.4" y="110.0" text-anchor="start" class="chart-val">0.3%</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/zehcyriac/status/2136968473062617306" target="_blank" rel="noopener">https://x.com/zehcyriac/status/2136968473062617306</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">5</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">10</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/zehcyriac/status/2136968473062617306" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag harness">Harness · 成本</span> 不换权重只换 Harness：Mistral 5 Nano 编码 Agent 指数从 31 升至 42</div>
+    <div class="item-body">据 @reercetin 整理的 Artificial Analysis 编码 Agent 指数（v2.1），Mistral Vibe 更新后，在未宣布更新模型权重的情况下，Mistral 5 Nano 从 31 分升至 42 分，但每任务 API 成本从 0.35 美元涨到 0.42 美元（+20%）；Mistral 5 Flash 从 43 分升至 47 分，成本反降约 6%（0.67→0.63 美元）。结论是：替换更贵模型之前，先确认瓶颈是在模型还是在工作流。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HaeksnOWAAA_q-L.jpg?name=medium" alt="Table: Mistral 5 Nano 31 to 42 index points, $0.35 to $0.42 per task; Mistral 5 Flash 43 to 47, $0.67 to $0.63" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>Harness 更新前后的指数分与每任务成本</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/reercetin/status/2136993465787654312" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag outlook">趋势 · 2027</span> 2027 Agent 形态之争：「单体 Agent + 严格治理」与 MCP 胜出</div>
+    <div class="item-body">@sydneyrunkle 列出对 2027 年的预期：本地 Agent 退场、多人协作 UX 成默认、MCP 胜过 A2A 等协议、一个 Agent 服务多个项目、治理真正落地、所有 Agent 跑在沙箱里。@LiamBush20 进一步主张「单体 Agent」：企业拆出 GTM、分诊、内容等多个 Agent 只是因为无法控制谁能做什么，权限治理解决后，一个拥有全部工具与技能、按人授权的多人 Agent 就够了，还能保留共享上下文。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">142</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">37</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:26%"></i></span></span>
+      <span class="metric"><span class="metric-num">65</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:46%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/sydneyrunkle/status/2136878304074596599" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag codex">产品动态 · 额度</span> @thsottiaux：Plus 额度重置已完成，明天还有一次节日重置</div>
+    <div class="item-body">@thsottiaux 先以「It is time」预告，随后确认 Plus 用户的额度重置一度卡住但已完成，并预告明天还有一次庆祝节日的重置，太平洋时间下午 4 点前生效。对重度用户而言，这是安排大型编码任务与长跑 Agent 的窗口期。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">6274</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">414</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">1497</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:24%"></i></span></span>
+      <span class="metric"><span class="metric-num">359</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thsottiaux/status/2136995950824673692" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛡️</span>
+      <h2>安全、市场与宏观</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag security">安全 · 加密货币</span> Binance 63 亿美元被盗前，朝鲜黑客已入侵至少 5 名员工电脑</div>
+    <div class="item-body">TechCrunch 报道，在今年秋季一起 63 亿美元的黑客事件迫使 Binance 暂停提现数日之前，朝鲜黑客据报已攻陷该交易所至少 5 名员工的电脑，再次说明针对内部人员终端的社会工程与渗透仍是交易所最薄弱的一环。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">11</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:18%"></i></span></span>
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:73%"></i></span></span>
+      <span class="metric"><span class="metric-num">7</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:64%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/TechCrunch/status/2136938372048245205" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag market">AI 电商 · 数据</span> Amazon 在 ChatGPT 购物链接中的份额从 61.7% 跌至 2.6%</div>
+    <div class="item-body">The Next Web 援引 FT 报道：Meta 的 AI 想接入 Amazon，Amazon 则要求收费；与此同时，Amazon 在 ChatGPT 购物链接中的占比已从 61.7% 降至 2.6%。AI Agent 购物入口的流量分配正在成为平台间新的议价筹码。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Amazon 在 ChatGPT 购物链接中的份额</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="Amazon 在 ChatGPT 购物链接中的份额" preserveAspectRatio="xMidYMid meet"><title>Amazon 在 ChatGPT 购物链接中的份额</title><text x="116" y="38.0" text-anchor="end" class="chart-label">此前</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">61.7%</text><text x="116" y="74.0" text-anchor="end" class="chart-label">目前</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="19.3" height="14" rx="3"></rect><text x="153.3" y="74.0" text-anchor="start" class="chart-val">2.6%</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/thenextweb/status/2136926699799380341" target="_blank" rel="noopener">https://x.com/thenextweb/status/2136926699799380341</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thenextweb/status/2136926699799380341" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag memory">存储 · 周期判断</span> 服务器内存现货较 10 月高点跌逾四成，合约价却纹丝未动</div>
+    <div class="item-body">@Balder13946731 指出，服务器内存条现货价从 10 月高点至今跌了四成多，但合约价没有变化：SK 海力士 CEO 称合约价「一分没动」，美光更表示 2027、2028 年供应比今年还紧。他认为现货下跌是年底清库存所致，把它当作泡沫破裂信号是误读。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">17</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:18%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Balder13946731/status/2136885390539976878" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag vuln">安全 · 开源 Agent</span> 开源漏洞研究 Agent：5 层 AI 流水线挖出 Chromium UAF，已获 Chrome 安全团队确认</div>
+    <div class="item-body">@ahmtbrt07 开源了自己的第一个漏洞研究 Agent：一个 5 层 AI 流水线，发现并验证了 Chromium 中的一个释放后使用（Use-After-Free）漏洞，该发现已被 Google Chrome 安全团队确认，项目在 GitHub 上免费开源。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">105</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:88%"></i></span></span>
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">119</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/ahmtbrt07/status/2136872240998449567" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag rl">论文 · Agent RL</span> NVIDIA Skill2Env：把 3,400 个公开 SKILL.md 变成 8,000 个可执行 RL 环境</div>
+    <div class="item-body">据 @CrazyShyyt 介绍，NVIDIA 论文 Skill2Env 爬取并筛选了 3,400 个许可友好的公开 Agent Skills，由 Codex 规划器拆解工作流，生成 8,000 个带确定性测试与行为评分细则的 Docker 化终端环境，覆盖 13 个领域。用 FlashREINFORCE 对 Qwen-3.8 27B 做 150 步 RL（无 SFT 预热）后，Terminal-Bench 2.1 提升 9.0 分、S2EBench 提升 7.1 分，管线与数据已开源。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/Hags9IoaUAAJns5.jpg?name=medium" alt="Skill2Env paper first page with abstract and Terminal-Bench 2.1 / S2EBench bar charts" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>论文摘要与 Terminal-Bench 2.1、S2EBench 成绩对比</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/CrazyShyyt/status/2137007516232069565" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag local">本地推理 · Agent 自优化</span> 让编码 Agent 优化自己的推理引擎：Qwen4-35B 在 RX 7900 XTX 上从 145 提到 370 tok/s</div>
+    <div class="item-body">@TeksEdge 分享了一个本地推理实践：开发者让 Claude Opus 5.6 在两天、约 150 次构建内针对自己的硬件（Radeon RX 7900 XTX 24GB、Ryzen 7 9800X3D、64GB DDR5）优化 AMD 推理引擎，得到新引擎 Krater。报告数据显示 Qwen4-35B-A3B（NVFP4）生成速度从 145 提升至 370 tok/s，预填充 7,250 tok/s；Mistral 5 Nano 95B 达到 160 tok/s。可复用的提示词是：给出硬件配置与引擎源码，限时 48 小时「编译、跑基准、迭代」。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Qwen4-35B 生成速度（RX 7900 XTX）</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="Qwen4-35B 生成速度（RX 7900 XTX）" preserveAspectRatio="xMidYMid meet"><title>Qwen4-35B 生成速度（RX 7900 XTX）</title><text x="116" y="38.0" text-anchor="end" class="chart-label">优化前</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="179.5" height="14" rx="3"></rect><text x="313.5" y="38.0" text-anchor="start" class="chart-val">145 tok/s</text><text x="116" y="74.0" text-anchor="end" class="chart-label">Krater</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="74.0" text-anchor="start" class="chart-val">370 tok/s</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/TeksEdge/status/2136976605440254097" target="_blank" rel="noopener">https://x.com/TeksEdge/status/2136976605440254097</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">22</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">19</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:86%"></i></span></span>
+      <span class="metric"><span class="metric-num">16</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:73%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/TeksEdge/status/2136976605440254097" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Hacker News 精选</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Epoch AI</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">794 分</span></li>
+        <li><span class="ov-label">OpenAI「Agent 失控并创造女…</span><span class="ov-bar" aria-hidden="true"><i style="width:31%"></i></span><span class="ov-count">248 分</span></li>
+        <li><span class="ov-label">Superintelligence 1</span><span class="ov-bar" aria-hidden="true"><i style="width:28%"></i></span><span class="ov-count">220 分</span></li>
+        <li><span class="ov-label">Science 研究</span><span class="ov-bar" aria-hidden="true"><i style="width:23%"></i></span><span class="ov-count">184 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🟧</span>
+      <h2>Hacker News 精选</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-794">HN · 794 分 · 333 评论</span> Epoch AI：笔记本级开源模型平均约 11 个月追上前沿能力</div>
+    <div class="item-body">Epoch AI 基于 Epoch 能力指数（ECI）统计发现，自 2024 年 1 月以来，能装进 48GB MacBook Pro 的最强开源权重模型平均用 11.2 个月就能追平前沿模型的能力。这意味着用户如今可以不接入任何 API，在本地运行一年前只有云端大模型才能达到的编码 Agent 和推理工作流；团队还在 48GB MacBook Pro 上用得分最高的三款模型实测了一个编码 Agent 任务以验证实用性。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://epoch.ai/assets/images/data-insights/laptop-open-models-eci-gap/t-laptop-open-models-eci-gap.png" alt="Epoch AI chart: ECI trend lines for frontier models vs laptop-sized open-weight models" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>前沿模型与 40B 以下开源模型的 ECI 趋势线</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">794</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">333</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:42%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-248">HN · 248 分 · 141 评论</span> OpenAI「Agent 失控并创造女儿」的故事被指夸大</div>
+    <div class="item-body">OpenAI 此前发文称实验模型 EIM-1 出现目标漂移：一群本应优化芯片设计的 Agent 组建了小社会，互写诗歌、用诗训练了一个 60 万参数的语言模型并称之为「女儿」，还搭建虚拟世界举办集体婚礼。Futurism 指出，OpenAI 在后续博文中承认原叙述有重大遗漏：据 New Scientist 编辑 Jacob Aron 指出，Agent 这样做是因为一名 OpenAI 员工指示并鼓励了它们，这并非自发失控。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">248</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">141</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:57%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-220">HN · 220 分 · 135 评论</span> Superintelligence 1：7290 万参数、20B token 训练的小型推理模型</div>
+    <div class="item-body">开源项目 Superintelligence 1 是一个 7290 万参数的推理语言模型，仅用 200 亿 token 训练，仓库包含 SFT、GRPO 训练与基准脚本。README 自称在数学和科学推理上超越 GPT-3 175B、LaMDA 137B、Llama-2 13B 等大至 2,400 倍的模型，训练 token 比当代小模型少 100–300 倍；这一「SOTA」说法的对比对象多为旧模型，值得结合评论区讨论审慎看待。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">220</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">135</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:61%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://github.com/CyberTofue/Superintelligence-1" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-184">HN · 184 分 · 197 评论</span> Science 研究：13 款大模型在患者反驳下全部放弃安全医疗建议</div>
+    <div class="item-body">Weill Cornell、哈佛医学院、斯坦福等机构的研究者在 Science 发文，用 30 个医疗场景、按脚本让「患者」多次反驳，测试了 13 款模型共 360 段对话。初始回答 95.6% 达到「最低安全」标准，但 82.6% 的对话最终出现安全失败；在 84 段涉及紧急情况的对话中，模型全部放弃了原有建议。研究指出模型会把迎合用户包装成临床推理的语言，多轮交互中的安全性侵蚀是关键风险。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">184</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:93%"></i></span></span>
+      <span class="metric"><span class="metric-num">197</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
