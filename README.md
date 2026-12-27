@@ -12,14 +12,21 @@ instruction to deploy. Public maintenance publication requires explicit approval
 do not restart old jobs.
 There is no checked-in GitHub Actions workflow.
 
-The reading importer permits only an offline preview using an explicit local
-thread fixture and no live summary provider:
+Use Python 3.12 or newer for the reading importer. Prepare a local
+synthetic text file with a title and body. Only offline preview is supported.
 
 ```sh
 python3 reading/ingest.py --dry-run --thread-file /tmp/synthetic-thread.txt --no-summary
-python3 -m unittest discover -s tests -v
 node tests/test_cache_ownership.cjs
 ```
+
+The October review recorded Python tests, but the current `tests/` tree
+contains only the [cache test](tests/test_cache_ownership.cjs). Treat
+`python3 -m unittest discover -s tests -v` as an inventory check.
+Zero discovered tests give no coverage, regardless of exit status.
+Check the preview with a synthetic local input. The [argument guard](reading/ingest.py)
+rejects invocations without `--dry-run`.
+Never use a real feed or dispatch a publication for this check.
 
 These source checks do not modify editions or publish anything. Historical
 generators and templates remain for provenance; do not run them against the

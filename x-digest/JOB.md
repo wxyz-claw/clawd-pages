@@ -1,6 +1,8 @@
 # X Digest Job Instructions
 
-This is the runbook for the recurring X digest publish job in `clawd-pages/x-digest/`.
+**Retired workflow.** The [archive rules](../AGENTS.md) supersede this
+runbook. Preserve the instructions below as historical evidence. Do not
+fetch a feed, run a generator or publish from them.
 
 ## Purpose
 

@@ -2,9 +2,9 @@
 
 Render a full HTML digest page from a JSON payload.
 
-For the recurring publish workflow and runbook, see [`JOB.md`](./JOB.md).
+The [former job instructions](./JOB.md) are historical. Follow the [archive rules](../AGENTS.md). Do not run the generators or publish a digest during maintenance.
 
-## Quick start
+## Historical quick start
 ```bash
 cd /Users/jwang/clawd-pages/x-digest
 python3 render.py --input example.json --output example.html

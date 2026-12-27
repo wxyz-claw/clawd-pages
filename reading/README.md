@@ -13,7 +13,16 @@ Live: <https://wxyz-claw.github.io/clawd-pages/reading/>
   in-page reader in `index.html` (lazy-loaded, works offline via `sw.js`).
 - Original links live on as a small source footer for attribution.
 
-## Adding an entry
+## Offline preview
+
+The [archive rules](../AGENTS.md) retired ingestion and publication.
+From the repository root, put a synthetic title and body in a local text
+fixture and use the [offline preview](../README.md). The importer requires
+`--dry-run`, `--thread-file` and a local summary choice such as `--no-summary`.
+The original commands below are retained as history. Do not run them or
+use live summary providers.
+
+## Historical entry workflow
 
 ```
 python3 ingest.py "<x-url>"          # full pipeline: fetch → clean → summarize → save → push
