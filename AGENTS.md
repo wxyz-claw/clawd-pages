@@ -12,8 +12,9 @@ and configuration are retained for provenance, not deployment instructions.
 
 Maintenance covers source reliability, tests and sanitized archive documentation.
 Use synthetic local fixtures and temporary output paths. Do not invoke bird,
-summary providers or live sources. Run `python3 -m unittest discover -s tests -v`
-and `node tests/test_cache_ownership.cjs`. Tests do not establish hosted behavior.
+summary providers or live sources. Run `node tests/test_cache_ownership.cjs`. The current suite contains no Python tests.
+Treat `python3 -m unittest discover -s tests -v` as an inventory check while discovery
+finds zero cases. Restore the Python gate when a suite returns. Tests do not establish hosted behavior.
 See [review ledger](docs/reviews/2026-10-15.md) for coverage and rollback boundaries.
 
 Read-only provider checks on 2026-10-15 confirmed active GitHub Pages legacy
@@ -27,3 +28,15 @@ briefing editions, private content, configuration/access changes, a separate
 Worker deployment or restarted schedules. Future publication requires its own
 applicable authorization.
 See [publication evidence](docs/reviews/2026-10-15-publication.md).
+
+## When to record a decision
+
+When deciding a lasting change to the public build, upload boundary or workflow activation, write a short ADR beside the affected project guide using the [decision template](#adr-template). Include cross-service contracts, recurring failures that lead to lasting restrictions, and changes to release gates, safeguards or rollback policy. Routine fixes and minor refactors need no ADR.
+
+### ADR template
+
+Record date and owner, original hazard and evidence links, assumptions, scope, alternatives and tradeoffs. Which public artifact can change, and how will a dry run detect private material or an unintended publication? State the choice, regression check, rollback and revisit or expiry trigger. If a release stalls, consult the originating ADR and recheck the risk. Link a superseding decision both ways and preserve the original.
+
+## Repository destination
+
+For already authorized branch or PR work, use the public repository `wxyz-claw/clawd-pages`. Before pushing, verify the effective push URL and current GitHub visibility. Stop if either cannot be verified or the destination or audience changes. This grants no permission and leaves existing review and publication rules in force.
