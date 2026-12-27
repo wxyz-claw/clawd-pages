@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X 每日精选 · 2026年12月27日 — 2026年12月27日（周日）12:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>X 每日精选 · 2026年12月27日</h1>
+    <div class="date">2026年12月27日（周日）12:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>本期要点</h3>
+    <ul>
+      <li>假期周末的时间线偏安静，本期挑出几条带数字和一手细节的内容：Artificial Analysis 智能指数 v5.1.1 中 Grok 4.7（xhigh）以 34.4 分排第 26，xAI 未发布的 1.8T 版本已到 56.8 分；一项 SharePoint Framework 升级实验显示 JSON 报告格式比 JSONL 少用一半以上 token；OKX 创始人称 AI 已替代公司 99% 的手写代码。安全与市场侧有「禁 Claude 许可证」仓库的星标分布、Nscale 与 Anthropic 450 亿美元合约的融资期限。Hacker News 侧收录 Epoch AI「英伟达 AI 芯片占全球 EUV 产能 6%–9%」、Google DeepMind 为 Gemini 加设密码分析防护等。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">模型、基准与工程</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">安全、市场与宏观</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">3</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Artificial Analysis…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">9246 赞</span></li>
+        <li><span class="ov-label">OKX 创始人：AI 已替代 99% …</span><span class="ov-bar" aria-hidden="true"><i style="width:12%"></i></span><span class="ov-count">969 赞</span></li>
+        <li><span class="ov-label">@poteto：PR 数量梗没说到的是…</span><span class="ov-bar" aria-hidden="true"><i style="width:9%"></i></span><span class="ov-count">805 赞</span></li>
+        <li><span class="ov-label">TinyJIT：给多 Agent 胶水…</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">129 赞</span></li>
+        <li><span class="ov-label">《经济学人》：过去两年 AI 发现的软…</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">42 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧠</span>
+      <h2>模型、基准与工程</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag eval">基准 · 模型排名</span> Artificial Analysis 智能指数 v5.1.1：Grok 4.7（xhigh）34.4 分排第 26，xAI 内部 1.8T 版本 56.8 分</div>
+    <div class="item-body">@elonmusk 回复 @TimSweeneyEpic 时贴出 Artificial Analysis 智能指数 v5.1.1 排名，并称这是最近一次的 AA 测试结果，此后已有许多改进。图中前三为 Claude Opus 5.6（max）65.2、Claude Fable 5.2（max）61.9、GPT-6.3 Astra（max）61.5；已发布的 Grok 4.7（xhigh）为 34.4 分、排第 26；图中标注的 xAI 未发布版本「1.8T frontrunner」为 56.8 分（第 6），「d47–500B front runner」为 46.7 分（第 13）。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HahWOt3WYAAZrkc.jpg?name=medium" alt="Artificial Analysis Intelligence Index v5.1.1 bar chart ranking 30 models, with Claude Opus 5.6 at 65.2 on top and xAI variants highlighted" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>AA 智能指数 v5.1.1 前 30 名，紫色为 xAI 各版本</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">9246</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">579</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">565</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">911</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/elonmusk/status/2137052839180681674" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag runtime">工程 · 运行时内存</span> TinyJIT：给多 Agent 胶水脚本设计的运行时，冷启动 2ms，100 个脚本共享一个解释器</div>
+    <div class="item-body">@lidangzzz 介绍自研的 TinyJIT：虚拟机解释执行并自带 JIT，冷启动约 2ms；同一台机器只保留一个解释器，多个脚本从中 fork 运行，同一个包只加载一次并在内存缓存中复用。他给出的场景是 100 个 subagent 同时跑轻量脚本：用 Python 或 Node.js 可能吃掉 64GB 内存，换成 TinyJIT 约 1GB。附图为 BinaryTrees 基准的峰值 RSS：输入 15 时 TinyJIT 3.38 MiB，Python 19.53 MiB，Node.js 69.73 MiB（作者自测，Apple M1 Pro）。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HahHf-0XUAA_qYn.jpg?name=medium" alt="BinaryTrees benchmark chart comparing runtime and compile peak memory (RSS) of TinyJIT, C++, Rust, Swift, Go, Python, QuickJS, .NET, Bun, Node.js and Java" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>BinaryTrees 运行峰值内存对比（作者自测）</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">129</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:89%"></i></span></span>
+      <span class="metric"><span class="metric-num">11</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">12</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">145</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/lidangzzz/status/2137036647866720282" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag velocity">观点 · 工程速度</span> @poteto：PR 数量梗没说到的是，决定长期胜负的是不牺牲质量的提速</div>
+    <div class="item-body">@poteto 引用 Tim Sweeney「决定结果的不是位置或速度，而是加速度」的说法，认为很多人误读了「PR 数量」这个梗：在不牺牲质量的前提下持续提升团队交付速度，才是长期竞争的关键，而这需要扎实的工程投入，不是单纯堆产出。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">805</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">36</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">56</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">124</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:15%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/poteto/status/2137227225854365799" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛡️</span>
+      <h2>安全、市场与宏观</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag license">开源 · 数据核查</span> 「禁 Claude 许可证」MITNC 26 小时内 4226 个仓库，59.6% 零星标，千星以上仅 12 个</div>
+    <div class="item-body">@Balder13946731 核查了号称席卷开源圈的 MITNC 许可证（12 月 19 日由克罗地亚网页公司 The Shop 提出）：发布约 26 小时时的快照里共有 4226 个仓库使用，其中 59.6% 没有任何星标，千星以上的只有 12 个。他的结论是这些仓库多数没人看，真正可能影响 Anthropic 的是企业客户退订，在有人统计出这个数字之前不必太当回事。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">5</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:20%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:20%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Balder13946731/status/2137208366145683819" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag security">安全 · 漏洞发现</span> 《经济学人》：过去两年 AI 发现的软件漏洞数量急剧上升</div>
+    <div class="item-body">@TheEconomist 基于对过去两年网络安全事件的分析称，由 AI 发现的软件弱点数量大幅增加，同时也指出其中有一个积极面。可以和本期 OKX 创始人的判断对照看：漏洞被发现的速度一旦明显快于修复速度，依赖外部软件、缺少自有工程能力的公司风险会迅速累积。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">42</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">16</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:38%"></i></span></span>
+      <span class="metric"><span class="metric-num">13</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:31%"></i></span></span>
+      <span class="metric"><span class="metric-num">15</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:36%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/TheEconomist/status/2137091131045228987" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag compute">算力 · 融资</span> Nscale 与 Anthropic 签下 450 亿美元合约，但资金尚未到齐，2 月期限未达成 Anthropic 可退出</div>
+    <div class="item-body">@thenextweb 报道：Nscale 与 Anthropic 签订了 450 亿美元的合约，但还没有筹齐全部资金；据报道若错过 2 月的期限，Anthropic 可以退出。这类数据中心合约的风险落在融资和交付进度上，不只是签约金额。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thenextweb/status/2137155542816600134" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag macro">宏观 · 中国工业利润</span> 中国 1–11 月工业利润增长 14.8%，电子行业贡献约 10 个百分点</div>
+    <div class="item-body">@Balder13946731 指出，今年 1 到 11 月中国工业利润整体增长 14.8%，其中电子行业贡献约 10 个百分点、自身利润翻倍，其余行业合计贡献不到 5 个百分点。他的判断是这一增速本质上是 AI 算力需求带来的订单，电子行业一旦降温，整体增速就会回落。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">20</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Balder13946731/status/2137104551295771078" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag eval">评测 · 每任务成本</span> 同样 85 项全过，JSON 报告比 JSONL 少用一半以上 token：评测要把成本和分数并列</div>
+    <div class="item-body">@waldekm 测试了 CLI 在 SharePoint Framework 升级过程中给 Agent 的四种报告格式：JSON 和「摘要在前」的 Markdown 都通过了全部 85 项配置检查，其中 JSON 少用约 18% 的 token；JSONL 看似同类，却只过了 84 项，token 用量是两倍多。结论是只看「Agent 完成没有」会让两个版本看起来一样，每次改动都应把每任务成本放在分数旁边。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">12</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">6</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/waldekm/status/2137179336931176643" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag harness">Agent 框架 · 版本更新</span> DeepSeek Harness 0.4.0 alpha 2：会话全文检索覆盖思考过程和工具调用，Agent 可在任务中自查</div>
+    <div class="item-body">@RickHigh 梳理了 DeepSeek 开源 Agent 框架 DeepSeek Harness 0.4.0 alpha 2 的更新：会话全文检索覆盖标题、消息、思考过程和工具调用四类内容，Agent 能在任务进行中通过自身工具查询这个索引，长任务中回忆早先上下文而不必重新探索；失败后可直接取出完整推理链和工具序列用于评测。另有上下文压缩更晚触发并保留工具结果、Computer Use 指令按需加载、修复 subagent 上下文丢失等，含 5 项破坏性迁移。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:33%"></i></span></span>
+      <span class="metric"><span class="metric-num">6</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:17%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/RickHigh/status/2136886075117519217" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag ai-native">一手 · 工程组织</span> OKX 创始人：AI 已替代 99% 手写代码，瓶颈转向架构、测试、评审和发布管控</div>
+    <div class="item-body">@star_okx 称 OKX 内部 AI 已经替代了 99% 的手写编码工作，目标是 2027 年成为真正的 AI 原生公司。他的核心观点是写代码更快只是第一步：如果架构、知识库、Harness、自动化测试、代码评审和发布管控跟不上，生成代码越快，技术债和安全风险累积越快。他还认为长期依赖外包、把核心系统变成黑盒的公司，在 AI 加速漏洞发现的情况下可能最早于 2027 年面临严重危机。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">969</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">97</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">186</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:19%"></i></span></span>
+      <span class="metric"><span class="metric-num">206</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:21%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/star_okx/status/2137071336174362953" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Hacker News 精选</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">日本三省堂年度词语「ギュられる」</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">338 分</span></li>
+        <li><span class="ov-label">美国 TRACE 法案拟要求下载部分 …</span><span class="ov-bar" aria-hidden="true"><i style="width:39%"></i></span><span class="ov-count">132 分</span></li>
+        <li><span class="ov-label">Epoch AI</span><span class="ov-bar" aria-hidden="true"><i style="width:37%"></i></span><span class="ov-count">125 分</span></li>
+        <li><span class="ov-label">Google DeepMind 为 G…</span><span class="ov-bar" aria-hidden="true"><i style="width:27%"></i></span><span class="ov-count">92 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🟧</span>
+      <h2>Hacker News 精选</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-125">HN · 125 分 · 68 评论</span> Epoch AI：英伟达 AI 芯片已占全球 EUV 产能 6%–9%，2023 年约为 1%</div>
+    <div class="item-body">EUV 光刻机只有 ASML 能造，是量产先进芯片最精细层的必备设备。Epoch AI 估算，2026 年英伟达 AI 芯片用掉了全球 EUV 产能的 6%–9%，2023 年约为 1%；增长的一大来源是高带宽内存（HBM），其占比从 2023 年几乎为零升到 2026 年第一季度的 3.91%。这个份额越大，AI 芯片产量就越取决于全球 EUV 产能的扩张速度。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">英伟达 AI 芯片所需 EUV 产能占全球比例</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 160" width="100%" height="160" role="img" aria-label="英伟达 AI 芯片所需 EUV 产能占全球比例" preserveAspectRatio="xMidYMid meet"><title>英伟达 AI 芯片所需 EUV 产能占全球比例</title><line class="chart-axis" x1="44" y1="124.0" x2="584" y2="124.0"></line><polyline class="chart-line" fill="none" points="44.0,115.4 179.0,105.5 314.0,63.0 449.0,25.9 584.0,16.0"></polyline><circle cx="44.0" cy="115.4" r="4" fill="var(--accent, #1d9bf0)"></circle><circle cx="179.0" cy="105.5" r="4" fill="var(--accent, #1d9bf0)"></circle><circle cx="314.0" cy="63.0" r="4" fill="var(--accent, #1d9bf0)"></circle><circle cx="449.0" cy="25.9" r="4" fill="var(--accent, #1d9bf0)"></circle><circle cx="584.0" cy="16.0" r="4" fill="var(--accent, #1d9bf0)"></circle><text x="44.0" y="105.4" text-anchor="middle" class="chart-val">0.54%</text><text x="179.0" y="95.5" text-anchor="middle" class="chart-val">1.16%</text><text x="314.0" y="53.0" text-anchor="middle" class="chart-val">3.83%</text><text x="449.0" y="15.9" text-anchor="middle" class="chart-val">6.16%</text><text x="584.0" y="6.0" text-anchor="middle" class="chart-val">6.78%</text><text x="44.0" y="150" text-anchor="middle" class="chart-label">2023Q1</text><text x="179.0" y="150" text-anchor="middle" class="chart-label">2023Q4</text><text x="314.0" y="150" text-anchor="middle" class="chart-label">2024Q4</text><text x="449.0" y="150" text-anchor="middle" class="chart-label">2025Q4</text><text x="584.0" y="150" text-anchor="middle" class="chart-label">2026Q1</text></svg>
+      <div class="item-chart-source">来源：<a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" target="_blank" rel="noopener">https://epoch.ai/data-insights/nvidia-euv-capacity-share</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">125</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">68</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:54%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-92">HN · 92 分 · 105 评论</span> Google DeepMind 为 Gemini 加设专门的密码分析防护</div>
+    <div class="item-body">DeepMind 表示，近期密码分析进展显示部分广泛使用的加密方案在 AI 或量子计算攻击者面前并不像以为的那样安全，美国 NSA、CISA 和国家网络总监办公室已在 12 月 2 日发布公告，敦促加快迁移到后量子加密，DeepMind 与另外七家 AI 实验室和互联网公司一起承诺支持这一迁移。作为配套，Google 将更新生成式 AI 禁止使用政策，更明确地禁止用其模型削弱密码体系的安全性，并为 Gemini 加设专门防护。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">92</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:88%"></i></span></span>
+      <span class="metric"><span class="metric-num">105</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-132">HN · 132 分 · 72 评论</span> 美国 TRACE 法案拟要求下载部分 AI 模型时做身份核验</div>
+    <div class="item-body">12 月 9 日由众议员 Josh Gottheimer（民主党）与 John Moolenaar（共和党）提出的两党法案 TRACE Act，要求 Hugging Face、GitHub 等平台在用户上传或下载源自「受关注外国实体」的特定 AI 模型、自主 Agent 及相关工具前完成注册，并收集保存可识别身份的个人信息。数字权利组织已发起两项反对行动，认为这会形成敏感个人信息库、损害匿名研究，并让商业 AI 提供商相对公开模型获得竞争优势。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">132</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">72</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:55%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-338">HN · 338 分 · 199 评论</span> 日本三省堂年度词语「ギュられる」：被 AI 超越、取代</div>
+    <div class="item-body">日本辞典出版社三省堂将「ギュられる」（gyurareru）选为 2026 年度词语，意思是被 AI 比下去或取代。这个动词取自「singularity（奇点）」第二个音节「ギュ」，加上表示被动、往往带有不情愿意味的后缀「られる」，最初是网络俚语。编辑给出的例句是「そんなんじゃ、AIにまたギュられるぞ」（再这样干下去，又要被 AI 取代了）。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">338</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">199</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:59%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://www.nippon.com/en/articles/-/58275" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
