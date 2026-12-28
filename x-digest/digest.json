@@ -1,122 +1,100 @@
 {
   "title": "X 每日精选 · 2026年12月27日",
-  "date": "2026年12月27日（周日）12:00 ET",
+  "date": "2026年12月27日（周日）21:00 ET",
   "summary_title": "本期要点",
-  "summary": "假期周末的时间线偏安静，本期挑出几条带数字和一手细节的内容：Artificial Analysis 智能指数 v5.1.1 中 Grok 4.7（xhigh）以 34.4 分排第 26，xAI 未发布的 1.8T 版本已到 56.8 分；一项 SharePoint Framework 升级实验显示 JSON 报告格式比 JSONL 少用一半以上 token；OKX 创始人称 AI 已替代公司 99% 的手写代码。安全与市场侧有「禁 Claude 许可证」仓库的星标分布、Nscale 与 Anthropic 450 亿美元合约的融资期限。Hacker News 侧收录 Epoch AI「英伟达 AI 芯片占全球 EUV 产能 6%–9%」、Google DeepMind 为 Gemini 加设密码分析防护等。",
+  "summary": "周日晚间时间线依旧偏安静，本期挑出几条带数字和可验证细节的内容：有人用 1,134 个 SVG 滤镜原语把一个 MNIST 卷积网络塞进一张 <img>，准确率 98.8%；实测 GPT Plus 每个 5 小时窗口消耗约 16% 的周额度；McKinsey 的 token 用量 1–9 月涨约 30 倍、账单涨约 6 倍，Accenture 则把 Claude 支出封顶在每人每月 29 美元。安全侧有 JFrog 更新后的约 10,025 个恶意 Agent 技能及三家扫描器的检出率。Hacker News 侧收录 AI 相关债务违约保险价格创纪录、Intel GPU D270 的推理数据，以及开源的 Home Assistant 触摸屏项目 Tessera。",
   "sections": [
     {
       "emoji": "🧠",
-      "title": "模型、基准与工程",
+      "title": "模型、工具与工程",
       "items": [
         {
-          "tag": "eval",
-          "tag_label": "基准 · 模型排名",
-          "title": "Artificial Analysis 智能指数 v5.1.1：Grok 4.7（xhigh）34.4 分排第 26，xAI 内部 1.8T 版本 56.8 分",
-          "body": "@elonmusk 回复 @TimSweeneyEpic 时贴出 Artificial Analysis 智能指数 v5.1.1 排名，并称这是最近一次的 AA 测试结果，此后已有许多改进。图中前三为 Claude Opus 5.6（max）65.2、Claude Fable 5.2（max）61.9、GPT-6.3 Astra（max）61.5；已发布的 Grok 4.7（xhigh）为 34.4 分、排第 26；图中标注的 xAI 未发布版本「1.8T frontrunner」为 56.8 分（第 6），「d47–500B front runner」为 46.7 分（第 13）。",
-          "url": "https://x.com/elonmusk/status/2137052839180681674",
+          "tag": "artefact",
+          "tag_label": "作品 · 浏览器实验",
+          "title": "一张 <img> 跑完整个 MNIST 卷积网络：1,134 个 SVG 滤镜原语，准确率 98.8%",
+          "body": "@xleaps 的圣诞「兔子洞」项目：把整个神经网络编译进一个普通的 <img> 标签，不用 JavaScript，也不用 WebAssembly，只靠 1,134 个 SVG 滤镜原语（filter primitives）完成一个 MNIST 卷积网络的推理，准确率 98.8%。帖子附有可在线试玩的页面，可以自己手写数字测试。",
+          "url": "https://x.com/xleaps/status/2137247795237060766",
           "metrics": {
-            "likes": 9246,
-            "reposts": 579,
-            "replies": 565,
-            "bookmarks": 911
-          },
-          "images": [
-            {
-              "url": "https://pbs.twimg.com/media/HahWOt3WYAAZrkc.jpg?name=medium",
-              "alt": "Artificial Analysis Intelligence Index v5.1.1 bar chart ranking 30 models, with Claude Opus 5.6 at 65.2 on top and xAI variants highlighted",
-              "caption": "AA 智能指数 v5.1.1 前 30 名，紫色为 xAI 各版本"
-            }
-          ]
+            "likes": 9,
+            "reposts": 2,
+            "replies": 2,
+            "bookmarks": 8
+          }
         },
         {
-          "tag": "runtime",
-          "tag_label": "工程 · 运行时内存",
-          "title": "TinyJIT：给多 Agent 胶水脚本设计的运行时，冷启动 2ms，100 个脚本共享一个解释器",
-          "body": "@lidangzzz 介绍自研的 TinyJIT：虚拟机解释执行并自带 JIT，冷启动约 2ms；同一台机器只保留一个解释器，多个脚本从中 fork 运行，同一个包只加载一次并在内存缓存中复用。他给出的场景是 100 个 subagent 同时跑轻量脚本：用 Python 或 Node.js 可能吃掉 64GB 内存，换成 TinyJIT 约 1GB。附图为 BinaryTrees 基准的峰值 RSS：输入 15 时 TinyJIT 3.38 MiB，Python 19.53 MiB，Node.js 69.73 MiB（作者自测，Apple M1 Pro）。",
-          "url": "https://x.com/lidangzzz/status/2137036647866720282",
+          "tag": "quota",
+          "tag_label": "实测 · 用量额度",
+          "title": "实测 GPT Plus：每个 5 小时窗口约耗周额度 16%，一天最多用到 80%",
+          "body": "@Aurora0x3f 多次测试后称，GPT Plus 每用满一个 5 小时窗口，会消耗约 16% 的周额度。一天 24 小时最多只能连续用完 5 个窗口，即 16 × 5 = 80%，也就是说即便无缝衔接也不可能一天用完周额度。对按订阅额度规划长任务的人来说，这是一个可以直接拿来估算的换算比。",
+          "url": "https://x.com/Aurora0x3f/status/2137089442179608889",
           "metrics": {
-            "likes": 129,
-            "reposts": 11,
-            "replies": 12,
-            "bookmarks": 145
-          },
-          "images": [
-            {
-              "url": "https://pbs.twimg.com/media/HahHf-0XUAA_qYn.jpg?name=medium",
-              "alt": "BinaryTrees benchmark chart comparing runtime and compile peak memory (RSS) of TinyJIT, C++, Rust, Swift, Go, Python, QuickJS, .NET, Bun, Node.js and Java",
-              "caption": "BinaryTrees 运行峰值内存对比（作者自测）"
-            }
-          ]
+            "likes": 25,
+            "reposts": 1,
+            "replies": 17,
+            "bookmarks": 2
+          }
         },
         {
-          "tag": "velocity",
-          "tag_label": "观点 · 工程速度",
-          "title": "@poteto：PR 数量梗没说到的是，决定长期胜负的是不牺牲质量的提速",
-          "body": "@poteto 引用 Tim Sweeney「决定结果的不是位置或速度，而是加速度」的说法，认为很多人误读了「PR 数量」这个梗：在不牺牲质量的前提下持续提升团队交付速度，才是长期竞争的关键，而这需要扎实的工程投入，不是单纯堆产出。",
-          "url": "https://x.com/poteto/status/2137227225854365799",
+          "tag": "video",
+          "tag_label": "价格 · AI 视频",
+          "title": "AI 视频性价比：Muse 2 价格约为 Seedance 2.6 Flash 的 1/7、MiniMax H3 Max 的 1/6",
+          "body": "@mranti 自己连续做 AI 视频后的结论：目前 Muse 2 是 AI 视频生成的性价比之王，价格约为 Seedance 2.6 Flash 的 1/7、MiniMax H3 Max 的 1/6，代价是生成速度慢一些。适合不赶时间、但要批量出片的场景。",
+          "url": "https://x.com/mranti/status/2137341877498114393",
           "metrics": {
-            "likes": 805,
-            "reposts": 36,
-            "replies": 56,
-            "bookmarks": 124
+            "likes": 20,
+            "reposts": 1,
+            "replies": 10,
+            "bookmarks": 7
           }
         }
       ]
     },
     {
       "emoji": "🛡️",
-      "title": "安全、市场与宏观",
+      "title": "安全、成本与市场",
       "items": [
         {
-          "tag": "license",
-          "tag_label": "开源 · 数据核查",
-          "title": "「禁 Claude 许可证」MITNC 26 小时内 4226 个仓库，59.6% 零星标，千星以上仅 12 个",
-          "body": "@Balder13946731 核查了号称席卷开源圈的 MITNC 许可证（12 月 19 日由克罗地亚网页公司 The Shop 提出）：发布约 26 小时时的快照里共有 4226 个仓库使用，其中 59.6% 没有任何星标，千星以上的只有 12 个。他的结论是这些仓库多数没人看，真正可能影响 Anthropic 的是企业客户退订，在有人统计出这个数字之前不必太当回事。",
-          "url": "https://x.com/Balder13946731/status/2137208366145683819",
+          "tag": "cost",
+          "tag_label": "成本 · 企业 AI 账单",
+          "title": "McKinsey 的 token 用量 1–9 月涨约 30 倍、账单涨约 6 倍；Accenture 封顶每人每月 29 美元 Claude",
+          "body": "据 TNW 转述 FT 报道：McKinsey 的 CFO 正亲自打电话给用 AI 最多的前 1% 员工，请他们少用一些。其 token 用量在 1 月到 9 月间涨了约 30 倍，账单涨了约 6 倍，单个 token 的平均成本降了约 80%，但总账单仍在攀升；公司没有设硬上限，只用看板显示每人用量和花费，并预计明年 token 账单还会翻倍。对比之下，Accenture 10 月把 Claude 支出限制在每人每月 29 美元，Apple 把部分工程师的每日 AI 预算从 300 美元降到 200 美元。",
+          "url": "https://x.com/thenextweb/status/2137292477073604901",
           "metrics": {
-            "likes": 5,
-            "reposts": 0,
-            "replies": 1,
-            "bookmarks": 1
-          }
-        },
-        {
-          "tag": "security",
-          "tag_label": "安全 · 漏洞发现",
-          "title": "《经济学人》：过去两年 AI 发现的软件漏洞数量急剧上升",
-          "body": "@TheEconomist 基于对过去两年网络安全事件的分析称，由 AI 发现的软件弱点数量大幅增加，同时也指出其中有一个积极面。可以和本期 OKX 创始人的判断对照看：漏洞被发现的速度一旦明显快于修复速度，依赖外部软件、缺少自有工程能力的公司风险会迅速累积。",
-          "url": "https://x.com/TheEconomist/status/2137091131045228987",
-          "metrics": {
-            "likes": 42,
-            "reposts": 16,
-            "replies": 13,
-            "bookmarks": 15
-          }
-        },
-        {
-          "tag": "compute",
-          "tag_label": "算力 · 融资",
-          "title": "Nscale 与 Anthropic 签下 450 亿美元合约，但资金尚未到齐，2 月期限未达成 Anthropic 可退出",
-          "body": "@thenextweb 报道：Nscale 与 Anthropic 签订了 450 亿美元的合约，但还没有筹齐全部资金；据报道若错过 2 月的期限，Anthropic 可以退出。这类数据中心合约的风险落在融资和交付进度上，不只是签约金额。",
-          "url": "https://x.com/thenextweb/status/2137155542816600134",
-          "metrics": {
-            "likes": 2,
-            "reposts": 0,
+            "likes": 4,
+            "reposts": 1,
             "replies": 0,
-            "bookmarks": 1
+            "bookmarks": 3
+          },
+          "chart": {
+            "type": "bar",
+            "title": "McKinsey 2026 年 1–9 月增长倍数",
+            "source": "https://thenextweb.com/news/mckinsey-ai-spending-cfo-calls-top-users-ft",
+            "unit": "倍",
+            "series": [
+              {
+                "label": "token 用量",
+                "value": 30,
+                "display": "约 30×"
+              },
+              {
+                "label": "AI 账单",
+                "value": 6,
+                "display": "约 6×"
+              }
+            ]
           }
         },
         {
-          "tag": "macro",
-          "tag_label": "宏观 · 中国工业利润",
-          "title": "中国 1–11 月工业利润增长 14.8%，电子行业贡献约 10 个百分点",
-          "body": "@Balder13946731 指出，今年 1 到 11 月中国工业利润整体增长 14.8%，其中电子行业贡献约 10 个百分点、自身利润翻倍，其余行业合计贡献不到 5 个百分点。他的判断是这一增速本质上是 AI 算力需求带来的订单，电子行业一旦降温，整体增速就会回落。",
-          "url": "https://x.com/Balder13946731/status/2137104551295771078",
+          "tag": "crypto",
+          "tag_label": "安全 · 前沿实验室",
+          "title": "@BlackHC：前沿实验室普遍封锁密码学问题，却没有任何国会立法",
+          "body": "@BlackHC 发帖质疑：NSA 能让所有主要前沿实验室大范围屏蔽密码学相关提问，却没有经过国会通过任何法律或法规，他认为这是「最糟糕的一种局面」。这条与上期 Hacker News 收录的 Google DeepMind 为 Gemini 加设密码分析防护形成呼应，@steipete 等人转发。",
+          "url": "https://x.com/BlackHC/status/2137213628453458142",
           "metrics": {
-            "likes": 20,
-            "reposts": 0,
-            "replies": 1,
-            "bookmarks": 2
+            "likes": 241,
+            "reposts": 18,
+            "replies": 18,
+            "bookmarks": 21
           }
         }
       ]
@@ -126,42 +104,65 @@
       "title": "值得你花时间",
       "items": [
         {
-          "tag": "eval",
-          "tag_label": "评测 · 每任务成本",
-          "title": "同样 85 项全过，JSON 报告比 JSONL 少用一半以上 token：评测要把成本和分数并列",
-          "body": "@waldekm 测试了 CLI 在 SharePoint Framework 升级过程中给 Agent 的四种报告格式：JSON 和「摘要在前」的 Markdown 都通过了全部 85 项配置检查，其中 JSON 少用约 18% 的 token；JSONL 看似同类，却只过了 84 项，token 用量是两倍多。结论是只看「Agent 完成没有」会让两个版本看起来一样，每次改动都应把每任务成本放在分数旁边。",
-          "url": "https://x.com/waldekm/status/2137179336931176643",
+          "tag": "supply-chain",
+          "tag_label": "安全 · Agent 技能投毒",
+          "title": "JFrog 更新：恶意 Agent 技能约 10,025 个，三家扫描器检出率 0.08%–33.9%",
+          "body": "@nirvanaaa00 整理了 JFrog 12 月 22 日的更新：恶意技能数量从流传的 5,050 个修正为约 10,025 个（仍是下限），其中 33 个 Surge 静态站上的 3,778 个假技能刷出约 1.01 亿次虚假安装，另有 488 个以 -kit 结尾的 GitHub 仓库藏着 6,247 个技能，抽检 349 个仓库覆盖的 4,628 个技能 100% 带恶意加载器。对这 6,247 个，Gen Agent Trust Hub 只标出 5 个、Socket 标出 628 个、Snyk 标出 2,117 个。帖子给出了针对 Claude Code / Cursor / Codex 的本地排查步骤：检查 .agents、.claude、.cursor、.codex 目录，尤其是 Agent 会话中途自行拉取的技能。",
+          "url": "https://x.com/nirvanaaa00/status/2137367259819758040",
           "metrics": {
-            "likes": 12,
+            "likes": 0,
+            "reposts": 0,
+            "replies": 0,
+            "bookmarks": 0
+          },
+          "images": [
+            {
+              "url": "https://pbs.twimg.com/media/Hal0MOjbkAAPmhZ.jpg?name=medium",
+              "alt": "Infographic on the AI agent skill supply-chain poisoning: 5,050 vs 10,025 malicious skills, ~101M fake installs, and detection rates of Gen Agent Trust Hub, Socket and Snyk, plus a three-step local check list",
+              "caption": "恶意技能规模、三家扫描器检出率与本地排查清单"
+            }
+          ]
+        },
+        {
+          "tag": "swe-bench",
+          "tag_label": "基准 · 单任务成本",
+          "title": "DeepSWE：DeepSeek V4.1 Flash 1214 以 80.0% 居首，单任务 0.16 美元，GPT-6.3 Astra 为 77.8%、6.98 美元",
+          "body": "@nicolechirps 称，DeepSeek V4.1 Flash 1214 在 DeepSWE 上以 80.0% 排名第一，每个任务成本 0.16 美元；GPT-6.3 Astra 为 77.8%，每任务 6.98 美元，相当于单任务成本低约 98%。在 Fireworks 的 Ultra-fast 部署上，它的输出速度最高可达每秒 2,000 token。",
+          "url": "https://x.com/nicolechirps/status/2137356381112139950",
+          "metrics": {
+            "likes": 9,
             "reposts": 1,
-            "replies": 1,
-            "bookmarks": 6
+            "replies": 8,
+            "bookmarks": 0
+          },
+          "chart": {
+            "type": "bar",
+            "title": "DeepSWE 单任务成本",
+            "source": "https://x.com/nicolechirps/status/2137356381112139950",
+            "unit": "美元/任务",
+            "series": [
+              {
+                "label": "DeepSeek V4.1 Flash 1214（80.0%）",
+                "value": 0.16
+              },
+              {
+                "label": "GPT-6.3 Astra（77.8%）",
+                "value": 6.98
+              }
+            ]
           }
         },
         {
-          "tag": "harness",
-          "tag_label": "Agent 框架 · 版本更新",
-          "title": "DeepSeek Harness 0.4.0 alpha 2：会话全文检索覆盖思考过程和工具调用，Agent 可在任务中自查",
-          "body": "@RickHigh 梳理了 DeepSeek 开源 Agent 框架 DeepSeek Harness 0.4.0 alpha 2 的更新：会话全文检索覆盖标题、消息、思考过程和工具调用四类内容，Agent 能在任务进行中通过自身工具查询这个索引，长任务中回忆早先上下文而不必重新探索；失败后可直接取出完整推理链和工具序列用于评测。另有上下文压缩更晚触发并保留工具结果、Computer Use 指令按需加载、修复 subagent 上下文丢失等，含 5 项破坏性迁移。",
-          "url": "https://x.com/RickHigh/status/2136886075117519217",
+          "tag": "agent-eval",
+          "tag_label": "工程 · Agent 自演进",
+          "title": "openJiuwen 轨迹诊断：单次 token 中位数约 294 万、耗时中位 11.2 分钟，更适合事后复盘",
+          "body": "@w15038510619 根据 openJiuwen 公布的 10 次轨迹诊断数据提醒：单次诊断 token 中位数约 294 万、耗时中位 11.2 分钟，同一局狼人杀会话的三个长选区要 22.7–33.6 分钟，成本随选区规模增长。因此它更适合在失败后复盘、沉淀成 Skill，而不是当实时纠错器每轮迭代都跑，否则会拖慢闭环；选区未覆盖交付物时评估会直接跳过，回查一律以原始记录为准。",
+          "url": "https://x.com/w15038510619/status/2137361480299221245",
           "metrics": {
-            "likes": 3,
-            "reposts": 2,
-            "replies": 6,
-            "bookmarks": 1
-          }
-        },
-        {
-          "tag": "ai-native",
-          "tag_label": "一手 · 工程组织",
-          "title": "OKX 创始人：AI 已替代 99% 手写代码，瓶颈转向架构、测试、评审和发布管控",
-          "body": "@star_okx 称 OKX 内部 AI 已经替代了 99% 的手写编码工作，目标是 2027 年成为真正的 AI 原生公司。他的核心观点是写代码更快只是第一步：如果架构、知识库、Harness、自动化测试、代码评审和发布管控跟不上，生成代码越快，技术债和安全风险累积越快。他还认为长期依赖外包、把核心系统变成黑盒的公司，在 AI 加速漏洞发现的情况下可能最早于 2027 年面临严重危机。",
-          "url": "https://x.com/star_okx/status/2137071336174362953",
-          "metrics": {
-            "likes": 969,
-            "reposts": 97,
-            "replies": 186,
-            "bookmarks": 206
+            "likes": 2,
+            "reposts": 0,
+            "replies": 3,
+            "bookmarks": 0
           }
         }
       ]
@@ -169,83 +170,79 @@
   ],
   "hn": {
     "source": "hacker-news",
-    "fetched_at": "2026-12-27T17:02:34Z",
+    "fetched_at": "2026-12-28T02:06:32Z",
     "sections": [
       {
         "emoji": "🟧",
         "title": "Hacker News 精选",
         "items": [
           {
-            "tag": "hn-125",
-            "tag_label": "HN · 125 分 · 68 评论",
-            "title": "Epoch AI：英伟达 AI 芯片已占全球 EUV 产能 6%–9%，2023 年约为 1%",
-            "body": "EUV 光刻机只有 ASML 能造，是量产先进芯片最精细层的必备设备。Epoch AI 估算，2026 年英伟达 AI 芯片用掉了全球 EUV 产能的 6%–9%，2023 年约为 1%；增长的一大来源是高带宽内存（HBM），其占比从 2023 年几乎为零升到 2026 年第一季度的 3.91%。这个份额越大，AI 芯片产量就越取决于全球 EUV 产能的扩张速度。",
-            "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+            "tag": "hn-182",
+            "tag_label": "HN · 182 分 · 115 评论",
+            "title": "AI 相关债务的违约保险价格创纪录：Oracle 五年期 CDS 超 420 基点，SoftBank 约 600 基点",
+            "body": "FT 报道，为 AI 基建大举举债的超大规模云厂商，其信用违约互换（CDS）价格今年创下纪录：Oracle 五年期 CDS 本月首次超过 420 基点，SpaceX 相关 CDS 超过 300 基点，CoreWeave 在 11 月底一度超过 1,400 基点，SoftBank 本月升至约 600 基点、为 2009 年以来最高。Morgan Stanley 预计 2027 年 AI 相关债务发行约 9,400 亿美元，今年约 6,500 亿美元；2026 年与超大规模云厂商相关的 CDS 平均周成交量是 2025 年的六倍多。",
+            "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
             "metrics": {
-              "score": 125,
-              "comments": 68
+              "score": 182,
+              "comments": 115
             },
             "chart": {
-              "type": "line",
-              "title": "英伟达 AI 芯片所需 EUV 产能占全球比例",
-              "source": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-              "unit": "%",
+              "type": "bar",
+              "title": "五年期 CDS 报价（基点）",
+              "source": "https://finance.yahoo.com/markets/options/articles/ai-debt-insurance-surges-record-170000759.html",
+              "unit": "基点",
               "series": [
                 {
-                  "label": "2023Q1",
-                  "value": 0.54
+                  "label": "CoreWeave（11 月底）",
+                  "value": 1400,
+                  "display": "1,400+"
                 },
                 {
-                  "label": "2023Q4",
-                  "value": 1.16
+                  "label": "SoftBank",
+                  "value": 600,
+                  "display": "约 600"
                 },
                 {
-                  "label": "2024Q4",
-                  "value": 3.83
+                  "label": "Oracle",
+                  "value": 420,
+                  "display": "420+"
                 },
                 {
-                  "label": "2025Q4",
-                  "value": 6.16
-                },
-                {
-                  "label": "2026Q1",
-                  "value": 6.78
+                  "label": "SpaceX",
+                  "value": 300,
+                  "display": "300+"
                 }
               ]
             }
           },
           {
-            "tag": "hn-92",
-            "tag_label": "HN · 92 分 · 105 评论",
-            "title": "Google DeepMind 为 Gemini 加设专门的密码分析防护",
-            "body": "DeepMind 表示，近期密码分析进展显示部分广泛使用的加密方案在 AI 或量子计算攻击者面前并不像以为的那样安全，美国 NSA、CISA 和国家网络总监办公室已在 12 月 2 日发布公告，敦促加快迁移到后量子加密，DeepMind 与另外七家 AI 实验室和互联网公司一起承诺支持这一迁移。作为配套，Google 将更新生成式 AI 禁止使用政策，更明确地禁止用其模型削弱密码体系的安全性，并为 Gemini 加设专门防护。",
-            "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+            "tag": "hn-143",
+            "tag_label": "HN · 143 分 · 70 评论",
+            "title": "Intel GPU D270：480GB LPDDR5X、350W，单卡跑 Qwen4-35B-A3B 接近每秒 1,000 输出 token",
+            "body": "Intel 介绍即将推出的推理卡 GPU D270：基于 Xe3P 架构，最多 480GB LPDDR5X 显存，350 瓦功耗，标准 PCIe、风冷。官方测试中，单卡以 MXFP4 量化运行 Qwen4-35B-A3B（8K 输入 / 1K 输出，开启多 token 预测），交互场景接近每秒 1,000 输出 token、平均每 token 耗时低于 8 毫秒，高吞吐场景超过每秒 2,000 token、低于 30 毫秒；SGLang 与 vLLM 都已支持。量化后的 KV cache 可容纳约为 BF16 三倍的 token。",
+            "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
             "metrics": {
-              "score": 92,
-              "comments": 105
+              "score": 143,
+              "comments": 70
             }
           },
           {
-            "tag": "hn-132",
-            "tag_label": "HN · 132 分 · 72 评论",
-            "title": "美国 TRACE 法案拟要求下载部分 AI 模型时做身份核验",
-            "body": "12 月 9 日由众议员 Josh Gottheimer（民主党）与 John Moolenaar（共和党）提出的两党法案 TRACE Act，要求 Hugging Face、GitHub 等平台在用户上传或下载源自「受关注外国实体」的特定 AI 模型、自主 Agent 及相关工具前完成注册，并收集保存可识别身份的个人信息。数字权利组织已发起两项反对行动，认为这会形成敏感个人信息库、损害匿名研究，并让商业 AI 提供商相对公开模型获得竞争优势。",
-            "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
+            "tag": "hn-252",
+            "tag_label": "HN · 252 分 · 67 评论",
+            "title": "Show HN：Tessera，把 2.8–10.1 寸的廉价 ESP32 屏变成 Home Assistant 触摸面板",
+            "body": "开源项目 Tessera（原名 ESP Screens）为 Home Assistant 提供 ESP32 触摸屏方案，支持 2.8 到 10.1 寸的 CYD、Guition、Waveshare 等面板，用拖拽式编辑器配置，不需要写 YAML，也不需要 MQTT。仓库已有约 2,958 次提交，作者在 README 中表示项目越做越大、正在寻求资助以维持开发。",
+            "url": "https://github.com/MaxGramser/homeassistant_espscreen",
             "metrics": {
-              "score": 132,
-              "comments": 72
-            }
-          },
-          {
-            "tag": "hn-338",
-            "tag_label": "HN · 338 分 · 199 评论",
-            "title": "日本三省堂年度词语「ギュられる」：被 AI 超越、取代",
-            "body": "日本辞典出版社三省堂将「ギュられる」（gyurareru）选为 2026 年度词语，意思是被 AI 比下去或取代。这个动词取自「singularity（奇点）」第二个音节「ギュ」，加上表示被动、往往带有不情愿意味的后缀「られる」，最初是网络俚语。编辑给出的例句是「そんなんじゃ、AIにまたギュられるぞ」（再这样干下去，又要被 AI 取代了）。",
-            "url": "https://www.nippon.com/en/articles/-/58275",
-            "metrics": {
-              "score": 338,
-              "comments": 199
-            }
+              "score": 252,
+              "comments": 67
+            },
+            "images": [
+              {
+                "url": "https://raw.githubusercontent.com/MaxGramser/homeassistant_espscreen/main/docs/images/tessera-mosaic.jpg",
+                "alt": "A mosaic of real Tessera screens in sizes from the 2.8-inch CYD to the 10.1-inch Guition, showing lights, music, thermostat, weather, locks, blinds and vacuum controls",
+                "caption": "不同尺寸屏幕上的 Tessera 实际界面"
+              }
+            ]
           }
         ]
       }

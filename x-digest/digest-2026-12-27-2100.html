@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X 每日精选 · 2026年12月27日 — 2026年12月27日（周日）21:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>X 每日精选 · 2026年12月27日</h1>
+    <div class="date">2026年12月27日（周日）21:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>本期要点</h3>
+    <ul>
+      <li>周日晚间时间线依旧偏安静，本期挑出几条带数字和可验证细节的内容：有人用 1,134 个 SVG 滤镜原语把一个 MNIST 卷积网络塞进一张 <img>，准确率 98.8%；实测 GPT Plus 每个 5 小时窗口消耗约 16% 的周额度；McKinsey 的 token 用量 1–9 月涨约 30 倍、账单涨约 6 倍，Accenture 则把 Claude 支出封顶在每人每月 29 美元。安全侧有 JFrog 更新后的约 10,025 个恶意 Agent 技能及三家扫描器的检出率。Hacker News 侧收录 AI 相关债务违约保险价格创纪录、Intel GPU D270 的推理数据，以及开源的 Home Assistant 触摸屏项目 Tessera。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">模型、工具与工程</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">安全、成本与市场</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">@BlackHC：前沿实验室普遍封锁密…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">241 赞</span></li>
+        <li><span class="ov-label">实测 GPT Plus</span><span class="ov-bar" aria-hidden="true"><i style="width:16%"></i></span><span class="ov-count">25 赞</span></li>
+        <li><span class="ov-label">AI 视频性价比</span><span class="ov-bar" aria-hidden="true"><i style="width:11%"></i></span><span class="ov-count">20 赞</span></li>
+        <li><span class="ov-label">DeepSWE：DeepSeek V4…</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">9 赞</span></li>
+        <li><span class="ov-label">一张 &lt;img&gt; 跑完整个 MNIST…</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">9 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧠</span>
+      <h2>模型、工具与工程</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag artefact">作品 · 浏览器实验</span> 一张 &lt;img&gt; 跑完整个 MNIST 卷积网络：1,134 个 SVG 滤镜原语，准确率 98.8%</div>
+    <div class="item-body">@xleaps 的圣诞「兔子洞」项目：把整个神经网络编译进一个普通的 &lt;img&gt; 标签，不用 JavaScript，也不用 WebAssembly，只靠 1,134 个 SVG 滤镜原语（filter primitives）完成一个 MNIST 卷积网络的推理，准确率 98.8%。帖子附有可在线试玩的页面，可以自己手写数字测试。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">9</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:22%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:22%"></i></span></span>
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:89%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/xleaps/status/2137247795237060766" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag quota">实测 · 用量额度</span> 实测 GPT Plus：每个 5 小时窗口约耗周额度 16%，一天最多用到 80%</div>
+    <div class="item-body">@Aurora0x3f 多次测试后称，GPT Plus 每用满一个 5 小时窗口，会消耗约 16% 的周额度。一天 24 小时最多只能连续用完 5 个窗口，即 16 × 5 = 80%，也就是说即便无缝衔接也不可能一天用完周额度。对按订阅额度规划长任务的人来说，这是一个可以直接拿来估算的换算比。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">25</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">17</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:68%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/Aurora0x3f/status/2137089442179608889" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag video">价格 · AI 视频</span> AI 视频性价比：Muse 2 价格约为 Seedance 2.6 Flash 的 1/7、MiniMax H3 Max 的 1/6</div>
+    <div class="item-body">@mranti 自己连续做 AI 视频后的结论：目前 Muse 2 是 AI 视频生成的性价比之王，价格约为 Seedance 2.6 Flash 的 1/7、MiniMax H3 Max 的 1/6，代价是生成速度慢一些。适合不赶时间、但要批量出片的场景。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">20</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">10</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+      <span class="metric"><span class="metric-num">7</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:35%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/mranti/status/2137341877498114393" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛡️</span>
+      <h2>安全、成本与市场</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag cost">成本 · 企业 AI 账单</span> McKinsey 的 token 用量 1–9 月涨约 30 倍、账单涨约 6 倍；Accenture 封顶每人每月 29 美元 Claude</div>
+    <div class="item-body">据 TNW 转述 FT 报道：McKinsey 的 CFO 正亲自打电话给用 AI 最多的前 1% 员工，请他们少用一些。其 token 用量在 1 月到 9 月间涨了约 30 倍，账单涨了约 6 倍，单个 token 的平均成本降了约 80%，但总账单仍在攀升；公司没有设硬上限，只用看板显示每人用量和花费，并预计明年 token 账单还会翻倍。对比之下，Accenture 10 月把 Claude 支出限制在每人每月 29 美元，Apple 把部分工程师的每日 AI 预算从 300 美元降到 200 美元。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">McKinsey 2026 年 1–9 月增长倍数</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="McKinsey 2026 年 1–9 月增长倍数" preserveAspectRatio="xMidYMid meet"><title>McKinsey 2026 年 1–9 月增长倍数</title><text x="116" y="38.0" text-anchor="end" class="chart-label">token 用量</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">约 30×</text><text x="116" y="74.0" text-anchor="end" class="chart-label">AI 账单</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="91.6" height="14" rx="3"></rect><text x="225.6" y="74.0" text-anchor="start" class="chart-val">约 6×</text></svg>
+      <div class="item-chart-source">来源：<a href="https://thenextweb.com/news/mckinsey-ai-spending-cfo-calls-top-users-ft" target="_blank" rel="noopener">https://thenextweb.com/news/mckinsey-ai-spending-cfo-calls-top-users-ft</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:25%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:75%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thenextweb/status/2137292477073604901" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag crypto">安全 · 前沿实验室</span> @BlackHC：前沿实验室普遍封锁密码学问题，却没有任何国会立法</div>
+    <div class="item-body">@BlackHC 发帖质疑：NSA 能让所有主要前沿实验室大范围屏蔽密码学相关提问，却没有经过国会通过任何法律或法规，他认为这是「最糟糕的一种局面」。这条与上期 Hacker News 收录的 Google DeepMind 为 Gemini 加设密码分析防护形成呼应，@steipete 等人转发。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">241</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">18</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">18</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">21</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/BlackHC/status/2137213628453458142" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag supply-chain">安全 · Agent 技能投毒</span> JFrog 更新：恶意 Agent 技能约 10,025 个，三家扫描器检出率 0.08%–33.9%</div>
+    <div class="item-body">@nirvanaaa00 整理了 JFrog 12 月 22 日的更新：恶意技能数量从流传的 5,050 个修正为约 10,025 个（仍是下限），其中 33 个 Surge 静态站上的 3,778 个假技能刷出约 1.01 亿次虚假安装，另有 488 个以 -kit 结尾的 GitHub 仓库藏着 6,247 个技能，抽检 349 个仓库覆盖的 4,628 个技能 100% 带恶意加载器。对这 6,247 个，Gen Agent Trust Hub 只标出 5 个、Socket 标出 628 个、Snyk 标出 2,117 个。帖子给出了针对 Claude Code / Cursor / Codex 的本地排查步骤：检查 .agents、.claude、.cursor、.codex 目录，尤其是 Agent 会话中途自行拉取的技能。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/Hal0MOjbkAAPmhZ.jpg?name=medium" alt="Infographic on the AI agent skill supply-chain poisoning: 5,050 vs 10,025 malicious skills, ~101M fake installs, and detection rates of Gen Agent Trust Hub, Socket and Snyk, plus a three-step local check list" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>恶意技能规模、三家扫描器检出率与本地排查清单</figcaption>
+    </figure>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/nirvanaaa00/status/2137367259819758040" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag swe-bench">基准 · 单任务成本</span> DeepSWE：DeepSeek V4.1 Flash 1214 以 80.0% 居首，单任务 0.16 美元，GPT-6.3 Astra 为 77.8%、6.98 美元</div>
+    <div class="item-body">@nicolechirps 称，DeepSeek V4.1 Flash 1214 在 DeepSWE 上以 80.0% 排名第一，每个任务成本 0.16 美元；GPT-6.3 Astra 为 77.8%，每任务 6.98 美元，相当于单任务成本低约 98%。在 Fireworks 的 Ultra-fast 部署上，它的输出速度最高可达每秒 2,000 token。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">DeepSWE 单任务成本</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="DeepSWE 单任务成本" preserveAspectRatio="xMidYMid meet"><title>DeepSWE 单任务成本</title><text x="116" y="38.0" text-anchor="end" class="chart-label">DeepSeek V4.1 Flash 1214（80.0%）</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="10.5" height="14" rx="3"></rect><text x="144.5" y="38.0" text-anchor="start" class="chart-val">0.16 美元/任务</text><text x="116" y="74.0" text-anchor="end" class="chart-label">GPT-6.3 Astra（77.8%）</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="74.0" text-anchor="start" class="chart-val">6.98 美元/任务</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/nicolechirps/status/2137356381112139950" target="_blank" rel="noopener">https://x.com/nicolechirps/status/2137356381112139950</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">9</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:89%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/nicolechirps/status/2137356381112139950" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag agent-eval">工程 · Agent 自演进</span> openJiuwen 轨迹诊断：单次 token 中位数约 294 万、耗时中位 11.2 分钟，更适合事后复盘</div>
+    <div class="item-body">@w15038510619 根据 openJiuwen 公布的 10 次轨迹诊断数据提醒：单次诊断 token 中位数约 294 万、耗时中位 11.2 分钟，同一局狼人杀会话的三个长选区要 22.7–33.6 分钟，成本随选区规模增长。因此它更适合在失败后复盘、沉淀成 Skill，而不是当实时纠错器每轮迭代都跑，否则会拖慢闭环；选区未覆盖交付物时评估会直接跳过，回查一律以原始记录为准。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:67%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/w15038510619/status/2137361480299221245" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Hacker News 精选</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Show HN：Tessera，把 2…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">252 分</span></li>
+        <li><span class="ov-label">AI 相关债务的违约保险价格创纪录</span><span class="ov-bar" aria-hidden="true"><i style="width:72%"></i></span><span class="ov-count">182 分</span></li>
+        <li><span class="ov-label">Intel GPU D270</span><span class="ov-bar" aria-hidden="true"><i style="width:57%"></i></span><span class="ov-count">143 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🟧</span>
+      <h2>Hacker News 精选</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-182">HN · 182 分 · 115 评论</span> AI 相关债务的违约保险价格创纪录：Oracle 五年期 CDS 超 420 基点，SoftBank 约 600 基点</div>
+    <div class="item-body">FT 报道，为 AI 基建大举举债的超大规模云厂商，其信用违约互换（CDS）价格今年创下纪录：Oracle 五年期 CDS 本月首次超过 420 基点，SpaceX 相关 CDS 超过 300 基点，CoreWeave 在 11 月底一度超过 1,400 基点，SoftBank 本月升至约 600 基点、为 2009 年以来最高。Morgan Stanley 预计 2027 年 AI 相关债务发行约 9,400 亿美元，今年约 6,500 亿美元；2026 年与超大规模云厂商相关的 CDS 平均周成交量是 2025 年的六倍多。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">五年期 CDS 报价（基点）</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 168" width="100%" height="168" role="img" aria-label="五年期 CDS 报价（基点）" preserveAspectRatio="xMidYMid meet"><title>五年期 CDS 报价（基点）</title><text x="116" y="38.0" text-anchor="end" class="chart-label">CoreWeave（11 月底）</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">1,400+</text><text x="116" y="74.0" text-anchor="end" class="chart-label">SoftBank</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="196.3" height="14" rx="3"></rect><text x="330.3" y="74.0" text-anchor="start" class="chart-val">约 600</text><text x="116" y="110.0" text-anchor="end" class="chart-label">Oracle</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="137.4" height="14" rx="3"></rect><text x="271.4" y="110.0" text-anchor="start" class="chart-val">420+</text><text x="116" y="146.0" text-anchor="end" class="chart-label">SpaceX</text><rect class="chart-track" x="126" y="135.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="135.0" width="98.1" height="14" rx="3"></rect><text x="232.1" y="146.0" text-anchor="start" class="chart-val">300+</text></svg>
+      <div class="item-chart-source">来源：<a href="https://finance.yahoo.com/markets/options/articles/ai-debt-insurance-surges-record-170000759.html" target="_blank" rel="noopener">https://finance.yahoo.com/markets/options/articles/ai-debt-insurance-surges-record-170000759.html</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">182</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">115</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:63%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-143">HN · 143 分 · 70 评论</span> Intel GPU D270：480GB LPDDR5X、350W，单卡跑 Qwen4-35B-A3B 接近每秒 1,000 输出 token</div>
+    <div class="item-body">Intel 介绍即将推出的推理卡 GPU D270：基于 Xe3P 架构，最多 480GB LPDDR5X 显存，350 瓦功耗，标准 PCIe、风冷。官方测试中，单卡以 MXFP4 量化运行 Qwen4-35B-A3B（8K 输入 / 1K 输出，开启多 token 预测），交互场景接近每秒 1,000 输出 token、平均每 token 耗时低于 8 毫秒，高吞吐场景超过每秒 2,000 token、低于 30 毫秒；SGLang 与 vLLM 都已支持。量化后的 KV cache 可容纳约为 BF16 三倍的 token。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">143</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">70</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:49%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-252">HN · 252 分 · 67 评论</span> Show HN：Tessera，把 2.8–10.1 寸的廉价 ESP32 屏变成 Home Assistant 触摸面板</div>
+    <div class="item-body">开源项目 Tessera（原名 ESP Screens）为 Home Assistant 提供 ESP32 触摸屏方案，支持 2.8 到 10.1 寸的 CYD、Guition、Waveshare 等面板，用拖拽式编辑器配置，不需要写 YAML，也不需要 MQTT。仓库已有约 2,958 次提交，作者在 README 中表示项目越做越大、正在寻求资助以维持开发。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://raw.githubusercontent.com/MaxGramser/homeassistant_espscreen/main/docs/images/tessera-mosaic.jpg" alt="A mosaic of real Tessera screens in sizes from the 2.8-inch CYD to the 10.1-inch Guition, showing lights, music, thermostat, weather, locks, blinds and vacuum controls" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>不同尺寸屏幕上的 Tessera 实际界面</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">252</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">67</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:27%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://github.com/MaxGramser/homeassistant_espscreen" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
