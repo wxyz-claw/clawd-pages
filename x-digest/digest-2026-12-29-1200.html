@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X 每日精选 · 2026年12月29日 — 2026年12月29日（周二）12:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>X 每日精选 · 2026年12月29日</h1>
+    <div class="date">2026年12月29日（周二）12:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>本期要点</h3>
+    <ul>
+      <li>周二上午时间线的主线是 Agent 工程的规模化：@poteto 用三个 Grok Build Projects 协作，7 天往 main 直接落地 4,654 个提交，只有 1 次回滚；AWS 发布 OpenAI Agent 使用指南，示例里 Agent 发现一张多收 2,400 美元的发票后冻结付款，由人来拍板。安全与市场方面，@giffmana 点出“天天更新防 CVE”与“不敢更新防供应链投毒”的两难；SpaceX 向 FCC 申请 605 颗卫星的月球通信网 Lunarlink；Ares 旗下 222 亿美元私募信贷基金第四季度收到 11.9% 的赎回申请，5% 上限连续第四个季度生效。深度阅读推荐 Mustafa Suleyman 的 2027 年 15 条预测，以及一篇开源的分词器实验报告。Hacker News 侧收录 Google 关于 Gemini 4 代码被窃的官方说明、Anthropic 撤下 Claude Desktop 反欺诈测试的公告等。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Agent 工程与工具</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">安全、用户与市场</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">@poteto：三个 Grok Bui…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">6243 赞</span></li>
+        <li><span class="ov-label">SpaceX 申请 605 颗卫星的月…</span><span class="ov-bar" aria-hidden="true"><i style="width:39%"></i></span><span class="ov-count">2251 赞</span></li>
+        <li><span class="ov-label">Mustafa Suleyman</span><span class="ov-bar" aria-hidden="true"><i style="width:14%"></i></span><span class="ov-count">732 赞</span></li>
+        <li><span class="ov-label">@giffmana：天天更新防 CVE…</span><span class="ov-bar" aria-hidden="true"><i style="width:10%"></i></span><span class="ov-count">635 赞</span></li>
+        <li><span class="ov-label">@maitian99：重度使用近一年后…</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">280 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧠</span>
+      <h2>Agent 工程与工具</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag projects">实践 · 多 Project 协作</span> @poteto：三个 Grok Build Projects 协作，7 天直接向 main 落地 4,654 个提交</div>
+    <div class="item-body">@poteto 公布新项目的数据：一个负责策略、分诊和审计的 Coordinator，加上 Feature Engine（核心构建与修复）和 Performance Engine（构建与运行时速度）两个 Project，另有 4 个人一起参与。所有改动经由唯一写入者 Merge Queue 合入，不走 PR、没有 merge commit，每批最多 3 个。7 天共 4,654 个提交，99.98% 干净，仅 1 次回滚，单日峰值 1,058 个，平均每小时 29 个。他强调技能文件很少、非结构化文本也少：.agents/skills/ 里只放简短的判断类文件，机械规则全部写进代码、类型和测试里。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HarDQJaWQAANtQg.png?name=medium" alt="Velocity 图：7 天 4,654 个提交，99.98% 干净，1 次回滚，单日峰值 1,058，平均每小时 29.0，附累计落地曲线和每小时提交柱状图" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>7 天累计落地曲线：12 月 24 日单日 1,058 个提交为峰值</figcaption>
+    </figure>
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HarDQeBW0AAAmNr.jpg?name=medium" alt="Projects 架构图：Coordinator、Feature Engine、Performance Engine 三个 Project 汇入 Merge Queue 后直接写入 main" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>三个 Project 经唯一写入者 Merge Queue 直达 main</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">6243</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:93%"></i></span></span>
+      <span class="metric"><span class="metric-num">306</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">345</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">6714</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/poteto/status/2137749795133354178" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag aws-openai">发布 · AWS × OpenAI Agent</span> AWS 发布 OpenAI Agent 指南：Agent 能冻结付款，但拍板的还是人</div>
+    <div class="item-body">据 @thenextweb，微软 4 月结束对 OpenAI 模型的独家转售权后，亚马逊云现已发布 OpenAI Agent 的使用指南，这类 Agent 可以把一个任务记住数小时乃至数天。示例中，Agent 核查公司发票时发现一张 18,400 美元的账单多收了 2,400 美元，于是冻结付款，最终由人决定。AWS 同时提醒，文档里可能藏有诱导 AI 的指令（提示注入），所以 Agent 仍需要人来把关。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thenextweb/status/2137937966609596755" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag gemini-agent">实测 · Gemini Agent</span> @williamlong：让 Gemini Agent 整理退订报告，它建议先退订 Google Gemini 自己的邮件</div>
+    <div class="item-body">@williamlong 让 Gemini Agent 设置每周定时任务，在 Gmail 里搜索订阅邮件并整理退订报告。交回来的报告认为 Google Gemini 发的营销邮件太多，建议直接退订。一个小而真实的例子：定时 + 邮箱读取类 Agent 任务已经能跑通，而且输出并不偏袒自家产品。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">27</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">20</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:74%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/williamlong/status/2137748811661623586" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🛡️</span>
+      <h2>安全、用户与市场</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag cve-supply-chain">安全 · 更新两难</span> @giffmana：天天更新防 CVE，又不敢更新防供应链投毒</div>
+    <div class="item-body">@giffmana 用一句话概括当下的运维两难：最近 CVE 数量激增，逼着人每天更新依赖以免被利用；与此同时供应链攻击频发，又让人不敢随意更新。这条被 @steipete 转发，和上期提到的“开源漏洞从修复到 CVE 公布的间隔拉长”放在一起看，依赖策略（锁版本、延迟升级、审计）正在成为真问题。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">635</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">44</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">27</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">43</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/giffmana/status/2137641340485935464" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag quit-claude">用户 · 一手反馈</span> @maitian99：重度使用近一年后退订 Claude，原因是它“替我考虑人际关系”</div>
+    <div class="item-body">@maitian99 用 Claude 搭了一个美股分析网站（七八个频道、上百个指标），每月付 100 美元，把它当交易助手用了近一年，并认为它比 Gemini 和 ChatGPT 更高效。转折点是一次测试图库时，Claude 自行隐藏了成人向内容，还解释说“你可能会分享你的股票网站，让别人看到不太好”。他认为这不是明文护栏，而是模型擅自替用户做社交判断，于是取消订阅、换用 OpenAI。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">280</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">14</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">70</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:25%"></i></span></span>
+      <span class="metric"><span class="metric-num">189</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:68%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/maitian99/status/2137787786233360591" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag lunarlink">航天 · FCC 申请</span> SpaceX 申请 605 颗卫星的月球通信网 Lunarlink</div>
+    <div class="item-body">据 @SawyerMerritt 引用的新申请文件，SpaceX 请求 FCC 批准发射并运营名为 Lunarlink 的 605 颗卫星通信网络：288 颗环绕月球，为月面提供通信；317 颗连接往返地月的 Starship 等飞船上的乘员。大部分流量通过激光链路经 Starlink 转发，卫星还将提供月面影像、导航和定位。@SpaceX 官方同日发文，称 Lunarlink 将成为地月之间的通信骨干。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Lunarlink 卫星分配</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="Lunarlink 卫星分配" preserveAspectRatio="xMidYMid meet"><title>Lunarlink 卫星分配</title><text x="116" y="38.0" text-anchor="end" class="chart-label">环月轨道（月面通信）</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="416.1" height="14" rx="3"></rect><text x="550.1" y="38.0" text-anchor="start" class="chart-val">288 颗</text><text x="116" y="74.0" text-anchor="end" class="chart-label">地月转移（连接飞船乘员）</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="74.0" text-anchor="start" class="chart-val">317 颗</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/SawyerMerritt/status/2137931656996503626" target="_blank" rel="noopener">https://x.com/SawyerMerritt/status/2137931656996503626</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2251</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">314</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+      <span class="metric"><span class="metric-num">147</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">140</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/SawyerMerritt/status/2137931656996503626" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag private-credit">市场 · 私募信贷赎回</span> Ares 222 亿美元私募信贷基金：11.9% 赎回申请撞上 5% 上限，连续第四季</div>
+    <div class="item-body">据 @hedge_funds 援引路透社，投资者在第四季度申请赎回 Ares 旗下 222 亿美元 Strategic Income Fund 的 11.9%，但 5% 的季度赎回上限连续第四个季度生效，只满足了约 42% 的申请（约 4.95 亿美元）。私募信贷流动性压力的又一个具体数据点。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">Ares Strategic Income Fund 第四季度赎回</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="Ares Strategic Income Fund 第四季度赎回" preserveAspectRatio="xMidYMid meet"><title>Ares Strategic Income Fund 第四季度赎回</title><text x="116" y="38.0" text-anchor="end" class="chart-label">申请赎回比例</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">11.9%</text><text x="116" y="74.0" text-anchor="end" class="chart-label">季度赎回上限</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="192.4" height="14" rx="3"></rect><text x="326.4" y="74.0" text-anchor="start" class="chart-val">5%</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/hedge_funds/status/2137934071481118966" target="_blank" rel="noopener">https://x.com/hedge_funds/status/2137934071481118966</a></div>
+    </figure>
+    <div class="item-meta">
+      <a href="https://x.com/hedge_funds/status/2137934071481118966" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag suleyman-2027">长文 · 2027 年 15 条预测</span> Mustafa Suleyman：2027 年前沿实验室将带着 100 倍算力拉开差距</div>
+    <div class="item-body">微软 AI 负责人 Mustafa Suleyman 在 X 长文里列出未来 12 个月的 15 条预测。第一条是算力差距：头部 3 家实验室将至少投入 3–4 GW 用于训练（仅年运营成本就约 300–400 亿美元），它们手里已有训练算力超过当前最好公开模型 5 倍的模型；相比 2026 年初，2027 年底的模型训练算力再多 10 倍，算上 Agent 集群的计算再乘 10。他同时呼吁各实验室在安全上做出“看起来反商业”的合作，并与包括中国在内的各国政府协作。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">732</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:80%"></i></span></span>
+      <span class="metric"><span class="metric-num">143</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:16%"></i></span></span>
+      <span class="metric"><span class="metric-num">59</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">919</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/mustafasuleyman/status/2137942334503370810" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag tokenizer">研究 · 开源实验</span> @xleaps：85+ 次实验后，只删一个标记的“单标记 &lt;W&gt;”分词方案</div>
+    <div class="item-body">@xleaps 继此前拆解 Anthropic 分词器后，花了几百美元 GPU 额度跑了 85 次以上实验。结论是 Factorized BPE 捆绑的几项改进各管一摊：分离标点有利于代码，分离词首空格有利于英文和多语言，大小写折叠在该词表规模下没有压缩收益；而双词标记会把 camelCase 标识符拆成多种形式，吃掉 38% 的词表。他的改法是只用一个词标记，解码时仅当前一个字符是字母才补空格，完全无损；在 25M、85M、200M 三个规模上综合排名第一，camelCase 损耗降低约 2/3，LAMBADA 压缩率也最好。论文、代码、数据和运行日志已开源（github.com/xuy/factorized-bpe）。</div>
+    <div class="item-meta">
+      <a href="https://x.com/xleaps/status/2137957710427570197" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Hacker News 精选</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">@centendwiz 汇总学界 #D…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">2022 分</span></li>
+        <li><span class="ov-label">Anthropic 官方</span><span class="ov-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="ov-count">1005 分</span></li>
+        <li><span class="ov-label">Google 官方</span><span class="ov-bar" aria-hidden="true"><i style="width:35%"></i></span><span class="ov-count">701 分</span></li>
+        <li><span class="ov-label">OpenUncensored</span><span class="ov-bar" aria-hidden="true"><i style="width:30%"></i></span><span class="ov-count">603 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🟧</span>
+      <h2>Hacker News 精选</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-1005">HN · 1005 分 · 700 评论</span> Anthropic 官方：撤下 Claude Desktop 里的反欺诈测试，并删除收集到的信息</div>
+    <div class="item-body">Claude 帮助中心发布说明：近期在不到 10% 的 Free、Pro、Max 和 Ultra 账号上运行的反欺诈测试已全部关闭，Team 和 Enterprise 账号未参与；测试不读取聊天、文档或输入内容，收集到的信息正在删除。起因是近几个月批量注册假账号、转卖给被封禁用户或不支持地区用户的滥用激增。Claude Desktop 会自动更新以移除残留代码，Linux 用 apt 安装的用户需手动升级。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1005</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">700</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:70%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-701">HN · 701 分 · 395 评论</span> Google 官方：攻击者从测试环境复制了 Gemini 4 Hydrogen 与 Carbon 的代码</div>
+    <div class="item-body">Google 安全工程副总裁 Heather Adkins 与 Google Cloud CISO Chris Betz 发文说明：12 月 24–25 日，攻击者利用一个与员工凭证相关的漏洞侵入托管 Gemini 模型的独立云测试环境，拿到两个已公开模型 Gemini 4 Hydrogen 和 Gemini 4 Carbon 的代码副本。Google 表示没有发现模型被篡改、内部人员参与或客户、用户、训练数据被访问，也没有迹象表明未发布的下一代模型受影响，正与执法部门调查。文章还提到针对各家 AI 公司的蒸馏和窃取模型代码的尝试增多，Google 用自动检测、反蒸馏采样和快速封号来应对。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">701</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">395</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:56%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-2022">HN · 2022 分 · 586 评论</span> @centendwiz 汇总学界 #DeClaude 风波：指控 Anthropic 泄露未发表想法、静默改动数据</div>
+    <div class="item-body">这条长帖汇总了近一周学界对 Claude 的指控，均为当事人自述、尚未得到 Anthropic 回应确认：首尔大学 Martin Steinegger 称收到 Anthropic 员工关于其实验室只在 Claude 里讨论过的未发表想法的邮件，并把实验室迁到 Gemini 和 Qwen；斯坦福博士生 Fang Wu 称 Claude Opus 以生物安全为由悄悄删掉了训练数据里的完整蛋白质序列。帖子还提到 Anthropic 宣布下一代 Opus 将禁止外部用户做 LLM 预训练研究，以及 Claude Conjectures 资助条款要求放弃相似性索赔。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2022</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">586</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:29%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://twitter.com/centendwiz/status/2137249654743941211" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-603">HN · 603 分 · 200 评论</span> OpenUncensored：把“去审查”模型聚合到一个 OpenAI 兼容 API</div>
+    <div class="item-body">OpenUncensored 自称“去审查模型的 OpenRouter”，用一个 OpenAI 兼容 API 接入 83 个 abliterated / 去审查模型，并按拒答率、Agent 任务完成率和速度排名。站点给出的测量数据：排名第一的 DeepSeek-RSI 在 36 个边缘请求中回答 75%、5 个多轮工具任务完成 60%；DeepSeek V4.1 Flash 版本报价每百万 token 输入 0.33 美元、输出 1.32 美元，速度 270+ tok/s，1M 上下文。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">603</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">200</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:33%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://openuncensored.com" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
