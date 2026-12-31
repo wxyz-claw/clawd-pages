@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X 每日精选 · 2026年12月30日 — 2026年12月30日（周三）21:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>X 每日精选 · 2026年12月30日</h1>
+    <div class="date">2026年12月30日（周三）21:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>本期要点</h3>
+    <ul>
+      <li>周三晚间时间线被两条模型新闻占满：《纽约时报》报道 SpaceX 一年多来用 Claude 蒸馏数据训练 Grok、被 Anthropic 发现后切断访问，@GavinSBaker 则反驳 Claude token 只占 Grok 训练数据约 0.0001%；同一天 @elonmusk 宣布 Grok 5 beta 向少量用户开放。Agent 工程方面，LangChain 为编程 Agent 重写 LangSmith CLI，调试命令省下 30–78% token；Cognition 盘点 Devin 年末六项新能力；有人把睡眠与 Home Assistant 数据交给 Agent，查出打鼾元凶是卧室湿度。安全侧有 AI 辅助攻击者在 Halo2Shell 漏洞公开前 24 天就开始探测，以及意大利约 30 家金融机构经共享 IT 供应商被入侵。UBS 预测 2027 年 Google 芯片出货 900 万颗、略超 NVIDIA 的 880 万。Hacker News 侧收录一篇可视化 LLM 原理长文、Claude 拒绝帮用户处理自己视频引发的争论、一篇批评 Anthropic 账号封禁的长文，以及给 Agent “嗑蘑菇”的 shrooms.md。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Agent 工程与工具</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+        <li><span class="ov-label">模型与行业</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">安全与风险</span><span class="ov-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">@elonmusk：新 Grok 模型…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">1.9万 赞</span></li>
+        <li><span class="ov-label">纽约时报：SpaceX 一年多来用 C…</span><span class="ov-bar" aria-hidden="true"><i style="width:35%"></i></span><span class="ov-count">7124 赞</span></li>
+        <li><span class="ov-label">意大利约 30 家金融机构经共享 IT…</span><span class="ov-bar" aria-hidden="true"><i style="width:7%"></i></span><span class="ov-count">1376 赞</span></li>
+        <li><span class="ov-label">把睡眠记录和 Home Assista…</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">154 赞</span></li>
+        <li><span class="ov-label">Cognition 盘点 Devin …</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">111 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧠</span>
+      <h2>Agent 工程与工具</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag langsmith-cli">工具 · LangSmith CLI</span> LangChain 为编程 Agent 重写 LangSmith CLI：调试命令少用 30–78% token</div>
+    <div class="item-body">@LangChain 说 LangSmith CLI 原本为工程师设计，但现在大部分调用来自编程 Agent，于是按 Agent 的使用方式重做：报错信息直接提示下一步该运行什么命令，Agent 一次调用就能排查一个失败。他们在自家基准里测得，调试类命令比直接调用原始 API 少用 30–78% 的 token。思路可迁移：给 Agent 用的 CLI，错误提示本身就是下一步操作说明。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">71</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">21</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:30%"></i></span></span>
+      <span class="metric"><span class="metric-num">28</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:39%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/LangChain/status/2138339525151572396" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag devin-2027">产品 · Devin</span> Cognition 盘点 Devin 年末六项新能力：带预算的 Bot、红队测试、自带 Mac 与 GPU</div>
+    <div class="item-body">@cognition 列出 2026 年最后几个月 Devin 的六项更新：Devin Bots 可以长期承担一项工作，或在预算内对一个可衡量结果负责，自行拆分任务、启动子 Agent，并使用独立的受限凭据和权限；Devin Red Teaming 会像外部攻击者一样攻击你自己的应用，在线上逐个验证漏洞，修复后再复测；此外还能在自己的 Mac 虚拟机上构建 iOS 应用、在 GPU 上为 Unity/Unreal/Godot 构建并试玩游戏，个人 ChatGPT 订阅也能抵扣 Devin 内的 GPT 用量。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/Hazv8YnW8AMqKCX.jpg?name=medium" alt="Devin 宣传图：六个按键分别标注 Bots、ChatGPT plan、Red Teaming、iOS on a Mac、GPU games、Outposts，左侧文字 Six things to try before 2027" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>六项新功能一览</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">111</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">21</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:19%"></i></span></span>
+      <span class="metric"><span class="metric-num">13</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+      <span class="metric"><span class="metric-num">46</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:41%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/cognition/status/2138351933870280945" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag deep-agents">框架 · Deep Agents</span> LangChain 称 Deep Agents 在同一 Opus 模型下得分与 Claude Code 相当</div>
+    <div class="item-body">LangChain 的 @t_bengre 表示，选 Claude 模型并不意味着要绑定 Claude Agent SDK：在他们的基准测试中，开源、模型无关的 Deep Agents 使用同一个 Opus 模型，得分与 Claude Code 相当；换模型厂商时，工具、skills 和中间件都可以复用。@hwchase17 同日回顾称 Deep Agents 在 2026 年增长迅速。注意这是厂商自测，原帖附有基准链接可供核对。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">6</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:33%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:17%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:17%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/t_bengre/status/2138316337625633105" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag sleep-agent">实践 · 个人数据 Agent</span> 把睡眠记录和 Home Assistant 数据交给 Agent，查出打鼾元凶是卧室湿度</div>
+    <div class="item-body">@LuckyJoe198x 说，他的 Agent 读取睡眠记录和卧室 Home Assistant 数据后提醒他：连续一周以上每天打鼾超过 100 分钟，并推断原因是卧室湿度长期超过 70%，可能导致鼻黏膜水肿和气道炎症。他再调用多个 Agent 交叉分析，发现自己在别处睡觉都不打鼾，卧室霉菌孢子浓度也已超标。他的结论是尽可能多地记录数据、全部交给 Agent 分析，下一步打算用智能眼镜记录全天音视频。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">154</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">6</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">12</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">72</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:47%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/LuckyJoe198x/status/2138181609291395274" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🏭</span>
+      <h2>模型与行业</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag claude-distill">报道 · 纽约时报</span> 纽约时报：SpaceX 一年多来用 Claude 蒸馏训练 Grok，被发现后遭切断访问</div>
+    <div class="item-body">@synthwavedd 梳理《纽约时报》报道：一年多来，“数百名员工”参与把 Claude 的输出蒸馏用于训练 Grok；上月 Anthropic 发现后向 SpaceX 高层投诉，SpaceX 随即关闭了 SpaceX 和 Tesla 员工的 Claude 访问权限。报道称 xAI 曾多次绕过 Anthropic 的反蒸馏措施，例如使用个人账号和 Blackbox AI 等 API 代理，目标是收集“一百万条 Anthropic 模型逐步完成编程任务的示例”。@GavinSBaker 反驳称，Claude token 只占 Grok 训练数据的约 0.0001%，谈不上“复制”。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/HazIcXdWQAA1DOp.png?name=medium" alt="《纽约时报》报道截图：SpaceX 与 Tesla 工程师被告知 Anthropic 模型访问“立即停用”，SpaceX 工程师曾秘密用 Anthropic 的 AI 训练 Grok，Anthropic 投诉后 SpaceX 关闭相关项目" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>原帖附的报道正文截图</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">7124</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">652</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">328</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">1754</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:25%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/synthwavedd/status/2138305556473319664" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag grok-5">发布 · Grok 5 beta</span> @elonmusk：新 Grok 模型在部分 Tesla/SpaceX 工程基准上超过所有已发布前沿模型，定名 Grok 5</div>
+    <div class="item-body">@elonmusk 称，新的 Grok 模型在一些真实的 Tesla/SpaceX 工程基准上已超过所有公开发布的前沿模型，并且还在持续变好，因此命名为 Grok 5；Grok 5 beta 已向少量用户开放，用于收集还有哪些粗糙之处需要处理的反馈。帖子没有给出具体基准名称或分数，属于内部基准上的说法，需等公开评测验证。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1.9万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1538</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">2552</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+      <span class="metric"><span class="metric-num">1058</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/elonmusk/status/2138440381725319215" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag google-chips">市场 · AI 芯片</span> UBS 预测 2027 年 Google 芯片出货 900 万颗，略超 NVIDIA 的 880 万颗</div>
+    <div class="item-body">@thenextweb 援引 UBS 预测：2027 年 Google 自研 AI 芯片出货量约 900 万颗，NVIDIA 约 880 万颗。帖子提到 Meta 和 OpenAI 目前都从 NVIDIA 采购，但两家现在也都想要 Google 的芯片。这是按颗数计的出货量预测，不等于算力或营收对比。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">UBS 预测的 2027 年 AI 芯片出货量</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 96" width="100%" height="96" role="img" aria-label="UBS 预测的 2027 年 AI 芯片出货量" preserveAspectRatio="xMidYMid meet"><title>UBS 预测的 2027 年 AI 芯片出货量</title><text x="116" y="38.0" text-anchor="end" class="chart-label">Google</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">9M</text><text x="116" y="74.0" text-anchor="end" class="chart-label">NVIDIA</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="447.8" height="14" rx="3"></rect><text x="581.8" y="74.0" text-anchor="start" class="chart-val">8.8M</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/thenextweb/status/2138440121993109699" target="_blank" rel="noopener">https://x.com/thenextweb/status/2138440121993109699</a></div>
+    </figure>
+    <div class="item-meta">
+      <a href="https://x.com/thenextweb/status/2138440121993109699" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔐</span>
+      <h2>安全与风险</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag halo2shell">安全 · Halo2Shell</span> AI 辅助攻击者在 Halo2Shell 漏洞公开前 24 天就在探测 HaloPSA</div>
+    <div class="item-body">@TheHackersNews 报道，研究人员发现一起利用 AI Agent 的攻击行动：在 HaloPSA 严重漏洞 Halo2Shell 公开披露前 24 天，攻击者就开始探测，共发出 1,506 次 API 请求，并滥用未经身份验证的工单创建接口。这说明漏洞从被发现到被利用的窗口正在被 AI 工具进一步压缩，原帖附完整报告链接。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">34</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">11</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:32%"></i></span></span>
+      <span class="metric"><span class="metric-num">7</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:21%"></i></span></span>
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/TheHackersNews/status/2138444032263258385" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag xchanging-breach">安全 · 供应链入侵</span> 意大利约 30 家金融机构经共享 IT 供应商被入侵，含德意志银行意大利分行</div>
+    <div class="item-body">@WatcherGuru 报道，针对共享 IT 服务商 Xchanging Italy 的攻击发生在 9 月底到 10 月初，但完整影响直到今天才披露：约 30 家金融机构受波及，其中包括德意志银行意大利分行，被盗客户数据包括住址和社会保障号码。又一个“一家供应商出事、几十家客户同时中招”的例子。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1376</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">231</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:17%"></i></span></span>
+      <span class="metric"><span class="metric-num">98</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">127</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/WatcherGuru/status/2138416408136434132" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag claude-md-audit">技巧 · Claude Code 配置</span> 别再在 CLAUDE.md 里“吼模型”：把约束交给 deny 规则、sandbox 和 Stop hook</div>
+    <div class="item-body">@tompku 读完 Claude Code 官方长文后总结：往 CLAUDE.md 塞 IMPORTANT、MUST、目录结构和“think hard”反而会把新模型带偏。他的改法分四步：先跑 /doctor prompt-audit 删掉过期、冗余、互相冲突的规则，留下的写清原因；不可逆操作（.env、密钥、git reset --hard）直接写 deny 规则；命令放进 sandbox，auto mode 只放行信任的仓库和域名；先写验收测试，再用 Stop hook 加 scripts/check.sh 把关，CI 和独立 review 兜底。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:75%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:25%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/tompku/status/2138446632761127341" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag parallel-agents">技巧 · 多窗口并行</span> 同一仓库并行跑 3–5 个 AI 编程窗口：一个 SQLite 文件加 PreToolUse 编辑守卫</div>
+    <div class="item-body">@168888888888888 说，在同一个仓库里并行开 3 到 5 个 AI 编程窗口，常见结局是文件互相覆盖或 Agent 之间无限来回。他的解法是一个本地 SQLite 文件、一个 PreToolUse 编辑守卫和 6 个防循环标签，配置可直接复制。互动量很小，但这类“给并行 Agent 加锁”的做法值得对照自己的流程看一眼。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:33%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">6</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/168888888888888/status/2138445065769177311" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Hacker News 精选</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">“和 Claude 说话像需要律师在场”</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">1026 分</span></li>
+        <li><span class="ov-label">Osano CEO 长文批评 Anth…</span><span class="ov-bar" aria-hidden="true"><i style="width:76%"></i></span><span class="ov-count">777 分</span></li>
+        <li><span class="ov-label">可视化讲解 LLM 原理</span><span class="ov-bar" aria-hidden="true"><i style="width:73%"></i></span><span class="ov-count">750 分</span></li>
+        <li><span class="ov-label">shrooms.md</span><span class="ov-bar" aria-hidden="true"><i style="width:39%"></i></span><span class="ov-count">402 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🟧</span>
+      <h2>Hacker News 精选</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-1026">HN · 1026 分 · 448 评论</span> “和 Claude 说话像需要律师在场”：用户想处理自己的 YouTube 视频转录被拒</div>
+    <div class="item-body">@dennisivy11 让 Claude 下载他自己的一个 YouTube 视频，用来研究转录稿和结构，Claude 以版权为由拒绝；他说明自己就是频道主、视频里的人也是他本人，Claude 回答“无法验证所有权”。他表示要自己从别的服务拿转录稿，Claude 随即表示既然知道了来源，也不会在 artifact 里处理它。他的感受是，过去想的是多给 Claude 什么上下文，现在想的是该隐瞒什么；原帖超过 4 万赞。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1026</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">448</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:44%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://twitter.com/dennisivy11/status/2137618379943084101" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-777">HN · 777 分 · 362 评论</span> Osano CEO 长文批评 Anthropic：团队账号 10 分钟内被封、申诉当天被驳回</div>
+    <div class="item-body">隐私与供应商风险公司 Osano 的 Arlo Gilbert 写文呼吁取消 Claude 订阅。他举例：一家澳大利亚小公司圣诞节付了 264 美元开通 Claude Team，27 日加了两名员工，约 10 分钟后整个组织被封，申诉当天就被以“最终决定”驳回且未说明原因。他还说自己 12 月写本地模型对比文章时被 Opus 拒绝协助，写 Terraform 时频繁被降级到 Claude 4.8，并从供应商风险角度质疑终止服务后用户数据的去向。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">777</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">362</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:47%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://osano.ai/words/anthropic-is-evil" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-750">HN · 750 分 · 164 评论</span> 可视化讲解 LLM 原理：从二元语法模型到注意力、RoPE 和 MLP</div>
+    <div class="item-body">Jonathan Huang 的长文从“输入 The capital of France is 如何得到 Paris”讲起，先用二元语法（bigram）概率表说明下一词预测，再逐步引入 token 与嵌入、查询/键、旋转位置编码（RoPE）、因果掩码、softmax、值向量和 MLP 的升维投影，配有可交互图示和 NumPy 代码。文末用这些机制解释实用现象：例如因果掩码意味着长文之后再重复一遍指令能提升准确率。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">750</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">164</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:22%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://www.jonathanlhuang.com/llms/" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-402">HN · 402 分 · 130 评论</span> shrooms.md：给陷入循环的 Agent “加点料”的恶搞 skill</div>
+    <div class="item-body">GitHub 项目 shrooms.md 戏仿 SOUL.md 一类的 Agent 人格文件：当 Agent 卡在循环里或输出乏味时，给它“服用” SHROOMS.md，用一堆不相关的语料（奥义书、潮汐表、洗碗机说明书、税法、鸟鸣等）重新扰动上下文来激发新想法。仓库同时提供 SKILL.md 以技能形式加载。本质是玩笑项目，讽刺的是给 Agent 写“人格文件”和“技能文件”的风潮。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">402</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">130</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:32%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://github.com/xraymemory/shrooms.md" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
