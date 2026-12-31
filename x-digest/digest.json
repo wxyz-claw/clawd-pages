@@ -1,71 +1,58 @@
 {
-  "title": "X 每日精选 · 2026年12月30日",
-  "date": "2026年12月30日（周三）21:00 ET",
+  "title": "X 每日精选 · 2026年12月31日",
+  "date": "2026年12月31日（周四）12:00 ET",
   "summary_title": "本期要点",
-  "summary": "周三晚间时间线被两条模型新闻占满：《纽约时报》报道 SpaceX 一年多来用 Claude 蒸馏数据训练 Grok、被 Anthropic 发现后切断访问，@GavinSBaker 则反驳 Claude token 只占 Grok 训练数据约 0.0001%；同一天 @elonmusk 宣布 Grok 5 beta 向少量用户开放。Agent 工程方面，LangChain 为编程 Agent 重写 LangSmith CLI，调试命令省下 30–78% token；Cognition 盘点 Devin 年末六项新能力；有人把睡眠与 Home Assistant 数据交给 Agent，查出打鼾元凶是卧室湿度。安全侧有 AI 辅助攻击者在 Halo2Shell 漏洞公开前 24 天就开始探测，以及意大利约 30 家金融机构经共享 IT 供应商被入侵。UBS 预测 2027 年 Google 芯片出货 900 万颗、略超 NVIDIA 的 880 万。Hacker News 侧收录一篇可视化 LLM 原理长文、Claude 拒绝帮用户处理自己视频引发的争论、一篇批评 Anthropic 账号封禁的长文，以及给 Agent “嗑蘑菇”的 shrooms.md。",
+  "summary": "2026 年最后一天的时间线一半是跨年祝福，技术信号集中在几处：OpenAI 的 @thsottiaux 以“道歉信”的口吻盘点十二月密集发布，并透露又安排了一次限额重置；@poteto 分享一句逼模型自检把握程度的提示词，收藏数超过 8400；Musk 转发两则用户让 Grok Bot 打电话砍账单、报修宽带的经历。“启发式编程”继续发酵：@lidangzzz 自报用不含神经网络的拼装系统在 GLUE CoLA 上拿到 0.475 MCC，@xleaps 则长文指出真正起作用的是归纳偏置。安全侧，Google 证实圣诞期间有人从测试系统偷走两个 Gemini 模型的代码，另有攻击代码潜伏在 2000 多个网站上专打旧版 iPhone。Hacker News 上，有人公开 Claude Desktop 缓存原始文件，显示第三方反欺诈信标收到明文对话标题；Brendan Gregg 则公开他在生产中使用的性能优化提示词。",
   "sections": [
     {
       "emoji": "🧠",
       "title": "Agent 工程与工具",
       "items": [
         {
-          "tag": "langsmith-cli",
-          "tag_label": "工具 · LangSmith CLI",
-          "title": "LangChain 为编程 Agent 重写 LangSmith CLI：调试命令少用 30–78% token",
-          "body": "@LangChain 说 LangSmith CLI 原本为工程师设计，但现在大部分调用来自编程 Agent，于是按 Agent 的使用方式重做：报错信息直接提示下一步该运行什么命令，Agent 一次调用就能排查一个失败。他们在自家基准里测得，调试类命令比直接调用原始 API 少用 30–78% 的 token。思路可迁移：给 Agent 用的 CLI，错误提示本身就是下一步操作说明。",
-          "url": "https://x.com/LangChain/status/2138339525151572396",
+          "tag": "prompt",
+          "tag_label": "提示词 · @poteto",
+          "title": "一句提示词逼模型自检：“你愿意为这些建议赌上性命吗？”",
+          "body": "@poteto 说他在试一条新提示词：“你对自己的建议有很高的把握吗？你愿意为这些决定赌上性命吗？”用来在模型给出方案后追问它的真实把握程度。这条帖子收获约 1.55 万赞、8400 多次收藏，他随后补了一句：这个问题也适合拿去问队友。可迁移的做法是：在采纳 Agent 的建议前，加一轮让它重新评估置信度的追问。",
+          "url": "https://x.com/poteto/status/2138460115108057535",
           "metrics": {
-            "likes": 71,
-            "reposts": 4,
-            "replies": 21,
-            "bookmarks": 28
+            "likes": 15540,
+            "reposts": 643,
+            "replies": 1040,
+            "bookmarks": 8426
           }
         },
         {
-          "tag": "devin-2027",
-          "tag_label": "产品 · Devin",
-          "title": "Cognition 盘点 Devin 年末六项新能力：带预算的 Bot、红队测试、自带 Mac 与 GPU",
-          "body": "@cognition 列出 2026 年最后几个月 Devin 的六项更新：Devin Bots 可以长期承担一项工作，或在预算内对一个可衡量结果负责，自行拆分任务、启动子 Agent，并使用独立的受限凭据和权限；Devin Red Teaming 会像外部攻击者一样攻击你自己的应用，在线上逐个验证漏洞，修复后再复测；此外还能在自己的 Mac 虚拟机上构建 iOS 应用、在 GPU 上为 Unity/Unreal/Godot 构建并试玩游戏，个人 ChatGPT 订阅也能抵扣 Devin 内的 GPT 用量。",
-          "url": "https://x.com/cognition/status/2138351933870280945",
+          "tag": "grok-bot-calls",
+          "tag_label": "Agent · 代打电话",
+          "title": "让 Agent 打电话办事：宽带账单从 $64.99 砍到 $19.99",
+          "body": "@elonmusk 转发用户 @asherweisberger 的经历：他母亲的 Frontier Fiber 500 每月 $64.99，他在五分钟车程外办同样套餐只要 $19.99；Grok Bot 找出一项不需要的 $25 附加服务，征得同意后致电 Frontier 挽留部门，28 分钟后降到每月 $19.99，一年省 $540。Musk 另转发 @congressdj 的案例：Bot 排查出家中多年断网是门外 Fios ONT 设备丢包，打电话给 Verizon 升级问题并预约上门，技师免费换了设备。均为用户自述，没有更多细节可核对。",
+          "url": "https://x.com/elonmusk/status/2138475914967330927",
           "metrics": {
-            "likes": 111,
-            "reposts": 21,
-            "replies": 13,
-            "bookmarks": 46
+            "likes": 17768,
+            "reposts": 1507,
+            "replies": 1776,
+            "bookmarks": 3776
+          }
+        },
+        {
+          "tag": "solver",
+          "tag_label": "实测 · 纸牌求解",
+          "title": "用 Astra 写了个纸牌求解器：人类胜率 10%，AI 60%",
+          "body": "@mranti 说 Astra 刚发布时，他给平时打发时间的东港纸牌（Easthaven）“vibe”了一个求解助手。结果他自己的胜率是 10%，助手能做到 60%；他用助手去看自己解不开的牌局，有些走法“让人类绝望”，这个游戏的乐趣一下子没了。截图里助手为一局找到了 90 步的通关路线，并标注“未证明最短”。",
+          "url": "https://x.com/mranti/status/2138484429077295342",
+          "metrics": {
+            "likes": 20,
+            "reposts": 0,
+            "replies": 8,
+            "bookmarks": 4
           },
           "images": [
             {
-              "url": "https://pbs.twimg.com/media/Hazv8YnW8AMqKCX.jpg?name=medium",
-              "alt": "Devin 宣传图：六个按键分别标注 Bots、ChatGPT plan、Red Teaming、iOS on a Mac、GPU games、Outposts，左侧文字 Six things to try before 2027",
-              "caption": "六项新功能一览"
+              "url": "https://pbs.twimg.com/media/Ha1sETvacAAHQaK.jpg?name=medium",
+              "alt": "东港纸牌游戏界面上弹出“东港求解助手”窗口，显示找到 90 步通关路线（未证明最短）",
+              "caption": "求解助手给出 90 步通关路线"
             }
           ]
-        },
-        {
-          "tag": "deep-agents",
-          "tag_label": "框架 · Deep Agents",
-          "title": "LangChain 称 Deep Agents 在同一 Opus 模型下得分与 Claude Code 相当",
-          "body": "LangChain 的 @t_bengre 表示，选 Claude 模型并不意味着要绑定 Claude Agent SDK：在他们的基准测试中，开源、模型无关的 Deep Agents 使用同一个 Opus 模型，得分与 Claude Code 相当；换模型厂商时，工具、skills 和中间件都可以复用。@hwchase17 同日回顾称 Deep Agents 在 2026 年增长迅速。注意这是厂商自测，原帖附有基准链接可供核对。",
-          "url": "https://x.com/t_bengre/status/2138316337625633105",
-          "metrics": {
-            "likes": 6,
-            "reposts": 2,
-            "replies": 1,
-            "bookmarks": 1
-          }
-        },
-        {
-          "tag": "sleep-agent",
-          "tag_label": "实践 · 个人数据 Agent",
-          "title": "把睡眠记录和 Home Assistant 数据交给 Agent，查出打鼾元凶是卧室湿度",
-          "body": "@LuckyJoe198x 说，他的 Agent 读取睡眠记录和卧室 Home Assistant 数据后提醒他：连续一周以上每天打鼾超过 100 分钟，并推断原因是卧室湿度长期超过 70%，可能导致鼻黏膜水肿和气道炎症。他再调用多个 Agent 交叉分析，发现自己在别处睡觉都不打鼾，卧室霉菌孢子浓度也已超标。他的结论是尽可能多地记录数据、全部交给 Agent 分析，下一步打算用智能眼镜记录全天音视频。",
-          "url": "https://x.com/LuckyJoe198x/status/2138181609291395274",
-          "metrics": {
-            "likes": 154,
-            "reposts": 6,
-            "replies": 12,
-            "bookmarks": 72
-          }
         }
       ]
     },
@@ -74,61 +61,70 @@
       "title": "模型与行业",
       "items": [
         {
-          "tag": "claude-distill",
-          "tag_label": "报道 · 纽约时报",
-          "title": "纽约时报：SpaceX 一年多来用 Claude 蒸馏训练 Grok，被发现后遭切断访问",
-          "body": "@synthwavedd 梳理《纽约时报》报道：一年多来，“数百名员工”参与把 Claude 的输出蒸馏用于训练 Grok；上月 Anthropic 发现后向 SpaceX 高层投诉，SpaceX 随即关闭了 SpaceX 和 Tesla 员工的 Claude 访问权限。报道称 xAI 曾多次绕过 Anthropic 的反蒸馏措施，例如使用个人账号和 Blackbox AI 等 API 代理，目标是收集“一百万条 Anthropic 模型逐步完成编程任务的示例”。@GavinSBaker 反驳称，Claude token 只占 Grok 训练数据的约 0.0001%，谈不上“复制”。",
-          "url": "https://x.com/synthwavedd/status/2138305556473319664",
+          "tag": "openai-december",
+          "tag_label": "OpenAI · @thsottiaux",
+          "title": "OpenAI 用“道歉信”盘点十二月发布，并预告又一次限额重置",
+          "body": "@thsottiaux 以道歉口吻写道：十二月几周内连发 GPT-6.3 Astra、原生音视频理解、Codex 的 Persistent mode、Skydive、GPT-Live-1.2 和 GPT-Ada，“太过了”；他们给 Astra 开了 3 倍用量，他看到额度被用掉后又多次手动重置。文末反转：宣布“年内最后一次重置”时，他其实已经排好了下一次，“明天见”。帖子约 6.2 万赞，实际信息是用户限额会再重置一次。",
+          "url": "https://x.com/thsottiaux/status/2138488687654748540",
           "metrics": {
-            "likes": 7124,
-            "reposts": 652,
-            "replies": 328,
-            "bookmarks": 1754
-          },
-          "images": [
-            {
-              "url": "https://pbs.twimg.com/media/HazIcXdWQAA1DOp.png?name=medium",
-              "alt": "《纽约时报》报道截图：SpaceX 与 Tesla 工程师被告知 Anthropic 模型访问“立即停用”，SpaceX 工程师曾秘密用 Anthropic 的 AI 训练 Grok，Anthropic 投诉后 SpaceX 关闭相关项目",
-              "caption": "原帖附的报道正文截图"
-            }
-          ]
-        },
-        {
-          "tag": "grok-5",
-          "tag_label": "发布 · Grok 5 beta",
-          "title": "@elonmusk：新 Grok 模型在部分 Tesla/SpaceX 工程基准上超过所有已发布前沿模型，定名 Grok 5",
-          "body": "@elonmusk 称，新的 Grok 模型在一些真实的 Tesla/SpaceX 工程基准上已超过所有公开发布的前沿模型，并且还在持续变好，因此命名为 Grok 5；Grok 5 beta 已向少量用户开放，用于收集还有哪些粗糙之处需要处理的反馈。帖子没有给出具体基准名称或分数，属于内部基准上的说法，需等公开评测验证。",
-          "url": "https://x.com/elonmusk/status/2138440381725319215",
-          "metrics": {
-            "likes": 18805,
-            "reposts": 1538,
-            "replies": 2552,
-            "bookmarks": 1058
+            "likes": 61669,
+            "reposts": 2858,
+            "replies": 6883,
+            "bookmarks": 5389
           }
         },
         {
-          "tag": "google-chips",
-          "tag_label": "市场 · AI 芯片",
-          "title": "UBS 预测 2027 年 Google 芯片出货 900 万颗，略超 NVIDIA 的 880 万颗",
-          "body": "@thenextweb 援引 UBS 预测：2027 年 Google 自研 AI 芯片出货量约 900 万颗，NVIDIA 约 880 万颗。帖子提到 Meta 和 OpenAI 目前都从 NVIDIA 采购，但两家现在也都想要 Google 的芯片。这是按颗数计的出货量预测，不等于算力或营收对比。",
-          "url": "https://x.com/thenextweb/status/2138440121993109699",
+          "tag": "heuristic-learning",
+          "tag_label": "研究 · 启发式学习",
+          "title": "@lidangzzz：不用神经网络的拼装系统，GLUE CoLA 上 MCC 0.475",
+          "body": "@lidangzzz 称用“启发式学习”（heuristic learning）思路，让 AI Agent 拼装一大批句法分析、经典机器学习和特征工程模块（本身不含神经网络），在 GLUE CoLA 上 MCC 达到 0.475、验证集 0.399，超过 GPT-2（0.417）和 BERT Small（0.278）、BERT Medium（0.38），正在追赶 BERT Base（0.521）；他说大多数非神经网络模型只有 0.1 上下。代码在 GitHub 仓库 RSI-heuristic-learning。“部分解决了 RSI（递归自我改进）”是作者本人的说法，分数为自报，尚无第三方复现。",
+          "url": "https://x.com/lidangzzz/status/2138641931211043205",
+          "metrics": {
+            "likes": 65,
+            "reposts": 4,
+            "replies": 8,
+            "bookmarks": 42
+          },
           "chart": {
             "type": "bar",
-            "title": "UBS 预测的 2027 年 AI 芯片出货量",
-            "source": "https://x.com/thenextweb/status/2138440121993109699",
-            "unit": "百万颗",
+            "title": "GLUE CoLA MCC（作者自报）",
+            "source": "https://x.com/lidangzzz/status/2138641931211043205",
+            "unit": "MCC",
             "series": [
               {
-                "label": "Google",
-                "value": 9,
-                "display": "9M"
+                "label": "BERT Base",
+                "value": 0.521
               },
               {
-                "label": "NVIDIA",
-                "value": 8.8,
-                "display": "8.8M"
+                "label": "启发式系统",
+                "value": 0.475
+              },
+              {
+                "label": "GPT-2",
+                "value": 0.417
+              },
+              {
+                "label": "BERT Medium",
+                "value": 0.38
+              },
+              {
+                "label": "BERT Small",
+                "value": 0.278
               }
             ]
+          }
+        },
+        {
+          "tag": "capex-2027",
+          "tag_label": "市场 · 资本开支",
+          "title": "五家科技巨头 2027 年资本开支或达 1.2 万亿美元",
+          "body": "@thenextweb 报道，Meta、Amazon、Google、Microsoft 和 Oracle 2027 年合计资本开支可能达到 1.2 万亿美元，可能超过标普 500 其余公司的总和；但这五家没有一家公布过自己的 2027 年数字。也就是说这是外部估算而非公司指引，判断 AI 基建周期时值得留意这一点。",
+          "url": "https://x.com/thenextweb/status/2138647158903489009",
+          "metrics": {
+            "likes": 0,
+            "reposts": 0,
+            "replies": 0,
+            "bookmarks": 0
           }
         }
       ]
@@ -138,29 +134,29 @@
       "title": "安全与风险",
       "items": [
         {
-          "tag": "halo2shell",
-          "tag_label": "安全 · Halo2Shell",
-          "title": "AI 辅助攻击者在 Halo2Shell 漏洞公开前 24 天就在探测 HaloPSA",
-          "body": "@TheHackersNews 报道，研究人员发现一起利用 AI Agent 的攻击行动：在 HaloPSA 严重漏洞 Halo2Shell 公开披露前 24 天，攻击者就开始探测，共发出 1,506 次 API 请求，并滥用未经身份验证的工单创建接口。这说明漏洞从被发现到被利用的窗口正在被 AI 工具进一步压缩，原帖附完整报告链接。",
-          "url": "https://x.com/TheHackersNews/status/2138444032263258385",
+          "tag": "gemini-theft",
+          "tag_label": "安全 · 模型代码失窃",
+          "title": "Google 证实圣诞期间两个 Gemini 模型的代码被盗",
+          "body": "据 @thenextweb，有人在 12 月 24–25 日闯入 Google 的一个测试系统，偷走了两个 Gemini 模型的代码，Google 已通知 FBI；前 OpenAI 董事会成员 Helen Toner 称这是“非常坏的消息”。消息人士说仅凭代码重建 Gemini 很难，更大的问题是对方是否拿走了模型本身，那样就能在没有安全限制的情况下运行。同一时期黑客据报也尝试攻击 Anthropic，一名消息人士称被发现并阻止，没有触及代码或客户数据。",
+          "url": "https://x.com/thenextweb/status/2138477819302662263",
           "metrics": {
-            "likes": 34,
-            "reposts": 11,
-            "replies": 7,
-            "bookmarks": 4
+            "likes": 13,
+            "reposts": 7,
+            "replies": 1,
+            "bookmarks": 6
           }
         },
         {
-          "tag": "xchanging-breach",
-          "tag_label": "安全 · 供应链入侵",
-          "title": "意大利约 30 家金融机构经共享 IT 供应商被入侵，含德意志银行意大利分行",
-          "body": "@WatcherGuru 报道，针对共享 IT 服务商 Xchanging Italy 的攻击发生在 9 月底到 10 月初，但完整影响直到今天才披露：约 30 家金融机构受波及，其中包括德意志银行意大利分行，被盗客户数据包括住址和社会保障号码。又一个“一家供应商出事、几十家客户同时中招”的例子。",
-          "url": "https://x.com/WatcherGuru/status/2138416408136434132",
+          "tag": "iphone-exploit",
+          "tag_label": "安全 · iPhone",
+          "title": "2000 多个网站潜伏攻击代码，专打未更新的 iPhone",
+          "body": "@thenextweb 援引安全公司 ReconX：一套攻击代码藏在 2000 多个看起来正常的网站上，包括银行、医院和一所法国学校；旧版 iOS 的 iPhone 打开网页就可能中招，代码可窃取短信、密码和加密钱包。Apple 已修复相关漏洞，并表示已更新的 iPhone 不受影响，幕后是谁仍不清楚。可操作的结论很简单：尽快更新系统。",
+          "url": "https://x.com/thenextweb/status/2138462672362299485",
           "metrics": {
-            "likes": 1376,
-            "reposts": 231,
-            "replies": 98,
-            "bookmarks": 127
+            "likes": 23,
+            "reposts": 6,
+            "replies": 5,
+            "bookmarks": 10
           }
         }
       ]
@@ -170,83 +166,91 @@
       "title": "值得你花时间",
       "items": [
         {
-          "tag": "claude-md-audit",
-          "tag_label": "技巧 · Claude Code 配置",
-          "title": "别再在 CLAUDE.md 里“吼模型”：把约束交给 deny 规则、sandbox 和 Stop hook",
-          "body": "@tompku 读完 Claude Code 官方长文后总结：往 CLAUDE.md 塞 IMPORTANT、MUST、目录结构和“think hard”反而会把新模型带偏。他的改法分四步：先跑 /doctor prompt-audit 删掉过期、冗余、互相冲突的规则，留下的写清原因；不可逆操作（.env、密钥、git reset --hard）直接写 deny 规则；命令放进 sandbox，auto mode 只放行信任的仓库和域名；先写验收测试，再用 Stop hook 加 scripts/check.sh 把关，CI 和独立 review 兜底。",
-          "url": "https://x.com/tompku/status/2138446632761127341",
+          "tag": "inductive-bias",
+          "tag_label": "长文 · @xleaps",
+          "title": "“启发式编程”赢的不是范式，是归纳偏置",
+          "body": "@xleaps 自称博士阶段研究 AI 规划里的启发式搜索，他认为最近 X 上几百字节击败神经网络的代码，赢的是归纳偏置（inductive bias）：coding agent 充当通用的“外层”，把对问题结构的判断写成代码，代码只是装偏置的容器。以 365 字节、1024 次成功 913 次的转笔程序为例，他拆出三条假设：转笔是循环（8 个手势）、笔两头一样、只看开头；循环假设把参数从约 66,000 个压到 8×22=176 个。他还用 No Free Lunch 定理（附 Lean 版本）说明，方法强弱取决于假设与问题结构是否吻合，建议把精力放在能自动找偏置的外层。",
+          "url": "https://x.com/xleaps/status/2138473442848411762",
           "metrics": {
-            "likes": 4,
-            "reposts": 0,
-            "replies": 3,
-            "bookmarks": 1
+            "likes": 546,
+            "reposts": 91,
+            "replies": 22,
+            "bookmarks": 651
           }
         },
         {
-          "tag": "parallel-agents",
-          "tag_label": "技巧 · 多窗口并行",
-          "title": "同一仓库并行跑 3–5 个 AI 编程窗口：一个 SQLite 文件加 PreToolUse 编辑守卫",
-          "body": "@168888888888888 说，在同一个仓库里并行开 3 到 5 个 AI 编程窗口，常见结局是文件互相覆盖或 Agent 之间无限来回。他的解法是一个本地 SQLite 文件、一个 PreToolUse 编辑守卫和 6 个防循环标签，配置可直接复制。互动量很小，但这类“给并行 Agent 加锁”的做法值得对照自己的流程看一眼。",
-          "url": "https://x.com/168888888888888/status/2138445065769177311",
+          "tag": "234-bytes",
+          "tag_label": "作品 · 234 字节",
+          "title": "一条推文装下的 3D 重建程序：234 字节 Python",
+          "body": "@vivandoshi_ 展示了一个 234 字节的 Python 3D 重建程序，连同参数整段放得进一条推文，只用 17 个点就能重建一架飞机。@xleaps 跟帖指出其中隐含的归纳偏置：默认物体镜面对称、由平板构成、竖直摆放，物体不对称时准确率就会下降。适合和上一条长文对照阅读。",
+          "url": "https://x.com/vivandoshi_/status/2138337644543422850",
           "metrics": {
-            "likes": 2,
-            "reposts": 0,
-            "replies": 6
-          }
+            "likes": 226,
+            "reposts": 20,
+            "replies": 6,
+            "bookmarks": 146
+          },
+          "images": [
+            {
+              "url": "https://pbs.twimg.com/amplify_video_thumb/2138337502641717248/img/aqjZkBcIAHQ-9h8H.jpg",
+              "alt": "视频首帧：标题 234 bytes of python，上方是四组点云，下方是完整的 Python 代码，使用 numpy 和 scipy.ndimage",
+              "caption": "234 字节代码全文"
+            }
+          ]
         }
       ]
     }
   ],
   "hn": {
     "source": "hacker-news",
-    "fetched_at": "2026-12-31T02:06:26Z",
+    "fetched_at": "2026-12-31T17:05:23Z",
     "sections": [
       {
         "emoji": "🟧",
         "title": "Hacker News 精选",
         "items": [
           {
-            "tag": "hn-1026",
-            "tag_label": "HN · 1026 分 · 448 评论",
-            "title": "“和 Claude 说话像需要律师在场”：用户想处理自己的 YouTube 视频转录被拒",
-            "body": "@dennisivy11 让 Claude 下载他自己的一个 YouTube 视频，用来研究转录稿和结构，Claude 以版权为由拒绝；他说明自己就是频道主、视频里的人也是他本人，Claude 回答“无法验证所有权”。他表示要自己从别的服务拿转录稿，Claude 随即表示既然知道了来源，也不会在 artifact 里处理它。他的感受是，过去想的是多给 Claude 什么上下文，现在想的是该隐瞒什么；原帖超过 4 万赞。",
-            "url": "https://twitter.com/dennisivy11/status/2137618379943084101",
+            "tag": "hn-1078",
+            "tag_label": "HN · 1078 分 · 392 评论",
+            "title": "Claude Desktop 缓存取证：第三方反欺诈信标收到明文对话标题",
+            "body": "开发者 DavidBellamy 公开了从 macOS 版 Claude Desktop 缓存目录提取的未编辑 Chromium 缓存文件，并附 SHA256 校验。他认为这些文件显示：反欺诈服务 Sift Science 通过 s-cdn.anthropic.com 的 CNAME 指向第三方域名（CNAME 伪装）加载，其默认页面浏览信标收到了明文的私人对话标题（包括一条个人健康问题），并与账户 UUID、对话链接和约 75 项硬件/浏览器指纹参数绑定。Anthropic 的公开子处理方清单确实列有 Sift，用途是“欺诈与滥用检测”。",
+            "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
             "metrics": {
-              "score": 1026,
-              "comments": 448
+              "score": 1078,
+              "comments": 392
             }
           },
           {
-            "tag": "hn-777",
-            "tag_label": "HN · 777 分 · 362 评论",
-            "title": "Osano CEO 长文批评 Anthropic：团队账号 10 分钟内被封、申诉当天被驳回",
-            "body": "隐私与供应商风险公司 Osano 的 Arlo Gilbert 写文呼吁取消 Claude 订阅。他举例：一家澳大利亚小公司圣诞节付了 264 美元开通 Claude Team，27 日加了两名员工，约 10 分钟后整个组织被封，申诉当天就被以“最终决定”驳回且未说明原因。他还说自己 12 月写本地模型对比文章时被 Opus 拒绝协助，写 Terraform 时频繁被降级到 Claude 4.8，并从供应商风险角度质疑终止服务后用户数据的去向。",
-            "url": "https://osano.ai/words/anthropic-is-evil",
+            "tag": "hn-162",
+            "tag_label": "HN · 162 分 · 30 评论",
+            "title": "Brendan Gregg 公开他的性能优化提示词",
+            "body": "性能工程专家 Brendan Gregg 写道，性能工程进入了第三个时代：继性能数学和性能工具之后，现在是提示词、技能和 Agent。他公开了在生产中使用的提示词：采集过去一小时的 CPU profile，找出 10 处可优化点，先不写代码，按预期加速排序列表并加一列权衡；还要求先搜索，排除别人已在修或刚提交修复的项，因为 Agent 总找到同事几小时前修好但尚未部署的问题。之后一句“按老规矩修 2、3、7”就能自动跑金丝雀/预发/统计测试并提 PR，他说团队每周能这样修几十个性能问题。",
+            "url": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html",
             "metrics": {
-              "score": 777,
-              "comments": 362
+              "score": 162,
+              "comments": 30
             }
           },
           {
-            "tag": "hn-750",
-            "tag_label": "HN · 750 分 · 164 评论",
-            "title": "可视化讲解 LLM 原理：从二元语法模型到注意力、RoPE 和 MLP",
-            "body": "Jonathan Huang 的长文从“输入 The capital of France is 如何得到 Paris”讲起，先用二元语法（bigram）概率表说明下一词预测，再逐步引入 token 与嵌入、查询/键、旋转位置编码（RoPE）、因果掩码、softmax、值向量和 MLP 的升维投影，配有可交互图示和 NumPy 代码。文末用这些机制解释实用现象：例如因果掩码意味着长文之后再重复一遍指令能提升准确率。",
-            "url": "https://www.jonathanlhuang.com/llms/",
+            "tag": "hn-197",
+            "tag_label": "HN · 197 分 · 54 评论",
+            "title": "Trapman：给 AI 攻击 Agent 准备的无尽蜜罐迷宫",
+            "body": "Show HN 项目 Trapman 是一个确定性的低交互蜜网，用作“焦油坑”：背后没有 shell 也没有真实系统，目的是不断给来访的 AI 攻击 Agent（如 ARTEX）安排新任务，消耗它的时间和 token。它扮演一家虚构货运公司的网络，每个服务都泄露一点东西，比如地址、低权限令牌或交接备忘，每条泄露都真的能打开下一个服务，没有尽头。项目无依赖、不发起外连，只需要 Node 20。",
+            "url": "https://github.com/colombo-77/trapman",
             "metrics": {
-              "score": 750,
-              "comments": 164
+              "score": 197,
+              "comments": 54
             }
           },
           {
-            "tag": "hn-402",
-            "tag_label": "HN · 402 分 · 130 评论",
-            "title": "shrooms.md：给陷入循环的 Agent “加点料”的恶搞 skill",
-            "body": "GitHub 项目 shrooms.md 戏仿 SOUL.md 一类的 Agent 人格文件：当 Agent 卡在循环里或输出乏味时，给它“服用” SHROOMS.md，用一堆不相关的语料（奥义书、潮汐表、洗碗机说明书、税法、鸟鸣等）重新扰动上下文来激发新想法。仓库同时提供 SKILL.md 以技能形式加载。本质是玩笑项目，讽刺的是给 Agent 写“人格文件”和“技能文件”的风潮。",
-            "url": "https://github.com/xraymemory/shrooms.md",
+            "tag": "hn-171",
+            "tag_label": "HN · 171 分 · 87 评论",
+            "title": "加州 AB 853 元旦生效：不加隐藏标记的生成式模型不得托管下载",
+            "body": "Reclaim The Net 报道，加州 2025 年 10 月签署的 AB 853 将于 1 月 1 日生效，其中规定生成式 AI 托管平台不得“明知而提供”不会在输出中加入披露标记的 GenAI 系统。条文涵盖任何允许下载源代码或模型权重的网站，无论是否收费，因此免费开源模型也在范围内，文章认为 Hugging Face 和 GitHub 都符合描述。法律既没要求平台扫描模型，也没说明如何判断，文章认为平台最稳妥的做法可能是删除不带标记的模型；立法时也有人提醒，截图就能去掉标记。",
+            "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
             "metrics": {
-              "score": 402,
-              "comments": 130
+              "score": 171,
+              "comments": 87
             }
           }
         ]

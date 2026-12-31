@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X 每日精选 · 2026年12月31日 — 2026年12月31日（周四）12:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+    
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    .item:hover {
+      border-color: var(--accent);
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>X 每日精选 · 2026年12月31日</h1>
+    <div class="date">2026年12月31日（周四）12:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>本期要点</h3>
+    <ul>
+      <li>2026 年最后一天的时间线一半是跨年祝福，技术信号集中在几处：OpenAI 的 @thsottiaux 以“道歉信”的口吻盘点十二月密集发布，并透露又安排了一次限额重置；@poteto 分享一句逼模型自检把握程度的提示词，收藏数超过 8400；Musk 转发两则用户让 Grok Bot 打电话砍账单、报修宽带的经历。“启发式编程”继续发酵：@lidangzzz 自报用不含神经网络的拼装系统在 GLUE CoLA 上拿到 0.475 MCC，@xleaps 则长文指出真正起作用的是归纳偏置。安全侧，Google 证实圣诞期间有人从测试系统偷走两个 Gemini 模型的代码，另有攻击代码潜伏在 2000 多个网站上专打旧版 iPhone。Hacker News 上，有人公开 Claude Desktop 缓存原始文件，显示第三方反欺诈信标收到明文对话标题；Brendan Gregg 则公开他在生产中使用的性能优化提示词。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Agent 工程与工具</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">模型与行业</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">安全与风险</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:67%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">OpenAI 用“道歉信”盘点十二月发…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">6.2万 赞</span></li>
+        <li><span class="ov-label">让 Agent 打电话办事</span><span class="ov-bar" aria-hidden="true"><i style="width:29%"></i></span><span class="ov-count">1.8万 赞</span></li>
+        <li><span class="ov-label">一句提示词逼模型自检</span><span class="ov-bar" aria-hidden="true"><i style="width:24%"></i></span><span class="ov-count">1.6万 赞</span></li>
+        <li><span class="ov-label">“启发式编程”赢的不是范式，是归纳偏置</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">546 赞</span></li>
+        <li><span class="ov-label">一条推文装下的 3D 重建程序</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">226 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧠</span>
+      <h2>Agent 工程与工具</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag prompt">提示词 · @poteto</span> 一句提示词逼模型自检：“你愿意为这些建议赌上性命吗？”</div>
+    <div class="item-body">@poteto 说他在试一条新提示词：“你对自己的建议有很高的把握吗？你愿意为这些决定赌上性命吗？”用来在模型给出方案后追问它的真实把握程度。这条帖子收获约 1.55 万赞、8400 多次收藏，他随后补了一句：这个问题也适合拿去问队友。可迁移的做法是：在采纳 Agent 的建议前，加一轮让它重新评估置信度的追问。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1.6万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">643</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">1040</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">8426</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:54%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/poteto/status/2138460115108057535" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag grok-bot-calls">Agent · 代打电话</span> 让 Agent 打电话办事：宽带账单从 $64.99 砍到 $19.99</div>
+    <div class="item-body">@elonmusk 转发用户 @asherweisberger 的经历：他母亲的 Frontier Fiber 500 每月 $64.99，他在五分钟车程外办同样套餐只要 $19.99；Grok Bot 找出一项不需要的 $25 附加服务，征得同意后致电 Frontier 挽留部门，28 分钟后降到每月 $19.99，一年省 $540。Musk 另转发 @congressdj 的案例：Bot 排查出家中多年断网是门外 Fios ONT 设备丢包，打电话给 Verizon 升级问题并预约上门，技师免费换了设备。均为用户自述，没有更多细节可核对。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1.8万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1507</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">1776</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">3776</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:21%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/elonmusk/status/2138475914967330927" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag solver">实测 · 纸牌求解</span> 用 Astra 写了个纸牌求解器：人类胜率 10%，AI 60%</div>
+    <div class="item-body">@mranti 说 Astra 刚发布时，他给平时打发时间的东港纸牌（Easthaven）“vibe”了一个求解助手。结果他自己的胜率是 10%，助手能做到 60%；他用助手去看自己解不开的牌局，有些走法“让人类绝望”，这个游戏的乐趣一下子没了。截图里助手为一局找到了 90 步的通关路线，并标注“未证明最短”。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/Ha1sETvacAAHQaK.jpg?name=medium" alt="东港纸牌游戏界面上弹出“东港求解助手”窗口，显示找到 90 步通关路线（未证明最短）" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>求解助手给出 90 步通关路线</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">20</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:40%"></i></span></span>
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:20%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/mranti/status/2138484429077295342" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🏭</span>
+      <h2>模型与行业</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag openai-december">OpenAI · @thsottiaux</span> OpenAI 用“道歉信”盘点十二月发布，并预告又一次限额重置</div>
+    <div class="item-body">@thsottiaux 以道歉口吻写道：十二月几周内连发 GPT-6.3 Astra、原生音视频理解、Codex 的 Persistent mode、Skydive、GPT-Live-1.2 和 GPT-Ada，“太过了”；他们给 Astra 开了 3 倍用量，他看到额度被用掉后又多次手动重置。文末反转：宣布“年内最后一次重置”时，他其实已经排好了下一次，“明天见”。帖子约 6.2 万赞，实际信息是用户限额会再重置一次。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">6.2万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">2858</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">6883</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">5389</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thsottiaux/status/2138488687654748540" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag heuristic-learning">研究 · 启发式学习</span> @lidangzzz：不用神经网络的拼装系统，GLUE CoLA 上 MCC 0.475</div>
+    <div class="item-body">@lidangzzz 称用“启发式学习”（heuristic learning）思路，让 AI Agent 拼装一大批句法分析、经典机器学习和特征工程模块（本身不含神经网络），在 GLUE CoLA 上 MCC 达到 0.475、验证集 0.399，超过 GPT-2（0.417）和 BERT Small（0.278）、BERT Medium（0.38），正在追赶 BERT Base（0.521）；他说大多数非神经网络模型只有 0.1 上下。代码在 GitHub 仓库 RSI-heuristic-learning。“部分解决了 RSI（递归自我改进）”是作者本人的说法，分数为自报，尚无第三方复现。</div>
+    <figure class="item-chart">
+      <div class="item-chart-title">GLUE CoLA MCC（作者自报）</div>
+      <svg class="item-chart-svg" viewBox="0 0 640 204" width="100%" height="204" role="img" aria-label="GLUE CoLA MCC（作者自报）" preserveAspectRatio="xMidYMid meet"><title>GLUE CoLA MCC（作者自报）</title><text x="116" y="38.0" text-anchor="end" class="chart-label">BERT Base</text><rect class="chart-track" x="126" y="27.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="27.0" width="458.0" height="14" rx="3"></rect><text x="592.0" y="38.0" text-anchor="start" class="chart-val">0.52 MCC</text><text x="116" y="74.0" text-anchor="end" class="chart-label">启发式系统</text><rect class="chart-track" x="126" y="63.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="63.0" width="417.6" height="14" rx="3"></rect><text x="551.6" y="74.0" text-anchor="start" class="chart-val">0.47 MCC</text><text x="116" y="110.0" text-anchor="end" class="chart-label">GPT-2</text><rect class="chart-track" x="126" y="99.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="99.0" width="366.6" height="14" rx="3"></rect><text x="500.6" y="110.0" text-anchor="start" class="chart-val">0.42 MCC</text><text x="116" y="146.0" text-anchor="end" class="chart-label">BERT Medium</text><rect class="chart-track" x="126" y="135.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="135.0" width="334.0" height="14" rx="3"></rect><text x="468.0" y="146.0" text-anchor="start" class="chart-val">0.38 MCC</text><text x="116" y="182.0" text-anchor="end" class="chart-label">BERT Small</text><rect class="chart-track" x="126" y="171.0" width="458" height="14" rx="3"></rect><rect class="chart-bar" x="126.0" y="171.0" width="244.4" height="14" rx="3"></rect><text x="378.4" y="182.0" text-anchor="start" class="chart-val">0.28 MCC</text></svg>
+      <div class="item-chart-source">来源：<a href="https://x.com/lidangzzz/status/2138641931211043205" target="_blank" rel="noopener">https://x.com/lidangzzz/status/2138641931211043205</a></div>
+    </figure>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">65</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">8</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:12%"></i></span></span>
+      <span class="metric"><span class="metric-num">42</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:65%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/lidangzzz/status/2138641931211043205" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag capex-2027">市场 · 资本开支</span> 五家科技巨头 2027 年资本开支或达 1.2 万亿美元</div>
+    <div class="item-body">@thenextweb 报道，Meta、Amazon、Google、Microsoft 和 Oracle 2027 年合计资本开支可能达到 1.2 万亿美元，可能超过标普 500 其余公司的总和；但这五家没有一家公布过自己的 2027 年数字。也就是说这是外部估算而非公司指引，判断 AI 基建周期时值得留意这一点。</div>
+    <div class="item-meta">
+      <a href="https://x.com/thenextweb/status/2138647158903489009" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔐</span>
+      <h2>安全与风险</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag gemini-theft">安全 · 模型代码失窃</span> Google 证实圣诞期间两个 Gemini 模型的代码被盗</div>
+    <div class="item-body">据 @thenextweb，有人在 12 月 24–25 日闯入 Google 的一个测试系统，偷走了两个 Gemini 模型的代码，Google 已通知 FBI；前 OpenAI 董事会成员 Helen Toner 称这是“非常坏的消息”。消息人士说仅凭代码重建 Gemini 很难，更大的问题是对方是否拿走了模型本身，那样就能在没有安全限制的情况下运行。同一时期黑客据报也尝试攻击 Anthropic，一名消息人士称被发现并阻止，没有触及代码或客户数据。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">13</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">7</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:54%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">6</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:46%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thenextweb/status/2138477819302662263" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag iphone-exploit">安全 · iPhone</span> 2000 多个网站潜伏攻击代码，专打未更新的 iPhone</div>
+    <div class="item-body">@thenextweb 援引安全公司 ReconX：一套攻击代码藏在 2000 多个看起来正常的网站上，包括银行、医院和一所法国学校；旧版 iOS 的 iPhone 打开网页就可能中招，代码可窃取短信、密码和加密钱包。Apple 已修复相关漏洞，并表示已更新的 iPhone 不受影响，幕后是谁仍不清楚。可操作的结论很简单：尽快更新系统。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">23</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">6</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:26%"></i></span></span>
+      <span class="metric"><span class="metric-num">5</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:22%"></i></span></span>
+      <span class="metric"><span class="metric-num">10</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:43%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thenextweb/status/2138462672362299485" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag inductive-bias">长文 · @xleaps</span> “启发式编程”赢的不是范式，是归纳偏置</div>
+    <div class="item-body">@xleaps 自称博士阶段研究 AI 规划里的启发式搜索，他认为最近 X 上几百字节击败神经网络的代码，赢的是归纳偏置（inductive bias）：coding agent 充当通用的“外层”，把对问题结构的判断写成代码，代码只是装偏置的容器。以 365 字节、1024 次成功 913 次的转笔程序为例，他拆出三条假设：转笔是循环（8 个手势）、笔两头一样、只看开头；循环假设把参数从约 66,000 个压到 8×22=176 个。他还用 No Free Lunch 定理（附 Lean 版本）说明，方法强弱取决于假设与问题结构是否吻合，建议把精力放在能自动找偏置的外层。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">546</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:84%"></i></span></span>
+      <span class="metric"><span class="metric-num">91</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:14%"></i></span></span>
+      <span class="metric"><span class="metric-num">22</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">651</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/xleaps/status/2138473442848411762" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag 234-bytes">作品 · 234 字节</span> 一条推文装下的 3D 重建程序：234 字节 Python</div>
+    <div class="item-body">@vivandoshi_ 展示了一个 234 字节的 Python 3D 重建程序，连同参数整段放得进一条推文，只用 17 个点就能重建一架飞机。@xleaps 跟帖指出其中隐含的归纳偏置：默认物体镜面对称、由平板构成、竖直摆放，物体不对称时准确率就会下降。适合和上一条长文对照阅读。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/amplify_video_thumb/2138337502641717248/img/aqjZkBcIAHQ-9h8H.jpg" alt="视频首帧：标题 234 bytes of python，上方是四组点云，下方是完整的 Python 代码，使用 numpy 和 scipy.ndimage" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>234 字节代码全文</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">226</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">20</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">6</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">146</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:65%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/vivandoshi_/status/2138337644543422850" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Hacker News 精选</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Claude Desktop 缓存取证</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">1078 分</span></li>
+        <li><span class="ov-label">Trapman：给 AI 攻击 Age…</span><span class="ov-bar" aria-hidden="true"><i style="width:18%"></i></span><span class="ov-count">197 分</span></li>
+        <li><span class="ov-label">加州 AB 853 元旦生效</span><span class="ov-bar" aria-hidden="true"><i style="width:16%"></i></span><span class="ov-count">171 分</span></li>
+        <li><span class="ov-label">Brendan Gregg 公开他的性…</span><span class="ov-bar" aria-hidden="true"><i style="width:15%"></i></span><span class="ov-count">162 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🟧</span>
+      <h2>Hacker News 精选</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-1078">HN · 1078 分 · 392 评论</span> Claude Desktop 缓存取证：第三方反欺诈信标收到明文对话标题</div>
+    <div class="item-body">开发者 DavidBellamy 公开了从 macOS 版 Claude Desktop 缓存目录提取的未编辑 Chromium 缓存文件，并附 SHA256 校验。他认为这些文件显示：反欺诈服务 Sift Science 通过 s-cdn.anthropic.com 的 CNAME 指向第三方域名（CNAME 伪装）加载，其默认页面浏览信标收到了明文的私人对话标题（包括一条个人健康问题），并与账户 UUID、对话链接和约 75 项硬件/浏览器指纹参数绑定。Anthropic 的公开子处理方清单确实列有 Sift，用途是“欺诈与滥用检测”。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1078</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">392</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:36%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-162">HN · 162 分 · 30 评论</span> Brendan Gregg 公开他的性能优化提示词</div>
+    <div class="item-body">性能工程专家 Brendan Gregg 写道，性能工程进入了第三个时代：继性能数学和性能工具之后，现在是提示词、技能和 Agent。他公开了在生产中使用的提示词：采集过去一小时的 CPU profile，找出 10 处可优化点，先不写代码，按预期加速排序列表并加一列权衡；还要求先搜索，排除别人已在修或刚提交修复的项，因为 Agent 总找到同事几小时前修好但尚未部署的问题。之后一句“按老规矩修 2、3、7”就能自动跑金丝雀/预发/统计测试并提 PR，他说团队每周能这样修几十个性能问题。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">162</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">30</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:19%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-197">HN · 197 分 · 54 评论</span> Trapman：给 AI 攻击 Agent 准备的无尽蜜罐迷宫</div>
+    <div class="item-body">Show HN 项目 Trapman 是一个确定性的低交互蜜网，用作“焦油坑”：背后没有 shell 也没有真实系统，目的是不断给来访的 AI 攻击 Agent（如 ARTEX）安排新任务，消耗它的时间和 token。它扮演一家虚构货运公司的网络，每个服务都泄露一点东西，比如地址、低权限令牌或交接备忘，每条泄露都真的能打开下一个服务，没有尽头。项目无依赖、不发起外连，只需要 Node 20。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">197</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">54</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:27%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://github.com/colombo-77/trapman" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-171">HN · 171 分 · 87 评论</span> 加州 AB 853 元旦生效：不加隐藏标记的生成式模型不得托管下载</div>
+    <div class="item-body">Reclaim The Net 报道，加州 2025 年 10 月签署的 AB 853 将于 1 月 1 日生效，其中规定生成式 AI 托管平台不得“明知而提供”不会在输出中加入披露标记的 GenAI 系统。条文涵盖任何允许下载源代码或模型权重的网站，无论是否收费，因此免费开源模型也在范围内，文章认为 Hugging Face 和 GitHub 都符合描述。法律既没要求平台扫描模型，也没说明如何判断，文章认为平台最稳妥的做法可能是删除不带标记的模型；立法时也有人提醒，截图就能去掉标记。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">171</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">87</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:51%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
