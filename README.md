@@ -1,16 +1,25 @@
-# Clawd Pages — historical public archive
+# Clawd Pages
 
-This repository preserves public digests, reports, reading pages and small web
-utilities. Existing editions remain historical evidence. The daily briefing
-publishing responsibility has moved away from this repository; this checkout
-must not receive new personalized content or private records.
+Clawd Pages is deliberately public. The reusable publishing code, approved
+articles and public source attribution belong here. The [X Digest](x-digest/JOB.md)
+publishes curated editions. The [Reading Stack](reading/README.md), historical
+editions and web utilities retain their existing links. Daily Briefing moved
+elsewhere. Its archive is frozen.
 
-Start with [archive maintenance instructions](AGENTS.md) and the
-[review ledger](docs/reviews/2026-10-15.md). The retained `wrangler.jsonc` describes
-a former static Worker deployment. It is historical configuration, not an
-instruction to deploy. Public maintenance publication requires explicit approval;
-do not restart old jobs.
-There is no checked-in GitHub Actions workflow.
+Public source and website assets have different roles. Keep reusable programs
+under review in Git. Publish only finished pages and their required assets.
+Keep personal information out of both, including local usernames and paths,
+private reading or messaging history, account state and credentials. Public
+posts and author credits may be included without disclosing who read, saved
+or selected them. See the [publication rules](AGENTS.md).
+
+GitHub Pages currently serves the root of `main`. A file committed there may
+be downloadable even without a link. Changes to the site, its publishing jobs
+or hosting still require the applicable approval. The retained
+`wrangler.jsonc` describes a former Worker deployment. There is no checked-in
+GitHub Actions workflow.
+
+## Offline maintenance
 
 The reading importer permits only an offline preview using an explicit local
 thread fixture and no live summary provider:
@@ -26,10 +35,8 @@ generators and templates remain for provenance; do not run them against the
 archive. External schedules, hosting and authentication are not proven by source
 review.
 
-Read-only follow-up confirmed that **GitHub Pages still publishes from `main`**.
-The user explicitly approved the reviewed October 15 maintenance publication
-through that existing main/Pages path. This applies only to the cache-ownership
-and retired-importer safeguards, synthetic tests and sanitized documentation;
-archive editions and digest payloads stay unchanged. It does not revive briefing
-publication or authorize private content, hosting changes or schedules. See the
-[provider evidence and limits](docs/reviews/2026-10-15-publication.md).
+## Historical maintenance
+
+The [October review](docs/reviews/2026-10-15.md) and its
+[publication record](docs/reviews/2026-10-15-publication.md) cover a specific
+maintenance release. They grant no ongoing permission to publish or restart jobs.
