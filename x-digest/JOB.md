@@ -245,14 +245,22 @@ Stop if unrelated changes are already staged. Never include raw input, logs,
 caches or generator source in an edition commit. A public branch is public
 even before a Pages deployment.
 
+The read-only `check_edition.py` helper checks the five files before staging
+and again from the Git index. Run each command separately. Investigate any
+warning before continuing. Public credits may trigger contact checks. Inspect
+images, links and prose manually for personal details the patterns cannot
+detect. These local commands do not install a hook or change a schedule.
+
 From the repo root:
 ```bash
 cd "$(git rev-parse --show-toplevel)"
+python3 x-digest/check_edition.py digest-YYYY-MM-DD-HHMM.html
 git add x-digest/digest.json \
         x-digest/digest-YYYY-MM-DD-HHMM.html \
         x-digest/index.html \
         x-digest/archive.html \
         x-digest/_latest_filename.txt
+python3 x-digest/check_edition.py --staged digest-YYYY-MM-DD-HHMM.html
 git diff --cached --check
 git diff --cached --stat
 git commit -m "Update X digest for YYYY-MM-DD HHMM ET"
