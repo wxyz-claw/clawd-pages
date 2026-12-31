@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-tweets_path = Path("/Users/jwang/clawd-pages/x-digest/tweets.json")
+tweets_path = Path(__file__).resolve().parent / "tweets.json"
 
 with open(tweets_path, 'r') as f:
     tweets = json.load(f)

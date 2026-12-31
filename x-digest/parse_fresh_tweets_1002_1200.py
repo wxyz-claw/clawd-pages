@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-tweets_path = Path("/Users/jwang/clawd-pages/x-digest/home-300-2026-10-02-1200.json")
+tweets_path = Path(__file__).resolve().parent / "home-300-2026-10-02-1200.json"
 
 if not tweets_path.exists():
     print(f"Error: {tweets_path} does not exist.")
@@ -77,6 +77,6 @@ for idx, t in enumerate(top_tweets):
     line = f"[{idx}] {name} (@{user}) [Score:{score}, L:{likes}, R:{rts}, Rep:{replies}, Date:{created_at}]\nText: {text}{quoted_text}\nURL: {url}\n"
     output_lines.append(line)
 
-out_file = Path("/Users/jwang/clawd-pages/x-digest/top_tweets_20261002_1200.txt")
+out_file = Path(__file__).resolve().parent / "top_tweets_20261002_1200.txt"
 out_file.write_text("\n".join(output_lines), encoding='utf-8')
 print(f"Wrote {len(top_tweets)} top tweets to {out_file}")

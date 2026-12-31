@@ -5,8 +5,8 @@ from pathlib import Path
 from datetime import datetime
 
 # Load and simplify tweets
-tweets_path = Path("/Users/jwang/clawd-pages/x-digest/tweets.json")
-output_path = Path("/Users/jwang/clawd-pages/x-digest/digest.json")
+tweets_path = Path(__file__).resolve().parent / "tweets.json"
+output_path = Path(__file__).resolve().parent / "digest.json"
 
 try:
     with open(tweets_path, 'r') as f:
