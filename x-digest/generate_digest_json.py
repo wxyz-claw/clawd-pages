@@ -118,7 +118,7 @@ digest_payload = {
   ]
 }
 
-with open('/Users/jwang/clawd-pages/x-digest/digest.json', 'w') as f:
+with open(Path(__file__).resolve().parent / 'digest.json', 'w') as f:
     json.dump(digest_payload, f, indent=2, ensure_ascii=False)
 
 print("digest.json generated successfully!")

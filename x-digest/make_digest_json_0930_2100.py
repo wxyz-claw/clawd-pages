@@ -148,7 +148,7 @@ digest_data = {
   ]
 }
 
-out_file = Path("/Users/jwang/clawd-pages/x-digest/digest.json")
+out_file = Path(__file__).resolve().parent / "digest.json"
 with open(out_file, 'w', encoding='utf-8') as f:
     json.dump(digest_data, f, indent=2, ensure_ascii=False)
 

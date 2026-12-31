@@ -166,6 +166,6 @@ digest_data = {
   ]
 }
 
-out_file = Path("/Users/jwang/clawd-pages/x-digest/digest.json")
+out_file = Path(__file__).resolve().parent / "digest.json"
 out_file.write_text(json.dumps(digest_data, indent=2, ensure_ascii=False), encoding="utf-8")
 print(f"Updated {out_file} successfully!")
