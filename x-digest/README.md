@@ -6,7 +6,7 @@ For the recurring publish workflow and runbook, see [`JOB.md`](./JOB.md).
 
 ## Quick start
 ```bash
-cd /Users/jwang/clawd-pages/x-digest
+cd "$(git rev-parse --show-toplevel)/x-digest"
 python3 render.py --input example.json --output example.html
 ```
 

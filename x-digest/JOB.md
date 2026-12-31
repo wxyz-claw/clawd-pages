@@ -8,6 +8,16 @@ Twice a day, pull a fresh slice of the X home timeline, turn it into a high-sign
 
 Live page: <https://wxyz-claw.github.io/clawd-pages/x-digest/>
 
+## Public output contract
+
+This is an intentionally public publication. Reusable source belongs in
+separate reviewed code changes. Public posts, handles, attribution links and
+aggregate public engagement counts are allowed. Never disclose the reader,
+local usernames or paths, account or session data, private messages, reading
+or bookmark history, internal rankings, personalized commentary or credentials.
+Review every output, including rendered markup, links and nested JSON fields.
+If unsure, withhold the edition for review. See [project instructions](../AGENTS.md).
+
 ## Current cadence
 
 Based on the current workflow, the digest is published at:
@@ -27,7 +37,7 @@ The digest is published in **Simplified Chinese (简体中文)**.
 ## Directory
 
 ```bash
-cd /Users/jwang/clawd-pages/x-digest
+cd "$(git rev-parse --show-toplevel)/x-digest"
 ```
 
 ## Inputs
@@ -59,7 +69,7 @@ The job refreshes these files:
 ## Standard job flow
 
 ### 1) Pull and save the raw feed
-Save the fresh timeline pull into a timestamped JSON file in this directory.
+Save the timestamped raw input in a private working directory outside the public checkout. Keep logs, caches and uncurated responses there too.
 
 Example pattern:
 ```text
@@ -227,14 +237,24 @@ python3 update_archive.py
 ```
 
 ### 6) Publish to GitHub Pages
+Only the existing authorized publisher should run these steps. Before staging,
+check the five outputs below against the public output contract. Confirm the
+index matches the dated page, the pointer names it and the archive links to it.
+Stage only those paths and review the complete staged diff before committing.
+Stop if unrelated changes are already staged. Never include raw input, logs,
+caches or generator source in an edition commit. A public branch is public
+even before a Pages deployment.
+
 From the repo root:
 ```bash
-cd /Users/jwang/clawd-pages
+cd "$(git rev-parse --show-toplevel)"
 git add x-digest/digest.json \
         x-digest/digest-YYYY-MM-DD-HHMM.html \
         x-digest/index.html \
         x-digest/archive.html \
         x-digest/_latest_filename.txt
+git diff --cached --check
+git diff --cached --stat
 git commit -m "Update X digest for YYYY-MM-DD HHMM ET"
 git push
 ```

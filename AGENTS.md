@@ -1,14 +1,22 @@
-# Historical public archive
+# Public publishing project
 
-Every tracked file and commit to this origin is public. Do not add personalized
-briefings, private records, private-site identifiers or credentials. Preserve
-existing editions.
+The intended destination is the existing **public** GitHub repository
+`wxyz-claw/clawd-pages`. Verify the remote and current visibility before a push.
+Stop on a destination or audience change. These instructions grant no access.
 
-The daily briefing publishing responsibility has retired from this repository.
-Do not dispatch Pages/Worker deployment without explicit maintenance-publication
-approval, revive scheduled jobs, run digest
-generators or use the reading importer to write/push new content. Existing HTML
-and configuration are retained for provenance, not deployment instructions.
+- Reusable publishing source, approved public articles and public attribution
+  are intended. Keep personal information out of files, commit messages and PRs.
+  Exclude local identities and paths, private reading activity, private messages,
+  account details, credentials, personalized notes and selection signals.
+- The authorized [X Digest workflow](x-digest/JOB.md) handles editions. Its
+  output set is separate from source maintenance. Review generated JSON as
+  carefully as HTML before staging. Keep captures, debug logs, caches and
+  temporary files outside the public checkout. Never stage a whole working tree.
+- Preserve published links and historical editions. Daily Briefing publication
+  has moved away. Do not revive it, start a schedule, dispatch a deployment,
+  change hosting or run live generators as a maintenance check. The Reading
+  Stack importer is limited to offline previews. Public maintenance publication
+  needs explicit approval. Keep the existing review process.
 
 Maintenance covers source reliability, tests and sanitized archive documentation.
 Use synthetic local fixtures and temporary output paths. Do not invoke bird,
