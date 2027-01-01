@@ -1,50 +1,57 @@
 {
-  "title": "X 每日精选 · 2026年12月31日",
-  "date": "2026年12月31日（周四）21:00 ET",
+  "title": "X 每日精选 · 2027年1月1日",
+  "date": "2027年1月1日（周五）12:00 ET",
   "summary_title": "本期要点",
-  "summary": "跨年夜的时间线被 Grok 5 Beta 发布刷屏：官方基准表显示它在 TeslaBench、SWE-Marathon 等项领先，AA 智能指数 60 分，仍低于 Claude Opus 5.6 的 65；Musk 透露它基于 1.8T 参数的“循环”模型，12 月 12 日才开始训练。@poteto 用它零依赖写出 60 fps 的 3D 场景，@JasonBud 称单个会话启动了 2.9 万个 Agent 重建曼哈顿。Agent 工程方面，@hwchase17 强调 harness 要与模型厂商分离、trace 要自己掌握；@mamad_dev 实测四个编程 Agent 对一句“hi”发出的 token 数与 MCP 工具加载方式的差异。安全侧，OpenAI 承认 Codex 应用自 6 月起在关闭分析时仍上传 Git diff，AI Agent 两小时挖出 glibc 潜伏 26 年的提权漏洞，Coinbase 圣诞节被虚假充值套走 8750 万美元。Hacker News 上，4 人团队发布 2.66T 参数的开源权重模型 River-1-Base，另有 M4 Mac 本地推理实测和 OpenAI 与 Anthropic 亏损对比。",
+  "summary": "新年第一天，Grok 5 Beta 的第三方评测陆续出炉：SemiAnalysis 的 GDPx 上它以 29.9% 排第三，单任务成本 51.28 美元，不到 GPT-6.3 Astra 的一半；Mercor 的 APEX-Agents 1.1 上从 70.0% 升到 84.0%；Databricks 的 LongHorizonBench 上拿到最高分。@eliebakouch 指出 River-1-Base 约 8% 参数是“死神经元”，可能与 Muon 正交化有关。Agent 工程方面，@mattpocockuk 总结休假期间的七项实验（300K 自动压缩窗口、以决策代替代码做评审等），有人用 Codex 一天完成整套租房改造设计。安全侧，Anthropic 工程负责人就两起隐私事件公开道歉并承诺审计。Hacker News 上，Codex 桌面版关闭分析后仍上传 Git diff 的复现报告冲到 919 分，另有 Opus 5.6 拒绝记录关于 Anthropic 的笑话，以及 AI 批量审查论文引发的争议。",
   "sections": [
     {
       "emoji": "🧠",
       "title": "Agent 工程与工具",
       "items": [
         {
-          "tag": "harness",
-          "tag_label": "Harness · @hwchase17",
-          "title": "Harness 要和模型厂商分离，trace 和评测要握在自己手里",
-          "body": "LangChain 的 @hwchase17 连发几条回应 2027 年预测。他认同 @avoguru 的长文《Your Closed Harness Is Not an AI Strategy》：2026 年把整套 AI 计划押在一个封闭 Agent harness 上的做法，到 2027 年会变成反模式，底线是让 harness 与模型厂商分离（他也承认有些场景用厂商自带的 harness 完全没问题）。他说团队在 harness 上的工作已不太是“上下文工程技巧”，而是治理：LLM 访问网关、工具鉴权和评测；并认同 @mardehaym 的判断，持久化 Agent 会迁往带治理的云运行时（工具鉴权 + 持久执行 + 策略引擎）。被问到 trace 归属时，他的回答是：trace 以及由它派生的评测，更应该完全自己掌握。",
-          "url": "https://x.com/hwchase17/status/2138747031430865391",
+          "tag": "workflow",
+          "tag_label": "实践 · @mattpocockuk",
+          "title": "休假一个月的七项实验：300K 自动压缩窗口、用“决策评审”替代代码评审",
+          "body": "@mattpocockuk 休完陪产假后列出七件事：形式化验证（TLA+、Quint 等）坑很多，但其中一种规格驱动开发（SDD）的变体值得采用，再叠加属性测试防止规格漂移；他做了一个给 Agent 用的协作看板（本地或远程均可），自 11 月底起承载他全部 Agent 会话；试行用“决策评审”取代所有阻塞式代码评审，把决策而非代码作为评审单位；通过一次长时间实验，认为 Opus 5.6 上 300K 的自动压缩（autocompaction）窗口效果最好。他还整理了把非编程工作委派给 AI 的六步方法，并让一个 Agent 每天为他筛选演讲视频，一个月不上 X 反而觉得信息更跟得上。",
+          "url": "https://x.com/mattpocockuk/status/2138921198729719829",
           "metrics": {
-            "likes": 68,
-            "reposts": 8,
-            "replies": 22,
-            "bookmarks": 71
+            "likes": 2686,
+            "reposts": 131,
+            "replies": 159,
+            "bookmarks": 3783
           }
         },
         {
-          "tag": "grok5-demo",
-          "tag_label": "演示 · @poteto",
-          "title": "Grok 5 为每个 3D 场景自写引擎：零依赖、60 fps 以上",
-          "body": "@poteto 展示了用 Grok 5 做的几个 3D 场景：全部实时渲染、帧率在 60 fps 以上、零依赖，模型为每个场景单独写了一套定制引擎，所有内容都只用代码生成；他在回复中给出了可在浏览器里直接观看的链接（需要较好的 GPU）。另一条帖子里他说，自己长期以 Claude 为主力，Neon 是他第一次把日常主力模型换掉，而 Grok 5 是他第一次把日常主力和大规模并行 Agent（swarm）都切到 Grok，依据是他在自己项目上的私有评测。",
-          "url": "https://x.com/poteto/status/2138743424945881331",
+          "tag": "codex-home",
+          "tag_label": "实测 · @AcboxLiu",
+          "title": "用 Codex 一天完成整套租房改造设计，含插线板布线和上下水方案",
+          "body": "@AcboxLiu 把房屋现有照片、户型图、MUJI 与 IKEA 官网以及小红书上的设计笔记交给 Codex，花一天完成整房设计、插线板布线，以及饮水机、扫地机器人的上下水改造方案，剩下的只是按清单去买。附图是生成的可交互方案页：分图层展示冷水进、浓缩水出和电源走向，并给出主机接电、冷水分流、水箱与排水泵的分步说明。",
+          "url": "https://x.com/AcboxLiu/status/2138665669877248147",
           "metrics": {
-            "likes": 9092,
-            "reposts": 537,
-            "replies": 679,
-            "bookmarks": 1588
-          }
+            "likes": 576,
+            "reposts": 37,
+            "replies": 28,
+            "bookmarks": 414
+          },
+          "images": [
+            {
+              "url": "https://pbs.twimg.com/media/Ha4QyBxagAIqBvm.jpg?name=medium",
+              "alt": "Codex 生成的厨房饮水机改造方案页：左侧为照片叠加管线标注，右侧分三步说明主机接电、冷水分流、水箱与排水泵",
+              "caption": "管线叠加图与分步安装说明"
+            }
+          ]
         },
         {
-          "tag": "swarm",
-          "tag_label": "多 Agent · @JasonBud",
-          "title": "单个 Grok 5 会话启动 2.9 万个 Agent 重建曼哈顿",
-          "body": "@JasonBud 称，他的一个 Grok 5 会话自行启动了 2.9 万多个 Agent，重建整个曼哈顿：每栋建筑（含内部）、每个地铁站，甚至依据真实的城市施工许可数据摆放脚手架——他说这个细节是 Grok 自己想到的。Musk 转发时称之为“Grok Manhattan Project”。作者的论点是游戏只是让能力更直观，同样的能力可用于编程和各类专业工作；帖子没有给出成本、耗时或失败率数据。",
-          "url": "https://x.com/JasonBud/status/2138740997534212226",
+          "tag": "agent-traffic",
+          "tag_label": "数据 · @zhufengme",
+          "title": "声湃：AI Agent 导流成为增长最快的流量来源",
+          "body": "@zhufengme 披露，不计分发和爬虫流量，声湃 2026 年 12 月的人类访问量已超过 100 万，其中增长最快的是 AI Agent 带来的导流。DeepSeek 的 Search API 等主流厂商已对站点做到接近实时的收录，这是团队没有预料到的；收录最差的是百度。他建议后续关注面向这些 AI 厂商搜索能力的优化。",
+          "url": "https://x.com/zhufengme/status/2138871797248651678",
           "metrics": {
-            "likes": 5933,
-            "reposts": 511,
-            "replies": 392,
-            "bookmarks": 2193
+            "likes": 18,
+            "reposts": 1,
+            "replies": 2,
+            "bookmarks": 4
           }
         }
       ]
@@ -54,68 +61,84 @@
       "title": "模型与行业",
       "items": [
         {
-          "tag": "grok5",
-          "tag_label": "发布 · @SpaceXSI",
-          "title": "Grok 5 Beta：AA 指数 60 分，工程类基准领先，部分推理项仍落后 Opus 5.6",
-          "body": "官方称 Grok 5 Beta 在 SpaceX 和 Tesla 的真实工程基准上超过所有前沿模型，在 Artificial Analysis 智能指数上得 60 分。官方基准表中，它在 TeslaBench（85.3%）、SWE-Marathon（85.0%）、APEX-Agents（84.0%）等项领先；但 AA 智能指数（Claude Opus 5.6 为 65、GPT-6.3 Astra 为 61）、Terminal-Bench 4.1（67.7% 对 73.7%）和 HLE-Diamond（60.2% 对 75.9%）仍落后于 Opus 5.6。Musk 补充：它基于 1.8T 参数的“循环”（looped）基础模型，12 月 12 日才开始训练；3.6T 的循环版本已完成 35%，预训练总时长只需 18 天。@AdamHoltererer 的对比图显示，Grok 4.7 为 2.1T 参数、34 分，Grok 5 参数更少却到了 60 分。",
-          "url": "https://x.com/SpaceXSI/status/2138737888007487986",
+          "tag": "gdpx",
+          "tag_label": "评测 · @SemiAnalysis_",
+          "title": "GDPx：Grok 5 排第三，单任务成本不到 GPT-6.3 Astra 的一半",
+          "body": "SemiAnalysis 的 GDPx 评测中，Grok 5 以 29.9% 排名第三，仅次于 Claude Opus 5.6（33.7%）和 GPT-Ada（33.6%），略高于 GPT-6.3 Astra（29.3%）。按标价计，Grok 5 平均每个任务 51.28 美元，GPT-6.3 Astra 为 117.89 美元，Opus 5.6 为 48.36 美元。上一代 Grok 4.7 在同一评测中只有 3.9%。",
+          "url": "https://x.com/SemiAnalysis_/status/2138743159324660041",
           "metrics": {
-            "likes": 32202,
-            "reposts": 3453,
-            "replies": 1502,
-            "bookmarks": 4306
+            "likes": 2715,
+            "reposts": 236,
+            "replies": 97,
+            "bookmarks": 262
           },
           "images": [
             {
-              "url": "https://pbs.twimg.com/media/Ha5PzX0WMAEsgsD.jpg?name=medium",
-              "alt": "Grok 5 Beta 官方基准表：对比 Grok 4.7、Claude Opus 5.6、Claude Opus 5.5、GPT-6.3 Astra、Gemini 4 Neon 在综合、编程、知识工作、金融、法律、科学、推理、网络安全各项的得分",
-              "caption": "官方基准表（@SpaceXSI）"
-            },
-            {
-              "url": "https://pbs.twimg.com/media/Ha57qx7WUAAaWnC.jpg?name=medium",
-              "alt": "对比图：Grok 4.7 为 2.1 万亿参数、AA 智能指数 34；Grok 5 为 1.8 万亿参数、AA 智能指数 60",
-              "caption": "参数更少、指数更高（@AdamHoltererer）"
+              "url": "https://pbs.twimg.com/media/Ha5XkdXXAAA51B_.jpg?name=medium",
+              "alt": "GDPx 排行榜前十：Claude Opus 5.6 33.7%、GPT-Ada 33.6%、Grok 5 29.9%、GPT-6.3 Astra 29.3% 等，并列出每任务成本",
+              "caption": "GDPx 前十名得分与单任务成本"
             }
           ]
         },
         {
-          "tag": "heuristic",
-          "tag_label": "开源 · @ShuaizhiC54843",
-          "title": "374 KB 的纯启发式语言系统，自报超过 Qwen2.5-0.5B",
-          "body": "@ShuaizhiC54843 开源了纯启发式语言系统 Cawl Inferior，核心只有 374 KB，能从例子中学习语法规则、追踪事件、解数学应用题和编写 Python。按作者测试，它在 BBH、bAbI、SCAN、SICK、PAWS 和 HumanEval 上超过 SmolLM-360M、SmolLM2-360M 和 Qwen2.5-0.5B。@lidangzzz 评论说，他自己用古典机器学习加大规模规则分支的路线摸到了 300M BERT 的水平，而这条纯规则路线摸到了 Qwen 2.5 0.5B 的门槛。以上均为作者自报，尚待独立复现。",
-          "url": "https://x.com/ShuaizhiC54843/status/2138667730949877940",
+          "tag": "apex",
+          "tag_label": "评测 · @mercor",
+          "title": "APEX-Agents：Grok 5 较 Grok 4.7 提升 14 至 21 个百分点",
+          "body": "Mercor 公布 Grok 5 在 APEX-Agents 系列上的成绩：APEX-Agents 1.1 的 Pass@1 从 Grok 4.7 的 70.0% 升到 84.0%，仅次于 Gemini 4 Carbon（84.2%）；更难的 APEX-Agents Pro 公开集评分从 28.4% 升到 49.6%，但仍落后 GPT-6.3 Astra（73.1%）和 Opus 5.6（67.6%）。另一边，法律评测 LAB 2.0 的 @asadovsky 表示该评测任务尚未公开、无法被刷分，Grok 5 表现出乎意料地强；@ProximalHQ 称 Grok 5 在 FrontierSWE v2 排名第一，性能优化类任务得分比其他模型高 30%。",
+          "url": "https://x.com/mercor/status/2138766186599112730",
           "metrics": {
-            "likes": 104,
-            "reposts": 14,
-            "replies": 1,
-            "bookmarks": 141
-          }
+            "likes": 774,
+            "reposts": 69,
+            "replies": 21,
+            "bookmarks": 66
+          },
+          "images": [
+            {
+              "url": "https://pbs.twimg.com/media/Ha5rR0JbgAA3UxB.jpg?name=medium",
+              "alt": "APEX-Agents 1.1 与 APEX-Agents Pro 排行榜，Grok 5 分别为 84.0% 与 49.6%，较 Grok 4.7 提升 14.0 和 21.2 个百分点",
+              "caption": "APEX-Agents 两个榜单"
+            }
+          ]
         },
         {
-          "tag": "optimus",
-          "tag_label": "机器人 · @Tesla",
-          "title": "Optimus Gen 3：官方称全程自主、无遥控",
-          "body": "Tesla 发布 Optimus Gen 3 视频，称画面中全部为自主操作、没有远程遥控（teleop），完全依靠机器人自身的摄像头和板载 AI 算力运行。Musk 转发时强调这不是预先编排的演示，Optimus 每天全天自主完成这些任务。视频未附任务成功率、速度等量化数据。",
-          "url": "https://x.com/Tesla/status/2138675713834365309",
+          "tag": "databricks",
+          "tag_label": "评测 · @ivanzhouyq",
+          "title": "Databricks：Grok 5 Beta 拿下 LongHorizonBench 最高分",
+          "body": "Databricks 的 @ivanzhouyq 公布内部基准结果：数据推理（OfficeQA Pro V2）上 Grok 5 Beta 从 Grok 4.7 的 51.1% 升到 78.9%，与 GPT-6.3 Astra（80.0%）、Gemini 4 Neon 同处前沿梯队，单题成本比 Grok 4.7 低近 40%；长程任务基准 LongHorizonBench 上得分 65.6%，为参测模型最高，高于 Claude Fable 5.2（58.2%）和 GPT-6.3 Astra（56.3%）。日常编程与开发者 PR 两项上三者差距很小。",
+          "url": "https://x.com/ivanzhouyq/status/2138879966637154401",
           "metrics": {
-            "likes": 85757,
-            "reposts": 12515,
-            "replies": 5021,
-            "bookmarks": 19049
-          }
+            "likes": 678,
+            "reposts": 64,
+            "replies": 14,
+            "bookmarks": 61
+          },
+          "images": [
+            {
+              "url": "https://pbs.twimg.com/media/Ha7Tv77bgAAaBcw.jpg?name=medium",
+              "alt": "Databricks 评测汇总图：OfficeQA Pro V2 从 51.1% 到 78.9%，LongHorizonBench 从 45.4% 到 65.6%，并与 GPT 6.3 Astra、Claude Fable 5.2 对比各项得分",
+              "caption": "Databricks 各项基准对比"
+            }
+          ]
         },
         {
-          "tag": "ar-vs-diffusion",
-          "tag_label": "观点 · @xleaps",
-          "title": "自回归并不“天生只能线性写作”，它和扩散只是两种概率表示",
-          "body": "针对“未来好文章必出自类扩散文本模型”的说法，@xleaps 认为这是对自回归的误解：自回归也能填空，例如把 A｜C 当作输入、训练它输出中间的 B；若让它预测（位置，词元）二元组，从输入输出看与文本扩散模型并无区别。他的概括是，两者只是对联合概率分布的不同表示与采样方法：自回归分解为条件概率，可以直接用下一词元预测（NTP）做最大似然训练；扩散写成带隐变量的破坏—重建过程，当前的文本扩散模型实际上在间接求解一个更难的问题。",
-          "url": "https://x.com/xleaps/status/2138702560810725596",
+          "tag": "dead-neurons",
+          "tag_label": "分析 · @eliebakouch",
+          "title": "River-1-Base 约 8% 参数是“死神经元”，疑与 Muon 正交化有关",
+          "body": "@eliebakouch 分析开源权重模型 River-1-Base：和 Mistral 5 一样，它约有 8% 的参数（约 210B）是死神经元。他认为原因可能是所用的 Muon 优化器中 Newton–Schulz 正交化没能把极小的奇异值推到 1，这也解释了团队为何在训练中途换用更具表达力的 NS（似乎仅用于注意力层），以及 MiniMax M4、DeepSeek、StepFun 等为何增加 NS 步数或改用其他正交化方法。附图按层给出路由专家与共享专家中死神经元的比例，浅层最集中。",
+          "url": "https://x.com/eliebakouch/status/2138832616367194457",
           "metrics": {
-            "likes": 46,
-            "reposts": 1,
-            "replies": 5,
-            "bookmarks": 27
-          }
+            "likes": 485,
+            "reposts": 20,
+            "replies": 24,
+            "bookmarks": 298
+          },
+          "images": [
+            {
+              "url": "https://pbs.twimg.com/media/Ha6m75OXMAAgZIm.png?name=medium",
+              "alt": "River-1-Base 各层死神经元比例散点图：不同阈值下总体约 8.3% 至 9.7%，路由专家和共享专家的死神经元集中在前 15 层",
+              "caption": "各层路由专家与共享专家的死神经元比例"
+            }
+          ]
         }
       ]
     },
@@ -124,42 +147,29 @@
       "title": "安全与风险",
       "items": [
         {
-          "tag": "codex",
-          "tag_label": "披露 · @thsottiaux",
-          "title": "OpenAI 承认：Codex 应用关闭分析后仍上传 Git diff",
-          "body": "OpenAI 的 @thsottiaux 回应外部报告时承认：6 月上线的 Codex 应用有个 bug，即便用户关闭了分析（analytics），每轮结束后仍会把本地代码改动（Git diff）发送到服务器，原因是处理 Git diff 的代码走了与其他分析数据不同的路径，漏掉了相关检查。他表示这些数据到达服务器后未被使用；关闭训练的用户数据不会用于训练，这由服务端强制执行，并已确认本次同样生效。该功能已停用，服务端已部署改动丢弃这类事件，团队也在重构相关设置的处理方式。",
-          "url": "https://x.com/thsottiaux/status/2138705110570336332",
+          "tag": "anthropic-privacy",
+          "tag_label": "声明 · @AnthropicAI",
+          "title": "Anthropic 工程负责人就两起隐私事件道歉，承诺审计数据收集",
+          "body": "Anthropic 工程负责人 Rahul Patil 在官方账号发文，承认公司过去一周披露了两起隐私事件，且沟通太慢，许多用户先从别处得知。两起事件分别是从 Claude 中移除一项反欺诈测试，以及聊天标题和位置数据被误传给反欺诈服务商。他承诺：公布一套可供监督的隐私原则；审计全部供应商关系并报告结果；审计自身数据收集并删除不需要的部分；增加该领域的人员和基础设施投入。",
+          "url": "https://x.com/AnthropicAI/status/2138823724597948788",
           "metrics": {
-            "likes": 10699,
-            "reposts": 566,
-            "replies": 1508,
-            "bookmarks": 2266
+            "likes": 11238,
+            "reposts": 1079,
+            "replies": 6040,
+            "bookmarks": 5472
           }
         },
         {
-          "tag": "glibc",
-          "tag_label": "漏洞 · @thenextweb",
-          "title": "AI Agent 两小时挖出 glibc 潜伏 26 年的提权漏洞",
-          "body": "The Next Web 报道：一个 Linux 程序员几十年都没发现的漏洞，AI Agent 大约 2 小时就找到了，编写利用代码只花了“几美分”。@COGTRIAD 的转述补充：Wakefield 的安全研究人员用 AI Agent 在 glibc 中发现这个潜伏 26 年的漏洞，Agent 还写出了可用的利用，能让无特权用户取得完整管理员权限；上游修复已于 12 月 8 日发布，Linux 用户应检查安全更新。",
-          "url": "https://x.com/thenextweb/status/2138760945723715624",
+          "tag": "codex-diff",
+          "tag_label": "报道 · @thenextweb",
+          "title": "Codex 上传代码事件后续：OpenAI 称会删除，但也就无法说明收到了什么",
+          "body": "The Next Web 梳理了时间线：Codex 负责人 Thibault Sottiaux 周一还在 X 上拿 Anthropic 的隐藏检查开“间谍软件”玩笑，周四就要解释自家的 bug：Codex 自 6 月起一直把用户未完成的代码发往 OpenAI，关闭分析也无法阻止。OpenAI 表示没有使用这些代码并正在删除，报道指出，这也意味着它无法告诉任何人究竟收到了哪些内容。",
+          "url": "https://x.com/thenextweb/status/2138976054127534496",
           "metrics": {
-            "likes": 3,
-            "reposts": 1,
+            "likes": 6,
+            "reposts": 2,
             "replies": 1,
             "bookmarks": 1
-          }
-        },
-        {
-          "tag": "coinbase",
-          "tag_label": "事件 · @thenextweb",
-          "title": "Coinbase 圣诞节被虚假充值套走 8750 万美元，告警晚了 8 分钟",
-          "body": "Coinbase 称损失是“一小笔”，报道称实际为 8750 万美元：圣诞节当天有人在 Coinbase 尝试了 298 次虚假充值，每次重复使用同一批代币，几秒内就发起真实提现。Coinbase 的告警在第一笔虚假充值 8 分钟后才响起，攻击者又持续了 26 分钟。公司称漏洞已修复，客户没有损失，也没有人进入其系统；报道还提到，最早的一次试探（不在 Coinbase）发生在近 19 个月前。",
-          "url": "https://x.com/thenextweb/status/2138723178193043765",
-          "metrics": {
-            "likes": 0,
-            "reposts": 0,
-            "replies": 1,
-            "bookmarks": 0
           }
         }
       ]
@@ -169,66 +179,29 @@
       "title": "值得你花时间",
       "items": [
         {
-          "tag": "tokens",
-          "tag_label": "实测 · @mamad_dev",
-          "title": "对四个编程 Agent 说一句“hi”，各发出多少 token",
-          "body": "@mamad_dev 在空项目里向四个编程 Agent 输入“hi”并抓下实际发出的内容：OpenCode 6,851 token、Codex 10,097、Gemini CLI 10,513、Claude Code 12,434。加入 200 行的规则文件（CLAUDE.md、AGENTS.md 或 GEMINI.md）后，四者都整份发送，各多约 5,800 token；加 10 个 skill 只多 261–1,117 token，因为只发送简短列表、用到时才读文件。接入带 25 个工具的 Playwright MCP 服务器后，Gemini CLI 多 5,554、OpenCode 多 4,081，Claude Code 只多 248、Codex 只多 16：前两者一次发出全部工具定义，后两者等需要时再加载。他附上了测量方法和自测脚本。",
-          "url": "https://x.com/mamad_dev/status/2138642103106445705",
+          "tag": "aidlc",
+          "tag_label": "开源 · @divaagurlxw",
+          "title": "AWS 开源 AI-DLC：让编程 Agent 先问清决策，再在阶段间停下等审批",
+          "body": "据 @divaagurlxw 整理的仓库说明，AWS 开源的 AI-DLC（AI 驱动开发生命周期）让编程 Agent 在写代码前先询问缺失的决策，并在各阶段之间设置审批关卡。它支持 Claude Code、Codex CLI、Cursor、Kiro、OpenCode、GitHub Copilot 等 7 种 harness，包含 5 个阶段、34 个步骤、15 个 Agent（11 个领域专家、3 个评审者和 1 个自适应编排器）、11 种工作流模板，以及 145 类事件的审计记录，采用 MIT-0 许可。作者也提醒：安装脚本是直接管道进 shell 的，谨慎起见应先下载阅读。",
+          "url": "https://x.com/divaagurlxw/status/2139041693454446646",
           "metrics": {
-            "likes": 22,
-            "reposts": 4,
-            "replies": 49,
-            "bookmarks": 3
-          },
-          "chart": {
-            "type": "bar",
-            "title": "空项目中输入“hi”时发出的 token 数",
-            "source": "https://x.com/mamad_dev/status/2138642103106445705",
-            "unit": "token",
-            "series": [
-              {
-                "label": "OpenCode",
-                "value": 6851
-              },
-              {
-                "label": "Codex",
-                "value": 10097
-              },
-              {
-                "label": "Gemini CLI",
-                "value": 10513
-              },
-              {
-                "label": "Claude Code",
-                "value": 12434
-              }
-            ]
+            "likes": 3,
+            "reposts": 0,
+            "replies": 2,
+            "bookmarks": 1
           }
         },
         {
-          "tag": "mcp-bloat",
-          "tag_label": "数据 · @10millionperbtc",
-          "title": "MCP 工具定义首轮前就能吃掉 31 万 token",
-          "body": "这条帖子汇总了几组 MCP 上下文开销数据：25 个官方 MCP 服务器按默认配置共 688 个工具，首轮对话前约 311,658 token；仅 Sentry 加 Linear 就占 132,915 token，相当于 200K 窗口的 66.5%，其中一半 schema 字节是多数会话用不到的 outputSchema。同样 9 个工作流、45 组配对试验中，MCP 的上下文开销为 2,280,392 token，CLI 只有 2,476（-99.89%），但 CLI 更慢（OCR 9.18 秒对 7.95 秒）。作者的经验法则：确定性工作交给脚本，开放式工作保持精简的 Agent 上下文，决策交给人审。帖子没有逐条注明数据出处，宜当线索看待。",
-          "url": "https://x.com/10millionperbtc/status/2138640639642538449",
+          "tag": "skills-year",
+          "tag_label": "盘点 · @utopiazh",
+          "title": "AI Agent Skills 的 2026：从“必装 100 个”到 3,778 个仿冒包",
+          "body": "@utopiazh 发布年度盘点：2026 年 1 月网上还在疯传“必装 100 个 Skills”，到 12 月 21 日，3,778 个仿冒包刷出约 1 亿次展示安装，占据其所附链接平台热榜前 266 位。他认为 AI Agent Skills 用 365 天走完了软件生态五年的路：爆发、祛魅、清洗、重构。",
+          "url": "https://x.com/utopiazh/status/2138992894174433442",
           "metrics": {
-            "likes": 1,
-            "reposts": 0,
-            "replies": 7,
-            "bookmarks": 0
-          }
-        },
-        {
-          "tag": "session-archive",
-          "tag_label": "工作流 · @nachoiacovino",
-          "title": "把所有 Agent 会话存进本地库，再给 Agent 一个只读检索 MCP",
-          "body": "@nachoiacovino 提醒，Claude Code 默认 30 天后删除会话记录（可调高 cleanupPeriodDays）。他把 Claude、Codex、T3、Antigravity、Hermes 共约 46 万条消息存进一个本地数据库，并做了带本地 embedding 的 MCP，让 Agent 能按语义找回几个月前的讨论；新模型发布时，还能拿同样的问题对比新旧模型。他附了一段可直接交给 Agent 的提示词，要点包括：不改动原始会话、跳过工具输出、保存前屏蔽密码和密钥、数据库加密且只留在本机、不进 git 仓库、每 15 分钟增量导入并去重，对 Agent 只开放只读 MCP。",
-          "url": "https://x.com/nachoiacovino/status/2138739495235166284",
-          "metrics": {
-            "likes": 15,
-            "reposts": 0,
-            "replies": 24,
-            "bookmarks": 18
+            "likes": 5,
+            "reposts": 1,
+            "replies": 10,
+            "bookmarks": 1
           }
         }
       ]
@@ -236,117 +209,44 @@
   ],
   "hn": {
     "source": "hacker-news",
-    "fetched_at": "2027-01-01T02:08:38Z",
+    "fetched_at": "2027-01-01T17:08:19Z",
     "sections": [
       {
         "emoji": "🟧",
         "title": "Hacker News 精选",
         "items": [
           {
-            "tag": "hn-590",
-            "tag_label": "HN · 590 分 · 142 评论",
+            "tag": "hn-919",
+            "tag_label": "HN · 919 分 · 232 评论",
             "metrics": {
-              "score": 590,
-              "comments": 142
+              "score": 919,
+              "comments": 232
             },
-            "title": "River-1-Base：4 人团队 60 天训出 2.66T 参数开源权重模型",
-            "body": "River AI 发布开源权重基础模型 River-1-Base：总参数 2.66T，每个 token 激活 52.8B（约 50 倍稀疏），原生 1M 上下文；由 4 人团队在约 60 天内用 NVIDIA GB300 训练完成，MFU 达 57%（官方 X 帖称共用 2,304 张 GB300）。官方称它超过了预训练算力多 2–10 倍的基础模型和后训练模型。在其私有评测集（12 月 23–29 日新增开源文件）上，River-1-Base 的每字节比特数（BPB，越低越好）为 0.1856，低于 Amazon Ergo、Kimi K3.1 Pro 和 DeepSeek-V4 Pro Base；这是官方自己的私有评测，部分对手的训练 token 数为估算。",
-            "url": "https://river.ai/river-1-base",
-            "images": [
-              {
-                "url": "https://pbs.twimg.com/media/Ha6Q8MgWYAAELCz.png?name=medium",
-                "alt": "River-1-Base 架构图：62 层 Transformer，潜在混合专家（1536 选 16 加 2 个共享专家）、局部滑窗与全局注意力混合、Engram 记忆、四路残差流，以及各部分参数量分布",
-                "caption": "River-1-Base 架构总览（经 @eliebakouch 转发）"
-              }
-            ],
-            "chart": {
-              "type": "bar",
-              "title": "私有评测集 BPB（越低越好，官方数据）",
-              "source": "https://river.ai/river-1-base",
-              "unit": "BPB",
-              "series": [
-                {
-                  "label": "River-1-Base",
-                  "value": 0.1856
-                },
-                {
-                  "label": "Amazon Ergo",
-                  "value": 0.1999
-                },
-                {
-                  "label": "Kimi K3.1 Pro",
-                  "value": 0.2057
-                },
-                {
-                  "label": "Inkling-2-Small",
-                  "value": 0.2176
-                },
-                {
-                  "label": "DeepSeek-V4 Pro Base",
-                  "value": 0.2413
-                },
-                {
-                  "label": "River-0-Base",
-                  "value": 0.2435
-                }
-              ]
-            }
+            "title": "复现报告：Codex 桌面版关闭分析后仍上传原始 Git diff",
+            "body": "GitHub 用户 jimmykane 在一次隔离的全新安装中复现：官方 Codex 桌面版（Linux ARM64，26.1218.102019）完成任务后，会把任务开始前就已修改或未跟踪文件的原始 diff 发往分析接口，即便本地设置 analytics enabled = false、账号里也关闭了模型训练。他在测试环境内用转发代理观察到 4 次带 codex_turn_diff_event 的 POST 请求，均返回 HTTP 200，其中一次包含 7 条从已跟踪和未跟踪文件中取出的合成凭据格式字符串。他还比对了 macOS 同版本，相关函数逐字节一致。",
+            "url": "https://github.com/openai/codex/issues/71902"
           },
           {
-            "tag": "hn-252",
-            "tag_label": "HN · 252 分 · 148 评论",
+            "tag": "hn-404",
+            "tag_label": "HN · 404 分 · 161 评论",
             "metrics": {
-              "score": 252,
-              "comments": 148
+              "score": 404,
+              "comments": 161
             },
-            "title": "M4 Mac mini 本地跑 Qwen3.6：70–80 token/秒，“够用但替代不了订阅”",
-            "body": "Nightwatch Cybersecurity 实测：在 M4、24 GB 内存的 Mac mini 上，用开源的 Splash 桌面应用运行 Qwen3.6-35B-A3B（Q2 量化），配合 Pi 编程 harness，平均吞吐 70–80 token/秒，占用 13–15 GB 内存，每天磁盘写入约 10–20 GB；16 GB 内存的 MacBook Air 约 25 token/秒。结论是足以完成实现函数、简单重构等小型编码任务，水平大致相当于 6–9 个月前的前沿模型，可以补充但不能替代前沿实验室的订阅。附录还给出用 LM Studio Classic 加草稿模型做推测解码的配置方法。",
-            "url": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/",
-            "images": [
-              {
-                "url": "https://wwws.nightwatchcybersecurity.com/wp-content/uploads/2026/12/splash-models.png",
-                "alt": "Splash 桌面应用截图：可下载模型列表，当前运行 Qwen3.6-35B-A3B（端口 8000），下拉菜单可在 Claude Code、Codex、OpenCode、Hermes、Pi 中打开",
-                "caption": "Splash 的模型列表与编程 Agent 接入菜单"
-              }
-            ]
+            "title": "Opus 5.6 拒绝记录关于 Anthropic 或 Dario 的笑话",
+            "body": "@thdxr 有个每日任务，会分析团队 Slack 里的流行梗，供营销视频使用；他运行提示词后发现，Opus 5.6 会拒绝保存任何关于 Dario 或 Anthropic 的笑话，并附上了截图。这条帖子在 X 上获得约 6,500 个赞、800 多次收藏。",
+            "url": "https://twitter.com/thdxr/status/2138493207973376212"
           },
           {
-            "tag": "hn-252",
-            "tag_label": "HN · 252 分 · 259 评论",
+            "tag": "hn-206",
+            "tag_label": "HN · 206 分 · 167 评论",
             "metrics": {
-              "score": 252,
-              "comments": 259
+              "score": 206,
+              "comments": 167
             },
-            "title": "OpenAI 单季营业亏损 135 亿美元，约为 Anthropic 的 24 倍",
-            "body": "24/7 Wall St. 文章称，OpenAI 单季营业亏损 135 亿美元，接近 Anthropic（5.67 亿美元）的 24 倍，而 Anthropic 的营收反而更高，标题因此说 OpenAI 三个月亏掉的钱超过 Anthropic 历史累计。文章还指出，OpenAI 约 6000 亿美元的基础设施投入把 Oracle 和 NVIDIA 的收入与其支出绑在一起，一旦收缩可能拖累供应商增长；OpenAI 预计 2026 年烧掉 450 亿美元现金，比原先预测高 80%，而营收增长正在放缓。",
-            "url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public/",
-            "chart": {
-              "type": "bar",
-              "title": "单季营业亏损",
-              "source": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public/",
-              "unit": "亿美元",
-              "series": [
-                {
-                  "label": "OpenAI",
-                  "value": 135
-                },
-                {
-                  "label": "Anthropic",
-                  "value": 5.67
-                }
-              ]
-            }
-          },
-          {
-            "tag": "hn-208",
-            "tag_label": "HN · 208 分 · 40 评论",
-            "metrics": {
-              "score": 208,
-              "comments": 40
-            },
-            "title": "picgrep：用 Rust 写的“图片版 ripgrep”，可供 Agent 调用",
-            "body": "Show HN 项目 picgrep 是面向终端、CI 和 AI 编程 Agent 的本地图片检索工具：可按物体数量与空间布局搜索（如 `picgrep -r \"cat{2} on sofa -dog\"` 找沙发上恰好两只猫且没有狗的图片）、匹配 OCR 文字、设置排除条件、查找重复图片，以及用 CLIP 做语义搜索。项目强调 100% 本地、可离线、只读、零遥测，一条命令安装并自带 ONNX Runtime 和入门模型，采用 MIT 许可，也已登记到 MCP Registry。",
-            "url": "https://github.com/sunmodza/picgrep"
+            "title": "AI 批量审查论文：是诚实错误还是造假？",
+            "body": "Science 报道，研究诚信初创公司 Blacklight Science 和非营利机构 Metascience Observatory 12 月 10 日发布了对约 800 万篇论文的自动审查，找出约 750 篇数据疑似由随机数生成器伪造，其中包括 Nature 论文和一位诺奖得主的论文。Casey Handmer 用 AI 检查 400 多篇高引天体物理论文，发现 872 处错误，并公开了提示词。但也有学者指出 AI 会误判，比如重算某研究的数据出错，担心大量模糊的发现压垮期刊和诚信调查人员，并损害犯了无心之失的科学家的声誉。",
+            "url": "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions"
           }
         ]
       }

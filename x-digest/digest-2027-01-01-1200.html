@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X 每日精选 · 2027年1月1日 — 2027年1月1日（周五）12:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .item:hover {
+      border-color: var(--accent);
+    }
+
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>X 每日精选 · 2027年1月1日</h1>
+    <div class="date">2027年1月1日（周五）12:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>本期要点</h3>
+    <ul>
+      <li>新年第一天，Grok 5 Beta 的第三方评测陆续出炉：SemiAnalysis 的 GDPx 上它以 29.9% 排第三，单任务成本 51.28 美元，不到 GPT-6.3 Astra 的一半；Mercor 的 APEX-Agents 1.1 上从 70.0% 升到 84.0%；Databricks 的 LongHorizonBench 上拿到最高分。@eliebakouch 指出 River-1-Base 约 8% 参数是“死神经元”，可能与 Muon 正交化有关。Agent 工程方面，@mattpocockuk 总结休假期间的七项实验（300K 自动压缩窗口、以决策代替代码做评审等），有人用 Codex 一天完成整套租房改造设计。安全侧，Anthropic 工程负责人就两起隐私事件公开道歉并承诺审计。Hacker News 上，Codex 桌面版关闭分析后仍上传 Git diff 的复现报告冲到 919 分，另有 Opus 5.6 拒绝记录关于 Anthropic 的笑话，以及 AI 批量审查论文引发的争议。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Agent 工程与工具</span><span class="ov-bar" aria-hidden="true"><i style="width:75%"></i></span><span class="ov-count">3</span></li>
+        <li><span class="ov-label">模型与行业</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+        <li><span class="ov-label">安全与风险</span><span class="ov-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">值得你花时间</span><span class="ov-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="ov-count">2</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Anthropic 工程负责人就两起隐…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">1.1万 赞</span></li>
+        <li><span class="ov-label">GDPx：Grok 5 排第三，单任务…</span><span class="ov-bar" aria-hidden="true"><i style="width:17%"></i></span><span class="ov-count">2715 赞</span></li>
+        <li><span class="ov-label">休假一个月的七项实验</span><span class="ov-bar" aria-hidden="true"><i style="width:16%"></i></span><span class="ov-count">2686 赞</span></li>
+        <li><span class="ov-label">APEX-Agents</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">774 赞</span></li>
+        <li><span class="ov-label">Databricks</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">678 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧠</span>
+      <h2>Agent 工程与工具</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag workflow">实践 · @mattpocockuk</span> 休假一个月的七项实验：300K 自动压缩窗口、用“决策评审”替代代码评审</div>
+    <div class="item-body">@mattpocockuk 休完陪产假后列出七件事：形式化验证（TLA+、Quint 等）坑很多，但其中一种规格驱动开发（SDD）的变体值得采用，再叠加属性测试防止规格漂移；他做了一个给 Agent 用的协作看板（本地或远程均可），自 11 月底起承载他全部 Agent 会话；试行用“决策评审”取代所有阻塞式代码评审，把决策而非代码作为评审单位；通过一次长时间实验，认为 Opus 5.6 上 300K 的自动压缩（autocompaction）窗口效果最好。他还整理了把非编程工作委派给 AI 的六步方法，并让一个 Agent 每天为他筛选演讲视频，一个月不上 X 反而觉得信息更跟得上。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2686</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:71%"></i></span></span>
+      <span class="metric"><span class="metric-num">131</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">159</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">3783</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/mattpocockuk/status/2138921198729719829" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag codex-home">实测 · @AcboxLiu</span> 用 Codex 一天完成整套租房改造设计，含插线板布线和上下水方案</div>
+    <div class="item-body">@AcboxLiu 把房屋现有照片、户型图、MUJI 与 IKEA 官网以及小红书上的设计笔记交给 Codex，花一天完成整房设计、插线板布线，以及饮水机、扫地机器人的上下水改造方案，剩下的只是按清单去买。附图是生成的可交互方案页：分图层展示冷水进、浓缩水出和电源走向，并给出主机接电、冷水分流、水箱与排水泵的分步说明。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/Ha4QyBxagAIqBvm.jpg?name=medium" alt="Codex 生成的厨房饮水机改造方案页：左侧为照片叠加管线标注，右侧分三步说明主机接电、冷水分流、水箱与排水泵" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>管线叠加图与分步安装说明</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">576</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">37</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">28</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">414</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:72%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/AcboxLiu/status/2138665669877248147" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag agent-traffic">数据 · @zhufengme</span> 声湃：AI Agent 导流成为增长最快的流量来源</div>
+    <div class="item-body">@zhufengme 披露，不计分发和爬虫流量，声湃 2026 年 12 月的人类访问量已超过 100 万，其中增长最快的是 AI Agent 带来的导流。DeepSeek 的 Search API 等主流厂商已对站点做到接近实时的收录，这是团队没有预料到的；收录最差的是百度。他建议后续关注面向这些 AI 厂商搜索能力的优化。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">18</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">4</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:22%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/zhufengme/status/2138871797248651678" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🏭</span>
+      <h2>模型与行业</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag gdpx">评测 · @SemiAnalysis_</span> GDPx：Grok 5 排第三，单任务成本不到 GPT-6.3 Astra 的一半</div>
+    <div class="item-body">SemiAnalysis 的 GDPx 评测中，Grok 5 以 29.9% 排名第三，仅次于 Claude Opus 5.6（33.7%）和 GPT-Ada（33.6%），略高于 GPT-6.3 Astra（29.3%）。按标价计，Grok 5 平均每个任务 51.28 美元，GPT-6.3 Astra 为 117.89 美元，Opus 5.6 为 48.36 美元。上一代 Grok 4.7 在同一评测中只有 3.9%。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/Ha5XkdXXAAA51B_.jpg?name=medium" alt="GDPx 排行榜前十：Claude Opus 5.6 33.7%、GPT-Ada 33.6%、Grok 5 29.9%、GPT-6.3 Astra 29.3% 等，并列出每任务成本" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>GDPx 前十名得分与单任务成本</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2715</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">236</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">97</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">262</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/SemiAnalysis_/status/2138743159324660041" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag apex">评测 · @mercor</span> APEX-Agents：Grok 5 较 Grok 4.7 提升 14 至 21 个百分点</div>
+    <div class="item-body">Mercor 公布 Grok 5 在 APEX-Agents 系列上的成绩：APEX-Agents 1.1 的 Pass@1 从 Grok 4.7 的 70.0% 升到 84.0%，仅次于 Gemini 4 Carbon（84.2%）；更难的 APEX-Agents Pro 公开集评分从 28.4% 升到 49.6%，但仍落后 GPT-6.3 Astra（73.1%）和 Opus 5.6（67.6%）。另一边，法律评测 LAB 2.0 的 @asadovsky 表示该评测任务尚未公开、无法被刷分，Grok 5 表现出乎意料地强；@ProximalHQ 称 Grok 5 在 FrontierSWE v2 排名第一，性能优化类任务得分比其他模型高 30%。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/Ha5rR0JbgAA3UxB.jpg?name=medium" alt="APEX-Agents 1.1 与 APEX-Agents Pro 排行榜，Grok 5 分别为 84.0% 与 49.6%，较 Grok 4.7 提升 14.0 和 21.2 个百分点" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>APEX-Agents 两个榜单</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">774</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">69</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">21</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">66</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/mercor/status/2138766186599112730" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag databricks">评测 · @ivanzhouyq</span> Databricks：Grok 5 Beta 拿下 LongHorizonBench 最高分</div>
+    <div class="item-body">Databricks 的 @ivanzhouyq 公布内部基准结果：数据推理（OfficeQA Pro V2）上 Grok 5 Beta 从 Grok 4.7 的 51.1% 升到 78.9%，与 GPT-6.3 Astra（80.0%）、Gemini 4 Neon 同处前沿梯队，单题成本比 Grok 4.7 低近 40%；长程任务基准 LongHorizonBench 上得分 65.6%，为参测模型最高，高于 Claude Fable 5.2（58.2%）和 GPT-6.3 Astra（56.3%）。日常编程与开发者 PR 两项上三者差距很小。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/Ha7Tv77bgAAaBcw.jpg?name=medium" alt="Databricks 评测汇总图：OfficeQA Pro V2 从 51.1% 到 78.9%，LongHorizonBench 从 45.4% 到 65.6%，并与 GPT 6.3 Astra、Claude Fable 5.2 对比各项得分" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>Databricks 各项基准对比</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">678</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">64</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+      <span class="metric"><span class="metric-num">14</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:2%"></i></span></span>
+      <span class="metric"><span class="metric-num">61</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:9%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/ivanzhouyq/status/2138879966637154401" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag dead-neurons">分析 · @eliebakouch</span> River-1-Base 约 8% 参数是“死神经元”，疑与 Muon 正交化有关</div>
+    <div class="item-body">@eliebakouch 分析开源权重模型 River-1-Base：和 Mistral 5 一样，它约有 8% 的参数（约 210B）是死神经元。他认为原因可能是所用的 Muon 优化器中 Newton–Schulz 正交化没能把极小的奇异值推到 1，这也解释了团队为何在训练中途换用更具表达力的 NS（似乎仅用于注意力层），以及 MiniMax M4、DeepSeek、StepFun 等为何增加 NS 步数或改用其他正交化方法。附图按层给出路由专家与共享专家中死神经元的比例，浅层最集中。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/Ha6m75OXMAAgZIm.png?name=medium" alt="River-1-Base 各层死神经元比例散点图：不同阈值下总体约 8.3% 至 9.7%，路由专家和共享专家的死神经元集中在前 15 层" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>各层路由专家与共享专家的死神经元比例</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">485</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">20</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">24</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">298</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:61%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/eliebakouch/status/2138832616367194457" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔐</span>
+      <h2>安全与风险</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag anthropic-privacy">声明 · @AnthropicAI</span> Anthropic 工程负责人就两起隐私事件道歉，承诺审计数据收集</div>
+    <div class="item-body">Anthropic 工程负责人 Rahul Patil 在官方账号发文，承认公司过去一周披露了两起隐私事件，且沟通太慢，许多用户先从别处得知。两起事件分别是从 Claude 中移除一项反欺诈测试，以及聊天标题和位置数据被误传给反欺诈服务商。他承诺：公布一套可供监督的隐私原则；审计全部供应商关系并报告结果；审计自身数据收集并删除不需要的部分；增加该领域的人员和基础设施投入。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1.1万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1079</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">6040</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:54%"></i></span></span>
+      <span class="metric"><span class="metric-num">5472</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:49%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/AnthropicAI/status/2138823724597948788" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag codex-diff">报道 · @thenextweb</span> Codex 上传代码事件后续：OpenAI 称会删除，但也就无法说明收到了什么</div>
+    <div class="item-body">The Next Web 梳理了时间线：Codex 负责人 Thibault Sottiaux 周一还在 X 上拿 Anthropic 的隐藏检查开“间谍软件”玩笑，周四就要解释自家的 bug：Codex 自 6 月起一直把用户未完成的代码发往 OpenAI，关闭分析也无法阻止。OpenAI 表示没有使用这些代码并正在删除，报道指出，这也意味着它无法告诉任何人究竟收到了哪些内容。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">6</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:33%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:17%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:17%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thenextweb/status/2138976054127534496" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🎯</span>
+      <h2>值得你花时间</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag aidlc">开源 · @divaagurlxw</span> AWS 开源 AI-DLC：让编程 Agent 先问清决策，再在阶段间停下等审批</div>
+    <div class="item-body">据 @divaagurlxw 整理的仓库说明，AWS 开源的 AI-DLC（AI 驱动开发生命周期）让编程 Agent 在写代码前先询问缺失的决策，并在各阶段之间设置审批关卡。它支持 Claude Code、Codex CLI、Cursor、Kiro、OpenCode、GitHub Copilot 等 7 种 harness，包含 5 个阶段、34 个步骤、15 个 Agent（11 个领域专家、3 个评审者和 1 个自适应编排器）、11 种工作流模板，以及 145 类事件的审计记录，采用 MIT-0 许可。作者也提醒：安装脚本是直接管道进 shell 的，谨慎起见应先下载阅读。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">3</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:67%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:33%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/divaagurlxw/status/2139041693454446646" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag skills-year">盘点 · @utopiazh</span> AI Agent Skills 的 2026：从“必装 100 个”到 3,778 个仿冒包</div>
+    <div class="item-body">@utopiazh 发布年度盘点：2026 年 1 月网上还在疯传“必装 100 个 Skills”，到 12 月 21 日，3,778 个仿冒包刷出约 1 亿次展示安装，占据其所附链接平台热榜前 266 位。他认为 AI Agent Skills 用 365 天走完了软件生态五年的路：爆发、祛魅、清洗、重构。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">5</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+      <span class="metric"><span class="metric-num">10</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/utopiazh/status/2138992894174433442" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Hacker News 精选</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">复现报告：Codex 桌面版关闭分析后…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">919 分</span></li>
+        <li><span class="ov-label">Opus 5.6 拒绝记录关于 Ant…</span><span class="ov-bar" aria-hidden="true"><i style="width:44%"></i></span><span class="ov-count">404 分</span></li>
+        <li><span class="ov-label">AI 批量审查论文</span><span class="ov-bar" aria-hidden="true"><i style="width:22%"></i></span><span class="ov-count">206 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🟧</span>
+      <h2>Hacker News 精选</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-919">HN · 919 分 · 232 评论</span> 复现报告：Codex 桌面版关闭分析后仍上传原始 Git diff</div>
+    <div class="item-body">GitHub 用户 jimmykane 在一次隔离的全新安装中复现：官方 Codex 桌面版（Linux ARM64，26.1218.102019）完成任务后，会把任务开始前就已修改或未跟踪文件的原始 diff 发往分析接口，即便本地设置 analytics enabled = false、账号里也关闭了模型训练。他在测试环境内用转发代理观察到 4 次带 codex_turn_diff_event 的 POST 请求，均返回 HTTP 200，其中一次包含 7 条从已跟踪和未跟踪文件中取出的合成凭据格式字符串。他还比对了 macOS 同版本，相关函数逐字节一致。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">919</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">232</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:25%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://github.com/openai/codex/issues/71902" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-404">HN · 404 分 · 161 评论</span> Opus 5.6 拒绝记录关于 Anthropic 或 Dario 的笑话</div>
+    <div class="item-body">@thdxr 有个每日任务，会分析团队 Slack 里的流行梗，供营销视频使用；他运行提示词后发现，Opus 5.6 会拒绝保存任何关于 Dario 或 Anthropic 的笑话，并附上了截图。这条帖子在 X 上获得约 6,500 个赞、800 多次收藏。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">404</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">161</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:40%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://twitter.com/thdxr/status/2138493207973376212" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-206">HN · 206 分 · 167 评论</span> AI 批量审查论文：是诚实错误还是造假？</div>
+    <div class="item-body">Science 报道，研究诚信初创公司 Blacklight Science 和非营利机构 Metascience Observatory 12 月 10 日发布了对约 800 万篇论文的自动审查，找出约 750 篇数据疑似由随机数生成器伪造，其中包括 Nature 论文和一位诺奖得主的论文。Casey Handmer 用 AI 检查 400 多篇高引天体物理论文，发现 872 处错误，并公开了提示词。但也有学者指出 AI 会误判，比如重算某研究的数据出错，担心大量模糊的发现压垮期刊和诚信调查人员，并损害犯了无心之失的科学家的声誉。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">206</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">167</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:81%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
