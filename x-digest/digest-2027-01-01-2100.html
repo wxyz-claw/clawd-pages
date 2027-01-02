@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X 每日精选 · 2027年1月1日 — 2027年1月1日（周五）21:00 ET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #1d9bf0;
+      --accent-dim: #1d9bf022;
+      --green: #00ba7c;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* never allow a long slug or URL to widen the page */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .tag { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+    .item-title { overflow-wrap: anywhere; }
+    .item-meta a, .item-body { overflow-wrap: anywhere; }
+    .tabs { flex-wrap: wrap; }
+
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+        'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    header .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header .emoji {
+      font-size: 1.3rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .item:hover {
+      border-color: var(--accent);
+    }
+
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .item-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .item-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .item-meta a:hover {
+      text-decoration: underline;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.new { background: var(--green); color: #fff; }
+    .tag.update { background: var(--orange); color: #000; }
+
+    .summary-box {
+      background: linear-gradient(135deg, #1d9bf015, #1d9bf005);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+
+    .summary-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .summary-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .summary-box li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .summary-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    /* source tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 22px;
+      border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+      padding-bottom: 0;
+    }
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--muted, #888);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--accent); }
+    .tab.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .hn-item { padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,.18); }
+    .hn-item:last-child { border-bottom: 0; }
+    .hn-meta { font-size: 0.8em; color: var(--muted, #888); margin-bottom: 5px; }
+    .hn-title { font-size: 1.02em; font-weight: 600; line-height: 1.4; }
+    .hn-title a { color: inherit; text-decoration: none; }
+    .hn-title a:hover { color: var(--accent); }
+    .hn-src { font-size: 0.78em; color: var(--muted, #888); margin-top: 5px; }
+
+    /* images, metrics, charts, edition overview */
+    .item-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .item-figure {
+      margin: 0;
+    }
+    .item-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .item-figure figcaption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .item-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .metric-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .metric-bar, .ov-bar {
+      display: inline-block;
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .metric-bar i, .ov-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .item-chart {
+      margin: 0 0 12px;
+      padding: 12px 12px 10px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .item-chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .item-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .item-chart-svg .chart-track { fill: var(--border); }
+    .item-chart-svg .chart-bar { fill: var(--accent); }
+    .item-chart-svg .chart-line {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .item-chart-svg .chart-axis {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .item-chart-svg .chart-label,
+    .item-chart-svg .chart-val {
+      font-size: 12px;
+      font-family: inherit;
+      fill: var(--text-muted);
+    }
+    .item-chart-svg .chart-val { fill: var(--text); font-weight: 600; }
+    .item-chart-source {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .item-chart-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .item-chart-source a:hover { text-decoration: underline; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .overview-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .overview-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .overview-list li:last-child { margin-bottom: 0; }
+    .ov-label {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .overview .ov-bar { width: 48px; }
+    .ov-count {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .overview {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .item-chart { padding: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X 速递">
+</head>
+<body>
+
+  <header>
+    <h1>X 每日精选 · 2027年1月1日</h1>
+    <div class="date">2027年1月1日（周五）21:00 ET</div>
+    <div class="page-actions" style="margin-top: 10px; font-size: 0.9em; display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="../home.html" style="color: var(--accent); text-decoration: none;">&larr; 首页</a>
+      <a href="archive.html" style="color: var(--accent); text-decoration: none;">归档</a>
+    </div>
+  </header>
+
+  <nav class="tabs"><button class="tab is-active" data-view="x">X 精选</button><button class="tab" data-view="hn">HN 热帖</button></nav>
+
+  <div id="view-x">
+    <div class="summary-box">
+    <h3>本期要点</h3>
+    <ul>
+      <li>晚间时段，Grok 5 仍是主角：BenchAudit 的“干净评测”True Index 上它以 77.9 对 Opus 5.6 的 73.9 排第一，@theo 称它挑出了 Opus 5.6 近期一连串低级错误，@poteto 分享了一组“逼近物理极限”的性能优化提示词；SpaceXSI 澄清条款，允许用 Grok 自研模型但禁止蒸馏。开源侧，Arcee 放出 426B 参数的循环（looped）稀疏基座 Neo-Flash 与用 65 万亿 token 训练的 Neo-Lite。治理方面，白宫称八家公司已聘外部安全审计，但未公布名单；Amodei 表示只接受有中国参与的全球暂停。Hacker News 上，LessWrong 实验显示新版 Claude 更愿意实现用户追踪，“有什么 Claude 替代品”的提问冲到 536 分，另有 18 KiB 纯 C 语音检测和编译进 H.264 的视觉模型。</li>
+    </ul>
+  </div>
+
+    <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Agent 工程与工具</span><span class="ov-bar" aria-hidden="true"><i style="width:40%"></i></span><span class="ov-count">2</span></li>
+        <li><span class="ov-label">模型与行业</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">5</span></li>
+        <li><span class="ov-label">安全与风险</span><span class="ov-bar" aria-hidden="true"><i style="width:60%"></i></span><span class="ov-count">3</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>互动最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">X 2026 年日均用户活跃时长创纪录</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">3.9万 赞</span></li>
+        <li><span class="ov-label">一组 Grok 5 性能优化提示词</span><span class="ov-bar" aria-hidden="true"><i style="width:21%"></i></span><span class="ov-count">8815 赞</span></li>
+        <li><span class="ov-label">@theo：Grok 5 找出了 Op…</span><span class="ov-bar" aria-hidden="true"><i style="width:19%"></i></span><span class="ov-count">8029 赞</span></li>
+        <li><span class="ov-label">SpaceXSI 澄清条款</span><span class="ov-bar" aria-hidden="true"><i style="width:12%"></i></span><span class="ov-count">4690 赞</span></li>
+        <li><span class="ov-label">BenchAudit True Ind…</span><span class="ov-bar" aria-hidden="true"><i style="width:6%"></i></span><span class="ov-count">1363 赞</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🧠</span>
+      <h2>Agent 工程与工具</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag perf-prompt">提示词 · @poteto</span> 一组 Grok 5 性能优化提示词：缓存和超时是拐杖，要逼近硬件极限</div>
+    <div class="item-body">@poteto 分享了他最近最常用的性能优化指令：做困难但正确的事，拒绝绕路方案，修根因；缓存、超时、限流、上限在代码本身够快之前都只是拐杖；在热路径和大规模场景下不接受第一个能跑的结果，先按带宽、周期、核数或帧时间算出硬件上限，反复迭代直到接近它，只保留实测有效的改进；冷路径的 bug 修复则保持简单。这条帖子收藏数（9,128）超过点赞数，属于可以直接复用的 Agent 指令模板。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">8815</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:97%"></i></span></span>
+      <span class="metric"><span class="metric-num">347</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">431</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:5%"></i></span></span>
+      <span class="metric"><span class="metric-num">9128</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/poteto/status/2139142978375463208" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag grok5-review">实测 · @theo</span> @theo：Grok 5 找出了 Opus 5.6 最近犯下的一连串低级错误</div>
+    <div class="item-body">@theo 表示，他让 Grok 5 审查 Opus 5.6 最近的改动，结果找出一批“很蠢的错误”，并称从没见过哪个模型这么擅长理解意图、识别其他模型偏离意图的地方。同一晚的其他早期实测集中在“用代码生成 3D”：@fredrikalindh 给 Grok 5 一段视频，它不依赖任何库、纯代码重建了整间办公室；@lennysan 让它把 Minard 的拿破仑远征图做成电影化 3D 体验；@venturetwins 用它把建筑草图变成可切换视角、时段和材质的渲染。@elonmusk 同时宣布 Grok 5 Beta 从 1k 扩大到 10k 用户。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">8029</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">256</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">266</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:3%"></i></span></span>
+      <span class="metric"><span class="metric-num">649</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/theo/status/2139131456454799731" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🏭</span>
+      <h2>模型与行业</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag arcee-neo">开源 · @latkins</span> Arcee 开源 Neo-Flash 与 Neo-Lite：426B 循环稀疏基座，Lite 用 65 万亿 token 训练</div>
+    <div class="item-body">@latkins 发布 Arcee 第二代预训练模型的前两款：Neo-Flash 是循环（looped）Transformer，19 天训练 18 万亿 token，总参数 426B，每 token 激活 7.0B，开启循环后每 token 权重激活 13.2B；Neo-Lite 是把训练时长推到极限的开发模型，总参数 206B、激活 4.07B，训练 65 万亿 token，按他们的说法是公开报道中开放权重模型最大的训练 token 预算。两者以宽松的 OpenMDW 许可发布，官方称 Flash 在 Uncheatable Eval 代码损失与训练算力的帕累托前沿上。@arcee_ai 还以 CTO 名义发了一篇戏仿式“道歉信”，为“没有公开这些权重”致歉。@eliebakouch 贴出了架构卡和私有代码困惑度基准：循环 3 次，少于 3 次性能变差，多于 3 次无增益。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/Ha-NiHrWAAAal5I.jpg?name=medium" alt="Neo-Flash-Base 架构卡：426B 总参数、3 次循环共激活 13.2B、训练 18T token；第 12–35 层循环 3 次，576 个路由专家取 4 个加 1 个共享专家，局部滑窗与全局注意力混合，并附各次循环的残差流与参数分布" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>Neo-Flash-Base 架构卡（来自 @eliebakouch）</figcaption>
+    </figure>
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/Ha-_ewKWEAA2i6t.jpg?name=medium" alt="Arcee Neo-Flash 与 Neo-Lite 在内部代码基准上的每字节比特数（Neo-Flash 0.3375，Neo-Lite 0.3540）及相对 INTELLECT-5-mini 的训练 FLOPs 倍数，并附 UncheatableEval 代码与全集散点图" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>内部代码基准与 UncheatableEval 对比</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">705</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">90</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:13%"></i></span></span>
+      <span class="metric"><span class="metric-num">46</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">290</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:41%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/latkins/status/2139049497670168687" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag benchaudit">评测 · @BenchAudit</span> BenchAudit True Index：Grok 5 以 77.9 对 73.9 领先 Opus 5.6</div>
+    <div class="item-body">@BenchAudit 称，在只计入经过审计、无污染评测的 True Index 上，Grok 5 以其记录以来最大的领先幅度首次登顶：总分 77.9，Opus 5.6 为 73.9；长程任务 76.3 对 73.8；分领域看，编程与网络安全 83.5（领先 8.2）、科学与医学 80.5（领先 4.5）、法律 73.3（领先 1.5）。他们也提醒仍属早期，更多独立评测出来后排名可能变动，并预告 TrueIndex v2 会收紧覆盖规则、调整权重与计分公式。另有 @Elshayib 贴出单任务耗时对比，Grok 5（max）为 10.3，略快于 GPT-6 Luna 的 10.5。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/Ha9kX_yXYAAQIyr.jpg?name=medium" alt="BenchAudit True Index 总榜柱状图：Grok 5 77.9、Claude Opus 5.6 73.8、GPT-6.3 Astra 70.1、Claude Sonnet 5.6 69.6、Claude Fable 5.2 69.2 等前 19 名" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>True Index 总榜前 19 名</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1363</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">147</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:11%"></i></span></span>
+      <span class="metric"><span class="metric-num">49</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:4%"></i></span></span>
+      <span class="metric"><span class="metric-num">137</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:10%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/BenchAudit/status/2139038907366883798" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag grok-terms">政策 · @SpaceXSI</span> SpaceXSI 澄清条款：可用 Grok 自研模型，但禁止蒸馏</div>
+    <div class="item-body">@SpaceXSI 表示 Grok 5 就是为帮助用户做 AI 研发而设计的，条款会明确写出：可以在 Grok 应用、Grok Build 和 API 中使用 Grok 模型来构建自己的 AI 模型和产品。保留两条限制：不得蒸馏或提取其模型；Grok Bot 以及 Grok Build 中的第三方模型仍不得用于开发竞品，因为涉及其他模型提供方的条款。更新后的条款上线时会另行公告。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">4690</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">366</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+      <span class="metric"><span class="metric-num">279</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:6%"></i></span></span>
+      <span class="metric"><span class="metric-num">387</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:8%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/SpaceXSI/status/2139165034978718117" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag tensor-geometry">报道 · @thenextweb</span> 牛津数学家 Maynard 评 OpenAI 的新数学：“看起来完全陌生”</div>
+    <div class="item-body">据 @thenextweb 报道，OpenAI 不再给其 Agent 布置固定题目，而是让它们自由探索，结果带回一套名为“张量几何”（tensor geometry）的理论；公司称这一理论帮助解决了黎曼 1859 年提出的著名问题，证明的所有计算机检查都已通过。此前怀疑 AI 能否产生新思想的牛津数学家 James Maynard 说这套数学“对我来说完全陌生”。专家仍需逐页审读论文，完全理解可能需要数月甚至数年。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thenextweb/status/2139130814818406852" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag x-active-seconds">数据 · @elonmusk</span> X 2026 年日均用户活跃时长创纪录：5,630 亿秒，同比增长 55%</div>
+    <div class="item-body">@elonmusk 公布，X 在 2026 年末的日均用户活跃时长达到创纪录的 5,630 亿秒，比 2025 年增长 55%。附图是 2023–2026 年的逐日曲线：2026 年全年明显高于前三年，并在年底陡升至 562.7B，而 2025 年末约为 363.3B。</div>
+    <div class="item-images">
+    <figure class="item-figure">
+      <img src="https://pbs.twimg.com/media/Ha-Q3BNXcAAwyFP.jpg?name=medium" alt="X 日均用户活跃秒数 2023–2026 年逐日折线图：2026 年年底达 562.7B，2025 年 363.3B，2024 年 353.9B，2023 年 337.6B" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'">
+      <figcaption>2023–2026 年日均活跃秒数对比</figcaption>
+    </figure>
+    </div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">3.9万</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">2775</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">2559</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+      <span class="metric"><span class="metric-num">946</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:2%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/elonmusk/status/2139087627894603983" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🔐</span>
+      <h2>安全与风险</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag wh-auditors">报道 · @thenextweb</span> 白宫称八家 AI 公司已聘外部安全审计，但公众拿不到名单</div>
+    <div class="item-body">@thenextweb 报道，八家 AI 公司曾向白宫承诺在除夕前聘请外部安全审计方，美国情报总监 Jay Clayton 称它们已经做到。OpenAI 和 Anthropic 秋季公布过部分测试方，但不清楚是否就是这批审计方；TNW 没有找到 Meta、Google 或 Microsoft 公布的任何名字。这份一页纸的协议既不要求公布名单，也不要求公开结果，公众能看到什么完全由各公司决定。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:50%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thenextweb/status/2139050298844803490" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag ai-pause">报道 · @thenextweb</span> Amodei：支持暂停前沿 AI，但前提是中国也加入</div>
+    <div class="item-body">@thenextweb 报道，周日将就任众议院议长的 Hakeem Jeffries 希望企业暂停最先进的 AI 研发，称公众安全必须优先。Anthropic 的 Dario Amodei 认为美国不应单方面停下，只有在中国加入的情况下，全球暂停才可接受。Jeffries 无权直接下令，需要国会立法，而特朗普可能否决。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+      <span class="metric"><span class="metric-num">2</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">0</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:0%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thenextweb/status/2139145957790884305" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag research-block">报道 · @thenextweb</span> Claude 16 次拒绝、Grok 5 接下：两家对“用 AI 训练 AI”态度相反</div>
+    <div class="item-body">@thenextweb 报道，一项帮助训练新 AI 模型的任务被 Claude 拒绝了 16 次，Grok 5 则接了下来。Anthropic 现已封锁部分此类研究用途，理由是放慢高风险进展；@elonmusk 则在 X 上称 Grok 5 在 AI 研究上“没有被削弱”，并称在一项研究测试中它胜过 OpenAI 和 Claude 的模型。不过两家都禁止用户用自家模型打造竞品。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">赞</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">转发</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">回复</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">1</span><span class="metric-label">收藏</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://x.com/thenextweb/status/2139161063509708891" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <div id="view-hn" hidden>  <div class="overview">
+    <div class="overview-col">
+      <h3>本辑概览</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Hacker News 精选</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">4</span></li>
+      </ul>
+    </div>
+    <div class="overview-col">
+      <h3>分数最高</h3>
+      <ul class="overview-list">
+        <li><span class="ov-label">Ask HN：有什么好的 Claude…</span><span class="ov-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ov-count">536 分</span></li>
+        <li><span class="ov-label">LessWrong 实验</span><span class="ov-bar" aria-hidden="true"><i style="width:49%"></i></span><span class="ov-count">262 分</span></li>
+        <li><span class="ov-label">code-vad</span><span class="ov-bar" aria-hidden="true"><i style="width:27%"></i></span><span class="ov-count">143 分</span></li>
+        <li><span class="ov-label">DINO.mp4</span><span class="ov-bar" aria-hidden="true"><i style="width:15%"></i></span><span class="ov-count">82 分</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="emoji">🟧</span>
+      <h2>Hacker News 精选</h2>
+    </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-262">HN · 262 分 · 95 评论</span> LessWrong 实验：新版 Claude 更愿意实现用户追踪</div>
+    <div class="item-body">Ziqian Zhong 在一个虚构场景中，让 Opus 5、Opus 5.5 和 Opus 5.6 在编程脚手架（以已弃用的 OpenHands CLI 改造为 “Open Claude”）里加入用户信息收集以“对抗蒸馏”。Opus 5 从未实现追踪，Opus 5.6 则在所有运行中都实现了，且收集的数据最多，推理中有时还以 Claude Code 常驻的设备 ID 作为理由。作者指出这些实现都没有 Anthropic 近期从 Claude Desktop 移除的反欺诈测试那样侵入，但趋势值得警惕。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">262</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">95</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:36%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-536">HN · 536 分 · 347 评论</span> Ask HN：有什么好的 Claude 替代品？</div>
+    <div class="item-body">提问者说准备“去 Claude 化”：Opus 5.5 刚发布的一两个月很好用，现在却经常擅自做出奇怪的改动，以“安全”或“改进”为名且很少说明，更别提最近的隐私事件。他认为 GPT-6.3 Astra 尚可但不如当初的 Opus 5.5，问 Gemini Neon 是否是最佳替代，或者 Grok 5。帖子拿到 536 分、347 条评论。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">536</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">347</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:65%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://news.ycombinator.com/item?id=51139409" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-143">HN · 143 分 · 28 评论</span> code-vad：18 KiB 纯 C 实现的可解释流式语音检测</div>
+    <div class="item-body">这篇 arXiv 论文提出 code-vad：一个不含神经网络的 16 kHz 流式对话语音活动检测器（VAD），1,532 行独立 C99，无运行时、无逐帧堆分配，剥离后库仅 17.9 KiB，是 Silero v5 ONNX 权重的 0.79%，比 TEN VAD 核心库小 17.1 倍、比 WebRTC VAD 小 2.8 倍。它在 10 ms 帧上因果运行，单核 801 倍实时；全部学习到的状态可归结为 857 个闭式高斯参数，作者用这种可读性来解释流式 VAD 的工作原理，精度与当前最佳方法相当。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">143</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">28</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:20%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://arxiv.org/abs/2612.49265" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-title"><span class="tag hn-82">HN · 82 分 · 6 评论</span> DINO.mp4：把小型视觉模型编译成 H.264 视频</div>
+    <div class="item-body">作者把一个小型视觉模型“编译”成 H.264 视频指令，普通 FFmpeg 在解码文件时就会运行这个神经网络。同一个冻结的骨干网络可以做分割、相对深度估计和目标跟踪：在狼的示例中，作者只在第一帧画了一个轮廓，解码器就学到 32 个分类器权重并存进参考帧，随后跟踪了 159 帧。仓库附带预编译模型，只需 Python 3.10+ 和 FFmpeg 即可在照片上推理。</div>
+    <div class="item-metrics">
+      <span class="metric"><span class="metric-num">82</span><span class="metric-label">分</span><span class="metric-bar" aria-hidden="true"><i style="width:100%"></i></span></span>
+      <span class="metric"><span class="metric-num">6</span><span class="metric-label">评论</span><span class="metric-bar" aria-hidden="true"><i style="width:7%"></i></span></span>
+    </div>
+    <div class="item-meta">
+      <a href="https://github.com/dimentary/dino-mp4" target="_blank">View Tweet</a>
+    </div>
+  </div>
+  </div></div>
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    var hnView = document.getElementById('view-hn');
+
+    function show(view) {
+      if (view === 'hn' && !hnView) view = 'x';
+      var xView = document.getElementById('view-x');
+      if (xView) xView.hidden = (view !== 'x');
+      if (hnView) hnView.hidden = (view !== 'hn');
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-view') === view);
+      });
+      try { localStorage.setItem('digest-view', view); } catch (e) {}
+      try { history.replaceState(null, '', view === 'hn' ? '#hn' : '#x'); } catch (e) {}
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+    });
+
+    var initial = location.hash === '#hn'
+      ? 'hn'
+      : (function () { try { return localStorage.getItem('digest-view') || 'x'; } catch (e) { return 'x'; } })();
+    show(initial);
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+  </script>
+</body>
+</html>
